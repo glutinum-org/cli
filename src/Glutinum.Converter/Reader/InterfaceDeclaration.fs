@@ -25,7 +25,8 @@ let readInterfaceDeclaration
     let members =
         declaration :: otherDeclarations
         |> List.collect (fun declaration ->
-            declaration.members |> Seq.toList |> List.map reader.ReadDeclaration
+            Utils.readModuleHeritageMembers reader declaration.heritageClauses
+            @ (declaration.members |> Seq.toList |> List.map reader.ReadDeclaration)
         )
 
     let typeParameters =

@@ -51,7 +51,24 @@ let private readIntersectionConstituents
                     |> List.distinctBy (fun property -> property.name)
                 | properties -> properties
 
+        // `MapEventType[T] & Object`: every object is already an `Object`
+        let isObjectMember (property: Ts.Symbol) =
+            match property.declarations with
+            | Some declarations when declarations.Count > 0 ->
+                declarations
+                |> Seq.forall (fun declaration ->
+                    let parent = declaration.parent
+
+                    not (isNull (box parent))
+                    && parent.kind = Ts.SyntaxKind.InterfaceDeclaration
+                    && (parent :?> Ts.InterfaceDeclaration).name.text = "Object"
+                    && (String.normalizePath (declaration.getSourceFile().fileName)).Contains
+                        "/lib.es"
+                )
+            | _ -> false
+
         computedProperties
+        |> List.filter (isObjectMember >> not)
         |> List.choose (fun property ->
             match property.declarations with
             | Some declarations ->

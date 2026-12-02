@@ -419,14 +419,18 @@ let tryResolveDeferred (reader: ITypeScriptReader) (typeNode: Ts.TypeNode) : Glu
                     reader.SyntheticContext <- previousContext
             )
 
-let rec inferTypeNodes (node: Ts.Node) : Ts.InferTypeNode list =
-    [
-        if node.kind = Ts.SyntaxKind.InferType then
-            node :?> Ts.InferTypeNode
+let inferTypeNodes (node: Ts.Node) : Ts.InferTypeNode list =
+    let found = ResizeArray<Ts.InferTypeNode>()
 
-        for child in node.getChildren () do
-            yield! inferTypeNodes child
-    ]
+    // `getChildren` throws on a node synthesized by `typeToTypeNode`, `forEachChild` does not
+    let rec visit (node: Ts.Node) : obj option =
+        if node.kind = Ts.SyntaxKind.InferType then
+            found.Add(node :?> Ts.InferTypeNode)
+
+        ts.forEachChild (node, visit)
+
+    visit node |> ignore
+    List.ofSeq found
 
 /// `Options<infer DateType>` stands for the constraint declared at its position, `Date` for
 /// `interface Options<DateType extends Date>`
@@ -444,8 +448,9 @@ let inferredConstraint (reader: ITypeScriptReader) (inferTypeNode: Ts.InferTypeN
     | Some constraintNode -> reader.ReadTypeNode constraintNode
     | None ->
         let atPosition =
-            match inferTypeNode.parent.kind with
-            | Ts.SyntaxKind.TypeReference ->
+            match inferTypeNode.parent with
+            | parent when isNull (box parent) -> None
+            | parent when parent.kind = Ts.SyntaxKind.TypeReference ->
                 let typeReferenceNode = inferTypeNode.parent :?> Ts.TypeReferenceNode
 
                 let position =

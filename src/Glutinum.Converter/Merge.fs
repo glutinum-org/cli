@@ -21,6 +21,27 @@ type Aliases =
             Generic = Map.empty
         }
 
+// `type Handler<'P> = Handler<'P, obj>` names its own module, the target gets the path
+let private aliasTarget (path: string list) (target: FSharpType) =
+    match target with
+    | FSharpType.Mapped mappedInfo ->
+        {
+            Name = mappedInfo.Name
+            FullName = ""
+            ModulePath = path
+            TypeArguments =
+                mappedInfo.TypeParameters
+                |> List.map (
+                    function
+                    | FSharpTypeParameter.FSharpType typ -> typ
+                    | FSharpTypeParameter.FSharpTypeParameter info ->
+                        FSharpType.TypeParameter info.Name
+                )
+            Type = FSharpType.Discard
+        }
+        |> FSharpType.TypeReference
+    | target -> target
+
 let rec private collectAliases
     (aliasTargets: Dictionary<string, FSharpType>)
     (genericAliasTargets: Dictionary<string, string list * FSharpType>)
@@ -34,6 +55,7 @@ let rec private collectAliases
                                    TypeParameters = []
                                    Type = target
                                } ->
+            let target = aliasTarget path target
             aliasTargets.[String.concat "." (path @ [ name ])] <- target
             // A reference from the alias' own module has no module path
             if not (aliasTargets.ContainsKey name) then
@@ -51,26 +73,7 @@ let rec private collectAliases
                     | FSharpTypeParameter.FSharpType _ -> None
                 )
 
-            // `type Handler<'P> = Handler<'P, obj>` names its own module, the target gets the path
-            let target =
-                match target with
-                | FSharpType.Mapped mappedInfo ->
-                    {
-                        Name = mappedInfo.Name
-                        FullName = ""
-                        ModulePath = path
-                        TypeArguments =
-                            mappedInfo.TypeParameters
-                            |> List.map (
-                                function
-                                | FSharpTypeParameter.FSharpType typ -> typ
-                                | FSharpTypeParameter.FSharpTypeParameter info ->
-                                    FSharpType.TypeParameter info.Name
-                            )
-                        Type = FSharpType.Discard
-                    }
-                    |> FSharpType.TypeReference
-                | target -> target
+            let target = aliasTarget path target
 
             let arity = string names.Length
 
@@ -157,6 +160,24 @@ let rec private signatureTypeAt (aliases: Aliases) (depth: int) (typ: FSharpType
     match typ with
     // An alias of an alias is followed up to a depth, a cycle would not end
     | AliasTarget aliases target when depth < 8 -> signatureType target
+    // `Boolean`, `Number` and `String` of the library are mapped to the names of the primitives,
+    // `number` and `float` both print `float`
+    | FSharpType.TypeReference {
+                                   Name = "bool"
+                                   ModulePath = []
+                                   TypeArguments = []
+                               } -> FSharpType.Primitive FSharpPrimitive.Bool
+    | FSharpType.Primitive FSharpPrimitive.Number
+    | FSharpType.TypeReference {
+                                   Name = "float"
+                                   ModulePath = []
+                                   TypeArguments = []
+                               } -> FSharpType.Primitive FSharpPrimitive.Float
+    | FSharpType.TypeReference {
+                                   Name = "string"
+                                   ModulePath = []
+                                   TypeArguments = []
+                               } -> FSharpType.Primitive FSharpPrimitive.String
     // `T[]` is `FSharpType.ResizeArray`, `Array<T>` a reference to it
     | FSharpType.TypeReference {
                                    Name = "ResizeArray"
@@ -364,6 +385,9 @@ let private withParameterlessOverloads (members: FSharpMember list) : FSharpMemb
 
 /// `log(value, ?prefix)` takes every call `log(value, ?prefix, ?time)` takes, F# can't choose
 /// between them when the trailing parameters are left out
+type private Signature =
+    (string * bool * bool) * FSharpTypeParameter list * (FSharpType * bool) list * FSharpType
+
 let private withoutSubsumedOverloads
     (aliases: Aliases)
     (members: FSharpMember list)
@@ -387,8 +411,8 @@ let private withoutSubsumedOverloads
             )
         | FSharpMember.Property _ -> None
 
-    let subsumes (longer: FSharpMember) (shorter: FSharpMember) =
-        match signatureOf longer, signatureOf shorter with
+    let subsumes (longer: Signature option) (shorter: Signature option) =
+        match longer, shorter with
         | Some(longKey, longTypeParameters, longParameters, longType),
           Some(shortKey, shortTypeParameters, shortParameters, shortType) ->
             longKey = shortKey
@@ -431,8 +455,8 @@ let private withoutSubsumedOverloads
             |> set
         | typ -> Set.singleton typ
 
-    let widens (wider: FSharpMember) (narrower: FSharpMember) =
-        match signatureOf wider, signatureOf narrower with
+    let widens (wider: Signature option) (narrower: Signature option) =
+        match wider, narrower with
         | Some(wideKey, wideTypeParameters, wideParameters, wideType),
           Some(narrowKey, narrowTypeParameters, narrowParameters, narrowType) ->
             wideKey = narrowKey
@@ -449,13 +473,28 @@ let private withoutSubsumedOverloads
                 narrowParameters
         | _ -> false
 
-    members
-    |> List.filter (fun candidate ->
-        match members |> List.filter (fun other -> subsumes other candidate) with
-        // Two overloads accepting the same call are ambiguous, the shorter one resolves it
-        | [ _ ] -> false
-        | _ -> not (members |> List.exists (fun other -> widens other candidate))
+    let signatures = members |> List.map signatureOf
+
+    let peersByKey =
+        signatures
+        |> List.choose id
+        |> List.groupBy (fun (key, _, _, _) -> key)
+        |> List.map (fun (key, peers) -> key, peers |> List.map Some)
+        |> Map.ofList
+
+    List.zip members signatures
+    |> List.filter (fun (_, candidate) ->
+        match candidate with
+        | None -> true
+        | Some(key, _, _, _) ->
+            let peers = peersByKey.[key]
+
+            match peers |> List.filter (fun other -> subsumes other candidate) with
+            // Two overloads accepting the same call are ambiguous, the shorter one resolves it
+            | [ _ ] -> false
+            | _ -> not (peers |> List.exists (fun other -> widens other candidate))
     )
+    |> List.map fst
 
 let distinctBySignature (aliases: Aliases) (members: FSharpMember list) : FSharpMember list =
     let members = withoutSubsumedOverloads aliases members |> withParameterlessOverloads
@@ -490,18 +529,53 @@ let distinctBySignature (aliases: Aliases) (members: FSharpMember list) : FSharp
             Choice3Of3(info.Name, arity, signature)
     )
     |> List.map (fun (_, group) ->
-        let optionalCount (fsharpMember: FSharpMember) =
-            match fsharpMember with
-            | FSharpMember.Method info
-            | FSharpMember.Property info ->
-                info.Parameters |> List.filter _.IsOptional |> List.length
-            | FSharpMember.StaticMember info ->
-                info.Parameters |> List.filter _.IsOptional |> List.length
+        // `defineConfig<'T>(config: Config<'T>)` takes the calls of `defineConfig(config: Config)`
+        let rec appliedTypeParameters (typ: FSharpType) =
+            match typ with
+            | FSharpType.TypeReference reference ->
+                reference.TypeArguments
+                |> List.collect (fun typeArgument ->
+                    match typeArgument with
+                    | FSharpType.TypeParameter name -> [ name ]
+                    | typeArgument -> appliedTypeParameters typeArgument
+                )
+            | typ -> FSharpType.children typ |> List.collect appliedTypeParameters
 
-        group |> List.maxBy optionalCount
+        let rank (parameters: FSharpParameter list) =
+            parameters |> List.filter _.IsOptional |> List.length,
+            parameters
+            |> List.collect (fun parameter -> appliedTypeParameters parameter.Type)
+            |> List.distinct
+            |> List.length
+
+        let xmlDoc =
+            function
+            | FSharpMember.Method info
+            | FSharpMember.Property info -> info.XmlDoc
+            | FSharpMember.StaticMember info -> info.XmlDoc
+
+        let documentation = group |> List.map xmlDoc |> List.tryFind (List.isEmpty >> not)
+
+        let kept =
+            group
+            |> List.maxBy (
+                function
+                | FSharpMember.Method info
+                | FSharpMember.Property info -> rank info.Parameters
+                | FSharpMember.StaticMember info -> rank info.Parameters
+            )
+
+        match kept, documentation with
+        | FSharpMember.Method info, Some documentation when info.XmlDoc.IsEmpty ->
+            FSharpMember.Method { info with XmlDoc = documentation }
+        | FSharpMember.Property info, Some documentation when info.XmlDoc.IsEmpty ->
+            FSharpMember.Property { info with XmlDoc = documentation }
+        | FSharpMember.StaticMember info, Some documentation when info.XmlDoc.IsEmpty ->
+            FSharpMember.StaticMember { info with XmlDoc = documentation }
+        | kept, _ -> kept
     )
 
-let private mergeTypes (aliases: Aliases) (types: FSharpType list) =
+let private mergeTypes (aliases: Aliases) (path: string list) (types: FSharpType list) =
     let indexes = Dictionary<string, int>()
     let seenAliases = HashSet<string>()
     let result = ResizeArray<FSharpType>()
@@ -525,9 +599,19 @@ let private mergeTypes (aliases: Aliases) (types: FSharpType list) =
                             Members =
                                 existingInterfaceInfo.Members @ interfaceInfo.Members
                                 |> distinctBySignature aliases
+                            // `declare global { interface Howl extends _Howl {} }` with `_Howl` the exported `Howl`
                             Inheritance =
                                 existingInterfaceInfo.Inheritance @ interfaceInfo.Inheritance
                                 |> List.distinct
+                                |> List.filter (
+                                    function
+                                    | FSharpType.TypeReference reference ->
+                                        reference.Name <> interfaceInfo.Name
+                                        || reference.ModulePath <> path
+                                        || reference.TypeArguments.Length
+                                           <> interfaceInfo.TypeParameters.Length
+                                    | _ -> true
+                                )
                             // `interface SeriesModel {}` merged with `class SeriesModel<Opt>`
                             TypeParameters =
                                 if
@@ -560,16 +644,18 @@ let private mergeTypes (aliases: Aliases) (types: FSharpType list) =
 
     result |> List.ofSeq
 
-let rec private mergeModules (aliases: Aliases) (types: FSharpType list) =
+let rec private mergeModules (aliases: Aliases) (path: string list) (types: FSharpType list) =
     let indexes = Dictionary<string, int>()
     let result = ResizeArray<FSharpType>()
 
     for typ in types do
         match typ with
         | FSharpType.Module moduleInfo ->
+            let path = path @ [ moduleInfo.Name ]
+
             let newModuleInfo =
                 { moduleInfo with
-                    Types = moduleInfo.Types |> mergeTypes aliases |> mergeModules aliases
+                    Types = moduleInfo.Types |> mergeTypes aliases path |> mergeModules aliases path
                 }
 
             if indexes.ContainsKey(moduleInfo.Name) then
@@ -582,8 +668,8 @@ let rec private mergeModules (aliases: Aliases) (types: FSharpType list) =
                         { existingModuleInfo with
                             Types =
                                 existingModuleInfo.Types @ newModuleInfo.Types
-                                |> mergeTypes aliases
-                                |> mergeModules aliases
+                                |> mergeTypes aliases path
+                                |> mergeModules aliases path
                         }
 
                     result.[index] <- FSharpType.Module merged
@@ -802,8 +888,8 @@ let rec private unionConversions (aliases: Aliases) (types: FSharpType list) =
 
 let applyWith (aliases: Aliases) (types: FSharpType list) =
     types
-    |> mergeTypes aliases
-    |> mergeModules aliases
+    |> mergeTypes aliases []
+    |> mergeModules aliases []
     |> dropEmptyModules
     |> distinctMembers aliases
     |> unionConversions aliases

@@ -93,8 +93,9 @@ let tryReadLiteral (checker: Ts.TypeChecker) (expression: Ts.Node) =
     | Ts.SyntaxKind.TrueKeyword -> GlueLiteral.Bool true |> Some
     | Ts.SyntaxKind.FalseKeyword -> GlueLiteral.Bool false |> Some
     | Ts.SyntaxKind.NullKeyword -> GlueLiteral.Null |> Some
-    // A node synthesized by `typeToTypeNode` has no source text nor location for the checker
-    | _ when expression.pos < 0 ->
+    // A node synthesized by `typeToTypeNode` has no source text nor location for the checker,
+    // an adopted one has a position but no source file
+    | _ when expression.pos < 0 || isNull (expression.getSourceFile ()) ->
         match expression?text with
         | null -> None
         | text -> tryReadNumericLiteral text
@@ -407,23 +408,62 @@ let private readExternalBase
         )
     | None -> ()
 
-let readHeritageClauses
+/// `interface CheerioAPI extends StaticType` with `type StaticType = typeof staticMethods`
+let private tryModuleExports
     (reader: ITypeScriptReader)
-    (heritageClauses: Ts.NodeArray<Ts.HeritageClause> option)
+    (clauseType: Ts.ExpressionWithTypeArguments)
     =
+    let typ = reader.checker.getTypeAtLocation clauseType
+
+    if isNull (box typ) || isNull (box typ.symbol) then
+        None
+    else
+        match typ.symbol.declarations with
+        | Some declarations when
+            declarations.Count > 0
+            && (declarations.[0].kind = Ts.SyntaxKind.SourceFile
+                || declarations.[0].kind = Ts.SyntaxKind.ModuleDeclaration)
+            ->
+            reader.checker.getPropertiesOfType typ
+            |> Seq.toList
+            |> List.collect (fun property ->
+                property.declarations
+                |> Option.map Seq.toList
+                |> Option.defaultValue []
+                |> List.filter (fun declaration ->
+                    declaration.kind = Ts.SyntaxKind.FunctionDeclaration
+                    || declaration.kind = Ts.SyntaxKind.VariableDeclaration
+                )
+                |> List.map reader.ReadDeclaration
+            )
+            |> Some
+        | _ -> None
+
+let private clauseTypes (heritageClauses: Ts.NodeArray<Ts.HeritageClause> option) =
     match heritageClauses with
     | Some heritageClauses ->
         heritageClauses
         |> Seq.toList
-        |> List.collect (fun clause ->
-            clause.types
-            |> Seq.toList
-            |> List.map (fun clauseType ->
-                readExternalBase reader clauseType
-                reader.ReadTypeNode clauseType
-            )
-        )
+        |> List.collect (fun clause -> Seq.toList clause.types)
     | None -> []
+
+let readHeritageClauses
+    (reader: ITypeScriptReader)
+    (heritageClauses: Ts.NodeArray<Ts.HeritageClause> option)
+    =
+    clauseTypes heritageClauses
+    |> List.filter (fun clauseType -> (tryModuleExports reader clauseType).IsNone)
+    |> List.map (fun clauseType ->
+        readExternalBase reader clauseType
+        reader.ReadTypeNode clauseType
+    )
+
+let readModuleHeritageMembers
+    (reader: ITypeScriptReader)
+    (heritageClauses: Ts.NodeArray<Ts.HeritageClause> option)
+    =
+    clauseTypes heritageClauses
+    |> List.collect (tryModuleExports reader >> Option.defaultValue [])
 
 /// The first declaration of the symbol, a declaration synthesized by the checker has no parent
 let private libDeclaration (symbolOpt: Ts.Symbol option) =

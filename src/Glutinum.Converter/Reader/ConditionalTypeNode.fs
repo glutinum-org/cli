@@ -47,7 +47,7 @@ let readConditionalType (reader: ITypeScriptReader) (typeNode: Ts.TypeNode) : Gl
                 inferTypeNodes conditionalTypeNode.extendsType
                 |> List.map (fun inferTypeNode ->
                     ({
-                        Name = inferTypeNode.typeParameter.name.getText ()
+                        Name = inferTypeNode.typeParameter.name.text
                         Constraint = Some(inferredConstraint reader inferTypeNode)
                         Default = None
                     }

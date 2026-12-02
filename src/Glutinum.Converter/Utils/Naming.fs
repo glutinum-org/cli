@@ -109,7 +109,13 @@ let sanitizeTypeNameWithResult (name: string) : SanitizeNameResult =
 
 /// A type parameter is printed after `'`, it cannot be escaped with double backticks
 let sanitizeTypeParameterName (name: string) : string =
-    name |> replaceDollar |> replaceForwardSlash
+    let name = name |> replaceDollar |> replaceForwardSlash
+
+    // `'_` is the F# wildcard type, it can't name a declared type parameter
+    if name <> "" && name |> Seq.forall (fun character -> character = '_') then
+        "T" + name
+    else
+        name
 
 let sanitizeName (name: string) =
     let result = sanitizeNameWithResult name

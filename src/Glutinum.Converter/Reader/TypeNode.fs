@@ -100,9 +100,9 @@ let private readTypeReference (reader: ITypeScriptReader) (typeNode: Ts.TypeNode
                         |> Option.defaultValue (writtenName ())
                     | None -> writtenName ()
 
-                // A name TypeScript itself can't resolve has no declaration to generate
-                let isUnresolved =
-                    reader.PackageContext.IsSome && symbolOpt.IsNone && typeReferenceNode.pos >= 0
+                // A name TypeScript itself can't resolve has no declaration to generate, the checker
+                // writes the UMD global `GeoJSON.GeoJSON` of another package as `GeoJSON` without a symbol
+                let isUnresolved = reader.PackageContext.IsSome && symbolOpt.IsNone
 
                 let isExternal = isExternalToPackages checker reader.PackageContext symbolOpt
 
@@ -550,7 +550,7 @@ let readTypeNode (reader: ITypeScriptReader) (typeNode: Ts.TypeNode) : GlueType 
 
     // `infer T` names a type parameter of the conditional, the transform binds it
     | Ts.SyntaxKind.InferType ->
-        (typeNode :?> Ts.InferTypeNode).typeParameter.name.getText()
+        (typeNode :?> Ts.InferTypeNode).typeParameter.name.text
         |> GlueType.TypeParameter
 
     | Ts.SyntaxKind.ConditionalType -> readConditionalType reader typeNode

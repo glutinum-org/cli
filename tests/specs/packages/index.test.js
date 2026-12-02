@@ -40,6 +40,10 @@ const fixtures = [
     "externalLibNamespace",
     "reExportedGenericFunctionAlias",
     "aliasedImportHeritage",
+    "moduleHeritage",
+    "globalSelfExtension",
+    "hiddenModuleHeritage",
+    "umdGlobalOfDependency",
 ]
 
 const footer = `

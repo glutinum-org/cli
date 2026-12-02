@@ -1,0 +1,10 @@
+{
+    "name": "hidden-module-heritage",
+    "version": "1.0.0",
+    "exports": {
+        ".": {
+            "types": "./index.d.ts",
+            "default": "./index.js"
+        }
+    }
+}

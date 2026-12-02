@@ -118,7 +118,7 @@ let readTypeQueryNode (reader: ITypeScriptReader) (typeQueryNode: Ts.TypeQueryNo
                 let declaration = declarations.[0]
 
                 // Only a module holding values has an `Exports` type generated for it
-                let hasValueExport (isOwnDeclaration: Ts.Declaration -> bool) =
+                let hasValueExport (isOwnDeclaration: string -> Ts.Declaration -> bool) =
                     checker.getExportsOfModule symbol
                     |> Seq.exists (fun export ->
                         // `export default x` and `export { x } from` are aliases of the value
@@ -128,7 +128,7 @@ let readTypeQueryNode (reader: ITypeScriptReader) (typeQueryNode: Ts.TypeQueryNo
                         | HasSymbolFlags Ts.SymbolFlags.Value ->
                             match export.declarations with
                             | Some declarations when declarations.Count > 0 ->
-                                isOwnDeclaration declarations.[0]
+                                isOwnDeclaration export.name declarations.[0]
                             | _ -> false
                         | _ -> false
                     )
@@ -157,7 +157,7 @@ let readTypeQueryNode (reader: ITypeScriptReader) (typeQueryNode: Ts.TypeQueryNo
 
                 // `typeof DomEvent` of a namespace is the `Exports` of its F# module
                 | Ts.SyntaxKind.ModuleDeclaration ->
-                    if not (hasValueExport (fun _ -> true)) then
+                    if not (hasValueExport (fun _ _ -> true)) then
                         GlueType.Primitive GluePrimitive.Any
                     else
                         let moduleDeclaration = declaration :?> Ts.ModuleDeclaration
@@ -198,8 +198,19 @@ let readTypeQueryNode (reader: ITypeScriptReader) (typeQueryNode: Ts.TypeQueryNo
                         String.normalizePath (declaration.getSourceFile().fileName) =
                             String.normalizePath sourceFile.fileName
 
+                    // A value the `exports` map hides is not generated, a re-exported one is in the root `Exports`
+                    let isGenerated (packageContext: PackageContext) name declaration =
+                        isDeclaredHere declaration
+                        && packageContext.IsImportable(sourceFile.fileName, name)
+                        && (
+                            match packageContext.TryFindPackage sourceFile.fileName with
+                            | Some package ->
+                                not (packageContext.IsHoisted(package, sourceFile.fileName, name))
+                            | None -> true
+                        )
+
                     match reader.PackageContext with
-                    | Some packageContext when hasValueExport isDeclaredHere ->
+                    | Some packageContext when hasValueExport (isGenerated packageContext) ->
                         ({
                             Name = "Exports"
                             FullName = checker.getFullyQualifiedName symbol

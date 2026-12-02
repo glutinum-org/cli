@@ -1044,18 +1044,13 @@ let rec private transformType (context: TransformContext) (glueType: GlueType) :
 
     | GlueType.KeyOf innerGlueType ->
         match TypeAliasDeclaration.tryTransformKeyOf context.CurrentScopeName innerGlueType with
-        | Some typ ->
-            context.ExposeType typ
+        | Some _ ->
+            let name = context.NewTypeName()
 
-            ({
-                Name = context.FullName
-                FullName = context.FullName
-                ModulePath = []
-                TypeArguments = []
-                Type = FSharpType.Discard
-            }
-            : FSharpTypeReference)
-            |> FSharpType.TypeReference
+            TypeAliasDeclaration.tryTransformKeyOf name innerGlueType
+            |> Option.iter context.ExposeType
+
+            referenceToExposed context name []
 
         | None -> FSharpType.Object
 
@@ -4532,7 +4527,12 @@ let private transformClassDeclaration
                     IsStandardLibrary = true
                 }
                 |> GlueType.TypeReference
-            yield! otherInheritance
+
+            // An F# class implements an interface, it can't inherit one
+            if hasErrorInheritance then
+                yield! otherInheritance |> List.filter (isErrorDerived [])
+            else
+                yield! otherInheritance
         ]
         |> List.filter (
             function
