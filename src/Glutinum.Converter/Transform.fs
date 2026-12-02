@@ -654,10 +654,7 @@ let private transformFunctionType
         ({
             Parameters =
                 paremeters |> List.map (transformParameter context) |> requiredBeforeParamArray
-            ReturnType =
-                transformCallbackReturnType
-                    context
-                    (GlueSubstitution.substitute ownDefaults functionTypeInfo.Type)
+            ReturnType = transformOwnCallbackReturnType context ownDefaults functionTypeInfo.Type
         }
         : FSharpFunctionType)
         |> FSharpType.Function
@@ -2385,6 +2382,16 @@ let private transformCallbackReturnType (context: TransformContext) (returnType:
     | GlueType.Unknown -> FSharpType.Primitive FSharpPrimitive.Unit
     | _ -> transformType context (arrayAsInput returnType)
 
+let private transformOwnCallbackReturnType
+    (context: TransformContext)
+    (ownDefaults: Map<string, GlueType>)
+    (returnType: GlueType)
+    =
+    match returnType with
+    | GlueType.TypeParameter name when ownDefaults.ContainsKey name ->
+        transformType context (arrayAsInput ownDefaults.[name])
+    | _ -> transformCallbackReturnType context (GlueSubstitution.substitute ownDefaults returnType)
+
 /// `interface Listener { (event: Event): void }` is a function, an F# delegate takes a lambda
 let private tryTransformCallableInterface
     (context: TransformContext)
@@ -3894,14 +3901,16 @@ let private aliasOfFunctionType (scope: AliasScope) (functionType: GlueFunctionT
         functionType.Parameters
         |> List.map (GlueSubstitution.substituteParameter ownDefaults)
 
-    let returnType = GlueSubstitution.substitute ownDefaults functionType.Type
-
     let declaredTypeParameters = scope.TypeParameters.Value.TypeParameters
 
     if isLambdaSignature parameters [] declaredTypeParameters then
         ({
             Parameters = parameters |> List.map (transformParameter context)
-            ReturnType = transformCallbackReturnType (context.PushScope "ReturnType") returnType
+            ReturnType =
+                transformOwnCallbackReturnType
+                    (context.PushScope "ReturnType")
+                    ownDefaults
+                    functionType.Type
         }
         : FSharpFunctionType)
         |> FSharpType.Function
@@ -3915,7 +3924,11 @@ let private aliasOfFunctionType (scope: AliasScope) (functionType: GlueFunctionT
             Parameters =
                 parameters |> List.map (transformParameter context) |> requiredBeforeParamArray
             // The scope keeps an anonymous return type from taking the name of the delegate
-            ReturnType = transformCallbackReturnType (context.PushScope "ReturnType") returnType
+            ReturnType =
+                transformOwnCallbackReturnType
+                    (context.PushScope "ReturnType")
+                    ownDefaults
+                    functionType.Type
         }
         : FSharpDelegate)
         |> FSharpType.Delegate

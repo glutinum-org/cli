@@ -10,7 +10,7 @@ module ReExportedGenericFunctionAlias =
         delegate of token: string * date: obj -> string
 
     type Mapper<'T> =
-        'T -> unit
+        'T -> obj
 
     module locale =
 
