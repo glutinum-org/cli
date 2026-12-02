@@ -1003,25 +1003,23 @@ let private printUnion (printer: Printer) (unionInfo: FSharpUnion) =
             | _ -> false
         )
 
+    let returnType =
+        printTypeNameWithTypeParameters unionInfo.Name unionInfo.TypeParameters
+
+    unionInfo.Conversions
+    |> List.map printType
+    |> List.iter (fun caseType ->
+        for name in [ "op_Implicit"; "op_ErasedCast" ] do
+            printer.NewLine
+            printer.Write("[<Emit(\"$0\")>]")
+            printer.NewLine
+
+            printer.Write($"static member {name}(value: {caseType}) : {returnType} = nativeOnly")
+
+            printer.NewLine
+    )
+
     if isErased then
-        let returnType =
-            printTypeNameWithTypeParameters unionInfo.Name unionInfo.TypeParameters
-
-        unionInfo.Conversions
-        |> List.map printType
-        |> List.iter (fun caseType ->
-            for name in [ "op_Implicit"; "op_ErasedCast" ] do
-                printer.NewLine
-                printer.Write("[<Emit(\"$0\")>]")
-                printer.NewLine
-
-                printer.Write(
-                    $"static member {name}(value: {caseType}) : {returnType} = nativeOnly"
-                )
-
-                printer.NewLine
-        )
-
         unionInfo.Cases
         |> List.iter (
             function

@@ -774,15 +774,22 @@ let rec private unionConversions (aliases: Aliases) (types: FSharpType list) =
     |> List.map (fun typ ->
         match typ with
         | FSharpType.Union unionInfo ->
+            let caseTypes =
+                match
+                    unionInfo.Cases
+                    |> List.choose (
+                        function
+                        | FSharpUnionCase.Field(_, caseType) -> Some caseType
+                        | _ -> None
+                    )
+                with
+                | [] -> unionInfo.Conversions
+                | fieldTypes -> fieldTypes
+
             FSharpType.Union
                 { unionInfo with
                     Conversions =
-                        unionInfo.Cases
-                        |> List.choose (
-                            function
-                            | FSharpUnionCase.Field(_, caseType) -> Some caseType
-                            | _ -> None
-                        )
+                        caseTypes
                         |> List.distinctBy (signatureType aliases >> withoutParameterNames)
                 }
         | FSharpType.Module moduleInfo ->

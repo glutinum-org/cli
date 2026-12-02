@@ -150,6 +150,56 @@ let private tryFindBase (typeMemory: GlueType list) (typeReference: GlueTypeRefe
                 HeritageClauses = found |> List.collect _.HeritageClauses
             }
 
+let rec tryAllProperties
+    (typeMemory: GlueType list)
+    (visited: Set<string>)
+    (typeReference: GlueTypeReference)
+    : GlueProperty list option
+    =
+    if
+        not typeReference.TypeArguments.IsEmpty
+        || visited.Contains typeReference.FullName
+    then
+        None
+    else
+        tryFindBase typeMemory typeReference
+        |> Option.filter (fun declaration -> declaration.TypeParameters.IsEmpty)
+        |> Option.bind (fun declaration ->
+            let own =
+                declaration.Members
+                |> List.map (
+                    function
+                    | GlueMember.Property property -> Some property
+                    | _ -> None
+                )
+
+            let bases =
+                declaration.HeritageClauses
+                |> List.map (
+                    function
+                    | GlueType.TypeReference baseReference ->
+                        tryAllProperties
+                            typeMemory
+                            (Set.add typeReference.FullName visited)
+                            baseReference
+                    | _ -> None
+                )
+
+            if List.forall Option.isSome own && List.forall Option.isSome bases then
+                let own = own |> List.choose id |> List.distinctBy _.Name
+                let ownNames = own |> List.map _.Name |> Set.ofList
+
+                let inherited =
+                    bases
+                    |> List.collect Option.get
+                    |> List.filter (fun property -> not (ownNames.Contains property.Name))
+                    |> List.distinctBy _.Name
+
+                Some(inherited @ own)
+            else
+                None
+        )
+
 /// F# rejects an interface inherited twice with different type arguments (FS3360)
 let withoutBasesOfBases (typeMemory: GlueType list) (heritageClauses: GlueType list) =
     let rec basesBelow (visited: Set<string>) (clause: GlueType) : Set<string> =

@@ -3341,6 +3341,8 @@ let private tryOptimizeUnionType
                             properties |> List.choose id |> Some
                         else
                             None
+                | GlueType.TypeReference typeReference ->
+                    Heritage.tryAllProperties context.TypeMemory Set.empty typeReference
                 | _ -> None
             )
 
@@ -3351,6 +3353,21 @@ let private tryOptimizeUnionType
         then
             let casesProperties = casesProperties |> List.choose id
 
+            let enumMemberValue (typeReference: GlueTypeReference) =
+                let memberName = typeReference.FullName.Split('.') |> Array.last
+
+                context.TypeMemory
+                |> List.tryPick (
+                    function
+                    | GlueType.Enum enumInfo when
+                        enumInfo.Name = typeReference.Name && memberName <> typeReference.Name
+                        ->
+                        enumInfo.Members
+                        |> List.tryFind (fun enumMember -> enumMember.Name = memberName)
+                        |> Option.map (fun enumMember -> enumMember.Value, Some enumMember.Name)
+                    | _ -> None
+                )
+
             let tagValue (tagName: string) (properties: GlueProperty list) =
                 properties
                 |> List.tryFind (fun property -> property.Name = tagName)
@@ -3359,7 +3376,9 @@ let private tryOptimizeUnionType
                     | GlueType.Literal(GlueLiteral.String _ as literal)
                     | GlueType.Literal(GlueLiteral.Int _ as literal)
                     | GlueType.Literal(GlueLiteral.Bool _ as literal) when not property.IsOptional ->
-                        Some literal
+                        Some(literal, None)
+                    | GlueType.TypeReference typeReference when not property.IsOptional ->
+                        enumMemberValue typeReference
                     | _ -> None
                 )
 
@@ -3380,8 +3399,21 @@ let private tryOptimizeUnionType
 
     match tryFindTaggedUnion () with
     | Some(tagName, taggedCases) ->
-        let caseInfos =
-            taggedCases |> List.map (fst >> literalCaseInfo) |> deduplicateCaseNames
+        let caseInfoOf (literal: GlueLiteral, enumMemberName: string option) =
+            match enumMemberName, literal with
+            | Some name, GlueLiteral.String value ->
+                {
+                    Attributes =
+                        [ value |> Naming.removeSurroundingQuotes |> FSharpAttribute.CompiledName ]
+                    Name = Naming.sanitizeTypeName name
+                }
+            | Some name, _ ->
+                { literalCaseInfo literal with
+                    Name = Naming.sanitizeTypeName name
+                }
+            | None, _ -> literalCaseInfo literal
+
+        let caseInfos = taggedCases |> List.map (fst >> caseInfoOf) |> deduplicateCaseNames
 
         let cases =
             List.zip caseInfos taggedCases
@@ -3407,6 +3439,14 @@ let private tryOptimizeUnionType
                 FSharpUnionCase.NamedFields(caseInfo, fields)
             )
 
+        let interfaceCases =
+            otherCases
+            |> List.choose (
+                function
+                | GlueType.TypeReference _ as caseType -> Some(transformType context caseType)
+                | _ -> None
+            )
+
         ({
             Attributes =
                 [
@@ -3421,7 +3461,11 @@ let private tryOptimizeUnionType
             IsOptional = false
             TypeParameters = []
             Constants = []
-            Conversions = []
+            Conversions =
+                if interfaceCases.Length = otherCases.Length then
+                    interfaceCases
+                else
+                    []
         }
         : FSharpUnion)
         |> FSharpType.Union

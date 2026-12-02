@@ -71181,10 +71181,10 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             static member Create(address: string, ttl: float) : RecordWithTtl = nativeOnly
 
         [<RequireQualifiedAccess>]
-        [<Erase>]
+        [<TypeScriptTaggedUnion("type", CaseRules.None)>]
         type AnyRecordWithTtl =
-            | AnyARecord of Node.dns.AnyARecord
-            | AnyAaaaRecord of Node.dns.AnyAaaaRecord
+            | A of address: string * ttl: float
+            | AAAA of address: string * ttl: float
 
             [<Emit("$0")>]
             static member op_Implicit(value: Node.dns.AnyARecord) : AnyRecordWithTtl = nativeOnly
@@ -71198,14 +71198,6 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             [<Emit("$0")>]
             static member op_ErasedCast(value: Node.dns.AnyAaaaRecord) : AnyRecordWithTtl =
                 nativeOnly
-
-            /// Unchecked, the value as <c>AnyARecord</c> whatever case it holds
-            [<Emit("$0")>]
-            member _.AsAnyARecord: Node.dns.AnyARecord = nativeOnly
-
-            /// Unchecked, the value as <c>AnyAaaaRecord</c> whatever case it holds
-            [<Emit("$0")>]
-            member _.AsAnyAaaaRecord: Node.dns.AnyAaaaRecord = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -71481,20 +71473,39 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             static member Create(``type``: string, value: string) : AnyCnameRecord = nativeOnly
 
         [<RequireQualifiedAccess>]
-        [<Erase>]
+        [<TypeScriptTaggedUnion("type", CaseRules.None)>]
         type AnyRecord =
-            | AnyARecord of Node.dns.AnyARecord
-            | AnyAaaaRecord of Node.dns.AnyAaaaRecord
-            | AnyCaaRecord of Node.dns.AnyCaaRecord
-            | AnyCnameRecord of Node.dns.AnyCnameRecord
-            | AnyMxRecord of Node.dns.AnyMxRecord
-            | AnyNaptrRecord of Node.dns.AnyNaptrRecord
-            | AnyNsRecord of Node.dns.AnyNsRecord
-            | AnyPtrRecord of Node.dns.AnyPtrRecord
-            | AnySoaRecord of Node.dns.AnySoaRecord
-            | AnySrvRecord of Node.dns.AnySrvRecord
-            | AnyTlsaRecord of Node.dns.AnyTlsaRecord
-            | AnyTxtRecord of Node.dns.AnyTxtRecord
+            | A of address: string * ttl: float
+            | AAAA of address: string * ttl: float
+            | CAA of
+                critical: float *
+                issue: string option *
+                issuewild: string option *
+                iodef: string option *
+                contactemail: string option *
+                contactphone: string option
+            | CNAME of value: string
+            | MX of priority: float * exchange: string
+            | NAPTR of
+                flags: string *
+                service: string *
+                regexp: string *
+                replacement: string *
+                order: float *
+                preference: float
+            | NS of value: string
+            | PTR of value: string
+            | SOA of
+                nsname: string *
+                hostmaster: string *
+                serial: float *
+                refresh: float *
+                retry: float *
+                expire: float *
+                minttl: float
+            | SRV of priority: float * weight: float * port: float * name: string
+            | TLSA of certUsage: float * selector: float * ``match``: float * data: obj
+            | TXT of entries: ResizeArray<string>
 
             [<Emit("$0")>]
             static member op_Implicit(value: Node.dns.AnyARecord) : AnyRecord = nativeOnly
@@ -71567,54 +71578,6 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
             [<Emit("$0")>]
             static member op_ErasedCast(value: Node.dns.AnyTxtRecord) : AnyRecord = nativeOnly
-
-            /// Unchecked, the value as <c>AnyARecord</c> whatever case it holds
-            [<Emit("$0")>]
-            member _.AsAnyARecord: Node.dns.AnyARecord = nativeOnly
-
-            /// Unchecked, the value as <c>AnyAaaaRecord</c> whatever case it holds
-            [<Emit("$0")>]
-            member _.AsAnyAaaaRecord: Node.dns.AnyAaaaRecord = nativeOnly
-
-            /// Unchecked, the value as <c>AnyCaaRecord</c> whatever case it holds
-            [<Emit("$0")>]
-            member _.AsAnyCaaRecord: Node.dns.AnyCaaRecord = nativeOnly
-
-            /// Unchecked, the value as <c>AnyCnameRecord</c> whatever case it holds
-            [<Emit("$0")>]
-            member _.AsAnyCnameRecord: Node.dns.AnyCnameRecord = nativeOnly
-
-            /// Unchecked, the value as <c>AnyMxRecord</c> whatever case it holds
-            [<Emit("$0")>]
-            member _.AsAnyMxRecord: Node.dns.AnyMxRecord = nativeOnly
-
-            /// Unchecked, the value as <c>AnyNaptrRecord</c> whatever case it holds
-            [<Emit("$0")>]
-            member _.AsAnyNaptrRecord: Node.dns.AnyNaptrRecord = nativeOnly
-
-            /// Unchecked, the value as <c>AnyNsRecord</c> whatever case it holds
-            [<Emit("$0")>]
-            member _.AsAnyNsRecord: Node.dns.AnyNsRecord = nativeOnly
-
-            /// Unchecked, the value as <c>AnyPtrRecord</c> whatever case it holds
-            [<Emit("$0")>]
-            member _.AsAnyPtrRecord: Node.dns.AnyPtrRecord = nativeOnly
-
-            /// Unchecked, the value as <c>AnySoaRecord</c> whatever case it holds
-            [<Emit("$0")>]
-            member _.AsAnySoaRecord: Node.dns.AnySoaRecord = nativeOnly
-
-            /// Unchecked, the value as <c>AnySrvRecord</c> whatever case it holds
-            [<Emit("$0")>]
-            member _.AsAnySrvRecord: Node.dns.AnySrvRecord = nativeOnly
-
-            /// Unchecked, the value as <c>AnyTlsaRecord</c> whatever case it holds
-            [<Emit("$0")>]
-            member _.AsAnyTlsaRecord: Node.dns.AnyTlsaRecord = nativeOnly
-
-            /// Unchecked, the value as <c>AnyTxtRecord</c> whatever case it holds
-            [<Emit("$0")>]
-            member _.AsAnyTxtRecord: Node.dns.AnyTxtRecord = nativeOnly
 
         module resolve_ =
 
@@ -157765,10 +157728,22 @@ SocketAddress.parse($0)""")>]
                 nativeOnly
 
         [<RequireQualifiedAccess>]
-        [<Erase>]
+        [<TypeScriptTaggedUnion("family", CaseRules.None)>]
         type NetworkInterfaceInfo =
-            | NetworkInterfaceInfoIPv4 of Node.os.NetworkInterfaceInfoIPv4
-            | NetworkInterfaceInfoIPv6 of Node.os.NetworkInterfaceInfoIPv6
+            | IPv4 of
+                address: string *
+                netmask: string *
+                mac: string *
+                ``internal``: bool *
+                cidr: string option *
+                scopeid: float option
+            | IPv6 of
+                address: string *
+                netmask: string *
+                mac: string *
+                ``internal``: bool *
+                cidr: string option *
+                scopeid: float
 
             [<Emit("$0")>]
             static member op_Implicit
@@ -157797,14 +157772,6 @@ SocketAddress.parse($0)""")>]
                 : NetworkInterfaceInfo
                 =
                 nativeOnly
-
-            /// Unchecked, the value as <c>NetworkInterfaceInfoIPv4</c> whatever case it holds
-            [<Emit("$0")>]
-            member _.AsNetworkInterfaceInfoIPv4: Node.os.NetworkInterfaceInfoIPv4 = nativeOnly
-
-            /// Unchecked, the value as <c>NetworkInterfaceInfoIPv6</c> whatever case it holds
-            [<Emit("$0")>]
-            member _.AsNetworkInterfaceInfoIPv6: Node.os.NetworkInterfaceInfoIPv6 = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
