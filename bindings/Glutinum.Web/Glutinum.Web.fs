@@ -392,7 +392,7 @@ module Web =
         static member inline CSSGroupingRule: Exports.CSSGroupingRule__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSImageValue</c>** interface of the CSS Typed Object Model API represents values for properties that take an image, for example background-image, list-style-image, or border-image-source.
+        /// The **<c>CSSImageValue</c>** interface of the CSS Typed Object Model API represents values for CSS properties that take an <image> value, such as background-image, list-style-image, or border-image-source.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSImageValue)
         /// </summary>
@@ -418,7 +418,7 @@ module Web =
         static member inline CSSKeyframesRule: Exports.CSSKeyframesRule__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSKeywordValue</c>** interface of the CSS Typed Object Model API creates an object to represent CSS keywords and other identifiers.
+        /// The **<c>CSSKeywordValue</c>** interface of the CSS Typed Object Model API represents the value of a CSS keyword or other identifier.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSKeywordValue)
         /// </summary>
@@ -439,7 +439,7 @@ module Web =
             nativeOnly
 
         /// <summary>
-        /// The **<c>CSSMathClamp</c>** interface of the CSS Typed Object Model API represents the CSS clamp() function. It inherits properties and methods from its parent CSSNumericValue.
+        /// The **<c>CSSMathClamp</c>** interface of the CSS Typed Object Model API represents the CSS clamp() function.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathClamp)
         /// </summary>
@@ -447,7 +447,7 @@ module Web =
         static member inline CSSMathClamp: Exports.CSSMathClamp__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSMathInvert</c>** interface of the CSS Typed Object Model API represents a CSS calc() used as calc(1 / <value>). It inherits properties and methods from its parent CSSNumericValue.
+        /// The **<c>CSSMathInvert</c>** interface of the CSS Typed Object Model API represents the inverse (reciprocal) of a CSSNumericValue.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathInvert)
         /// </summary>
@@ -455,7 +455,7 @@ module Web =
         static member inline CSSMathInvert: Exports.CSSMathInvert__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSMathMax</c>** interface of the CSS Typed Object Model API represents the CSS max() function. It inherits properties and methods from its parent CSSNumericValue.
+        /// The **<c>CSSMathMax</c>** interface of the CSS Typed Object Model API represents the CSS max() function.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathMax)
         /// </summary>
@@ -463,7 +463,7 @@ module Web =
         static member inline CSSMathMax: Exports.CSSMathMax__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSMathMin</c>** interface of the CSS Typed Object Model API represents the CSS min() function. It inherits properties and methods from its parent CSSNumericValue.
+        /// The **<c>CSSMathMin</c>** interface of the CSS Typed Object Model API represents the CSS min() function.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathMin)
         /// </summary>
@@ -471,7 +471,7 @@ module Web =
         static member inline CSSMathMin: Exports.CSSMathMin__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSMathNegate</c>** interface of the CSS Typed Object Model API negates the value passed into it. It inherits properties and methods from its parent CSSNumericValue.
+        /// The **<c>CSSMathNegate</c>** interface of the CSS Typed Object Model API represents the negation of a CSSNumericValue.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathNegate)
         /// </summary>
@@ -479,7 +479,7 @@ module Web =
         static member inline CSSMathNegate: Exports.CSSMathNegate__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSMathProduct</c>** interface of the CSS Typed Object Model API represents the result obtained by calling add(), sub(), or toSum() on CSSNumericValue. It inherits properties and methods from its parent CSSNumericValue.
+        /// The **<c>CSSMathProduct</c>** interface of the CSS Typed Object Model API represents the product of two or more CSSNumericValue values — in cases where the result can't be represented as a single value.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathProduct)
         /// </summary>
@@ -487,7 +487,7 @@ module Web =
         static member inline CSSMathProduct: Exports.CSSMathProduct__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSMathSum</c>** interface of the CSS Typed Object Model API represents the result obtained by calling add(), sub(), or toSum() on CSSNumericValue.
+        /// The **<c>CSSMathSum</c>** interface of the CSS Typed Object Model API represents the sum of two or more CSSNumericValue values — in cases where the result can't be represented as a single value.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathSum)
         /// </summary>
@@ -495,7 +495,7 @@ module Web =
         static member inline CSSMathSum: Exports.CSSMathSum__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSMathValue</c>** interface of the CSS Typed Object Model API a base class for classes representing complex numeric values.
+        /// The **<c>CSSMathValue</c>** interface of the CSS Typed Object Model API is the base interface for objects representing complex numeric values produced by the CSS calc(), min(), max(), and clamp() functions.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathValue)
         /// </summary>
@@ -503,7 +503,7 @@ module Web =
         static member inline CSSMathValue: Exports.CSSMathValue__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSMatrixComponent</c>** interface of the CSS Typed Object Model API represents the matrix() and matrix3d() values of the individual transform property in CSS. It inherits properties and methods from its parent CSSTransformValue.
+        /// The **<c>CSSMatrixComponent</c>** interface of the CSS Typed Object Model API represents the matrix() and matrix3d() values of the individual transform property in CSS.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMatrixComponent)
         /// </summary>
@@ -532,7 +532,7 @@ module Web =
             nativeOnly
 
         /// <summary>
-        /// The **<c>CSSNumericArray</c>** interface of the CSS Typed Object Model API contains a list of CSSNumericValue objects.
+        /// The **<c>CSSNumericArray</c>** interface of the CSS Typed Object Model API represents an iterable of CSSNumericValue-based objects.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSNumericArray)
         /// </summary>
@@ -560,7 +560,7 @@ module Web =
         static member inline CSSPageRule: Exports.CSSPageRule__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSPerspective</c>** interface of the CSS Typed Object Model API represents the perspective() value of the individual transform property in CSS. It inherits properties and methods from its parent CSSTransformValue.
+        /// The **<c>CSSPerspective</c>** interface of the CSS Typed Object Model API represents the perspective() value of the individual transform property in CSS.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSPerspective)
         /// </summary>
@@ -587,7 +587,7 @@ module Web =
         static member inline CSSPropertyRule: Exports.CSSPropertyRule__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSRotate</c>** interface of the CSS Typed Object Model API represents the rotate value of the individual transform property in CSS. It inherits properties and methods from its parent CSSTransformValue.
+        /// The **<c>CSSRotate</c>** interface of the CSS Typed Object Model API represents the value of a rotation function in the transform property in CSS.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSRotate)
         /// </summary>
@@ -611,7 +611,7 @@ module Web =
         static member inline CSSRuleList: Exports.CSSRuleList__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSScale</c>** interface of the CSS Typed Object Model API represents the scale() and scale3d() values of the individual transform property in CSS. It inherits properties and methods from its parent CSSTransformValue.
+        /// The **<c>CSSScale</c>** interface of the CSS Typed Object Model API represents the scale() and scale3d() values of the individual transform property in CSS.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSScale)
         /// </summary>
@@ -625,7 +625,7 @@ module Web =
         static member inline CSSScopeRule: Exports.CSSScopeRule__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSSkew</c>** interface of the CSS Typed Object Model API is part of the CSSTransformValue interface. It represents the skew() value of the individual transform property in CSS.
+        /// The **<c>CSSSkew</c>** interface of the CSS Typed Object Model API represents the skew() value of the individual transform property in CSS.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSSkew)
         /// </summary>
@@ -633,7 +633,7 @@ module Web =
         static member inline CSSSkew: Exports.CSSSkew__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSSkewX</c>** interface of the CSS Typed Object Model API represents the skewX() value of the individual transform property in CSS. It inherits properties and methods from its parent CSSTransformValue.
+        /// The **<c>CSSSkewX</c>** interface of the CSS Typed Object Model API represents the skewX() value of the individual transform property in CSS.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSSkewX)
         /// </summary>
@@ -641,7 +641,7 @@ module Web =
         static member inline CSSSkewX: Exports.CSSSkewX__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSSkewY</c>** interface of the CSS Typed Object Model API represents the skewY() value of the individual transform property in CSS. It inherits properties and methods from its parent CSSTransformValue.
+        /// The **<c>CSSSkewY</c>** interface of the CSS Typed Object Model API represents the skewY() value of the individual transform property in CSS.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSSkewY)
         /// </summary>
@@ -696,7 +696,7 @@ module Web =
         static member inline CSSSupportsRule: Exports.CSSSupportsRule__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSTransformComponent</c>** interface of the CSS Typed Object Model API is part of the CSSTransformValue interface.
+        /// The **<c>CSSTransformComponent</c>** interface of the CSS Typed Object Model API is the base interface for objects that represent individual transform functions, such as rotate() and scale().
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSTransformComponent)
         /// </summary>
@@ -705,7 +705,7 @@ module Web =
             nativeOnly
 
         /// <summary>
-        /// The **<c>CSSTransformValue</c>** interface of the CSS Typed Object Model API represents transform-list values as used by the CSS transform property.
+        /// The **<c>CSSTransformValue</c>** interface of the CSS Typed Object Model API represents transform-list values as used by the CSS transform property. It is an iterable of CSSTransformComponent objects, each representing a single <transform-function>.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSTransformValue)
         /// </summary>
@@ -721,7 +721,7 @@ module Web =
         static member inline CSSTransition: Exports.CSSTransition__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSTranslate</c>** interface of the CSS Typed Object Model API represents the translate() value of the individual transform property in CSS. It inherits properties and methods from its parent CSSTransformValue.
+        /// The **<c>CSSTranslate</c>** interface of the CSS Typed Object Model API represents the translate() value of the individual transform property in CSS.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSTranslate)
         /// </summary>
@@ -737,7 +737,7 @@ module Web =
         static member inline CSSUnitValue: Exports.CSSUnitValue__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>CSSUnparsedValue</c>** interface of the CSS Typed Object Model API represents property values that reference custom properties. It consists of a list of string fragments and variable references.
+        /// The **<c>CSSUnparsedValue</c>** interface of the CSS Typed Object Model API represents a property value that can't be parsed into a more specific type — typically the value of a custom property.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSUnparsedValue)
         /// </summary>
@@ -863,7 +863,7 @@ module Web =
         static member inline ClipboardEvent: Exports.ClipboardEvent__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>ClipboardItem</c>** interface of the Clipboard API represents a single item format, used when reading or writing clipboard data using Clipboard.read() and Clipboard.write() respectively.
+        /// The **<c>ClipboardItem</c>** interface of the Clipboard API represents a single item of data copied to, or read from, the clipboard, used with Clipboard.write() and Clipboard.read() respectively.
         /// Available only in secure contexts.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ClipboardItem)
@@ -1291,7 +1291,7 @@ module Web =
         static member inline DragEvent: Exports.DragEvent__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>DynamicsCompressorNode</c>** interface provides a compression effect, which lowers the volume of the loudest parts of the signal in order to help prevent clipping and distortion that can occur when multiple sounds are played and multiplexed together at once. This is often used in musical production and game audio. DynamicsCompressorNode is an AudioNode that has exactly one input and one output.
+        /// The **<c>DynamicsCompressorNode</c>** interface provides a compression effect, which lowers the volume of the loudest parts of a signal. Compression can help prevent clipping and distortion when multiple sounds are combined, and it is also used in music production and game audio for dynamic control, tone shaping, and creative effects. DynamicsCompressorNode is an AudioNode that has exactly one input and one output.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DynamicsCompressorNode)
         /// </summary>
@@ -1364,7 +1364,7 @@ module Web =
         static member inline EventSource: Exports.EventSource__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>EventTarget</c>** interface is implemented by objects that can receive events and may have listeners for them. In other words, any target of events implements the three methods associated with this interface.
+        /// The **<c>EventTarget</c>** interface is implemented by objects that can receive events and may have listeners for them. In other words, any target of events implements the methods associated with this interface.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget)
         /// </summary>
@@ -1934,10 +1934,9 @@ module Web =
 
         /// <summary>
         /// The **<c>HTMLAllCollection</c>** interface represents a collection of all of the document's elements, accessible by index (like an array) and by the element's id. It is returned by the document.all property.
-        ///
-        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLAllCollection)
         /// </summary>
         [<Global("HTMLAllCollection")>]
+        [<Obsolete>]
         static member inline HTMLAllCollection: Exports.HTMLAllCollection__.Type = nativeOnly
 
         /// <summary>
@@ -2197,7 +2196,7 @@ module Web =
         static member inline HTMLLabelElement: Exports.HTMLLabelElement__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>HTMLLegendElement</c>** is an interface allowing to access properties of the <legend> elements. It inherits properties and methods from the HTMLElement interface.
+        /// The **<c>HTMLLegendElement</c>** is an interface allowing you to access properties of the <legend> elements. It inherits properties and methods from the HTMLElement interface.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLLegendElement)
         /// </summary>
@@ -2378,6 +2377,15 @@ module Web =
         /// </summary>
         [<Global("HTMLSelectElement")>]
         static member inline HTMLSelectElement: Exports.HTMLSelectElement__.Type = nativeOnly
+
+        /// <summary>
+        /// The **<c>HTMLSelectedContentElement</c>** interface represents a <selectedcontent> element in the DOM.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLSelectedContentElement)
+        /// </summary>
+        [<Global("HTMLSelectedContentElement")>]
+        static member inline HTMLSelectedContentElement: Exports.HTMLSelectedContentElement__.Type =
+            nativeOnly
 
         /// <summary>
         /// The **<c>HTMLSlotElement</c>** interface of the Shadow DOM API enables access to the name and assigned nodes of an HTML <slot> element.
@@ -2630,7 +2638,15 @@ module Web =
         static member inline IDBOpenDBRequest: Exports.IDBOpenDBRequest__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>IDBRequest</c>** interface of the IndexedDB API provides access to results of asynchronous requests to databases and database objects using event handler attributes. Each reading and writing operation on a database is done using a request.
+        /// The **<c>IDBRecord</c>** interface of the IndexedDB API represents a snapshot of a single record in an IDBObjectStore or IDBIndex.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBRecord)
+        /// </summary>
+        [<Global("IDBRecord")>]
+        static member inline IDBRecord: Exports.IDBRecord__.Type = nativeOnly
+
+        /// <summary>
+        /// The **<c>IDBRequest</c>** interface of the IndexedDB API provides access to results of asynchronous requests to databases and database objects using event handler attributes.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBRequest)
         /// </summary>
@@ -3394,7 +3410,7 @@ module Web =
         static member inline Path2D: Exports.Path2D__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>ContactAddress</c>** interface of the Contact Picker API represents a physical address. Instances of this interface are retrieved from the address property of the objects returned by ContactsManager.getProperties().
+        /// The **<c>ContactAddress</c>** interface of the Contact Picker API represents a physical address. Instances of this interface are retrieved from the address property of the objects returned by ContactsManager.select().
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ContactAddress)
         /// </summary>
@@ -3622,7 +3638,7 @@ module Web =
         static member inline PopStateEvent: Exports.PopStateEvent__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>ProcessingInstruction</c>** interface represents a processing instruction; that is, a Node which embeds an instruction targeting a specific application but that can be ignored by any other applications which don't recognize the instruction.
+        /// The **<c>ProcessingInstruction</c>** interface represents a processing instruction — a Node that embeds an instruction targeting a specific application, which can be ignored by any application that doesn't recognize the instruction.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ProcessingInstruction)
         /// </summary>
@@ -3750,7 +3766,7 @@ module Web =
         static member inline RTCEncodedVideoFrame: Exports.RTCEncodedVideoFrame__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>RTCError</c>** interface describes an error which has occurred while handling WebRTC operations. It's based upon the standard DOMException interface that describes general DOM errors.
+        /// The **<c>RTCError</c>** interface of the WebRTC API describes an error which has occurred while handling RTC operations. It's based upon the standard DOMException interface that describes general DOM errors.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCError)
         /// </summary>
@@ -3758,7 +3774,7 @@ module Web =
         static member inline RTCError: Exports.RTCError__.Type = nativeOnly
 
         /// <summary>
-        /// The WebRTC API's **<c>RTCErrorEvent</c>** interface represents an error sent to a WebRTC object. It's based on the standard Event interface, but adds RTC-specific information describing the error, as shown below.
+        /// The **<c>RTCErrorEvent</c>** interface of the WebRTC API represents an error event sent to a WebRTC object. It inherits from the standard Event interface, adding RTC-specific information describing the error.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCErrorEvent)
         /// </summary>
@@ -3790,7 +3806,7 @@ module Web =
         static member inline RTCPeerConnection: Exports.RTCPeerConnection__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>RTCPeerConnectionIceErrorEvent</c>** interface—based upon the Event interface—provides details pertaining to an ICE error announced by sending an icecandidateerror event to the RTCPeerConnection object.
+        /// The **<c>RTCPeerConnectionIceErrorEvent</c>** interface of the WebRTC API describes an error that occurred while handling ICE negotiation through a STUN or TURN server.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnectionIceErrorEvent)
         /// </summary>
@@ -3918,7 +3934,7 @@ module Web =
             nativeOnly
 
         /// <summary>
-        /// The **<c>ReadableStreamBYOBRequest</c>** interface of the Streams API represents a "pull request" for data from an underlying source that will made as a zero-copy transfer to a consumer (bypassing the stream's internal queues).
+        /// The **<c>ReadableStreamBYOBRequest</c>** interface of the Streams API represents a "pull request" for data from an underlying source that will be made as a zero-copy transfer to a consumer (bypassing the stream's internal queues).
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ReadableStreamBYOBRequest)
         /// </summary>
@@ -4147,7 +4163,7 @@ module Web =
             nativeOnly
 
         /// <summary>
-        /// The **<c>SVGAnimationElement</c>** interface is the base interface for all of the animation element interfaces: SVGAnimateElement, SVGSetElement, SVGAnimateColorElement, SVGAnimateMotionElement and SVGAnimateTransformElement.
+        /// The **<c>SVGAnimationElement</c>** interface is the base interface for all of the animation element interfaces: SVGAnimateElement, SVGSetElement, SVGAnimateMotionElement and SVGAnimateTransformElement.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGAnimationElement)
         /// </summary>
@@ -4932,6 +4948,29 @@ module Web =
         static member inline SourceBufferList: Exports.SourceBufferList__.Type = nativeOnly
 
         /// <summary>
+        /// The **<c>SpeechGrammar</c>** interface of the Web Speech API represents a set of words or patterns of words for the recognition service to recognize.
+        /// </summary>
+        [<Global("SpeechGrammar")>]
+        [<Obsolete>]
+        static member inline SpeechGrammar: Exports.SpeechGrammar__.Type = nativeOnly
+
+        /// <summary>
+        /// The **<c>SpeechGrammarList</c>** interface of the Web Speech API represents a list of SpeechGrammar objects containing words or patterns of words that we want the recognition service to recognize.
+        /// </summary>
+        [<Global("SpeechGrammarList")>]
+        [<Obsolete>]
+        static member inline SpeechGrammarList: Exports.SpeechGrammarList__.Type = nativeOnly
+
+        /// <summary>
+        /// The **<c>SpeechRecognition</c>** interface of the Web Speech API is the controller interface for the recognition service; this also handles the SpeechRecognitionEvent sent from the recognition service.
+        /// Available only in secure contexts.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition)
+        /// </summary>
+        [<Global("SpeechRecognition")>]
+        static member inline SpeechRecognition: Exports.SpeechRecognition__.Type = nativeOnly
+
+        /// <summary>
         /// The **<c>SpeechRecognitionAlternative</c>** interface of the Web Speech API represents a single word that has been recognized by the speech recognition service.
         /// Available only in secure contexts.
         ///
@@ -4960,6 +4999,16 @@ module Web =
         /// </summary>
         [<Global("SpeechRecognitionEvent")>]
         static member inline SpeechRecognitionEvent: Exports.SpeechRecognitionEvent__.Type =
+            nativeOnly
+
+        /// <summary>
+        /// The **<c>SpeechRecognitionPhrase</c>** interface of the Web Speech API represents a phrase that can be passed to the speech recognition engine for contextual biasing.
+        /// Available only in secure contexts.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognitionPhrase)
+        /// </summary>
+        [<Global("SpeechRecognitionPhrase")>]
+        static member inline SpeechRecognitionPhrase: Exports.SpeechRecognitionPhrase__.Type =
             nativeOnly
 
         /// <summary>
@@ -5444,7 +5493,7 @@ module Web =
             nativeOnly
 
         /// <summary>
-        /// The **<c>VisualViewport</c>** interface of the CSSOM view API represents the visual viewport for a given window. For a page containing iframes, each iframe, as well as the containing page, will have a unique window object. Each window on a page will have a unique VisualViewport representing the properties associated with that window.
+        /// The **<c>VisualViewport</c>** interface of the CSSOM view API represents the visual viewport for a given window. For a page containing frames, each <iframe> , as well as the containing page, will have a unique window object. Each window on a page will have a unique VisualViewport representing the properties associated with that window.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/VisualViewport)
         /// </summary>
@@ -5602,7 +5651,7 @@ module Web =
         static member inline WebGLTexture: Exports.WebGLTexture__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>WebGLTransformFeedback</c>** interface is part of the WebGL 2 API and enables transform feedback, which is the process of capturing primitives generated by vertex processing. It allows to preserve the post-transform rendering state of an object and resubmit this data multiple times.
+        /// The **<c>WebGLTransformFeedback</c>** interface is part of the WebGL 2 API and enables transform feedback, which is the process of capturing primitives generated by vertex processing. It allows you to preserve the post-transform rendering state of an object and resubmit this data multiple times.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLTransformFeedback)
         /// </summary>
@@ -5667,6 +5716,17 @@ module Web =
             nativeOnly
 
         /// <summary>
+        /// The **<c>WebTransportDatagramsWritable</c>** interface of the WebTransport API is a specialized WritableStream that can be used to write outgoing datagrams to a WebTransport connection.
+        /// Available only in secure contexts.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramsWritable)
+        /// </summary>
+        [<Global("WebTransportDatagramsWritable")>]
+        static member inline WebTransportDatagramsWritable
+            : Exports.WebTransportDatagramsWritable__.Type =
+            nativeOnly
+
+        /// <summary>
         /// The **<c>WebTransportError</c>** interface of the WebTransport API represents an error related to the API, which can arise from server errors, network connection problems, or client-initiated abort operations (for example, arising from a WritableStream.abort() call).
         /// Available only in secure contexts.
         ///
@@ -5683,6 +5743,16 @@ module Web =
         /// </summary>
         [<Global("WebTransportReceiveStream")>]
         static member inline WebTransportReceiveStream: Exports.WebTransportReceiveStream__.Type =
+            nativeOnly
+
+        /// <summary>
+        /// The **<c>WebTransportSendGroup</c>** interface of the WebTransport API represents a group of streams and datagrams, within which relative send priority is determined by the sendOrder value of each member.
+        /// Available only in secure contexts.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportSendGroup)
+        /// </summary>
+        [<Global("WebTransportSendGroup")>]
+        static member inline WebTransportSendGroup: Exports.WebTransportSendGroup__.Type =
             nativeOnly
 
         /// <summary>
@@ -5798,7 +5868,7 @@ module Web =
         static member inline XMLSerializer: Exports.XMLSerializer__.Type = nativeOnly
 
         /// <summary>
-        /// The **<c>XPathEvaluator</c>** interface allows to compile and evaluate XPath expressions.
+        /// The **<c>XPathEvaluator</c>** interface allows you to compile and evaluate XPath expressions.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/XPathEvaluator)
         /// </summary>
@@ -5823,10 +5893,9 @@ module Web =
 
         /// <summary>
         /// An **<c>XSLTProcessor</c>** applies an XSLT stylesheet transformation to an XML document to produce a new XML document as output. It has methods to load the XSLT stylesheet, to manipulate <xsl:param> parameter values, and to apply the transformation to documents.
-        ///
-        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor)
         /// </summary>
         [<Global("XSLTProcessor")>]
+        [<Obsolete>]
         static member inline XSLTProcessor: Exports.XSLTProcessor__.Type = nativeOnly
 
         [<Global("console")>]
@@ -6107,7 +6176,7 @@ module Web =
         static member inline screen: Web.Screen = nativeOnly
 
         /// <summary>
-        /// The **<c>Window.screenLeft</c>** read-only property returns the horizontal distance, in CSS pixels, from the left border of the user's browser viewport to the left side of the screen.
+        /// The **<c>screenLeft</c>** read-only property of the Window interface returns the horizontal distance, in CSS pixels, from the left border of the user's browser window to the left side of the screen.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/screenLeft)
         /// </summary>
@@ -6115,7 +6184,7 @@ module Web =
         static member inline screenLeft: float = nativeOnly
 
         /// <summary>
-        /// The **<c>Window.screenTop</c>** read-only property returns the vertical distance, in CSS pixels, from the top border of the user's browser viewport to the top side of the screen.
+        /// The **<c>screenTop</c>** read-only property of the Window interface returns the vertical distance, in CSS pixels, from the top border of the user's browser window to the top side of the screen.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/screenTop)
         /// </summary>
@@ -6123,7 +6192,7 @@ module Web =
         static member inline screenTop: float = nativeOnly
 
         /// <summary>
-        /// The **<c>Window.screenX</c>** read-only property returns the horizontal distance, in CSS pixels, of the left border of the user's browser viewport to the left side of the screen.
+        /// The **<c>screenX</c>** read-only property of the Window interface returns the horizontal distance, in CSS pixels, from the left border of the user's browser window to the left side of the screen.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/screenX)
         /// </summary>
@@ -6131,7 +6200,7 @@ module Web =
         static member inline screenX: float = nativeOnly
 
         /// <summary>
-        /// The **<c>Window.screenY</c>** read-only property returns the vertical distance, in CSS pixels, of the top border of the user's browser viewport to the top edge of the screen.
+        /// The **<c>screenY</c>** read-only property of the Window interface returns the vertical distance, in CSS pixels, from the top border of the user's browser window to the top side of the screen.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/screenY)
         /// </summary>
@@ -6202,7 +6271,7 @@ module Web =
         static member inline toolbar: Web.BarProp = nativeOnly
 
         /// <summary>
-        /// Returns a reference to the **<c>top</c>**most window in the window hierarchy.
+        /// Returns a reference to the topmost window in the window hierarchy.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/top)
         /// </summary>
@@ -6292,7 +6361,7 @@ module Web =
             nativeOnly
 
         /// <summary>
-        /// The **<c>getSelection()</c>** method of the Window interface returns the Selection object associated with the window's document, representing the range of text selected by the user or the current position of the caret.
+        /// The **<c>getSelection()</c>** method of the Window interface returns the Selection object associated with the window's document, representing the range of text selected by the user, or the current position of the caret.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/getSelection)
         /// </summary>
@@ -6423,7 +6492,7 @@ module Web =
         static member resizeTo(width: float, height: float) : unit = nativeOnly
 
         /// <summary>
-        /// The **<c>Window.scroll()</c>** method scrolls the window to a particular place in the document.
+        /// The **<c>scroll()</c>** method of the Window interface scrolls the window to a particular place in the document.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scroll)
         /// </summary>
@@ -6434,7 +6503,7 @@ module Web =
         static member scroll(x: float, y: float) : unit = nativeOnly
 
         /// <summary>
-        /// The **<c>Window.scrollBy()</c>** method scrolls the document in the window by the given amount.
+        /// The **<c>scrollBy()</c>** method of the Window interface scrolls the document in the window by the given amount.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollBy)
         /// </summary>
@@ -6445,7 +6514,7 @@ module Web =
         static member scrollBy(x: float, y: float) : unit = nativeOnly
 
         /// <summary>
-        /// **<c>Window.scrollTo()</c>** scrolls to a particular set of coordinates in the document.
+        /// The **<c>scrollTo()</c>** method of the Window interface scrolls to a particular set of coordinates in the document.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollTo)
         /// </summary>
@@ -6586,7 +6655,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/command_event)
         /// </summary>
         [<Global("oncommand")>]
-        static member inline oncommand: (Web.Event -> unit) option = nativeOnly
+        static member inline oncommand: (Web.CommandEvent -> unit) option = nativeOnly
 
         /// <summary>
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLCanvasElement/contextlost_event)
@@ -7965,6 +8034,15 @@ module Web =
 
     [<AllowNullLiteral>]
     [<Interface>]
+    type AriaNotificationOptions =
+        abstract member priority: Web.AriaNotifyPriority option with get, set
+
+        [<ParamObject; Emit("$0")>]
+        static member Create(?priority: Web.AriaNotifyPriority) : AriaNotificationOptions =
+            nativeOnly
+
+    [<AllowNullLiteral>]
+    [<Interface>]
     type AssignedNodesOptions =
         abstract member flatten: bool option with get, set
 
@@ -8074,7 +8152,7 @@ module Web =
     [<AllowNullLiteral>]
     [<Interface>]
     type AudioDataInit =
-        abstract member data: Web.BufferSource with get, set
+        abstract member data: Web.AllowSharedBufferSource with get, set
         abstract member format: Web.AudioSampleFormat with get, set
         abstract member numberOfChannels: float with get, set
         abstract member numberOfFrames: float with get, set
@@ -8085,7 +8163,7 @@ module Web =
         [<ParamObject; Emit("$0")>]
         static member Create
             (
-                data: Web.BufferSource,
+                data: Web.AllowSharedBufferSource,
                 format: Web.AudioSampleFormat,
                 numberOfChannels: float,
                 numberOfFrames: float,
@@ -10019,6 +10097,7 @@ module Web =
         abstract member unicodeRange: string option with get, set
         abstract member variationSettings: string option with get, set
         abstract member weight: string option with get, set
+        abstract member width: string option with get, set
 
         [<ParamObject; Emit("$0")>]
         static member Create
@@ -10032,7 +10111,8 @@ module Web =
                 ?style: string,
                 ?unicodeRange: string,
                 ?variationSettings: string,
-                ?weight: string
+                ?weight: string,
+                ?width: string
             )
             : FontFaceDescriptors
             =
@@ -10939,12 +11019,19 @@ module Web =
     [<AllowNullLiteral>]
     [<Interface>]
     type GPURequestAdapterOptions =
+        abstract member featureLevel: string option with get, set
         abstract member forceFallbackAdapter: bool option with get, set
         abstract member powerPreference: Web.GPUPowerPreference option with get, set
+        abstract member xrCompatible: bool option with get, set
 
         [<ParamObject; Emit("$0")>]
         static member Create
-            (?forceFallbackAdapter: bool, ?powerPreference: Web.GPUPowerPreference)
+            (
+                ?featureLevel: string,
+                ?forceFallbackAdapter: bool,
+                ?powerPreference: Web.GPUPowerPreference,
+                ?xrCompatible: bool
+            )
             : GPURequestAdapterOptions
             =
             nativeOnly
@@ -10994,12 +11081,44 @@ module Web =
 
     [<AllowNullLiteral>]
     [<Interface>]
+    type GPUShaderModuleCompilationHint =
+        abstract member entryPoint: string with get, set
+        abstract member layout: U2<Web.GPUPipelineLayout, Web.GPUAutoLayoutMode> option with get, set
+
+        [<ParamObject; Emit("$0")>]
+        static member Create(entryPoint: string) : GPUShaderModuleCompilationHint = nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (entryPoint: string, layout: Web.GPUPipelineLayout)
+            : GPUShaderModuleCompilationHint
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (entryPoint: string, layout: Web.GPUAutoLayoutMode)
+            : GPUShaderModuleCompilationHint
+            =
+            nativeOnly
+
+    [<AllowNullLiteral>]
+    [<Interface>]
     type GPUShaderModuleDescriptor =
         inherit Web.GPUObjectDescriptorBase
         abstract member code: string with get, set
+        abstract member compilationHints: ResizeArray<Web.GPUShaderModuleCompilationHint> option with get, set
 
         [<ParamObject; Emit("$0")>]
-        static member Create(code: string, ?label: string) : GPUShaderModuleDescriptor = nativeOnly
+        static member Create
+            (
+                code: string,
+                ?label: string,
+                ?compilationHints: ResizeArray<Web.GPUShaderModuleCompilationHint>
+            )
+            : GPUShaderModuleDescriptor
+            =
+            nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -11187,6 +11306,7 @@ module Web =
         abstract member dimension: Web.GPUTextureViewDimension option with get, set
         abstract member format: Web.GPUTextureFormat option with get, set
         abstract member mipLevelCount: Web.GPUIntegerCoordinate option with get, set
+        abstract member swizzle: string option with get, set
         abstract member usage: Web.GPUTextureUsageFlags option with get, set
 
         [<ParamObject; Emit("$0")>]
@@ -11200,6 +11320,7 @@ module Web =
                 ?dimension: Web.GPUTextureViewDimension,
                 ?format: Web.GPUTextureFormat,
                 ?mipLevelCount: Web.GPUIntegerCoordinate,
+                ?swizzle: string,
                 ?usage: Web.GPUTextureUsageFlags
             )
             : GPUTextureViewDescriptor
@@ -11479,6 +11600,20 @@ module Web =
 
         [<ParamObject; Emit("$0")>]
         static member Create(?name: string, ?version: float) : IDBDatabaseInfo = nativeOnly
+
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type IDBGetAllOptions =
+        abstract member count: float option with get, set
+        abstract member direction: Web.IDBCursorDirection option with get, set
+        abstract member query: obj option with get, set
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (?count: float, ?direction: Web.IDBCursorDirection, ?query: obj)
+            : IDBGetAllOptions
+            =
+            nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -14104,18 +14239,23 @@ module Web =
     type PushSubscriptionJSON =
         abstract member endpoint: string option with get, set
         abstract member expirationTime: Web.EpochTimeStamp option with get, set
-        abstract member keys: PushSubscriptionJSON.keys option with get, set
+        abstract member keys: Web.PushSubscriptionKeys option with get, set
 
         [<ParamObject; Emit("$0")>]
         static member Create
-            (
-                ?endpoint: string,
-                ?expirationTime: Web.EpochTimeStamp,
-                ?keys: PushSubscriptionJSON.keys
-            )
+            (?endpoint: string, ?expirationTime: Web.EpochTimeStamp, ?keys: Web.PushSubscriptionKeys)
             : PushSubscriptionJSON
             =
             nativeOnly
+
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type PushSubscriptionKeys =
+        abstract member auth: string option with get, set
+        abstract member p256dh: string option with get, set
+
+        [<ParamObject; Emit("$0")>]
+        static member Create(?auth: string, ?p256dh: string) : PushSubscriptionKeys = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -14182,6 +14322,7 @@ module Web =
     [<AllowNullLiteral>]
     [<Interface>]
     type RTCConfiguration =
+        abstract member alwaysNegotiateDataChannels: bool option with get, set
         abstract member bundlePolicy: Web.RTCBundlePolicy option with get, set
         abstract member certificates: ResizeArray<Web.RTCCertificate> option with get, set
         abstract member iceCandidatePoolSize: float option with get, set
@@ -14192,6 +14333,7 @@ module Web =
         [<ParamObject; Emit("$0")>]
         static member Create
             (
+                ?alwaysNegotiateDataChannels: bool,
                 ?bundlePolicy: Web.RTCBundlePolicy,
                 ?certificates: ResizeArray<Web.RTCCertificate>,
                 ?iceCandidatePoolSize: float,
@@ -14335,6 +14477,14 @@ module Web =
             : RTCEncodedVideoFrameMetadata
             =
             nativeOnly
+
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type RTCEncodingOptions =
+        abstract member keyFrame: bool option with get, set
+
+        [<ParamObject; Emit("$0")>]
+        static member Create(?keyFrame: bool) : RTCEncodingOptions = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -14670,7 +14820,6 @@ module Web =
         abstract member scalabilityMode: string option with get, set
         abstract member targetBitrate: float option with get, set
         abstract member totalEncodeTime: float option with get, set
-        abstract member totalEncodedBytesTarget: float option with get, set
         abstract member totalPacketSendDelay: float option with get, set
 
         [<ParamObject; Emit("$0")>]
@@ -14711,7 +14860,6 @@ module Web =
                 ?scalabilityMode: string,
                 ?targetBitrate: float,
                 ?totalEncodeTime: float,
-                ?totalEncodedBytesTarget: float,
                 ?totalPacketSendDelay: float
             )
             : RTCOutboundRtpStreamStats
@@ -15069,7 +15217,15 @@ module Web =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type RTCSetParameterOptions = interface end
+    type RTCSetParameterOptions =
+        abstract member encodingOptions: ResizeArray<Web.RTCEncodingOptions> option with get, set
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (?encodingOptions: ResizeArray<Web.RTCEncodingOptions>)
+            : RTCSetParameterOptions
+            =
+            nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -16028,6 +16184,24 @@ module Web =
                 ?resultIndex: float
             )
             : SpeechRecognitionEventInit
+            =
+            nativeOnly
+
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type SpeechRecognitionOptions =
+        abstract member langs: ResizeArray<string> with get, set
+        abstract member processLocally: bool option with get, set
+        abstract member quality: Web.SpeechRecognitionQuality option with get, set
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (
+                langs: ResizeArray<string>,
+                ?processLocally: bool,
+                ?quality: Web.SpeechRecognitionQuality
+            )
+            : SpeechRecognitionOptions
             =
             nativeOnly
 
@@ -17035,15 +17209,15 @@ module Web =
         abstract member inset:
             U2<string, ResizeArray<U2<Web.CSSNumericValue, Web.CSSKeywordValue>>> option with get, set
 
-        abstract member subject: Web.Element option with get, set
+        abstract member subject: Web.Element with get, set
 
         [<ParamObject; Emit("$0")>]
-        static member Create(?axis: Web.ScrollAxis, ?subject: Web.Element) : ViewTimelineOptions =
+        static member Create(subject: Web.Element, ?axis: Web.ScrollAxis) : ViewTimelineOptions =
             nativeOnly
 
         [<ParamObject; Emit("$0")>]
         static member Create
-            (inset: string, ?axis: Web.ScrollAxis, ?subject: Web.Element)
+            (subject: Web.Element, inset: string, ?axis: Web.ScrollAxis)
             : ViewTimelineOptions
             =
             nativeOnly
@@ -17051,9 +17225,9 @@ module Web =
         [<ParamObject; Emit("$0")>]
         static member Create
             (
+                subject: Web.Element,
                 inset: ResizeArray<U2<Web.CSSNumericValue, Web.CSSKeywordValue>>,
-                ?axis: Web.ScrollAxis,
-                ?subject: Web.Element
+                ?axis: Web.ScrollAxis
             )
             : ViewTimelineOptions
             =
@@ -17262,10 +17436,15 @@ module Web =
     [<AllowNullLiteral>]
     [<Interface>]
     type WebTransportSendOptions =
+        abstract member sendGroup: Web.WebTransportSendGroup option with get, set
         abstract member sendOrder: float option with get, set
 
         [<ParamObject; Emit("$0")>]
-        static member Create(?sendOrder: float) : WebTransportSendOptions = nativeOnly
+        static member Create
+            (?sendGroup: Web.WebTransportSendGroup, ?sendOrder: float)
+            : WebTransportSendOptions
+            =
+            nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -17273,7 +17452,11 @@ module Web =
         inherit Web.WebTransportSendOptions
 
         [<ParamObject; Emit("$0")>]
-        static member Create(?sendOrder: float) : WebTransportSendStreamOptions = nativeOnly
+        static member Create
+            (?sendGroup: Web.WebTransportSendGroup, ?sendOrder: float)
+            : WebTransportSendStreamOptions
+            =
+            nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -17466,7 +17649,7 @@ module Web =
         member _.AsCase2: XPathNSResolver.Cases.Case2 = nativeOnly
 
     /// <summary>
-    /// The **<c>ANGLE_instanced_arrays</c>** extension is part of the WebGL API and allows to draw the same object, or groups of similar objects multiple times, if they share the same vertex data, primitive count and type.
+    /// The **<c>ANGLE_instanced_arrays</c>** extension is part of the WebGL API and allows you to draw the same object, or groups of similar objects multiple times, if they share the same vertex data, primitive count and type.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ANGLE_instanced_arrays)
     /// </summary>
@@ -17561,7 +17744,7 @@ module Web =
         /// </summary>
         abstract member ariaColIndex: string option with get, set
         /// <summary>
-        /// The **<c>ariaColIndexText</c>** property of the Element interface reflects the value of the aria-colindextext attribute, which defines a human readable text alternative of aria-colindex.
+        /// The **<c>ariaColIndexText</c>** property of the Element interface reflects the value of the aria-colindextext attribute, which defines a human-readable text alternative of aria-colindex.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/ariaColIndexText)
         /// </summary>
@@ -17633,7 +17816,7 @@ module Web =
         /// </summary>
         abstract member ariaHasPopup: string option with get, set
         /// <summary>
-        /// The **<c>ariaHidden</c>** property of the Element interface reflects the value of the aria-hidden) attribute, which indicates whether the element is exposed to an accessibility API.
+        /// The **<c>ariaHidden</c>** property of the Element interface reflects the value of the aria-hidden attribute, which indicates whether the element is exposed to an accessibility API.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/ariaHidden)
         /// </summary>
@@ -17759,7 +17942,7 @@ module Web =
         /// </summary>
         abstract member ariaRowIndex: string option with get, set
         /// <summary>
-        /// The **<c>ariaRowIndexText</c>** property of the Element interface reflects the value of the aria-rowindextext attribute, which defines a human readable text alternative of aria-rowindex.
+        /// The **<c>ariaRowIndexText</c>** property of the Element interface reflects the value of the aria-rowindextext attribute, which defines a human-readable text alternative of aria-rowindex.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/ariaRowIndexText)
         /// </summary>
@@ -17878,6 +18061,15 @@ module Web =
             : ARIAMixin
             =
             nativeOnly
+
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type ARIANotifyMixin =
+        /// <summary>
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/ariaNotify)
+        /// </summary>
+        abstract member ariaNotify:
+            announcement: string * ?options: Web.AriaNotificationOptions -> unit
 
     /// <summary>
     /// The **<c>AbortController</c>** interface represents a controller object that allows you to abort one or more Web requests as and when desired.
@@ -18739,6 +18931,12 @@ module Web =
     type AnimationEvent =
         inherit Web.Event
         /// <summary>
+        /// The **<c>animation</c>** read-only property of the AnimationEvent interface represents the animation associated with the event.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AnimationEvent/animation)
+        /// </summary>
+        abstract member animation: Web.CSSAnimation option with get
+        /// <summary>
         /// The **<c>AnimationEvent.animationName</c>** read-only property is a string containing the value of the animation-name CSS property associated with the transition.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AnimationEvent/animationName)
@@ -18780,7 +18978,7 @@ module Web =
     type AnimationPlaybackEvent =
         inherit Web.Event
         /// <summary>
-        /// The **<c>currentTime</c>** read-only property of the AnimationPlaybackEvent interface represents the current time of the animation that generated the event at the moment the event is queued. This will be unresolved if the animation was idle at the time the event was generated.
+        /// The **<c>currentTime</c>** read-only property of the AnimationPlaybackEvent interface represents the current time of the animation that generated the event at the moment the event is queued. For browser-generated cancel events, the value is null.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AnimationPlaybackEvent/currentTime)
         /// </summary>
@@ -18983,7 +19181,7 @@ module Web =
         /// </summary>
         abstract member loopStart: float with get, set
         /// <summary>
-        /// The **<c>playbackRate</c>** property of the AudioBufferSourceNode interface Is a k-rate AudioParam that defines the speed at which the audio asset will be played.
+        /// The **<c>playbackRate</c>** read-only property of the AudioBufferSourceNode interface is a k-rate AudioParam that defines the speed at which the audio asset will be played.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioBufferSourceNode/playbackRate)
         /// </summary>
@@ -20062,13 +20260,13 @@ module Web =
         /// </summary>
         abstract member context: Web.BaseAudioContext with get
         /// <summary>
-        /// The **<c>numberOfInputs</c>** property of the AudioNode interface returns the number of inputs feeding the node. Source nodes are defined as nodes having a numberOfInputs property with a value of 0.
+        /// The **<c>numberOfInputs</c>** read-only property of the AudioNode interface returns the number of inputs feeding the node. Source nodes are defined as nodes having a numberOfInputs property with a value of 0.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioNode/numberOfInputs)
         /// </summary>
         abstract member numberOfInputs: float with get
         /// <summary>
-        /// The **<c>numberOfOutputs</c>** property of the AudioNode interface returns the number of outputs coming out of the node. Destination nodes — like AudioDestinationNode — have a value of 0 for this attribute.
+        /// The **<c>numberOfOutputs</c>** read-only property of the AudioNode interface returns the number of outputs coming out of the node. Destination nodes — like AudioDestinationNode — have a value of 0 for this attribute.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioNode/numberOfOutputs)
         /// </summary>
@@ -20710,7 +20908,7 @@ module Web =
     type AuthenticatorAssertionResponse =
         inherit Web.AuthenticatorResponse
         /// <summary>
-        /// The **<c>authenticatorData</c>** property of the AuthenticatorAssertionResponse interface returns an ArrayBuffer containing information from the authenticator such as the Relying Party ID Hash (rpIdHash), a signature counter, test of user presence, user verification flags, and any extensions processed by the authenticator.
+        /// The **<c>authenticatorData</c>** read-only property of the AuthenticatorAssertionResponse interface returns an ArrayBuffer containing information from the authenticator such as the Relying Party ID Hash (rpIdHash), a signature counter, test of user presence, user verification flags, and any extensions processed by the authenticator.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorAssertionResponse/authenticatorData)
         /// </summary>
@@ -20854,19 +21052,19 @@ module Web =
         /// </summary>
         abstract member audioWorklet: Web.AudioWorklet with get
         /// <summary>
-        /// The **<c>currentTime</c>** read-only property of the BaseAudioContext interface returns a double representing an ever-increasing hardware timestamp in seconds that can be used for scheduling audio playback, visualizing timelines, etc. It starts at 0.
+        /// The **<c>currentTime</c>** read-only property of the BaseAudioContext interface returns a double representing the elapsed time in the context's audio timeline in seconds that can be used for scheduling audio playback, visualizing timelines, etc. It starts at 0.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/BaseAudioContext/currentTime)
         /// </summary>
         abstract member currentTime: float with get
         /// <summary>
-        /// The **<c>destination</c>** property of the BaseAudioContext interface returns an AudioDestinationNode representing the final destination of all audio in the context. It often represents an actual audio-rendering device such as your device's speakers.
+        /// The **<c>destination</c>** read-only property of the BaseAudioContext interface returns an AudioDestinationNode representing the final destination of all audio in the context. It often represents an actual audio-rendering device such as your device's speakers.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/BaseAudioContext/destination)
         /// </summary>
         abstract member destination: Web.AudioDestinationNode with get
         /// <summary>
-        /// The **<c>listener</c>** property of the BaseAudioContext interface returns an AudioListener object that can then be used for implementing 3D audio spatialization.
+        /// The **<c>listener</c>** read-only property of the BaseAudioContext interface returns an AudioListener object that can then be used for implementing 3D audio spatialization.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/BaseAudioContext/listener)
         /// </summary>
@@ -20876,7 +21074,7 @@ module Web =
         /// </summary>
         abstract member onstatechange: (Web.Event -> unit) option with get, set
         /// <summary>
-        /// The **<c>sampleRate</c>** property of the BaseAudioContext interface returns a floating point number representing the sample rate, in samples per second, used by all nodes in this audio context. This limitation means that sample-rate converters are not supported.
+        /// The **<c>sampleRate</c>** read-only property of the BaseAudioContext interface returns a floating point number representing the sample rate, in samples per second, used by all nodes in this audio context. This limitation means that sample-rate converters are not supported.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/BaseAudioContext/sampleRate)
         /// </summary>
@@ -21338,7 +21536,7 @@ module Web =
         /// </summary>
         abstract member slice: ?start: float * ?``end``: float * ?contentType: string -> Web.Blob
         /// <summary>
-        /// The **<c>stream()</c>** method of the Blob interface returns a ReadableStream which upon reading returns the data contained within the Blob.
+        /// The **<c>stream()</c>** method of the Blob interface returns a ReadableStream which upon reading returns the data contained within the Blob as chunks of raw bytes.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Blob/stream)
         /// </summary>
@@ -21882,15 +22080,19 @@ module Web =
     type CSSContainerRule =
         inherit Web.CSSConditionRule
         /// <summary>
-        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSContainerRule/conditions)
+        /// The read-only **<c>conditions</c>** property of the CSSContainerRule interface represents an associated CSS
         /// </summary>
         abstract member conditions: ReadonlyArray<Web.CSSContainerCondition> with get
         /// <summary>
-        /// The read-only **<c>containerName</c>** property of the CSSContainerRule interface represents the container name of the associated CSS
+        /// The read-only **<c>containerName</c>** property of the CSSContainerRule interface represents the name of the container condition for a container rule that only defines one container condition. If there are multiple container conditions, the value is set to the empty string.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSContainerRule/containerName)
         /// </summary>
         abstract member containerName: string with get
         /// <summary>
-        /// The read-only **<c>containerQuery</c>** property of the CSSContainerRule interface returns a string representing the container conditions that are evaluated when the container changes size in order to determine if the styles in the associated
+        /// The read-only **<c>containerQuery</c>** property of the CSSContainerRule interface represents the query part of the container condition for a container rule that only defines one container condition. If there are multiple container conditions, the value is set to the empty string.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSContainerRule/containerQuery)
         /// </summary>
         abstract member containerQuery: string with get
 
@@ -22019,12 +22221,14 @@ module Web =
         abstract member ``font-stretch``: string with get, set
         abstract member ``font-style``: string with get, set
         abstract member ``font-weight``: string with get, set
+        abstract member ``font-width``: string with get, set
         abstract member fontDisplay: string with get, set
         abstract member fontFamily: string with get, set
         abstract member fontFeatureSettings: string with get, set
         abstract member fontStretch: string with get, set
         abstract member fontStyle: string with get, set
         abstract member fontWeight: string with get, set
+        abstract member fontWidth: string with get, set
         abstract member ``size-adjust``: string with get, set
         abstract member sizeAdjust: string with get, set
         abstract member src: string with get, set
@@ -22175,7 +22379,7 @@ module Web =
         abstract member insertRule: rule: string * ?index: float -> float
 
     /// <summary>
-    /// The **<c>CSSImageValue</c>** interface of the CSS Typed Object Model API represents values for properties that take an image, for example background-image, list-style-image, or border-image-source.
+    /// The **<c>CSSImageValue</c>** interface of the CSS Typed Object Model API represents values for CSS properties that take an <image> value, such as background-image, list-style-image, or border-image-source.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSImageValue)
     /// </summary>
@@ -22283,7 +22487,7 @@ module Web =
         abstract member Item: index: int -> Web.CSSKeyframeRule with get, set
 
     /// <summary>
-    /// The **<c>CSSKeywordValue</c>** interface of the CSS Typed Object Model API creates an object to represent CSS keywords and other identifiers.
+    /// The **<c>CSSKeywordValue</c>** interface of the CSS Typed Object Model API represents the value of a CSS keyword or other identifier.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSKeywordValue)
     /// </summary>
@@ -22293,7 +22497,7 @@ module Web =
     type CSSKeywordValue =
         inherit Web.CSSStyleValue
         /// <summary>
-        /// The **<c>value</c>** property of the CSSKeywordValue interface returns or sets the value of the CSSKeywordValue.
+        /// The **<c>value</c>** property of the CSSKeywordValue interface represents the keyword as a string.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSKeywordValue/value)
         /// </summary>
@@ -22323,7 +22527,7 @@ module Web =
     type CSSLayerStatementRule =
         inherit Web.CSSRule
         /// <summary>
-        /// The read-only **<c>nameList</c>** property of the CSSLayerStatementRule interface return the list of associated cascade layer names. The names can't be modified.
+        /// The read-only **<c>nameList</c>** property of the CSSLayerStatementRule interface returns the list of associated cascade layer names. The names can't be modified.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSLayerStatementRule/nameList)
         /// </summary>
@@ -22356,7 +22560,7 @@ module Web =
             nativeOnly
 
     /// <summary>
-    /// The **<c>CSSMathClamp</c>** interface of the CSS Typed Object Model API represents the CSS clamp() function. It inherits properties and methods from its parent CSSNumericValue.
+    /// The **<c>CSSMathClamp</c>** interface of the CSS Typed Object Model API represents the CSS clamp() function.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathClamp)
     /// </summary>
@@ -22366,26 +22570,26 @@ module Web =
     type CSSMathClamp =
         inherit Web.CSSMathValue
         /// <summary>
-        /// The **<c>lower</c>** read-only property of the CSSMathClamp interface returns a CSSNumericValue object containing the minimum value of a CSSMathClamp object.
+        /// The **<c>lower</c>** read-only property of the CSSMathClamp interface returns a CSSNumericValue object representing its minimum value.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathClamp/lower)
         /// </summary>
         abstract member lower: Web.CSSNumericValue with get
         /// <summary>
-        /// The **<c>upper</c>** read-only property of the CSSMathClamp interface returns a CSSNumericValue object containing the maximum value of a CSSMathClamp object.
+        /// The **<c>upper</c>** read-only property of the CSSMathClamp interface returns a CSSNumericValue object representing its maximum value.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathClamp/upper)
         /// </summary>
         abstract member upper: Web.CSSNumericValue with get
         /// <summary>
-        /// The **<c>value</c>** read-only property of the CSSMathClamp interface returns a CSSNumericValue object containing the preferred value of a CSSMathClamp object.
+        /// The **<c>value</c>** read-only property of the CSSMathClamp interface returns a CSSNumericValue instance representing its preferred value.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathClamp/value)
         /// </summary>
         abstract member value: Web.CSSNumericValue with get
 
     /// <summary>
-    /// The **<c>CSSMathInvert</c>** interface of the CSS Typed Object Model API represents a CSS calc() used as calc(1 / <value>). It inherits properties and methods from its parent CSSNumericValue.
+    /// The **<c>CSSMathInvert</c>** interface of the CSS Typed Object Model API represents the inverse (reciprocal) of a CSSNumericValue.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathInvert)
     /// </summary>
@@ -22395,14 +22599,14 @@ module Web =
     type CSSMathInvert =
         inherit Web.CSSMathValue
         /// <summary>
-        /// The **<c>CSSMathInvert.value</c>** read-only property of the CSSMathInvert interface returns a CSSNumericValue object.
+        /// The **<c>value</c>** read-only property of the CSSMathInvert interface returns the CSSNumericValue that is being inverted.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathInvert/value)
         /// </summary>
         abstract member value: Web.CSSNumericValue with get
 
     /// <summary>
-    /// The **<c>CSSMathMax</c>** interface of the CSS Typed Object Model API represents the CSS max() function. It inherits properties and methods from its parent CSSNumericValue.
+    /// The **<c>CSSMathMax</c>** interface of the CSS Typed Object Model API represents the CSS max() function.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathMax)
     /// </summary>
@@ -22412,14 +22616,14 @@ module Web =
     type CSSMathMax =
         inherit Web.CSSMathValue
         /// <summary>
-        /// The **<c>CSSMathMax.values</c>** read-only property of the CSSMathMax interface returns a CSSNumericArray object which contains one or more CSSNumericValue objects.
+        /// The **<c>values</c>** read-only property of the CSSMathMax interface returns a CSSNumericArray containing the CSSNumericValue objects being compared to find the maximum.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathMax/values)
         /// </summary>
         abstract member values: Web.CSSNumericArray with get
 
     /// <summary>
-    /// The **<c>CSSMathMin</c>** interface of the CSS Typed Object Model API represents the CSS min() function. It inherits properties and methods from its parent CSSNumericValue.
+    /// The **<c>CSSMathMin</c>** interface of the CSS Typed Object Model API represents the CSS min() function.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathMin)
     /// </summary>
@@ -22429,14 +22633,14 @@ module Web =
     type CSSMathMin =
         inherit Web.CSSMathValue
         /// <summary>
-        /// The **<c>CSSMathMin.values</c>** read-only property of the CSSMathMin interface returns a CSSNumericArray object which contains one or more CSSNumericValue objects.
+        /// The **<c>values</c>** read-only property of the CSSMathMin interface returns a CSSNumericArray containing the CSSNumericValue objects being compared to find the minimum.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathMin/values)
         /// </summary>
         abstract member values: Web.CSSNumericArray with get
 
     /// <summary>
-    /// The **<c>CSSMathNegate</c>** interface of the CSS Typed Object Model API negates the value passed into it. It inherits properties and methods from its parent CSSNumericValue.
+    /// The **<c>CSSMathNegate</c>** interface of the CSS Typed Object Model API represents the negation of a CSSNumericValue.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathNegate)
     /// </summary>
@@ -22446,14 +22650,14 @@ module Web =
     type CSSMathNegate =
         inherit Web.CSSMathValue
         /// <summary>
-        /// The **<c>CSSMathNegate.value</c>** read-only property of the CSSMathNegate interface returns a CSSNumericValue object.
+        /// The **<c>value</c>** read-only property of the CSSMathNegate interface returns the CSSNumericValue that is being negated.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathNegate/value)
         /// </summary>
         abstract member value: Web.CSSNumericValue with get
 
     /// <summary>
-    /// The **<c>CSSMathProduct</c>** interface of the CSS Typed Object Model API represents the result obtained by calling add(), sub(), or toSum() on CSSNumericValue. It inherits properties and methods from its parent CSSNumericValue.
+    /// The **<c>CSSMathProduct</c>** interface of the CSS Typed Object Model API represents the product of two or more CSSNumericValue values — in cases where the result can't be represented as a single value.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathProduct)
     /// </summary>
@@ -22463,14 +22667,14 @@ module Web =
     type CSSMathProduct =
         inherit Web.CSSMathValue
         /// <summary>
-        /// The **<c>CSSMathProduct.values</c>** read-only property of the CSSMathProduct interface returns a CSSNumericArray object which contains one or more CSSNumericValue objects.
+        /// The **<c>values</c>** read-only property of the CSSMathProduct interface returns a CSSNumericArray containing the CSSNumericValue objects being multiplied together.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathProduct/values)
         /// </summary>
         abstract member values: Web.CSSNumericArray with get
 
     /// <summary>
-    /// The **<c>CSSMathSum</c>** interface of the CSS Typed Object Model API represents the result obtained by calling add(), sub(), or toSum() on CSSNumericValue.
+    /// The **<c>CSSMathSum</c>** interface of the CSS Typed Object Model API represents the sum of two or more CSSNumericValue values — in cases where the result can't be represented as a single value.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathSum)
     /// </summary>
@@ -22480,14 +22684,14 @@ module Web =
     type CSSMathSum =
         inherit Web.CSSMathValue
         /// <summary>
-        /// The **<c>CSSMathSum.values</c>** read-only property of the CSSMathSum interface returns a CSSNumericArray object which contains one or more CSSNumericValue objects.
+        /// The **<c>values</c>** read-only property of the CSSMathSum interface returns a CSSNumericArray containing the CSSNumericValue objects being summed together.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathSum/values)
         /// </summary>
         abstract member values: Web.CSSNumericArray with get
 
     /// <summary>
-    /// The **<c>CSSMathValue</c>** interface of the CSS Typed Object Model API a base class for classes representing complex numeric values.
+    /// The **<c>CSSMathValue</c>** interface of the CSS Typed Object Model API is the base interface for objects representing complex numeric values produced by the CSS calc(), min(), max(), and clamp() functions.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathValue)
     /// </summary>
@@ -22497,14 +22701,14 @@ module Web =
     type CSSMathValue =
         inherit Web.CSSNumericValue
         /// <summary>
-        /// The **<c>CSSMathValue.operator</c>** read-only property of the CSSMathValue interface indicates the operator that the current subtype represents. For example, if the current CSSMathValue subtype is CSSMathSum, this property will return the string "sum".
+        /// The **<c>operator</c>** read-only property of the CSSMathValue interface returns the operator that the current subtype represents. For example, if the current CSSMathValue subtype is CSSMathSum, this property will return the string "sum".
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMathValue/operator)
         /// </summary>
         abstract member operator: Web.CSSMathOperator with get
 
     /// <summary>
-    /// The **<c>CSSMatrixComponent</c>** interface of the CSS Typed Object Model API represents the matrix() and matrix3d() values of the individual transform property in CSS. It inherits properties and methods from its parent CSSTransformValue.
+    /// The **<c>CSSMatrixComponent</c>** interface of the CSS Typed Object Model API represents the matrix() and matrix3d() values of the individual transform property in CSS.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMatrixComponent)
     /// </summary>
@@ -22514,7 +22718,7 @@ module Web =
     type CSSMatrixComponent =
         inherit Web.CSSTransformComponent
         /// <summary>
-        /// The **<c>matrix</c>** property of the CSSMatrixComponent interface gets and sets a 2d or 3d matrix.
+        /// The **<c>matrix</c>** property of the CSSMatrixComponent interface represents a DOMMatrix object containing a 2D or 3D matrix.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSMatrixComponent/matrix)
         /// </summary>
@@ -22599,7 +22803,7 @@ module Web =
         abstract member style: Web.CSSStyleDeclaration with get, set
 
     /// <summary>
-    /// The **<c>CSSNumericArray</c>** interface of the CSS Typed Object Model API contains a list of CSSNumericValue objects.
+    /// The **<c>CSSNumericArray</c>** interface of the CSS Typed Object Model API represents an iterable of CSSNumericValue-based objects.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSNumericArray)
     /// </summary>
@@ -22609,7 +22813,7 @@ module Web =
     type CSSNumericArray =
         inherit Iterable<Web.CSSNumericValue>
         /// <summary>
-        /// The read-only **<c>length</c>** property of the CSSNumericArray interface returns the number of CSSNumericValue objects in the list.
+        /// The **<c>length</c>** read-only property of the CSSNumericArray interface returns the number of items in the object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSNumericArray/length)
         /// </summary>
@@ -22648,7 +22852,7 @@ module Web =
         /// </summary>
         abstract member div: [<ParamArray>] values: Web.CSSNumberish[] -> Web.CSSNumericValue
         /// <summary>
-        /// The **<c>equals()</c>** method of the CSSNumericValue interface returns a boolean indicating whether the passed value are strictly equal. To return a value of true, all passed values must be of the same type and value and must be in the same order. This allows structural equality to be tested quickly.
+        /// The **<c>equals()</c>** method of the CSSNumericValue interface returns true if every value passed to it is the same as the CSSNumericValue, and false otherwise.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSNumericValue/equals)
         /// </summary>
@@ -22666,7 +22870,7 @@ module Web =
         /// </summary>
         abstract member min: [<ParamArray>] values: Web.CSSNumberish[] -> Web.CSSNumericValue
         /// <summary>
-        /// The **<c>mul()</c>** method of the CSSNumericValue interface multiplies the CSSNumericValue by the supplied value.
+        /// The **<c>mul()</c>** method of the CSSNumericValue interface multiplies the CSSNumericValue by the supplied values.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSNumericValue/mul)
         /// </summary>
@@ -22684,7 +22888,7 @@ module Web =
         /// </summary>
         abstract member ``to``: unit: string -> Web.CSSUnitValue
         /// <summary>
-        /// The **<c>toSum()</c>** method of the CSSNumericValue interface converts the object's value to a CSSMathSum object to values of the specified unit.
+        /// The **<c>toSum()</c>** method of the CSSNumericValue interface converts the object's value to a CSSMathSum of CSSUnitValues using only the specified units, if possible. If called with no units, it simplifies the value into a minimal sum of CSSUnitValues instead.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSNumericValue/toSum)
         /// </summary>
@@ -22765,7 +22969,7 @@ module Web =
         abstract member style: Web.CSSPageDescriptors with get, set
 
     /// <summary>
-    /// The **<c>CSSPerspective</c>** interface of the CSS Typed Object Model API represents the perspective() value of the individual transform property in CSS. It inherits properties and methods from its parent CSSTransformValue.
+    /// The **<c>CSSPerspective</c>** interface of the CSS Typed Object Model API represents the perspective() value of the individual transform property in CSS.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSPerspective)
     /// </summary>
@@ -22775,7 +22979,7 @@ module Web =
     type CSSPerspective =
         inherit Web.CSSTransformComponent
         /// <summary>
-        /// The **<c>length</c>** property of the CSSPerspective interface sets the distance from z=0.
+        /// The **<c>length</c>** property of the CSSPerspective interface represents the distance from z=0.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSPerspective/length)
         /// </summary>
@@ -23142,7 +23346,7 @@ module Web =
             nativeOnly
 
     /// <summary>
-    /// The **<c>CSSRotate</c>** interface of the CSS Typed Object Model API represents the rotate value of the individual transform property in CSS. It inherits properties and methods from its parent CSSTransformValue.
+    /// The **<c>CSSRotate</c>** interface of the CSS Typed Object Model API represents the value of a rotation function in the transform property in CSS.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSRotate)
     /// </summary>
@@ -23152,25 +23356,25 @@ module Web =
     type CSSRotate =
         inherit Web.CSSTransformComponent
         /// <summary>
-        /// The **<c>angle</c>** property of the CSSRotate interface gets and sets the angle of rotation. A positive angle denotes a clockwise rotation, a negative angle a counter-clockwise one.
+        /// The **<c>angle</c>** property of the CSSRotate interface represents the angle of rotation. A positive angle denotes a clockwise rotation, a negative angle a counter-clockwise one.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSRotate/angle)
         /// </summary>
         abstract member angle: Web.CSSNumericValue with get, set
         /// <summary>
-        /// The **<c>x</c>** property of the CSSRotate interface gets and sets the abscissa or x-axis of the translating vector.
+        /// The **<c>x</c>** property of the CSSRotate interface represents the x-coordinate of the vector denoting the axis of rotation.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSRotate/x)
         /// </summary>
         abstract member x: Web.CSSNumberish with get, set
         /// <summary>
-        /// The **<c>y</c>** property of the CSSRotate interface gets and sets the ordinate or y-axis of the translating vector.
+        /// The **<c>y</c>** property of the CSSRotate interface represents the y-coordinate of the vector denoting the axis of rotation.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSRotate/y)
         /// </summary>
         abstract member y: Web.CSSNumberish with get, set
         /// <summary>
-        /// The **<c>z</c>** property of the CSSRotate interface representing the z-component of the translating vector. A positive value moves the element towards the viewer, and a negative value farther away.
+        /// The **<c>z</c>** property of the CSSRotate interface represents the z-coordinate of the vector denoting the axis of rotation.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSRotate/z)
         /// </summary>
@@ -23192,13 +23396,13 @@ module Web =
         /// </summary>
         abstract member cssText: string with get, set
         /// <summary>
-        /// The **<c>parentRule</c>** property of the CSSRule interface returns the containing rule of the current rule if this exists, or otherwise returns null.
+        /// The **<c>parentRule</c>** read-only property of the CSSRule interface returns the containing rule of the current rule if this exists, or otherwise returns null.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSRule/parentRule)
         /// </summary>
         abstract member parentRule: Web.CSSRule option with get
         /// <summary>
-        /// The **<c>parentStyleSheet</c>** property of the CSSRule interface returns the StyleSheet object in which the current rule is defined.
+        /// The **<c>parentStyleSheet</c>** read-only property of the CSSRule interface returns the StyleSheet object in which the current rule is defined.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSRule/parentStyleSheet)
         /// </summary>
@@ -23276,7 +23480,7 @@ module Web =
         abstract member Item: index: int -> Web.CSSRule with get, set
 
     /// <summary>
-    /// The **<c>CSSScale</c>** interface of the CSS Typed Object Model API represents the scale() and scale3d() values of the individual transform property in CSS. It inherits properties and methods from its parent CSSTransformValue.
+    /// The **<c>CSSScale</c>** interface of the CSS Typed Object Model API represents the scale() and scale3d() values of the individual transform property in CSS.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSScale)
     /// </summary>
@@ -23298,7 +23502,7 @@ module Web =
         /// </summary>
         abstract member y: Web.CSSNumberish with get, set
         /// <summary>
-        /// The **<c>z</c>** property of the CSSScale interface representing the z-component of the translating vector. A positive value moves the element towards the viewer, and a negative value farther away.
+        /// The **<c>z</c>** property of the CSSScale interface represents the z-component of the translating vector. A positive value moves the element towards the viewer, and a negative value farther away.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSScale/z)
         /// </summary>
@@ -23322,7 +23526,7 @@ module Web =
         abstract member start: string option with get
 
     /// <summary>
-    /// The **<c>CSSSkew</c>** interface of the CSS Typed Object Model API is part of the CSSTransformValue interface. It represents the skew() value of the individual transform property in CSS.
+    /// The **<c>CSSSkew</c>** interface of the CSS Typed Object Model API represents the skew() value of the individual transform property in CSS.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSSkew)
     /// </summary>
@@ -23345,7 +23549,7 @@ module Web =
         abstract member ay: Web.CSSNumericValue with get, set
 
     /// <summary>
-    /// The **<c>CSSSkewX</c>** interface of the CSS Typed Object Model API represents the skewX() value of the individual transform property in CSS. It inherits properties and methods from its parent CSSTransformValue.
+    /// The **<c>CSSSkewX</c>** interface of the CSS Typed Object Model API represents the skewX() value of the individual transform property in CSS.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSSkewX)
     /// </summary>
@@ -23362,7 +23566,7 @@ module Web =
         abstract member ax: Web.CSSNumericValue with get, set
 
     /// <summary>
-    /// The **<c>CSSSkewY</c>** interface of the CSS Typed Object Model API represents the skewY() value of the individual transform property in CSS. It inherits properties and methods from its parent CSSTransformValue.
+    /// The **<c>CSSSkewY</c>** interface of the CSS Typed Object Model API represents the skewY() value of the individual transform property in CSS.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSSkewY)
     /// </summary>
@@ -23497,7 +23701,7 @@ module Web =
         /// </summary>
         abstract member alignmentBaseline: string with get, set
         /// <summary>
-        /// The **<c>all</c>** shorthand CSS property resets all of an element's properties except unicode-bidi, direction, and CSS Custom Properties. It can set properties to their initial or inherited values, or to the values specified in another cascade layer or stylesheet origin.
+        /// The **<c>all</c>** CSS shorthand property resets all of an element's properties except unicode-bidi, direction, and CSS Custom Properties. It can set properties to their initial or inherited values, or to the values specified in another cascade layer or stylesheet origin.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/all)
         /// </summary>
@@ -23515,7 +23719,7 @@ module Web =
         /// </summary>
         abstract member anchorScope: string with get, set
         /// <summary>
-        /// The **<c>animation</c>** shorthand CSS property applies an animation between styles. It is a shorthand for animation-name, animation-duration, animation-timing-function, animation-delay, animation-iteration-count, animation-direction, animation-fill-mode, animation-play-state, and animation-timeline.
+        /// The **<c>animation</c>** CSS shorthand property applies an animation between styles. It is a shorthand for animation-name, animation-duration, animation-timing-function, animation-delay, animation-iteration-count, animation-direction, animation-fill-mode, animation-play-state, and animation-timeline.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/animation)
         /// </summary>
@@ -23603,7 +23807,7 @@ module Web =
         /// </summary>
         abstract member appearance: string with get, set
         /// <summary>
-        /// The aspect-ratio CSS property allows you to define the desired width-to-height ratio of an element's box. This means that even if the parent container or viewport size changes, the browser will adjust the element's dimensions to maintain the specified width-to-height ratio. The specified aspect ratio is used in the calculation of auto sizes and some other layout functions.
+        /// The aspect-ratio CSS property allows you to define the desired width-to-height ratio of an element's box.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/aspect-ratio)
         /// </summary>
@@ -23621,7 +23825,7 @@ module Web =
         /// </summary>
         abstract member backfaceVisibility: string with get, set
         /// <summary>
-        /// The **<c>background</c>** shorthand CSS property sets all background style properties at once, such as color, image, origin, size, and repeat method.
+        /// The **<c>background</c>** CSS shorthand property sets all background style properties at once, such as color, image, origin, size, and repeat method.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background)
         /// </summary>
@@ -23663,7 +23867,7 @@ module Web =
         /// </summary>
         abstract member backgroundOrigin: string with get, set
         /// <summary>
-        /// The background-position CSS property sets the initial position for each background image. The position is relative to the position layer set by background-origin.
+        /// The background-position CSS property sets the initial position for each background image.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-position)
         /// </summary>
@@ -23681,7 +23885,7 @@ module Web =
         /// </summary>
         abstract member backgroundPositionY: string with get, set
         /// <summary>
-        /// The background-repeat CSS property sets how background images are repeated. A background image can be repeated along the horizontal and vertical axes, or not repeated at all.
+        /// The background-repeat CSS shorthand property sets how background images are repeated. A background image can be repeated along the horizontal and vertical axes, or not repeated at all.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/background-repeat)
         /// </summary>
@@ -23711,13 +23915,13 @@ module Web =
         /// </summary>
         abstract member blockSize: string with get, set
         /// <summary>
-        /// The **<c>border</c>** shorthand CSS property sets an element's border. It sets the values of border-width, border-style, and border-color.
+        /// The **<c>border</c>** CSS shorthand property sets an element's border. It sets the values of border-width, border-style, and border-color.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border)
         /// </summary>
         abstract member border: string with get, set
         /// <summary>
-        /// The border-block CSS property is a shorthand property for setting the individual logical block border property values in a single place in the style sheet.
+        /// The border-block CSS shorthand property sets the individual logical block border property values in a single place in the style sheet.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-block)
         /// </summary>
@@ -23729,7 +23933,7 @@ module Web =
         /// </summary>
         abstract member borderBlockColor: string with get, set
         /// <summary>
-        /// The border-block-end CSS property is a shorthand property for setting the individual logical block-end border property values in a single place in the style sheet.
+        /// The border-block-end CSS shorthand property sets the individual logical block-end border property values in a single place in the style sheet.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-block-end)
         /// </summary>
@@ -23753,7 +23957,7 @@ module Web =
         /// </summary>
         abstract member borderBlockEndWidth: string with get, set
         /// <summary>
-        /// The border-block-start CSS property is a shorthand property for setting the individual logical block-start border property values in a single place in the style sheet.
+        /// The border-block-start CSS shorthand property sets the individual logical block-start border property values in a single place in the style sheet.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-block-start)
         /// </summary>
@@ -23789,7 +23993,7 @@ module Web =
         /// </summary>
         abstract member borderBlockWidth: string with get, set
         /// <summary>
-        /// The border-bottom shorthand CSS property sets an element's bottom border. It sets the values of border-bottom-width, border-bottom-style and border-bottom-color.
+        /// The border-bottom CSS shorthand property sets an element's bottom border. It sets the values of border-bottom-width, border-bottom-style and border-bottom-color.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-bottom)
         /// </summary>
@@ -23831,7 +24035,7 @@ module Web =
         /// </summary>
         abstract member borderCollapse: string with get, set
         /// <summary>
-        /// The border-color shorthand CSS property sets the color of an element's border.
+        /// The border-color CSS shorthand property sets the color of an element's border.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-color)
         /// </summary>
@@ -23849,7 +24053,7 @@ module Web =
         /// </summary>
         abstract member borderEndStartRadius: string with get, set
         /// <summary>
-        /// The border-image CSS property draws an image around a given element. It replaces the element's regular border.
+        /// The border-image CSS shorthand property draws an image around a given element. It replaces the element's regular border.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-image)
         /// </summary>
@@ -23885,7 +24089,7 @@ module Web =
         /// </summary>
         abstract member borderImageWidth: string with get, set
         /// <summary>
-        /// The border-inline CSS property is a shorthand property for setting the individual logical inline border property values in a single place in the style sheet.
+        /// The border-inline CSS shorthand property sets the individual logical inline border property values in a single place in the style sheet.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-inline)
         /// </summary>
@@ -23897,7 +24101,7 @@ module Web =
         /// </summary>
         abstract member borderInlineColor: string with get, set
         /// <summary>
-        /// The border-inline-end CSS property is a shorthand property for setting the individual logical inline-end border property values in a single place in the style sheet.
+        /// The border-inline-end CSS shorthand property sets the individual logical inline-end border property values in a single place in the style sheet.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-inline-end)
         /// </summary>
@@ -23921,7 +24125,7 @@ module Web =
         /// </summary>
         abstract member borderInlineEndWidth: string with get, set
         /// <summary>
-        /// The border-inline-start CSS property is a shorthand property for setting the individual logical inline-start border property values in a single place in the style sheet.
+        /// The border-inline-start CSS shorthand property sets the individual logical inline-start border property values in a single place in the style sheet.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-inline-start)
         /// </summary>
@@ -23957,7 +24161,7 @@ module Web =
         /// </summary>
         abstract member borderInlineWidth: string with get, set
         /// <summary>
-        /// The border-left shorthand CSS property sets all the properties of an element's left border.
+        /// The border-left CSS shorthand property sets all the properties of an element's left border.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-left)
         /// </summary>
@@ -23981,13 +24185,13 @@ module Web =
         /// </summary>
         abstract member borderLeftWidth: string with get, set
         /// <summary>
-        /// The border-radius CSS property rounds the corners of an element's outer border edge. You can set a single radius to make circular corners, or two radii to make elliptical corners.
+        /// The border-radius CSS shorthand property rounds the corners of an element's outer border edge. You can set a single radius to make circular corners, or two radii to make elliptical corners.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-radius)
         /// </summary>
         abstract member borderRadius: string with get, set
         /// <summary>
-        /// The border-right shorthand CSS property sets all the properties of an element's right border.
+        /// The border-right CSS shorthand property sets all the properties of an element's right border.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-right)
         /// </summary>
@@ -24029,13 +24233,13 @@ module Web =
         /// </summary>
         abstract member borderStartStartRadius: string with get, set
         /// <summary>
-        /// The border-style shorthand CSS property sets the line style for all four sides of an element's border.
+        /// The border-style CSS shorthand property sets the line style for all four sides of an element's border.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-style)
         /// </summary>
         abstract member borderStyle: string with get, set
         /// <summary>
-        /// The border-top shorthand CSS property sets all the properties of an element's top border.
+        /// The border-top CSS shorthand property sets all the properties of an element's top border.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-top)
         /// </summary>
@@ -24071,7 +24275,7 @@ module Web =
         /// </summary>
         abstract member borderTopWidth: string with get, set
         /// <summary>
-        /// The border-width shorthand CSS property sets the width of an element's border.
+        /// The border-width CSS shorthand property sets the width of an element's border.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/border-width)
         /// </summary>
@@ -24192,31 +24396,31 @@ module Web =
         /// </summary>
         abstract member columnFill: string with get, set
         /// <summary>
-        /// The column-gap CSS property sets the size of the gap (gutter) between an element's columns.
+        /// The column-gap CSS property sets the size of the gap (gutter) between an element's columns in multi-column, flexible box, and grid layouts.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-gap)
         /// </summary>
         abstract member columnGap: string with get, set
         /// <summary>
-        /// The column-rule shorthand CSS property sets the width, style, and color of the line drawn between columns in a multi-column layout.
+        /// The column-rule CSS shorthand property sets the width, style, and color of the lines drawn between columns in multi-column grid, flex, and multi-col layouts.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-rule)
         /// </summary>
         abstract member columnRule: string with get, set
         /// <summary>
-        /// The column-rule-color CSS property sets the color of the line drawn between columns in a multi-column layout.
+        /// The column-rule-color CSS property defines the colors of the lines drawn between columns in multi-column grid, flex, and multi-col layouts.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-rule-color)
         /// </summary>
         abstract member columnRuleColor: string with get, set
         /// <summary>
-        /// The column-rule-style CSS property sets the style of the line drawn between columns in a multi-column layout.
+        /// The column-rule-style CSS property defines the line style of the lines drawn between columns in multi-column grid, flex, and multi-col layouts.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-rule-style)
         /// </summary>
         abstract member columnRuleStyle: string with get, set
         /// <summary>
-        /// The column-rule-width CSS property sets the width of the line drawn between columns in a multi-column layout.
+        /// The column-rule-width CSS property defines the widths of the lines drawn between columns in multi-column grid, flex, and multi-col layouts.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-rule-width)
         /// </summary>
@@ -24228,7 +24432,7 @@ module Web =
         /// </summary>
         abstract member columnSpan: string with get, set
         /// <summary>
-        /// The column-width CSS property sets the ideal column width in a multi-column layout. The container will have as many columns as can fit without any of them having a width less than the column-width value. If the width of the container is narrower than the specified value, the single column's width will be smaller than the declared column width.
+        /// The column-width CSS property sets the ideal column width in a multi-column layout.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/column-width)
         /// </summary>
@@ -24286,7 +24490,7 @@ module Web =
         /// </summary>
         abstract member containerName: string with get, set
         /// <summary>
-        /// An element can be established as a query container using the container-type CSS property. container-type is used to define the type of container context used in a container query. The available container contexts are:
+        /// The container-type CSS property specifies the type of container context used in a container query.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/container-type)
         /// </summary>
@@ -24310,7 +24514,7 @@ module Web =
         /// </summary>
         abstract member counterIncrement: string with get, set
         /// <summary>
-        /// The counter-reset CSS property creates named CSS counters and initializes them to a specific value. It supports creating counters that count up from one to the number of elements, as well as those that count down from the number of elements to one.
+        /// The counter-reset CSS property creates named CSS counters and initializes their values. It can create both regular and reversed counters.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/counter-reset)
         /// </summary>
@@ -24516,7 +24720,7 @@ module Web =
         /// </summary>
         abstract member fontSize: string with get, set
         /// <summary>
-        /// The font-size-adjust CSS property provides a way to modify the size of lowercase letters relative to the size of uppercase letters, which defines the overall font-size. This property is useful for situations where font fallback can occur.
+        /// The font-size-adjust CSS property adjusts the size of a font to match a chosen font metric, such as the height of lowercase letters, to a specified proportion of the font-size. This property is intended for adjusting fallback fonts to have similar metrics as the first-choice font.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-size-adjust)
         /// </summary>
@@ -24534,7 +24738,7 @@ module Web =
         /// </summary>
         abstract member fontStyle: string with get, set
         /// <summary>
-        /// The font-synthesis shorthand CSS property lets you specify whether or not the browser may synthesize the bold, italic, small-caps, and/or subscript and superscript typefaces when they are missing in the specified font-family.
+        /// The font-synthesis CSS shorthand property lets you specify whether or not the browser may synthesize the bold, italic, small-caps, and/or subscript and superscript typefaces when they are missing in the specified font-family.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-synthesis)
         /// </summary>
@@ -24616,19 +24820,25 @@ module Web =
         /// </summary>
         abstract member fontWeight: string with get, set
         /// <summary>
+        /// The font-width CSS property selects a normal, condensed, or expanded face from a font.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/font-width)
+        /// </summary>
+        abstract member fontWidth: string with get, set
+        /// <summary>
         /// The forced-color-adjust CSS property allows authors to opt certain elements out of forced colors mode. This then restores the control of those values to CSS.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/forced-color-adjust)
         /// </summary>
         abstract member forcedColorAdjust: string with get, set
         /// <summary>
-        /// The **<c>gap</c>** CSS shorthand property sets the gaps (also called gutters) between rows and columns. This property applies to multi-column, flex, and grid containers.
+        /// The **<c>gap</c>** CSS shorthand property sets the gaps (also called gutters) between rows and columns on multi-column, flex, and grid containers.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/gap)
         /// </summary>
         abstract member gap: string with get, set
         /// <summary>
-        /// The **<c>grid</c>** CSS property is a shorthand property that sets all of the explicit and implicit grid properties in a single declaration.
+        /// The **<c>grid</c>** CSS shorthand property sets all of the explicit and implicit grid properties in a single declaration.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid)
         /// </summary>
@@ -24706,7 +24916,7 @@ module Web =
         /// </summary>
         abstract member gridRowStart: string with get, set
         /// <summary>
-        /// The grid-template CSS property is a shorthand property for defining grid columns, grid rows, and grid areas.
+        /// The grid-template CSS shorthand property specifies the grid columns, grid rows, and grid areas.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/grid-template)
         /// </summary>
@@ -24748,7 +24958,7 @@ module Web =
         /// </summary>
         abstract member hyphenateLimitChars: string with get, set
         /// <summary>
-        /// The **<c>hyphens</c>** CSS property specifies how words should be hyphenated when text wraps across multiple lines. It can prevent hyphenation entirely, hyphenate at manually-specified points within the text, or let the browser automatically insert hyphens where appropriate.
+        /// The **<c>hyphens</c>** CSS property specifies how words should be hyphenated when text wraps across multiple lines.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/hyphens)
         /// </summary>
@@ -24772,13 +24982,13 @@ module Web =
         /// </summary>
         abstract member inlineSize: string with get, set
         /// <summary>
-        /// The **<c>inset</c>** CSS property is a shorthand that corresponds to the top, right, bottom, and/or left properties. It has the same multi-value syntax of the margin shorthand.
+        /// The **<c>inset</c>** CSS shorthand property corresponds to the top, right, bottom, and/or left properties. It has the same multi-value syntax of the margin shorthand.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/inset)
         /// </summary>
         abstract member inset: string with get, set
         /// <summary>
-        /// The inset-block CSS property defines the logical block start and end offsets of an element, which maps to physical offsets depending on the element's writing mode, directionality, and text orientation. It corresponds to the top and bottom, or right and left properties depending on the values defined for writing-mode, direction, and text-orientation.
+        /// The inset-block CSS shorthand property defines the logical block start and end offsets of an element, which maps to physical offsets depending on the element's writing mode, directionality, and text orientation. It corresponds to the top and bottom, or right and left properties depending on the values defined for writing-mode, direction, and text-orientation.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/inset-block)
         /// </summary>
@@ -24796,7 +25006,7 @@ module Web =
         /// </summary>
         abstract member insetBlockStart: string with get, set
         /// <summary>
-        /// The inset-inline CSS property defines the logical start and end offsets of an element in the inline direction, which maps to physical offsets depending on the element's writing mode, directionality, and text orientation. It corresponds to the top and bottom, or right and left properties depending on the values defined for writing-mode, direction, and text-orientation.
+        /// The inset-inline CSS shorthand property defines the logical start and end offsets of an element in the inline direction, which maps to physical offsets depending on the element's writing mode, directionality, and text orientation. It corresponds to the top and bottom, or right and left properties depending on the values defined for writing-mode, direction, and text-orientation.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/inset-inline)
         /// </summary>
@@ -24958,6 +25168,12 @@ module Web =
         /// </summary>
         abstract member marginTop: string with get, set
         /// <summary>
+        /// The margin-trim property allows the container to trim the margins of its children where they adjoin the container's edges.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/margin-trim)
+        /// </summary>
+        abstract member marginTrim: string with get, set
+        /// <summary>
         /// The **<c>marker</c>** CSS property points to a marker that will be drawn on the first, middle, and last vertices of the element's path; that is, at all of its vertices. The marker must have been defined using an SVG <marker> element, and can only be referenced with a <url> value. The value of the CSS property overrides any values of the marker-start, marker, and marker-end attributes in the SVG.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/marker)
@@ -25108,7 +25324,7 @@ module Web =
         /// </summary>
         abstract member minWidth: string with get, set
         /// <summary>
-        /// The mix-blend-mode CSS property sets how an element's content should blend with the content of the element's parent and the element's background.
+        /// The mix-blend-mode CSS property sets how an element's content should blend with its backdrop — the content rendered behind the element within the same stacking context.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mix-blend-mode)
         /// </summary>
@@ -25180,7 +25396,7 @@ module Web =
         /// </summary>
         abstract member orphans: string with get, set
         /// <summary>
-        /// The **<c>outline</c>** CSS shorthand property sets most of the outline properties in a single declaration.
+        /// The **<c>outline</c>** CSS shorthand property sets the style, color, and width of an element's outline.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/outline)
         /// </summary>
@@ -25258,7 +25474,7 @@ module Web =
         /// </summary>
         abstract member overflowY: string with get, set
         /// <summary>
-        /// The overscroll-behavior CSS property sets what a browser does when reaching the boundary of a scrolling area.
+        /// The overscroll-behavior CSS property controls what happens when scrolling reaches the edge of a scroll container.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/overscroll-behavior)
         /// </summary>
@@ -25401,7 +25617,7 @@ module Web =
         /// </summary>
         abstract member placeContent: string with get, set
         /// <summary>
-        /// The CSS place-items shorthand property aligns items along both the block and inline directions at once. It sets the values of the align-items and justify-items properties. If the second value is not set, the first value is also used for it.
+        /// The place-items CSS shorthand property aligns items along both block and inline directions at the same time.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/place-items)
         /// </summary>
@@ -25425,7 +25641,7 @@ module Web =
         /// </summary>
         abstract member position: string with get, set
         /// <summary>
-        /// The position-anchor CSS property specifies the anchor name of the anchor element (i.e., an element that has an anchor name set on it via the anchor-name property) a positioned element is associated with.
+        /// The position-anchor CSS property specifies the default anchor element for a positioned element. This default is used by position-area and position-try, and by anchor functions (anchor() and anchor-size()) when no <anchor-name> argument is provided to those functions.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-anchor)
         /// </summary>
@@ -25437,7 +25653,7 @@ module Web =
         /// </summary>
         abstract member positionArea: string with get, set
         /// <summary>
-        /// The position-try CSS property is a shorthand that corresponds to the position-try-order and position-try-fallbacks properties.
+        /// The position-try CSS shorthand property corresponds to the position-try-order and position-try-fallbacks properties.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-try)
         /// </summary>
@@ -25449,7 +25665,7 @@ module Web =
         /// </summary>
         abstract member positionTryFallbacks: string with get, set
         /// <summary>
-        /// The position-try-order CSS property allows you to specify various fallback options that result in an available position-try fallback being used to set an anchor-positioned element's position, instead of its initial position settings.
+        /// The position-try-order CSS property allows you to prioritize the position-try-fallbacks option applied to an anchor-positioned element when it first renders, based on which option creates the most space around the element in the given direction.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/position-try-order)
         /// </summary>
@@ -25497,7 +25713,7 @@ module Web =
         /// </summary>
         abstract member rotate: string with get, set
         /// <summary>
-        /// The row-gap CSS property sets the size of the gap (gutter) between an element's rows.
+        /// The row-gap CSS property sets the size of the gap (gutter) between an element's rows in multi-column, flexible box, and grid layouts.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/row-gap)
         /// </summary>
@@ -25509,7 +25725,13 @@ module Web =
         /// </summary>
         abstract member rubyAlign: string with get, set
         /// <summary>
-        /// The ruby-position CSS property defines the position of a ruby element relative to its base element. It can be positioned over the element (over), under it (under), or between the characters on their right side (inter-character).
+        /// The ruby-overhang CSS property specifies whether or not a <ruby> annotation overhangs any surrounding text.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/ruby-overhang)
+        /// </summary>
+        abstract member rubyOverhang: string with get, set
+        /// <summary>
+        /// The ruby-position CSS property defines the position of a ruby element relative to its base element. It can be positioned over the element (over), under it (under), or to the right (inter-character).
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/ruby-position)
         /// </summary>
@@ -25539,13 +25761,13 @@ module Web =
         /// </summary>
         abstract member scrollBehavior: string with get, set
         /// <summary>
-        /// The scroll-margin shorthand property sets all of the scroll margins of an element at once, assigning values much like the margin property does for margins of an element.
+        /// The scroll-margin CSS shorthand property sets all of the scroll margins of an element at once, assigning values much like the margin property does for margins of an element.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-margin)
         /// </summary>
         abstract member scrollMargin: string with get, set
         /// <summary>
-        /// The scroll-margin-block shorthand property sets the scroll margins of an element in the block dimension.
+        /// The scroll-margin-block CSS shorthand property sets the scroll margins of an element in the block dimension.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-margin-block)
         /// </summary>
@@ -25569,7 +25791,7 @@ module Web =
         /// </summary>
         abstract member scrollMarginBottom: string with get, set
         /// <summary>
-        /// The scroll-margin-inline shorthand property sets the scroll margins of an element in the inline dimension.
+        /// The scroll-margin-inline CSS shorthand property sets the scroll margins of an element in the inline dimension.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-margin-inline)
         /// </summary>
@@ -25605,13 +25827,13 @@ module Web =
         /// </summary>
         abstract member scrollMarginTop: string with get, set
         /// <summary>
-        /// The scroll-padding shorthand property sets scroll padding on all sides of an element at once. It specifies offsets that define the optimal viewing region of a scrollport within a scroll container.
+        /// The scroll-padding CSS shorthand property sets scroll padding on all sides of an element at once. It specifies offsets that define the optimal viewing region of a scrollport within a scroll container.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-padding)
         /// </summary>
         abstract member scrollPadding: string with get, set
         /// <summary>
-        /// The scroll-padding-block shorthand property sets the scroll padding of an element in the block dimension.
+        /// The scroll-padding-block CSS shorthand property sets the scroll padding of an element in the block dimension.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-padding-block)
         /// </summary>
@@ -25635,7 +25857,7 @@ module Web =
         /// </summary>
         abstract member scrollPaddingBottom: string with get, set
         /// <summary>
-        /// The scroll-padding-inline shorthand property sets the scroll padding of an element in the inline dimension.
+        /// The scroll-padding-inline CSS shorthand property sets the scroll padding of an element in the inline dimension.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-padding-inline)
         /// </summary>
@@ -25671,7 +25893,7 @@ module Web =
         /// </summary>
         abstract member scrollPaddingTop: string with get, set
         /// <summary>
-        /// The scroll-snap-align property specifies the box's snap position as an alignment of its snap area (as the alignment subject) within its snap container's snap port (as the alignment container).
+        /// The scroll-snap-align CSS property specifies the box's snap position as an alignment of its snap area.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-snap-align)
         /// </summary>
@@ -25701,7 +25923,7 @@ module Web =
         /// </summary>
         abstract member scrollTimelineAxis: string with get, set
         /// <summary>
-        /// The scroll-timeline-name CSS property is used to define the name of a named scroll progress timeline, which is progressed through by scrolling a scrollable element (scroller) between top and bottom (or left and right). scroll-timeline-name is set on the scroller that will provide the timeline.
+        /// The scroll-timeline-name CSS property is used to define the name of a named scroll progress timeline.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scroll-timeline-name)
         /// </summary>
@@ -25845,7 +26067,7 @@ module Web =
         /// </summary>
         abstract member textAutospace: string with get, set
         /// <summary>
-        /// The text-box CSS property is a shorthand that corresponds to the text-box-trim and text-box-edge properties, which together specify the amount of space to trim from the block-start edge and block-end edge of a text element's block container.
+        /// The text-box CSS shorthand property corresponds to the text-box-trim and text-box-edge properties, which together specify the amount of space to trim from the block-start edge and block-end edge of a text element's block container.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-box)
         /// </summary>
@@ -25869,7 +26091,7 @@ module Web =
         /// </summary>
         abstract member textCombineUpright: string with get, set
         /// <summary>
-        /// The text-decoration shorthand CSS property sets the appearance of decorative lines on text. It is a shorthand for text-decoration-line, text-decoration-color, text-decoration-style, and the newer text-decoration-thickness property.
+        /// The text-decoration CSS shorthand property sets the appearance of decorative lines on text. It is a shorthand for text-decoration-line, text-decoration-color, text-decoration-style, and the newer text-decoration-thickness property.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration)
         /// </summary>
@@ -25880,6 +26102,12 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-color)
         /// </summary>
         abstract member textDecorationColor: string with get, set
+        /// <summary>
+        /// The text-decoration-inset CSS property enables adjusting the start and end points of an element's text decoration so it can be shortened, lengthened, or have its position shifted with respect to the rendered text.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-decoration-inset)
+        /// </summary>
+        abstract member textDecorationInset: string with get, set
         /// <summary>
         /// The text-decoration-line CSS property sets the kind of decoration that is used on text in an element, such as an underline or overline.
         ///
@@ -25905,7 +26133,7 @@ module Web =
         /// </summary>
         abstract member textDecorationThickness: string with get, set
         /// <summary>
-        /// The text-emphasis CSS property applies emphasis marks to text (except spaces and control characters). It is a shorthand for text-emphasis-style and text-emphasis-color.
+        /// The text-emphasis CSS shorthand property applies emphasis marks to text (except spaces and control characters).
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-emphasis)
         /// </summary>
@@ -25947,7 +26175,7 @@ module Web =
         /// </summary>
         abstract member textOrientation: string with get, set
         /// <summary>
-        /// The text-overflow CSS property sets how hidden overflow content is signaled to users. It can be clipped, display an ellipsis (…), or display a custom string.
+        /// The text-overflow CSS property sets how hidden overflow content is signaled to users.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-overflow)
         /// </summary>
@@ -25989,13 +26217,13 @@ module Web =
         /// </summary>
         abstract member textWrap: string with get, set
         /// <summary>
-        /// The text-wrap-mode CSS property controls whether the text inside an element is wrapped. The different values provide alternate ways of wrapping the content of a block element. It can also be set, and reset, using the text-wrap shorthand or the white-space shorthand.
+        /// The text-wrap-mode CSS property controls whether the text inside an element is wrapped.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-wrap-mode)
         /// </summary>
         abstract member textWrapMode: string with get, set
         /// <summary>
-        /// The text-wrap-style CSS property controls how text inside an element is wrapped. The different values provide alternate ways of wrapping the content of a block element. It can also be set, and reset, using the text-wrap shorthand.
+        /// The text-wrap-style CSS property controls how text inside an element is wrapped, providing alternate ways of determining where to create line breaks in order to fit the content within a block element.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/text-wrap-style)
         /// </summary>
@@ -26043,7 +26271,7 @@ module Web =
         /// </summary>
         abstract member transformStyle: string with get, set
         /// <summary>
-        /// The **<c>transition</c>** CSS property is a shorthand property for transition-property, transition-duration, transition-timing-function, transition-delay, and transition-behavior.
+        /// The **<c>transition</c>** CSS shorthand property for transition-property, transition-duration, transition-timing-function, transition-delay, and transition-behavior.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/transition)
         /// </summary>
@@ -26133,7 +26361,7 @@ module Web =
         /// </summary>
         abstract member viewTimelineName: string with get, set
         /// <summary>
-        /// The view-transition-class CSS property provides the selected elements with an identifying class (a <custom-ident>), providing an additional method of styling the view transitions for those elements.
+        /// The view-transition-class CSS property provides the selected elements with one or more identifying classes (<custom-ident>s), providing an additional method of styling the view transitions for those elements.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/view-transition-class)
         /// </summary>
@@ -26274,7 +26502,7 @@ module Web =
         abstract member webkitMask: string with get, set
 
         /// <summary>
-        /// The non-standard prefixed -webkit-mask-box-image shorthand property sets the mask image for an element's border box.
+        /// The non-standard prefixed -webkit-mask-box-image CSS shorthand property sets the mask image for an element's border box.
         /// </summary>
         [<Obsolete("This is a legacy alias of `maskBorder`.\n\n[MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/mask-border)")>]
         abstract member webkitMaskBoxImage: string with get, set
@@ -26338,7 +26566,7 @@ module Web =
         abstract member webkitTextSizeAdjust: string with get, set
 
         /// <summary>
-        /// The -webkit-text-stroke CSS property specifies the width and color of strokes for text characters. This is a shorthand property for the longhand properties -webkit-text-stroke-width and -webkit-text-stroke-color.
+        /// The -webkit-text-stroke CSS shorthand property specifies the width and color of strokes for text characters.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/-webkit-text-stroke)
         /// </summary>
@@ -26384,7 +26612,7 @@ module Web =
         abstract member webkitUserSelect: string with get, set
 
         /// <summary>
-        /// The white-space CSS property sets how white space inside an element is handled.
+        /// The white-space CSS shorthand property sets how white space inside an element is handled.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/white-space)
         /// </summary>
@@ -26408,7 +26636,7 @@ module Web =
         /// </summary>
         abstract member width: string with get, set
         /// <summary>
-        /// The will-change CSS property hints to browsers how an element is expected to change. Browsers may set up optimizations before an element is actually changed. These kinds of optimizations can increase the responsiveness of a page by doing potentially expensive work before they are actually required.
+        /// The will-change CSS property enables optimizing animations by providing a rendering hint to a browser about how an element is expected to change.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/will-change)
         /// </summary>
@@ -26430,7 +26658,7 @@ module Web =
         abstract member wordWrap: string with get, set
 
         /// <summary>
-        /// The writing-mode CSS property sets whether lines of text are laid out horizontally or vertically, as well as the direction in which blocks progress. When set for an entire document, it should be set on the root element (html element for HTML documents).
+        /// The writing-mode CSS property sets whether lines of text are laid out horizontally or vertically, as well as the direction in which text flows.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/writing-mode)
         /// </summary>
@@ -26511,7 +26739,7 @@ module Web =
         abstract member ownerRule: Web.CSSRule option with get
 
         /// <summary>
-        /// **<c>rules</c>** is a deprecated legacy property of the CSSStyleSheet interface. Functionally identical to the preferred cssRules property, it provides access to a live-updating list of the CSS rules comprising the stylesheet.
+        /// The **<c>rules</c>** read-only property of the CSSStyleSheet interface is a deprecated legacy property. Functionally identical to the preferred cssRules property, it provides access to a live-updating list of the CSS rules comprising the stylesheet.
         /// </summary>
         [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSStyleSheet/rules)")>]
         abstract member rules: Web.CSSRuleList with get
@@ -26575,7 +26803,7 @@ module Web =
         inherit Web.CSSConditionRule
 
     /// <summary>
-    /// The **<c>CSSTransformComponent</c>** interface of the CSS Typed Object Model API is part of the CSSTransformValue interface.
+    /// The **<c>CSSTransformComponent</c>** interface of the CSS Typed Object Model API is the base interface for objects that represent individual transform functions, such as rotate() and scale().
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSTransformComponent)
     /// </summary>
@@ -26584,7 +26812,7 @@ module Web =
     [<Global("CSSTransformComponent")>]
     type CSSTransformComponent =
         /// <summary>
-        /// The **<c>is2D</c>** read-only property of the CSSTransformComponent interface indicates where the transform is 2D or 3D.
+        /// The **<c>is2D</c>** property of the CSSTransformComponent interface represents whether the transform is 2D or 3D.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSTransformComponent/is2D)
         /// </summary>
@@ -26598,7 +26826,7 @@ module Web =
         abstract member toString: unit -> string
 
     /// <summary>
-    /// The **<c>CSSTransformValue</c>** interface of the CSS Typed Object Model API represents transform-list values as used by the CSS transform property.
+    /// The **<c>CSSTransformValue</c>** interface of the CSS Typed Object Model API represents transform-list values as used by the CSS transform property. It is an iterable of CSSTransformComponent objects, each representing a single <transform-function>.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSTransformValue)
     /// </summary>
@@ -26609,13 +26837,13 @@ module Web =
         inherit Web.CSSStyleValue
         inherit Iterable<Web.CSSTransformComponent>
         /// <summary>
-        /// The read-only **<c>is2D</c>** property of the CSSTransformValue interface returns whether the transform is 2D or 3D.
+        /// The **<c>is2D</c>** read-only property of the CSSTransformValue interface returns whether the transform is 2D or 3D.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSTransformValue/is2D)
         /// </summary>
         abstract member is2D: bool with get
         /// <summary>
-        /// The read-only **<c>length</c>** property of the CSSTransformValue interface returns the number of transform components in the list.
+        /// The **<c>length</c>** read-only property of the CSSTransformValue interface returns the number of items in the object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSTransformValue/length)
         /// </summary>
@@ -26809,7 +27037,7 @@ module Web =
                 unit
 
     /// <summary>
-    /// The **<c>CSSTranslate</c>** interface of the CSS Typed Object Model API represents the translate() value of the individual transform property in CSS. It inherits properties and methods from its parent CSSTransformValue.
+    /// The **<c>CSSTranslate</c>** interface of the CSS Typed Object Model API represents the translate() value of the individual transform property in CSS.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSTranslate)
     /// </summary>
@@ -26831,7 +27059,7 @@ module Web =
         /// </summary>
         abstract member y: Web.CSSNumericValue with get, set
         /// <summary>
-        /// The **<c>z</c>** property of the CSSTranslate interface representing the z-component of the translating vector. A positive value moves the element towards the viewer, and a negative value farther away.
+        /// The **<c>z</c>** property of the CSSTranslate interface represents the z-component of the translating vector. A positive value moves the element towards the viewer, and a negative value farther away.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSTranslate/z)
         /// </summary>
@@ -26848,20 +27076,20 @@ module Web =
     type CSSUnitValue =
         inherit Web.CSSNumericValue
         /// <summary>
-        /// The **<c>CSSUnitValue.unit</c>** read-only property of the CSSUnitValue interface returns a string indicating the unit type.
+        /// The **<c>unit</c>** read-only property of the CSSUnitValue interface returns a string indicating the unit type.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSUnitValue/unit)
         /// </summary>
         abstract member unit: string with get
         /// <summary>
-        /// The **<c>CSSUnitValue.value</c>** property of the CSSUnitValue interface returns a double indicating the number of units.
+        /// The **<c>value</c>** property of the CSSUnitValue interface represents the number of units.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSUnitValue/value)
         /// </summary>
         abstract member value: float with get, set
 
     /// <summary>
-    /// The **<c>CSSUnparsedValue</c>** interface of the CSS Typed Object Model API represents property values that reference custom properties. It consists of a list of string fragments and variable references.
+    /// The **<c>CSSUnparsedValue</c>** interface of the CSS Typed Object Model API represents a property value that can't be parsed into a more specific type — typically the value of a custom property.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CSSUnparsedValue)
     /// </summary>
@@ -28236,7 +28464,7 @@ module Web =
         inherit Web.ChildNode
         inherit Web.NonDocumentTypeChildNode
         /// <summary>
-        /// The **<c>data</c>** property of the CharacterData interface represent the value of the current object's data.
+        /// The **<c>data</c>** property of the CharacterData interface represents the value of the current object's data.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/CharacterData/data)
         /// </summary>
@@ -28341,7 +28569,7 @@ module Web =
     type Clipboard =
         inherit Web.EventTarget
         /// <summary>
-        /// The **<c>read()</c>** method of the Clipboard interface requests a copy of the clipboard's contents, fulfilling the returned Promise with the data.
+        /// The **<c>read()</c>** method of the Clipboard interface returns a Promise that fulfills with a copy of the clipboard's contents.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Clipboard/read)
         /// </summary>
@@ -28353,7 +28581,7 @@ module Web =
         /// </summary>
         abstract member readText: unit -> JS.Promise<string>
         /// <summary>
-        /// The **<c>write()</c>** method of the Clipboard interface writes arbitrary ClipboardItem data such as images and text to the clipboard, fulfilling the returned Promise on completion. This can be used to implement cut and copy functionality.
+        /// The **<c>write()</c>** method of the Clipboard interface is used to write data such as images, text, and custom types, to the system clipboard.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Clipboard/write)
         /// </summary>
@@ -28383,7 +28611,7 @@ module Web =
         abstract member clipboardData: Web.DataTransfer option with get
 
     /// <summary>
-    /// The **<c>ClipboardItem</c>** interface of the Clipboard API represents a single item format, used when reading or writing clipboard data using Clipboard.read() and Clipboard.write() respectively.
+    /// The **<c>ClipboardItem</c>** interface of the Clipboard API represents a single item of data copied to, or read from, the clipboard, used with Clipboard.write() and Clipboard.read() respectively.
     /// Available only in secure contexts.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ClipboardItem)
@@ -30026,7 +30254,7 @@ module Web =
         /// </summary>
         abstract member toFloat64Array: unit -> JS.Float64Array
         /// <summary>
-        /// The **<c>toJSON()</c>** method of the DOMMatrixReadOnly interface creates and returns a JSON object. The JSON object includes the 2D matrix elements a through f, the 16 elements of the 4X4 3D matrix, m[1-4][1-4], the boolean is2D property, and the boolean isIdentity property.
+        /// The **<c>toJSON()</c>** method of the DOMMatrixReadOnly interface returns a JSON-serializable plain object representing the DOMMatrixReadOnly object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/toJSON)
         /// </summary>
@@ -30121,7 +30349,7 @@ module Web =
         /// </summary>
         abstract member x: float with get
         /// <summary>
-        /// The DOMPointReadOnl**<c>y</c>** interface's y property holds the vertical coordinate, y, for a read-only point in space.
+        /// The DOMPointReadOnly interface's **<c>y</c>** property holds the vertical coordinate, y, for a read-only point in space.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/y)
         /// </summary>
@@ -30139,7 +30367,7 @@ module Web =
         /// </summary>
         abstract member matrixTransform: ?matrix: Web.DOMMatrixInit -> Web.DOMPoint
         /// <summary>
-        /// The DOMPointReadOnly method **<c>toJSON()</c>** returns an object giving the JSON form of the point object.
+        /// The **<c>toJSON()</c>** method of the DOMPointReadOnly interface returns a JSON-serializable plain object representing the DOMPointReadOnly object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/toJSON)
         /// </summary>
@@ -30185,7 +30413,7 @@ module Web =
         /// </summary>
         abstract member getBounds: unit -> Web.DOMRect
         /// <summary>
-        /// The DOMQuad method **<c>toJSON()</c>** returns a JSON representation of the DOMQuad object.
+        /// The **<c>toJSON()</c>** method of the DOMQuad interface returns a JSON-serializable plain object representing the DOMQuad object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMQuad/toJSON)
         /// </summary>
@@ -30312,7 +30540,7 @@ module Web =
         /// </summary>
         abstract member y: float with get
         /// <summary>
-        /// The DOMRectReadOnly method **<c>toJSON()</c>** returns a JSON representation of the DOMRectReadOnly object.
+        /// The **<c>toJSON()</c>** method of the DOMRectReadOnly interface returns a JSON-serializable plain object representing the DOMRectReadOnly object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/toJSON)
         /// </summary>
@@ -30452,49 +30680,49 @@ module Web =
         /// </summary>
         abstract member dropEffect: DataTransfer.dropEffect with get, set
         /// <summary>
-        /// The **<c>DataTransfer.effectAllowed</c>** property specifies the effect that is allowed for a drag operation. The copy operation is used to indicate that the data being dragged will be copied from its present location to the drop location. The move operation is used to indicate that the data being dragged will be moved, and the link operation is used to indicate that some form of relationship or connection will be created between the source and drop locations.
+        /// The **<c>effectAllowed</c>** property of the DataTransfer interface specifies the effect that is allowed for a drag operation. The copy operation is used to indicate that the data being dragged will be copied from its present location to the drop location. The move operation is used to indicate that the data being dragged will be moved, and the link operation is used to indicate that some form of relationship or connection will be created between the source and drop locations.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransfer/effectAllowed)
         /// </summary>
         abstract member effectAllowed: DataTransfer.effectAllowed with get, set
         /// <summary>
-        /// The **<c>files</c>** read-only property of DataTransfer objects is a list of the files in the drag operation. If the operation includes no files, the list is empty.
+        /// The **<c>files</c>** read-only property of the DataTransfer interface is a list of the files in the drag operation. If the operation includes no files, the list is empty.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransfer/files)
         /// </summary>
         abstract member files: Web.FileList with get
         /// <summary>
-        /// The read-only **<c>items</c>** property of the DataTransfer interface is a list of the data transfer items in a drag operation. The list includes one item for each item in the operation and if the operation had no items, the list is empty.
+        /// The **<c>items</c>** read-only property of the DataTransfer interface is a DataTransferItemList of the DataTransferItem objects in a drag operation. The list includes one item for each item in the operation, and if the operation had no items, the list is empty.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransfer/items)
         /// </summary>
         abstract member items: Web.DataTransferItemList with get
         /// <summary>
-        /// The **<c>DataTransfer.types</c>** read-only property returns the available types that exist in the items.
+        /// The **<c>types</c>** read-only property of the DataTransfer interface returns the available types that exist in the items.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransfer/types)
         /// </summary>
         abstract member types: ReadonlyArray<string> with get
         /// <summary>
-        /// The **<c>DataTransfer.clearData()</c>** method removes the drag operation's drag data for the given type. If data for the given type does not exist, this method does nothing.
+        /// The **<c>clearData()</c>** method of the DataTransfer interface removes the drag operation's drag data for the given type. If data for the given type does not exist, this method does nothing.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransfer/clearData)
         /// </summary>
         abstract member clearData: ?format: string -> unit
         /// <summary>
-        /// The **<c>DataTransfer.getData()</c>** method retrieves drag data (as a string) for the specified type. If the drag operation does not include data, this method returns an empty string.
+        /// The **<c>getData()</c>** method of the DataTransfer interface retrieves drag data (as a string) for the specified type. If the drag operation does not include data, this method returns an empty string.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransfer/getData)
         /// </summary>
         abstract member getData: format: string -> string
         /// <summary>
-        /// The **<c>DataTransfer.setData()</c>** method sets the drag operation's drag data to the specified data and type. If data for the given type does not exist, it is added at the end of the drag data store, such that the last item in the types list will be the new type. If data for the given type already exists, the existing data is replaced in the same position. That is, the order of the types list is not changed when replacing data of the same type.
+        /// The **<c>setData()</c>** method of the DataTransfer interface sets the drag operation's drag data to the specified data and type. If data for the given type does not exist, it is added at the end of the drag data store, such that the last item in the types list will be the new type. If data for the given type already exists, the existing data is replaced in the same position. That is, the order of the types list is not changed when replacing data of the same type.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransfer/setData)
         /// </summary>
         abstract member setData: format: string * data: string -> unit
         /// <summary>
-        /// When a drag occurs, a translucent image is generated from the drag target (the element the dragstart event is fired at), and follows the mouse pointer during the drag. This image is created automatically, so you do not need to create it yourself. However, if a custom image is desired, the **<c>DataTransfer.setDragImage()</c>** method can be used to set the custom image to be used. The image will typically be an <img> element but it can also be a <canvas> or any other visible element.
+        /// The **<c>setDragImage()</c>** method of the DataTransfer interface sets a custom image to use as drag feedback. The image will typically be an <img> element but it can also be a <canvas> or any other visible element.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransfer/setDragImage)
         /// </summary>
@@ -30510,31 +30738,31 @@ module Web =
     [<Global("DataTransferItem")>]
     type DataTransferItem =
         /// <summary>
-        /// The read-only **<c>DataTransferItem.kind</c>** property returns the kind–a string or a file–of the DataTransferItem object representing the drag data item.
+        /// The **<c>kind</c>** read-only property of the DataTransferItem interface returns the kind–a string or a file–of the object representing the drag data item.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransferItem/kind)
         /// </summary>
         abstract member kind: string with get
         /// <summary>
-        /// The read-only **<c>DataTransferItem.type</c>** property returns the type (format) of the DataTransferItem object representing the drag data item. The type is a Unicode string generally given by a MIME type, although a MIME type is not required.
+        /// The **<c>type</c>** read-only property of the DataTransferItem interface returns the type (format) of the object representing the drag data item. The type is a Unicode string generally given by a MIME type, although a MIME type is not required.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransferItem/type)
         /// </summary>
         abstract member ``type``: string with get
         /// <summary>
-        /// If the item is a file, the **<c>DataTransferItem.getAsFile()</c>** method returns the drag data item's File object. If the item is not a file, this method returns null.
+        /// The **<c>getAsFile()</c>** method of the DataTransferItem interface returns the drag data item's File object if the item is a file. If the item is not a file, this method returns null.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransferItem/getAsFile)
         /// </summary>
         abstract member getAsFile: unit -> Web.File option
         /// <summary>
-        /// The **<c>DataTransferItem.getAsString()</c>** method invokes the given callback with the drag data item's string data as the argument if the item's kind is a Plain unicode string (i.e., kind is string).
+        /// The **<c>getAsString()</c>** method of the DataTransferItem interface invokes the given callback with the drag data item's string data as the argument if the item's kind is a Plain unicode string (i.e., kind is string).
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransferItem/getAsString)
         /// </summary>
         abstract member getAsString: callback: Web.FunctionStringCallback option -> unit
         /// <summary>
-        /// If the item described by the DataTransferItem is a file, **<c>webkitGetAsEntry()</c>** returns a FileSystemFileEntry or FileSystemDirectoryEntry representing it. If the item isn't a file, null is returned.
+        /// The **<c>webkitGetAsEntry()</c>** method of the DataTransferItem interface returns a FileSystemFileEntry or FileSystemDirectoryEntry representing the item if it is a file. If the item isn't a file, null is returned.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransferItem/webkitGetAsEntry)
         /// </summary>
@@ -30551,31 +30779,31 @@ module Web =
     type DataTransferItemList =
         inherit Iterable<Web.DataTransferItem>
         /// <summary>
-        /// The read-only **<c>length</c>** property of the DataTransferItemList interface returns the number of items currently in the drag item list.
+        /// The **<c>length</c>** read-only property of the DataTransferItemList interface returns the number of items currently in the drag item list.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransferItemList/length)
         /// </summary>
         abstract member length: float with get
         /// <summary>
-        /// The **<c>DataTransferItemList.add()</c>** method creates a new DataTransferItem using the specified data and adds it to the drag data list. The item may be a File or a string of a given type. If the item is successfully added to the list, the newly-created DataTransferItem object is returned.
+        /// The **<c>add()</c>** method of the DataTransferItemList interface creates a new DataTransferItem using the specified data and adds it to the drag data list. The item may be a File or a string of a given type. If the item is successfully added to the list, the newly-created DataTransferItem object is returned.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransferItemList/add)
         /// </summary>
         abstract member add: data: string * ``type``: string -> Web.DataTransferItem option
         /// <summary>
-        /// The **<c>DataTransferItemList.add()</c>** method creates a new DataTransferItem using the specified data and adds it to the drag data list. The item may be a File or a string of a given type. If the item is successfully added to the list, the newly-created DataTransferItem object is returned.
+        /// The **<c>add()</c>** method of the DataTransferItemList interface creates a new DataTransferItem using the specified data and adds it to the drag data list. The item may be a File or a string of a given type. If the item is successfully added to the list, the newly-created DataTransferItem object is returned.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransferItemList/add)
         /// </summary>
         abstract member add: data: Web.File -> Web.DataTransferItem option
         /// <summary>
-        /// The DataTransferItemList method **<c>clear()</c>** removes all DataTransferItem objects from the drag data items list, leaving the list empty.
+        /// The **<c>clear()</c>** method of the DataTransferItemList interface removes all DataTransferItem objects from the drag data items list, leaving the list empty.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransferItemList/clear)
         /// </summary>
         abstract member clear: unit -> unit
         /// <summary>
-        /// The **<c>DataTransferItemList.remove()</c>** method removes the DataTransferItem at the specified index from the list. If the index is less than zero or greater than one less than the length of the list, the list will not be changed.
+        /// The **<c>remove()</c>** method of the DataTransferItemList interface removes the DataTransferItem at the specified index from the list. If the index is less than zero or greater than one less than the length of the list, the list will not be changed.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransferItemList/remove)
         /// </summary>
@@ -30812,7 +31040,7 @@ module Web =
                 change: Web.Event,
                 click: Web.PointerEvent,
                 close: Web.Event,
-                command: Web.Event,
+                command: Web.CommandEvent,
                 compositionend: Web.CompositionEvent,
                 compositionstart: Web.CompositionEvent,
                 compositionupdate: Web.CompositionEvent,
@@ -30972,7 +31200,7 @@ module Web =
             static member inline close: Key<Web.Event> = nativeOnly
 
             [<Emit("\"command\"")>]
-            static member inline command: Key<Web.Event> = nativeOnly
+            static member inline command: Key<Web.CommandEvent> = nativeOnly
 
             [<Emit("\"compositionend\"")>]
             static member inline compositionend: Key<Web.CompositionEvent> = nativeOnly
@@ -31272,6 +31500,7 @@ module Web =
     [<Interface>]
     [<Global("Document")>]
     type Document =
+        inherit Web.ARIANotifyMixin
         inherit Web.DocumentOrShadowRoot
         inherit Web.FontFaceSource
         inherit Web.GlobalEventHandlers
@@ -31449,7 +31678,7 @@ module Web =
         /// </summary>
         abstract member head: Web.HTMLHeadElement with get
         /// <summary>
-        /// The **<c>Document.hidden</c>** read-only property returns a Boolean value indicating if the page is considered hidden or not.
+        /// The **<c>Document.hidden</c>** read-only property returns a Boolean value indicating if the page is considered hidden or not. This can be used to check whether the document is in the background or in a minimized window, or is otherwise not visible to the user.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/hidden)
         /// </summary>
@@ -31526,7 +31755,7 @@ module Web =
         /// </summary>
         abstract member ownerDocument: obj with get
         /// <summary>
-        /// The read-only **<c>pictureInPictureEnabled</c>** property of the Document interface indicates whether or not picture-in-picture mode is available.
+        /// The **<c>pictureInPictureEnabled</c>** read-only property of the Document interface indicates whether or not picture-in-picture mode is available.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/pictureInPictureEnabled)
         /// </summary>
@@ -31690,6 +31919,15 @@ module Web =
         /// </summary>
         abstract member createElement:
             tagName: string * ?options: Web.ElementCreationOptions -> Web.HTMLElement
+
+        /// <summary>
+        /// The **<c>createElementNS()</c>** method of the Document interface creates a new element with the specified namespace URI and qualified name.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createElementNS)
+        /// </summary>
+        [<Emit("$0.createElementNS('http://www.w3.org/1999/xhtml',$1...)")>]
+        abstract member ``createElementNS_http://www_w3_org/1999/xhtml``<'K> :
+            qualifiedName: Web.HTMLElementTagNameMap.Key<'K> -> 'K
 
         /// <summary>
         /// The **<c>createElementNS()</c>** method of the Document interface creates a new element with the specified namespace URI and qualified name.
@@ -32215,7 +32453,7 @@ module Web =
             root: Web.Node * ?whatToShow: float * ?filter: Web.NodeFilter -> Web.NodeIterator
 
         /// <summary>
-        /// **<c>createProcessingInstruction()</c>** generates a new processing instruction node and returns it.
+        /// The **<c>createProcessingInstruction()</c>** method of the Document interface creates a new ProcessingInstruction object and returns it.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/createProcessingInstruction)
         /// </summary>
@@ -32256,7 +32494,7 @@ module Web =
         /// </summary>
         abstract member exitFullscreen: unit -> JS.Promise<unit>
         /// <summary>
-        /// The **<c>exitPictureInPicture()</c>** method of the Document interface requests that a video contained in this document, which is currently floating, be taken out of picture-in-picture mode, restoring the previous state of the screen. This usually reverses the effects of a previous call to HTMLVideoElement.requestPictureInPicture().
+        /// The **<c>exitPictureInPicture()</c>** method of the Document interface requests that a video contained in this document, which is currently floating, be taken out of picture-in-picture mode.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/exitPictureInPicture)
         /// </summary>
@@ -32456,14 +32694,14 @@ module Web =
         /// </summary>
         abstract member requestStorageAccess: unit -> JS.Promise<unit>
         /// <summary>
-        /// The **<c>startViewTransition()</c>** method of the Document interface starts a new same-document (SPA) view transition and returns a ViewTransition object to represent it.
+        /// The **<c>startViewTransition()</c>** method of the Document interface starts a new same-document (SPA), document-scoped view transition and returns a ViewTransition object to represent it.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/startViewTransition)
         /// </summary>
         abstract member startViewTransition: unit -> Web.ViewTransition
 
         /// <summary>
-        /// The **<c>startViewTransition()</c>** method of the Document interface starts a new same-document (SPA) view transition and returns a ViewTransition object to represent it.
+        /// The **<c>startViewTransition()</c>** method of the Document interface starts a new same-document (SPA), document-scoped view transition and returns a ViewTransition object to represent it.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/startViewTransition)
         /// </summary>
@@ -32471,7 +32709,7 @@ module Web =
             callbackOptions: Web.ViewTransitionUpdateCallback -> Web.ViewTransition
 
         /// <summary>
-        /// The **<c>startViewTransition()</c>** method of the Document interface starts a new same-document (SPA) view transition and returns a ViewTransition object to represent it.
+        /// The **<c>startViewTransition()</c>** method of the Document interface starts a new same-document (SPA), document-scoped view transition and returns a ViewTransition object to represent it.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/startViewTransition)
         /// </summary>
@@ -32703,7 +32941,7 @@ module Web =
         /// </summary>
         abstract member fullscreenElement: Web.Element option with get
         /// <summary>
-        /// The read-only **<c>pictureInPictureElement</c>** property of the Document interface returns the Element that is currently being presented in picture-in-picture mode in this document, or null if picture-in-picture mode is not currently in use.
+        /// The **<c>pictureInPictureElement</c>** read-only property of the Document interface returns the Element that is currently being presented in picture-in-picture mode in this document, or null if picture-in-picture mode is not currently in use.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/pictureInPictureElement)
         /// </summary>
@@ -33042,7 +33280,7 @@ module Web =
         abstract member dataTransfer: Web.DataTransfer option with get
 
     /// <summary>
-    /// The **<c>DynamicsCompressorNode</c>** interface provides a compression effect, which lowers the volume of the loudest parts of the signal in order to help prevent clipping and distortion that can occur when multiple sounds are played and multiplexed together at once. This is often used in musical production and game audio. DynamicsCompressorNode is an AudioNode that has exactly one input and one output.
+    /// The **<c>DynamicsCompressorNode</c>** interface provides a compression effect, which lowers the volume of the loudest parts of a signal. Compression can help prevent clipping and distortion when multiple sounds are combined, and it is also used in music production and game audio for dynamic control, tone shaping, and creative effects. DynamicsCompressorNode is an AudioNode that has exactly one input and one output.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DynamicsCompressorNode)
     /// </summary>
@@ -33102,6 +33340,17 @@ module Web =
         [<ParamObject; Emit("$0")>]
         static member Create(MIN_EXT: int, MAX_EXT: int) : EXT_blend_minmax = nativeOnly
 
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type EXT_clip_control =
+        abstract member clipControlEXT: origin: Web.GLenum * depth: Web.GLenum -> unit
+        abstract member LOWER_LEFT_EXT: int with get
+        abstract member UPPER_LEFT_EXT: int with get
+        abstract member NEGATIVE_ONE_TO_ONE_EXT: int with get
+        abstract member ZERO_TO_ONE_EXT: int with get
+        abstract member CLIP_ORIGIN_EXT: int with get
+        abstract member CLIP_DEPTH_MODE_EXT: int with get
+
     /// <summary>
     /// The **<c>EXT_color_buffer_float</c>** extension is part of WebGL and adds the ability to render a variety of floating point formats.
     ///
@@ -33146,13 +33395,27 @@ module Web =
     type EXT_float_blend = interface end
 
     /// <summary>
-    /// The **<c>EXT_frag_depth</c>** extension is part of the WebGL API and enables to set a depth value of a fragment from within the fragment shader.
+    /// The **<c>EXT_frag_depth</c>** extension is part of the WebGL API and enables you to set a depth value of a fragment from within the fragment shader.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EXT_frag_depth)
     /// </summary>
     [<AllowNullLiteral>]
     [<Interface>]
     type EXT_frag_depth = interface end
+
+    /// <summary>
+    /// The **<c>EXT_polygon_offset_clamp</c>** extension is part of the WebGL API and adds a limit to the depth offset set with polygonOffset().
+    /// </summary>
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type EXT_polygon_offset_clamp =
+        /// <summary>
+        /// The **<c>polygonOffsetClampEXT()</c>** method of the EXT_polygon_offset_clamp extension of the WebGL API specifies the scale factor and units used to calculate depth offsets, like WebGLRenderingContext.polygonOffset(), and a limit for the resulting offset.
+        /// </summary>
+        abstract member polygonOffsetClampEXT:
+            factor: Web.GLfloat * units: Web.GLfloat * clamp: Web.GLfloat -> unit
+
+        abstract member POLYGON_OFFSET_CLAMP_EXT: int with get
 
     /// <summary>
     /// The **<c>EXT_sRGB</c>** extension is part of the WebGL API and adds sRGB support to textures and framebuffer objects.
@@ -33256,6 +33519,15 @@ module Web =
             =
             nativeOnly
 
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type EXT_texture_mirror_clamp_to_edge =
+        abstract member MIRROR_CLAMP_TO_EDGE_EXT: int with get
+
+        [<ParamObject; Emit("$0")>]
+        static member Create(MIRROR_CLAMP_TO_EDGE_EXT: int) : EXT_texture_mirror_clamp_to_edge =
+            nativeOnly
+
     /// <summary>
     /// The **<c>EXT_texture_norm16</c>** extension is part of the WebGL API and provides a set of new 16-bit signed normalized and unsigned normalized formats (fixed-point texture, renderbuffer and texture buffer).
     ///
@@ -33327,6 +33599,7 @@ module Web =
     [<Global("Element")>]
     type Element =
         inherit Web.ARIAMixin
+        inherit Web.ARIANotifyMixin
         inherit Web.Animatable
         inherit Web.ChildNode
         inherit Web.NonDocumentTypeChildNode
@@ -33345,7 +33618,7 @@ module Web =
         /// </summary>
         abstract member classList: Web.DOMTokenList with get, set
         /// <summary>
-        /// The **<c>className</c>** property of the Element interface gets and sets the value of the class attribute of the specified element.
+        /// The **<c>className</c>** property of the Element interface reflects the element's class content attribute.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/className)
         /// </summary>
@@ -33387,7 +33660,7 @@ module Web =
         /// </summary>
         abstract member customElementRegistry: Web.CustomElementRegistry option with get
         /// <summary>
-        /// The **<c>id</c>** property of the Element interface represents the element's identifier, reflecting the id global attribute.
+        /// The **<c>id</c>** property of the Element interface reflects the element's id content attribute.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/id)
         /// </summary>
@@ -33473,7 +33746,7 @@ module Web =
         /// </summary>
         abstract member shadowRoot: Web.ShadowRoot option with get
         /// <summary>
-        /// The **<c>slot</c>** property of the Element interface returns the name of the shadow DOM slot the element is inserted in.
+        /// The **<c>slot</c>** property of the Element interface returns the name of the shadow DOM slot the element is inserted in. It reflects the element's slot content attribute.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/slot)
         /// </summary>
@@ -33485,13 +33758,13 @@ module Web =
         /// </summary>
         abstract member tagName: string with get
         /// <summary>
-        /// The **<c>Element.attachShadow()</c>** method attaches a shadow DOM tree to the specified element and returns a reference to its ShadowRoot.
+        /// The **<c>attachShadow()</c>** method of the Element interface attaches a shadow DOM tree to the specified element and returns a reference to its ShadowRoot.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/attachShadow)
         /// </summary>
         abstract member attachShadow: init: Web.ShadowRootInit -> Web.ShadowRoot
         /// <summary>
-        /// The **<c>checkVisibility()</c>** method of the Element interface checks whether the element is visible.
+        /// The **<c>checkVisibility()</c>** method of the Element interface checks whether the element is potentially visible.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/checkVisibility)
         /// </summary>
@@ -33533,14 +33806,14 @@ module Web =
         /// </summary>
         abstract member computedStyleMap: unit -> Web.StylePropertyMapReadOnly
         /// <summary>
-        /// The **<c>getAttribute()</c>** method of the Element interface returns the value of a specified attribute on the element.
+        /// The **<c>getAttribute()</c>** method of the Element interface returns the string value of the specified attribute of the specified element. It returns null if the element doesn't have an attribute with the given name.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getAttribute)
         /// </summary>
         abstract member getAttribute: qualifiedName: string -> string option
 
         /// <summary>
-        /// The **<c>getAttributeNS()</c>** method of the Element interface returns the string value of the attribute with the specified namespace and name. If the named attribute does not exist, the value returned will either be null or "" (the empty string); see Notes for details.
+        /// The **<c>getAttributeNS()</c>** method of the Element interface returns the string value of the specified namespaced attribute of the specified element. It returns null if the element doesn't have an attribute with the given name in the namespace.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getAttributeNS)
         /// </summary>
@@ -33554,14 +33827,14 @@ module Web =
         /// </summary>
         abstract member getAttributeNames: unit -> ResizeArray<string>
         /// <summary>
-        /// Returns the specified attribute of the specified element, as an Attr node.
+        /// The **<c>getAttributeNode()</c>** method of the Element interface returns the specified attribute of the specified element, as an Attr node. It returns null if the element doesn't have an attribute with the given name.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getAttributeNode)
         /// </summary>
         abstract member getAttributeNode: qualifiedName: string -> Web.Attr option
 
         /// <summary>
-        /// The **<c>getAttributeNodeNS()</c>** method of the Element interface returns the namespaced Attr node of an element.
+        /// The **<c>getAttributeNodeNS()</c>** method of the Element interface returns the specified namespaced attribute of the specified element, as an Attr node. It returns null if the element doesn't have an attribute with the given name in the namespace.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/getAttributeNodeNS)
         /// </summary>
@@ -33765,7 +34038,7 @@ module Web =
         /// </summary>
         abstract member removeAttributeNode: attr: Web.Attr -> Web.Attr
         /// <summary>
-        /// The **<c>Element.requestFullscreen()</c>** method issues an asynchronous request to make the element be displayed in fullscreen mode.
+        /// The **<c>requestFullscreen()</c>** method of the Element interface issues an asynchronous request to display the element in fullscreen mode.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/requestFullscreen)
         /// </summary>
@@ -33777,13 +34050,13 @@ module Web =
         /// </summary>
         abstract member requestPointerLock: ?options: Web.PointerLockOptions -> JS.Promise<unit>
         /// <summary>
-        /// The **<c>scroll()</c>** method of the Element interface scrolls the element to a particular set of coordinates inside a given element.
+        /// The **<c>scroll()</c>** method of the Element interface scrolls to a particular set of coordinates inside a given element.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scroll)
         /// </summary>
         abstract member scroll: ?options: Web.ScrollToOptions -> unit
         /// <summary>
-        /// The **<c>scroll()</c>** method of the Element interface scrolls the element to a particular set of coordinates inside a given element.
+        /// The **<c>scroll()</c>** method of the Element interface scrolls to a particular set of coordinates inside a given element.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scroll)
         /// </summary>
@@ -33801,19 +34074,19 @@ module Web =
         /// </summary>
         abstract member scrollBy: x: float * y: float -> unit
         /// <summary>
-        /// The Element interface's **<c>scrollIntoView()</c>** method scrolls the element's ancestor containers such that the element on which scrollIntoView() is called is visible to the user.
+        /// The **<c>scrollIntoView()</c>** method of the Element interface scrolls the element's ancestor containers such that the element on which scrollIntoView() is called is visible to the user.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scrollIntoView)
         /// </summary>
         abstract member scrollIntoView: unit -> unit
         /// <summary>
-        /// The Element interface's **<c>scrollIntoView()</c>** method scrolls the element's ancestor containers such that the element on which scrollIntoView() is called is visible to the user.
+        /// The **<c>scrollIntoView()</c>** method of the Element interface scrolls the element's ancestor containers such that the element on which scrollIntoView() is called is visible to the user.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scrollIntoView)
         /// </summary>
         abstract member scrollIntoView: arg: bool -> unit
         /// <summary>
-        /// The Element interface's **<c>scrollIntoView()</c>** method scrolls the element's ancestor containers such that the element on which scrollIntoView() is called is visible to the user.
+        /// The **<c>scrollIntoView()</c>** method of the Element interface scrolls the element's ancestor containers such that the element on which scrollIntoView() is called is visible to the user.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/scrollIntoView)
         /// </summary>
@@ -34790,7 +35063,7 @@ module Web =
                 unit
 
     /// <summary>
-    /// The **<c>EventTarget</c>** interface is implemented by objects that can receive events and may have listeners for them. In other words, any target of events implements the three methods associated with this interface.
+    /// The **<c>EventTarget</c>** interface is implemented by objects that can receive events and may have listeners for them. In other words, any target of events implements the methods associated with this interface.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget)
     /// </summary>
@@ -35695,6 +35968,12 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FontFace/unicodeRange)
         /// </summary>
         abstract member unicodeRange: string with get, set
+        /// <summary>
+        /// The **<c>variant</c>** property of the FontFace interface programmatically retrieves or sets font variant values.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FontFace/variant)
+        /// </summary>
+        abstract member variant: string with get, set
         /// <summary>
         /// The **<c>variationSettings</c>** property of the FontFace interface retrieves or sets low-level OpenType or TrueType font variations.
         ///
@@ -37950,43 +38229,43 @@ module Web =
     [<Global("Gamepad")>]
     type Gamepad =
         /// <summary>
-        /// The **<c>Gamepad.axes</c>** property of the Gamepad interface returns an array representing the controls with axes present on the device (e.g., analog thumb sticks).
+        /// The **<c>axes</c>** read-only property of the Gamepad interface returns an array representing the controls with axes present on the device (e.g., analog thumb sticks).
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Gamepad/axes)
         /// </summary>
         abstract member axes: ReadonlyArray<float> with get
         /// <summary>
-        /// The **<c>buttons</c>** property of the Gamepad interface returns an array of GamepadButton objects representing the buttons present on the device.
+        /// The **<c>buttons</c>** read-only property of the Gamepad interface returns an array of GamepadButton objects representing the buttons present on the device.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Gamepad/buttons)
         /// </summary>
         abstract member buttons: ReadonlyArray<Web.GamepadButton> with get
         /// <summary>
-        /// The **<c>Gamepad.connected</c>** property of the Gamepad interface returns a boolean indicating whether the gamepad is still connected to the system.
+        /// The **<c>connected</c>** read-only property of the Gamepad interface returns a boolean indicating whether the gamepad is still connected to the system.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Gamepad/connected)
         /// </summary>
         abstract member connected: bool with get
         /// <summary>
-        /// The **<c>Gamepad.id</c>** property of the Gamepad interface returns a string containing some information about the controller.
+        /// The **<c>id</c>** read-only property of the Gamepad interface returns a string containing some information about the controller.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Gamepad/id)
         /// </summary>
         abstract member id: string with get
         /// <summary>
-        /// The **<c>Gamepad.index</c>** property of the Gamepad interface returns an integer that is auto-incremented to be unique for each device currently connected to the system.
+        /// The **<c>index</c>** read-only property of the Gamepad interface returns an integer that is auto-incremented to be unique for each device currently connected to the system.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Gamepad/index)
         /// </summary>
         abstract member index: float with get
         /// <summary>
-        /// The **<c>Gamepad.mapping</c>** property of the Gamepad interface returns a string indicating whether the browser has remapped the controls on the device to a known layout.
+        /// The **<c>mapping</c>** read-only property of the Gamepad interface returns a string indicating whether the browser has remapped the controls on the device to a known layout.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Gamepad/mapping)
         /// </summary>
         abstract member mapping: Web.GamepadMappingType with get
         /// <summary>
-        /// The **<c>Gamepad.timestamp</c>** property of the Gamepad interface returns a DOMHighResTimeStamp representing the last time the data for this gamepad was updated.
+        /// The **<c>timestamp</c>** read-only property of the Gamepad interface returns a DOMHighResTimeStamp representing the last time the data for this gamepad was updated.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Gamepad/timestamp)
         /// </summary>
@@ -38156,7 +38435,7 @@ module Web =
     [<Global("GeolocationCoordinates")>]
     type GeolocationCoordinates =
         /// <summary>
-        /// The **<c>accuracy</c>** read-only property of the GeolocationCoordinates interface is a strictly positive double representing the accuracy, with a 95% confidence level, of the GeolocationCoordinates.latitude and GeolocationCoordinates.longitude properties expressed in meters.
+        /// The **<c>accuracy</c>** read-only property of the GeolocationCoordinates interface is a strictly positive double representing the accuracy, with a 68% confidence level, of the GeolocationCoordinates.latitude and GeolocationCoordinates.longitude properties expressed in meters.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/GeolocationCoordinates/accuracy)
         /// </summary>
@@ -38168,7 +38447,7 @@ module Web =
         /// </summary>
         abstract member altitude: float option with get
         /// <summary>
-        /// The **<c>altitudeAccuracy</c>** read-only property of the GeolocationCoordinates interface is a strictly positive double representing the accuracy, with a 95% confidence level, of the altitude expressed in meters. This value is null if the implementation doesn't support measuring altitude.
+        /// The **<c>altitudeAccuracy</c>** read-only property of the GeolocationCoordinates interface is a strictly positive double representing the accuracy, with a 68% confidence level, of the altitude expressed in meters. This value is null if the implementation doesn't support measuring altitude.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/GeolocationCoordinates/altitudeAccuracy)
         /// </summary>
@@ -38198,7 +38477,7 @@ module Web =
         /// </summary>
         abstract member speed: float option with get
         /// <summary>
-        /// The **<c>toJSON()</c>** method of the GeolocationCoordinates interface is a serializer; it returns a JSON representation of the GeolocationCoordinates object.
+        /// The **<c>toJSON()</c>** method of the GeolocationCoordinates interface returns a JSON-serializable plain object representing the GeolocationCoordinates object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/GeolocationCoordinates/toJSON)
         /// </summary>
@@ -38227,7 +38506,7 @@ module Web =
         /// </summary>
         abstract member timestamp: Web.EpochTimeStamp with get
         /// <summary>
-        /// The **<c>toJSON()</c>** method of the GeolocationPosition interface is a serializer; it returns a JSON representation of the GeolocationPosition object.
+        /// The **<c>toJSON()</c>** method of the GeolocationPosition interface returns a JSON-serializable plain object representing the GeolocationPosition object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/GeolocationPosition/toJSON)
         /// </summary>
@@ -38290,7 +38569,7 @@ module Web =
         abstract member change: Web.Event with get, set
         abstract member click: Web.PointerEvent with get, set
         abstract member close: Web.Event with get, set
-        abstract member command: Web.Event with get, set
+        abstract member command: Web.CommandEvent with get, set
         abstract member compositionend: Web.CompositionEvent with get, set
         abstract member compositionstart: Web.CompositionEvent with get, set
         abstract member compositionupdate: Web.CompositionEvent with get, set
@@ -38400,7 +38679,7 @@ module Web =
                 change: Web.Event,
                 click: Web.PointerEvent,
                 close: Web.Event,
-                command: Web.Event,
+                command: Web.CommandEvent,
                 compositionend: Web.CompositionEvent,
                 compositionstart: Web.CompositionEvent,
                 compositionupdate: Web.CompositionEvent,
@@ -38553,7 +38832,7 @@ module Web =
             static member inline close: Key<Web.Event> = nativeOnly
 
             [<Emit("\"command\"")>]
-            static member inline command: Key<Web.Event> = nativeOnly
+            static member inline command: Key<Web.CommandEvent> = nativeOnly
 
             [<Emit("\"compositionend\"")>]
             static member inline compositionend: Key<Web.CompositionEvent> = nativeOnly
@@ -38893,7 +39172,7 @@ module Web =
         /// <summary>
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/command_event)
         /// </summary>
-        abstract member oncommand: (Web.Event -> unit) option with get, set
+        abstract member oncommand: (Web.CommandEvent -> unit) option with get, set
         /// <summary>
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLCanvasElement/contextlost_event)
         /// </summary>
@@ -39302,31 +39581,30 @@ module Web =
 
     /// <summary>
     /// The **<c>HTMLAllCollection</c>** interface represents a collection of all of the document's elements, accessible by index (like an array) and by the element's id. It is returned by the document.all property.
-    ///
-    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLAllCollection)
     /// </summary>
+    [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLAllCollection)")>]
     [<AllowNullLiteral>]
     [<Interface>]
     [<Global("HTMLAllCollection")>]
     type HTMLAllCollection =
         inherit Iterable<Web.Element>
+
         /// <summary>
         /// The **<c>HTMLAllCollection.length</c>** property returns the number of items in this HTMLAllCollection.
-        ///
-        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLAllCollection/length)
         /// </summary>
+        [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLAllCollection/length)")>]
         abstract member length: float with get
+
         /// <summary>
         /// The **<c>item()</c>** method of the HTMLAllCollection interface returns the element located at the specified offset into the collection, or the element with the specified value for its id or name attribute.
-        ///
-        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLAllCollection/item)
         /// </summary>
+        [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLAllCollection/item)")>]
         abstract member item: ?nameOrIndex: string -> U2<Web.HTMLCollection, Web.Element> option
+
         /// <summary>
         /// The **<c>namedItem()</c>** method of the HTMLAllCollection interface returns the first Element in the collection whose id or name attribute matches the specified name, or null if no element matches.
-        ///
-        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLAllCollection/namedItem)
         /// </summary>
+        [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLAllCollection/namedItem)")>]
         abstract member namedItem: name: string -> U2<Web.HTMLCollection, Web.Element> option
 
         [<EmitIndexer>]
@@ -39352,7 +39630,7 @@ module Web =
         abstract member coords: string with get, set
 
         /// <summary>
-        /// The **<c>HTMLAnchorElement.download</c>** property is a string indicating that the linked resource is intended to be downloaded rather than displayed in the browser. The value, if any, specifies the default file name for use in labeling the resource in a local file system. If the name is not a valid file name in the underlying OS, the browser will adjust it.
+        /// The **<c>download</c>** property of the HTMLAnchorElement interface is a string indicating that the linked resource is intended to be downloaded rather than displayed in the browser. The value, if any, represents the proposed name of the file. It reflects the download attribute of the <a> element.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLAnchorElement/download)
         /// </summary>
@@ -39380,7 +39658,7 @@ module Web =
         /// </summary>
         abstract member rel: string with get, set
         /// <summary>
-        /// The read-only **<c>relList</c>** property of the HTMLAnchorElement returns a live DOMTokenList object containing the set of link types indicating the relationship between the resource represented by the <a> element and the current document. It reflects the <a> element's rel content attribute.
+        /// The read-only **<c>relList</c>** property of the HTMLAnchorElement returns a live DOMTokenList object containing the set of link types indicating the relationship between the resource represented by the <a> element and the current document.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLAnchorElement/relList)
         /// </summary>
@@ -39580,7 +39858,7 @@ module Web =
         /// </summary>
         abstract member coords: string with get, set
         /// <summary>
-        /// The **<c>download</c>** property of the HTMLAreaElement interface is a string indicating that the linked resource is intended to be downloaded rather than displayed in the browser. The value represent the proposed name of the file. If the name is not a valid filename of the underlying OS, browser will adjust it accordingly.
+        /// The **<c>download</c>** property of the HTMLAreaElement interface is a string indicating that the linked resource is intended to be downloaded rather than displayed in the browser. The value, if any, represents the proposed name of the file. It reflects the download attribute of the <area> element.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLAreaElement/download)
         /// </summary>
@@ -40297,6 +40575,7 @@ module Web =
     type HTMLBodyElementEventMap =
         inherit Web.HTMLElementEventMap
         inherit Web.WindowEventHandlersEventMap
+        abstract member orientationchange: Web.Event with get, set
 
         [<ParamObject; Emit("$0")>]
         static member Create
@@ -40319,7 +40598,7 @@ module Web =
                 change: Web.Event,
                 click: Web.PointerEvent,
                 close: Web.Event,
-                command: Web.Event,
+                command: Web.CommandEvent,
                 compositionend: Web.CompositionEvent,
                 compositionstart: Web.CompositionEvent,
                 compositionupdate: Web.CompositionEvent,
@@ -40428,7 +40707,8 @@ module Web =
                 rejectionhandled: Web.PromiseRejectionEvent,
                 storage: Web.StorageEvent,
                 unhandledrejection: Web.PromiseRejectionEvent,
-                unload: Web.Event
+                unload: Web.Event,
+                orientationchange: Web.Event
             )
             : HTMLBodyElementEventMap
             =
@@ -40498,7 +40778,7 @@ module Web =
             static member inline close: Key<Web.Event> = nativeOnly
 
             [<Emit("\"command\"")>]
-            static member inline command: Key<Web.Event> = nativeOnly
+            static member inline command: Key<Web.CommandEvent> = nativeOnly
 
             [<Emit("\"compositionend\"")>]
             static member inline compositionend: Key<Web.CompositionEvent> = nativeOnly
@@ -40828,6 +41108,9 @@ module Web =
             [<Emit("\"unload\"")>]
             static member inline unload: Key<Web.Event> = nativeOnly
 
+            [<Emit("\"orientationchange\"")>]
+            static member inline orientationchange: Key<Web.Event> = nativeOnly
+
     /// <summary>
     /// The **<c>HTMLBodyElement</c>** interface provides special properties (beyond those inherited from the regular HTMLElement interface) for manipulating <body> elements.
     ///
@@ -40851,6 +41134,9 @@ module Web =
 
         [<Obsolete>]
         abstract member link: string with get, set
+
+        [<Obsolete>]
+        abstract member onorientationchange: (Web.Event -> unit) option with get, set
 
         [<Obsolete>]
         abstract member text: string with get, set
@@ -41122,13 +41408,13 @@ module Web =
         /// </summary>
         abstract member willValidate: bool with get
         /// <summary>
-        /// The **<c>checkValidity()</c>** method of the HTMLButtonElement interface returns a boolean value which indicates if the element meets any constraint validation rules applied to it. If false, the method also fires an invalid event on the element. Because there's no default browser behavior for checkValidity(), canceling this invalid event has no effect. It always returns true if the <button> element's type is "button" or "reset", because such buttons are never candidates for constraint validation.
+        /// The **<c>checkValidity()</c>** method of the HTMLButtonElement interface returns a boolean value which indicates if the element meets any constraint validation rules applied to it. If false, the method also fires an invalid event on the element. Because there's no default browser behavior for checkValidity(), canceling this invalid event has no effect. It always returns true if the <button> element is not a candidate for constraint validation (its willValidate is false).
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLButtonElement/checkValidity)
         /// </summary>
         abstract member checkValidity: unit -> bool
         /// <summary>
-        /// The **<c>reportValidity()</c>** method of the HTMLButtonElement interface performs the same validity checking steps as the checkValidity() method. In addition, if the invalid event is not canceled, the browser displays the problem to the user.
+        /// The **<c>reportValidity()</c>** method of the HTMLButtonElement interface performs the same validity checking steps as the checkValidity() method. In addition, if the invalid event is not canceled, the browser displays the problem to the user. It always returns true if the <button> element is not a candidate for constraint validation (its willValidate is false).
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLButtonElement/reportValidity)
         /// </summary>
@@ -42136,7 +42422,7 @@ module Web =
     type HTMLDetailsElement =
         inherit Web.HTMLElement
         /// <summary>
-        /// The **<c>name</c>** property of the HTMLDetailsElement interface reflects the name attribute of <details> elements. It enables multiple <details> elements to be connected together, where only one for the <details> elements can be open at once. This allows developers to easily create UI features such as accordions without scripting.
+        /// The **<c>name</c>** property of the HTMLDetailsElement interface reflects the name attribute of <details> elements. It enables multiple <details> elements to be connected together, where only one of the <details> elements can be open at once. This allows developers to easily create UI features such as accordions without scripting.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLDetailsElement/name)
         /// </summary>
@@ -43039,7 +43325,7 @@ module Web =
                 change: Web.Event,
                 click: Web.PointerEvent,
                 close: Web.Event,
-                command: Web.Event,
+                command: Web.CommandEvent,
                 compositionend: Web.CompositionEvent,
                 compositionstart: Web.CompositionEvent,
                 compositionupdate: Web.CompositionEvent,
@@ -43198,7 +43484,7 @@ module Web =
             static member inline close: Key<Web.Event> = nativeOnly
 
             [<Emit("\"command\"")>]
-            static member inline command: Key<Web.Event> = nativeOnly
+            static member inline command: Key<Web.CommandEvent> = nativeOnly
 
             [<Emit("\"compositionend\"")>]
             static member inline compositionend: Key<Web.CompositionEvent> = nativeOnly
@@ -44948,7 +45234,7 @@ module Web =
                 change: Web.Event,
                 click: Web.PointerEvent,
                 close: Web.Event,
-                command: Web.Event,
+                command: Web.CommandEvent,
                 compositionend: Web.CompositionEvent,
                 compositionstart: Web.CompositionEvent,
                 compositionupdate: Web.CompositionEvent,
@@ -45127,7 +45413,7 @@ module Web =
             static member inline close: Key<Web.Event> = nativeOnly
 
             [<Emit("\"command\"")>]
-            static member inline command: Key<Web.Event> = nativeOnly
+            static member inline command: Key<Web.CommandEvent> = nativeOnly
 
             [<Emit("\"compositionend\"")>]
             static member inline compositionend: Key<Web.CompositionEvent> = nativeOnly
@@ -46651,7 +46937,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/crossOrigin)
         /// </summary>
-        abstract member crossOrigin: string option with get, set
+        abstract member crossOrigin: HTMLImageElement.crossOrigin with get, set
         /// <summary>
         /// The **<c>currentSrc</c>** read-only property of the HTMLImageElement interface indicates the URL of the image selected by the browser to load.
         ///
@@ -46724,7 +47010,7 @@ module Web =
         /// </summary>
         abstract member naturalWidth: float with get
         /// <summary>
-        /// The **<c>referrerPolicy</c>** property of the HTMLImageElement interface defining which referrer is sent when fetching the resource. It reflects the <img> element's referrerpolicy content attribute.
+        /// The **<c>referrerPolicy</c>** property of the HTMLImageElement interface defines which referrer is sent when fetching the resource. It reflects the <img> element's referrerpolicy content attribute.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/referrerPolicy)
         /// </summary>
@@ -46748,7 +47034,7 @@ module Web =
         /// </summary>
         abstract member srcset: string with get, set
         /// <summary>
-        /// The **<c>useMap</c>** property of the HTMLImageElement interface providing the name of the client-side image map to apply to the image. It reflects the <img> element's usemap content attribute.
+        /// The **<c>useMap</c>** property of the HTMLImageElement interface provides the name of the client-side image map to apply to the image. It reflects the <img> element's usemap content attribute.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/useMap)
         /// </summary>
@@ -46773,7 +47059,7 @@ module Web =
         /// </summary>
         abstract member x: float with get
         /// <summary>
-        /// The read-onl**<c>y</c>** y property of the HTMLImageElement interface indicates the y-coordinate of the <img> element's top border edge relative to the root element's origin.
+        /// The read-only **<c>y</c>** property of the HTMLImageElement interface indicates the y-coordinate of the <img> element's top border edge relative to the root element's origin.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/y)
         /// </summary>
@@ -47071,7 +47357,7 @@ module Web =
         /// </summary>
         abstract member indeterminate: bool with get, set
         /// <summary>
-        /// The **<c>HTMLInputElement.labels</c>** read-only property returns a NodeList of the <label> elements associated with the <input> element, if the element is not hidden. If the element has the type hidden, the property returns null.
+        /// The **<c>HTMLInputElement.labels</c>** read-only property returns a NodeList of the <label> elements associated with the <input> element. If the element has the type hidden, the property returns null.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLInputElement/labels)
         /// </summary>
@@ -47149,13 +47435,13 @@ module Web =
         /// </summary>
         abstract member selectionDirection: Web.SelectionDirection option with get, set
         /// <summary>
-        /// The **<c>selectionEnd</c>** property of the HTMLInputElement interface is a number that represents the end index of the selected text. That is, it represents the index of the character immediately following the selection. Likewise, when there is no selection, this returns the offset of the character immediately following the current text input cursor position.
+        /// The **<c>selectionEnd</c>** property of the HTMLInputElement interface specifies the end position of the current text selection in an <input> element.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLInputElement/selectionEnd)
         /// </summary>
         abstract member selectionEnd: float option with get, set
         /// <summary>
-        /// The **<c>selectionStart</c>** property of the HTMLInputElement interface is a number that represents the beginning index of the selected text. When nothing is selected, then returns the position of the text input cursor (caret) inside of the <input> element.
+        /// The **<c>selectionStart</c>** property of the HTMLInputElement interface specifies the start position of the current text selection in an <input> element.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLInputElement/selectionStart)
         /// </summary>
@@ -47255,7 +47541,7 @@ module Web =
         /// </summary>
         abstract member reportValidity: unit -> bool
         /// <summary>
-        /// The **<c>HTMLInputElement.select()</c>** method selects all the text in a <textarea> element or in an <input> element that includes a text field.
+        /// The **<c>select()</c>** method of the HTMLInputElement interface selects all the text in an <input> element that includes a text field.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLInputElement/select)
         /// </summary>
@@ -47283,7 +47569,7 @@ module Web =
                 unit
 
         /// <summary>
-        /// The **<c>HTMLInputElement.setSelectionRange()</c>** method sets the start and end positions of the current text selection in an <input> or <textarea> element. This updates the selection state immediately, though the visual highlight only appears when the element is focused.
+        /// The **<c>setSelectionRange()</c>** method of the HTMLInputElement interface sets the start and end positions of the current text selection in an <input> element. This updates the selection state immediately, though the visual highlight only appears when the element is focused.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLInputElement/setSelectionRange)
         /// </summary>
@@ -47665,7 +47951,7 @@ module Web =
         /// </summary>
         abstract member form: Web.HTMLFormElement option with get
         /// <summary>
-        /// The **<c>HTMLLabelElement.htmlFor</c>** property reflects the value of the for content property. That means that this script-accessible property is used to set and read the value of the content property for, which is the ID of the label's associated control element.
+        /// The **<c>htmlFor</c>** property of the HTMLLabelElement interface is the ID of the associated label's control element. It reflects the value of, and is used to set and get the for content attribute.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLLabelElement/htmlFor)
         /// </summary>
@@ -47828,7 +48114,7 @@ module Web =
                 unit
 
     /// <summary>
-    /// The **<c>HTMLLegendElement</c>** is an interface allowing to access properties of the <legend> elements. It inherits properties and methods from the HTMLElement interface.
+    /// The **<c>HTMLLegendElement</c>** is an interface allowing you to access properties of the <legend> elements. It inherits properties and methods from the HTMLElement interface.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLLegendElement)
     /// </summary>
@@ -48068,7 +48354,7 @@ module Web =
         /// </summary>
         abstract member imageSizes: string with get, set
         /// <summary>
-        /// The **<c>imageSrcset</c>** property of the HTMLLinkElement interface is a string which identifies one or more comma-separated image candidate strings. This property reflects the value of the <link> element's imagesrcset attribute. This property can retrieved or set the imagesrcset attribute value.
+        /// The **<c>imageSrcset</c>** property of the HTMLLinkElement interface is a string which identifies one or more comma-separated image candidate strings. This property reflects the value of the <link> element's imagesrcset attribute. This property can retrieve or set the imagesrcset attribute value.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLLinkElement/imageSrcset)
         /// </summary>
@@ -48692,7 +48978,7 @@ module Web =
                 change: Web.Event,
                 click: Web.PointerEvent,
                 close: Web.Event,
-                command: Web.Event,
+                command: Web.CommandEvent,
                 compositionend: Web.CompositionEvent,
                 compositionstart: Web.CompositionEvent,
                 compositionupdate: Web.CompositionEvent,
@@ -48853,7 +49139,7 @@ module Web =
             static member inline close: Key<Web.Event> = nativeOnly
 
             [<Emit("\"command\"")>]
-            static member inline command: Key<Web.Event> = nativeOnly
+            static member inline command: Key<Web.CommandEvent> = nativeOnly
 
             [<Emit("\"compositionend\"")>]
             static member inline compositionend: Key<Web.CompositionEvent> = nativeOnly
@@ -49953,7 +50239,7 @@ module Web =
         /// </summary>
         abstract member low: float with get, set
         /// <summary>
-        /// The **<c>max</c>** property of the HTMLMeterElement interface represents the maximum value of the <meter> element as a floating-point number. It reflects the element's max attribute, or the min value if no max is set, or 1 if neither the min or the max is defined.
+        /// The **<c>max</c>** property of the HTMLMeterElement interface represents the maximum value of the <meter> element as a floating-point number. It reflects the element's max attribute, or the min value if no max is set, or 1 if neither the min nor the max is defined.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLMeterElement/max)
         /// </summary>
@@ -52642,6 +52928,12 @@ module Web =
         abstract member htmlFor: string with get, set
 
         /// <summary>
+        /// The **<c>innerText</c>** property of the HTMLScriptElement interface represents the text content of the <script> element. It behaves in the same way as the textContent and text properties.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLScriptElement/innerText)
+        /// </summary>
+        abstract member innerText: string with get, set
+        /// <summary>
         /// The **<c>integrity</c>** property of the HTMLScriptElement interface is a string that contains inline metadata that a browser can use to verify that a fetched resource has been delivered without unexpected manipulation.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLScriptElement/integrity)
@@ -52671,6 +52963,12 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLScriptElement/text)
         /// </summary>
         abstract member text: string with get, set
+        /// <summary>
+        /// The **<c>textContent</c>** property of the HTMLScriptElement interface represents the inline text content of the <script> element. It behaves in the same way as the text and innerText properties.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLScriptElement/textContent)
+        /// </summary>
+        abstract member textContent: string with get, set
         /// <summary>
         /// The **<c>type</c>** property of the HTMLScriptElement interface is a string that reflects the type of the script.
         ///
@@ -53190,6 +53488,173 @@ module Web =
 
         [<EmitIndexer>]
         abstract member Item: name: int -> U2<Web.HTMLOptionElement, Web.HTMLOptGroupElement> with get, set
+
+    /// <summary>
+    /// The **<c>HTMLSelectedContentElement</c>** interface represents a <selectedcontent> element in the DOM.
+    ///
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLSelectedContentElement)
+    /// </summary>
+    [<AllowNullLiteral>]
+    [<Interface>]
+    [<Global("HTMLSelectedContentElement")>]
+    type HTMLSelectedContentElement =
+        inherit Web.HTMLElement
+
+        /// <summary>
+        /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
+        /// </summary>
+        abstract member addEventListener<'K> :
+            ``type``: Web.HTMLElementEventMap.Key<'K> * listener: ('K -> unit) -> unit
+
+        /// <summary>
+        /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
+        /// </summary>
+        abstract member addEventListener<'K> :
+            ``type``: Web.HTMLElementEventMap.Key<'K> * listener: ('K -> unit) * options: bool ->
+                unit
+
+        /// <summary>
+        /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
+        /// </summary>
+        abstract member addEventListener<'K> :
+            ``type``: Web.HTMLElementEventMap.Key<'K> *
+            listener: ('K -> unit) *
+            options: Web.AddEventListenerOptions ->
+                unit
+
+        /// <summary>
+        /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
+        /// </summary>
+        abstract member addEventListener: ``type``: string * listener: Web.EventListener -> unit
+
+        /// <summary>
+        /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
+        /// </summary>
+        abstract member addEventListener:
+            ``type``: string * listener: Web.EventListener * options: bool -> unit
+
+        /// <summary>
+        /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
+        /// </summary>
+        abstract member addEventListener:
+            ``type``: string * listener: Web.EventListener * options: Web.AddEventListenerOptions ->
+                unit
+
+        /// <summary>
+        /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
+        /// </summary>
+        abstract member addEventListener:
+            ``type``: string * listener: Web.EventListenerObject -> unit
+
+        /// <summary>
+        /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
+        /// </summary>
+        abstract member addEventListener:
+            ``type``: string * listener: Web.EventListenerObject * options: bool -> unit
+
+        /// <summary>
+        /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
+        /// </summary>
+        abstract member addEventListener:
+            ``type``: string *
+            listener: Web.EventListenerObject *
+            options: Web.AddEventListenerOptions ->
+                unit
+
+        /// <summary>
+        /// The **<c>removeEventListener()</c>** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
+        /// </summary>
+        abstract member removeEventListener<'K> :
+            ``type``: Web.HTMLElementEventMap.Key<'K> * listener: ('K -> unit) -> unit
+
+        /// <summary>
+        /// The **<c>removeEventListener()</c>** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
+        /// </summary>
+        abstract member removeEventListener<'K> :
+            ``type``: Web.HTMLElementEventMap.Key<'K> * listener: ('K -> unit) * options: bool ->
+                unit
+
+        /// <summary>
+        /// The **<c>removeEventListener()</c>** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
+        /// </summary>
+        abstract member removeEventListener<'K> :
+            ``type``: Web.HTMLElementEventMap.Key<'K> *
+            listener: ('K -> unit) *
+            options: Web.EventListenerOptions ->
+                unit
+
+        /// <summary>
+        /// The **<c>removeEventListener()</c>** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
+        /// </summary>
+        abstract member removeEventListener: ``type``: string * listener: Web.EventListener -> unit
+
+        /// <summary>
+        /// The **<c>removeEventListener()</c>** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
+        /// </summary>
+        abstract member removeEventListener:
+            ``type``: string * listener: Web.EventListener * options: bool -> unit
+
+        /// <summary>
+        /// The **<c>removeEventListener()</c>** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
+        /// </summary>
+        abstract member removeEventListener:
+            ``type``: string * listener: Web.EventListener * options: Web.EventListenerOptions ->
+                unit
+
+        /// <summary>
+        /// The **<c>removeEventListener()</c>** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
+        /// </summary>
+        abstract member removeEventListener:
+            ``type``: string * listener: Web.EventListenerObject -> unit
+
+        /// <summary>
+        /// The **<c>removeEventListener()</c>** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
+        /// </summary>
+        abstract member removeEventListener:
+            ``type``: string * listener: Web.EventListenerObject * options: bool -> unit
+
+        /// <summary>
+        /// The **<c>removeEventListener()</c>** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
+        /// </summary>
+        abstract member removeEventListener:
+            ``type``: string * listener: Web.EventListenerObject * options: Web.EventListenerOptions ->
+                unit
 
     /// <summary>
     /// The **<c>HTMLSlotElement</c>** interface of the Shadow DOM API enables access to the name and assigned nodes of an HTML <slot> element.
@@ -54770,7 +55235,7 @@ module Web =
         abstract member border: string with get, set
 
         /// <summary>
-        /// The **<c>HTMLTableElement.caption</c>** property represents the table caption. If no caption element is associated with the table, this property is null.
+        /// The **<c>caption</c>** property of the HTMLTableElement interface represents the first <caption> element child of the given <table>, or null if no such element exists.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTableElement/caption)
         /// </summary>
@@ -54795,7 +55260,7 @@ module Web =
         abstract member frame: string with get, set
 
         /// <summary>
-        /// The read-only HTMLTableElement property **<c>rows</c>** returns a live HTMLCollection of all the rows in the table, including the rows contained within any <thead>, <tfoot>, and <tbody> elements.
+        /// The **<c>rows</c>** read-only property of the HTMLTableElement interface returns a live HTMLCollection of all <tr> elements that are a child of the given <table> element, or a child of one of the table's <thead>, <tbody>, and <tfoot> children. The members of the <thead> appear first, followed by members of the <tbody> and the table itself, and members of the <tfoot> come last, sorted by tree order within each group.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTableElement/rows)
         /// </summary>
@@ -54814,19 +55279,19 @@ module Web =
         abstract member summary: string with get, set
 
         /// <summary>
-        /// The **<c>HTMLTableElement.tBodies</c>** read-only property returns a live HTMLCollection of the bodies in a <table>.
+        /// The **<c>tBodies</c>** read-only property of the HTMLTableElement interface returns a live HTMLCollection of all <tbody> element children of the given <table>.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTableElement/tBodies)
         /// </summary>
         abstract member tBodies: Web.HTMLCollectionOf<Web.HTMLTableSectionElement> with get
         /// <summary>
-        /// The **<c>HTMLTableElement.tFoot</c>** property represents the <tfoot> element of a <table>. Its value will be null if there is no such element.
+        /// The **<c>tFoot</c>** property of the HTMLTableElement interface represents the first <tfoot> element child of the given <table>, or null if no such element exists.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTableElement/tFoot)
         /// </summary>
         abstract member tFoot: Web.HTMLTableSectionElement option with get, set
         /// <summary>
-        /// The **<c>HTMLTableElement.tHead</c>** represents the <thead> element of a <table>. Its value will be null if there is no such element.
+        /// The **<c>tHead</c>** property of the HTMLTableElement interface represents the first <thead> element child of the given <table>, or null if no such element exists.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTableElement/tHead)
         /// </summary>
@@ -54839,55 +55304,55 @@ module Web =
         abstract member width: string with get, set
 
         /// <summary>
-        /// The **<c>HTMLTableElement.createCaption()</c>** method returns the <caption> element associated with a given <table>. If no <caption> element exists on the table, this method creates it, and then returns it.
+        /// The **<c>createCaption()</c>** method of the HTMLTableElement interface creates a <caption> element, inserts it as the first child of the given <table>, and returns it. If the table already has a <caption> element child, this method returns the first such child without creating one.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTableElement/createCaption)
         /// </summary>
         abstract member createCaption: unit -> Web.HTMLTableCaptionElement
         /// <summary>
-        /// The **<c>createTBody()</c>** method of HTMLTableElement objects creates and returns a new <tbody> element associated with a given <table>.
+        /// The **<c>createTBody()</c>** method of the HTMLTableElement interface creates a <tbody> element, inserts it immediately after the last <tbody> element child of the given <table>, or as the last child if there is no such element, and returns it.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTableElement/createTBody)
         /// </summary>
         abstract member createTBody: unit -> Web.HTMLTableSectionElement
         /// <summary>
-        /// The **<c>createTFoot()</c>** method of HTMLTableElement objects returns the <tfoot> element associated with a given <table>. If no footer exists in the table, this method creates it, and then returns it.
+        /// The **<c>createTFoot()</c>** method of the HTMLTableElement interface creates a <tfoot> element, inserts it as the last child of the given <table>, and returns it. If the table already has a <tfoot> element child, this method returns the first such child without creating one.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTableElement/createTFoot)
         /// </summary>
         abstract member createTFoot: unit -> Web.HTMLTableSectionElement
         /// <summary>
-        /// The **<c>createTHead()</c>** method of HTMLTableElement objects returns the <thead> element associated with a given <table>. If no header exists in the table, this method creates it, and then returns it.
+        /// The **<c>createTHead()</c>** method of the HTMLTableElement interface creates a <thead> element, inserts it before the first element child of the given <table> that's neither a <caption> nor a <colgroup>, or as the last child if no such insertion location is found, and returns it. If the table already has a <thead> element child, this method returns the first such child without creating one.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTableElement/createTHead)
         /// </summary>
         abstract member createTHead: unit -> Web.HTMLTableSectionElement
         /// <summary>
-        /// The **<c>HTMLTableElement.deleteCaption()</c>** method removes the <caption> element from a given <table>. If there is no <caption> element associated with the table, this method does nothing.
+        /// The **<c>deleteCaption()</c>** method of the HTMLTableElement interface removes the first <caption> element child from a given <table>, if any.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTableElement/deleteCaption)
         /// </summary>
         abstract member deleteCaption: unit -> unit
         /// <summary>
-        /// The **<c>HTMLTableElement.deleteRow()</c>** method removes a specific row (<tr>) from a given <table>.
+        /// The **<c>deleteRow()</c>** method of the HTMLTableElement interface removes a specific row (<tr>) from a given <table>.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTableElement/deleteRow)
         /// </summary>
         abstract member deleteRow: index: float -> unit
         /// <summary>
-        /// The **<c>HTMLTableElement.deleteTFoot()</c>** method removes the <tfoot> element from a given <table>.
+        /// The **<c>deleteTFoot()</c>** method of the HTMLTableElement interface removes the first <tfoot> element child from a given <table>, if any.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTableElement/deleteTFoot)
         /// </summary>
         abstract member deleteTFoot: unit -> unit
         /// <summary>
-        /// The **<c>HTMLTableElement.deleteTHead()</c>** removes the <thead> element from a given <table>.
+        /// The **<c>deleteTHead()</c>** method of the HTMLTableElement interface removes the first <thead> element child from a given <table>, if any.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTableElement/deleteTHead)
         /// </summary>
         abstract member deleteTHead: unit -> unit
         /// <summary>
-        /// The **<c>insertRow()</c>** method of the HTMLTableElement interface inserts a new row (<tr>) in a given <table>, and returns a reference to the new row.
+        /// The **<c>insertRow()</c>** method of the HTMLTableElement interface creates a <tr> element, inserts it at the specified position in the rows collection, and returns it. If the rows collection is empty and the table also has no <tbody> elements, a <tbody> element is first created and inserted.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTableElement/insertRow)
         /// </summary>
@@ -55279,7 +55744,7 @@ module Web =
         /// </summary>
         abstract member deleteCell: index: float -> unit
         /// <summary>
-        /// The **<c>insertCell()</c>** method of the HTMLTableRowElement interface inserts a new cell (<td>) into a table row (<tr>) and returns a reference to the cell.
+        /// The **<c>insertCell()</c>** method of the HTMLTableRowElement interface creates a <td> element, inserts it at the specified position in the given <tr> element, and returns it.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTableRowElement/insertCell)
         /// </summary>
@@ -55484,13 +55949,13 @@ module Web =
         abstract member vAlign: string with get, set
 
         /// <summary>
-        /// The **<c>deleteRow()</c>** method of the HTMLTableSectionElement interface removes a specific row (<tr>) from a given <section>.
+        /// The **<c>deleteRow()</c>** method of the HTMLTableSectionElement interface removes a specific row (<tr>) from the given table sectioning element (<thead>, <tfoot>, or <tbody>).
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTableSectionElement/deleteRow)
         /// </summary>
         abstract member deleteRow: index: float -> unit
         /// <summary>
-        /// The **<c>insertRow()</c>** method of the HTMLTableSectionElement interface inserts a new row (<tr>) in the given table sectioning element (<thead>, <tfoot>, or <tbody>), then returns a reference to this new row.
+        /// The **<c>insertRow()</c>** method of the HTMLTableSectionElement interface creates a <tr> element, inserts it at the specified position in the given table sectioning element (<thead>, <tfoot>, or <tbody>), and returns it.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTableSectionElement/insertRow)
         /// </summary>
@@ -55698,6 +56163,12 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTemplateElement/shadowRootSerializable)
         /// </summary>
         abstract member shadowRootSerializable: bool with get, set
+        /// <summary>
+        /// The **<c>shadowRootSlotAssignment</c>** property of the HTMLTemplateElement interface indicates whether the element has been configured to use named or unnamed slot assignment.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTemplateElement/shadowRootSlotAssignment)
+        /// </summary>
+        abstract member shadowRootSlotAssignment: string with get, set
 
         /// <summary>
         /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
@@ -55950,19 +56421,19 @@ module Web =
         /// </summary>
         abstract member rows: float with get, set
         /// <summary>
-        /// The **<c>selectionDirection</c>** property of the HTMLTextAreaElement interface specifies the current direction of the selection. The possible values are "forward", "backward", and "none". The forward value indicates the selection was performed in the start-to-end direction of the current locale, with backward indicating the opposite direction. The none value occurs if the direction is unknown. It can be used to both retrieve and change the direction of the <textarea>s selected text.
+        /// The **<c>selectionDirection</c>** property of the HTMLTextAreaElement interface is a string that indicates the direction in which the user is selecting the text.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTextAreaElement/selectionDirection)
         /// </summary>
         abstract member selectionDirection: Web.SelectionDirection with get, set
         /// <summary>
-        /// The **<c>selectionEnd</c>** property of the HTMLTextAreaElement interface specifies the end position of the current text selection in a <textarea> element. It is a number representing the last index of the selected text. It can be used to both retrieve and set the index of the end of a <textarea>s selected text.
+        /// The **<c>selectionEnd</c>** property of the HTMLTextAreaElement interface specifies the end position of the current text selection in a <textarea> element.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTextAreaElement/selectionEnd)
         /// </summary>
         abstract member selectionEnd: float with get, set
         /// <summary>
-        /// The **<c>selectionStart</c>** property of the HTMLTextAreaElement interface specifies the start position of the current text selection in a <textarea> element. It is a number representing the beginning index of the selected text. It can be used to both retrieve and set the start of the index of the beginning of a <textarea>s selected text.
+        /// The **<c>selectionStart</c>** property of the HTMLTextAreaElement interface specifies the start position of the current text selection in a <textarea> element.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTextAreaElement/selectionStart)
         /// </summary>
@@ -56022,7 +56493,7 @@ module Web =
         /// </summary>
         abstract member reportValidity: unit -> bool
         /// <summary>
-        /// The **<c>select()</c>** method of the HTMLTextAreaElement interface selects the entire contents of the <textarea> element. In addition, the select event is fired. The select() method does not take any parameters and does not return a value.
+        /// The **<c>select()</c>** method of the HTMLTextAreaElement interface selects all the text in a <textarea> element.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTextAreaElement/select)
         /// </summary>
@@ -56050,7 +56521,7 @@ module Web =
                 unit
 
         /// <summary>
-        /// The **<c>setSelectionRange()</c>** method of the HTMLTextAreaElement interface sets the start and end positions of the current text selection, and optionally the direction, in a <textarea> element. This updates the selection state immediately, though the visual highlight only appears when the element is focused. The direction indicates the in which selection should be considered to have occurred; for example, that the selection was set by the user clicking and dragging from the end of the selected text toward the beginning. In addition, the select and selectionchange events are fired.
+        /// The **<c>setSelectionRange()</c>** method of the HTMLTextAreaElement interface sets the start and end positions of the current text selection in a <textarea> element.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLTextAreaElement/setSelectionRange)
         /// </summary>
@@ -57143,7 +57614,7 @@ module Web =
                 change: Web.Event,
                 click: Web.PointerEvent,
                 close: Web.Event,
-                command: Web.Event,
+                command: Web.CommandEvent,
                 compositionend: Web.CompositionEvent,
                 compositionstart: Web.CompositionEvent,
                 compositionupdate: Web.CompositionEvent,
@@ -57306,7 +57777,7 @@ module Web =
             static member inline close: Key<Web.Event> = nativeOnly
 
             [<Emit("\"command\"")>]
-            static member inline command: Key<Web.Event> = nativeOnly
+            static member inline command: Key<Web.CommandEvent> = nativeOnly
 
             [<Emit("\"compositionend\"")>]
             static member inline compositionend: Key<Web.CompositionEvent> = nativeOnly
@@ -57599,7 +58070,7 @@ module Web =
     type HTMLVideoElement =
         inherit Web.HTMLMediaElement
         /// <summary>
-        /// The HTMLVideoElement **<c>disablePictureInPicture</c>** property reflects the HTML attribute indicating whether the picture-in-picture feature is disabled for the current element.
+        /// The **<c>disablePictureInPicture</c>** property of the HTMLVideoElement interface reflects the disablepictureinpicture HTML attribute indicating whether the picture-in-picture feature is disabled for the current element.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLVideoElement/disablePictureInPicture)
         /// </summary>
@@ -57656,7 +58127,7 @@ module Web =
         /// </summary>
         abstract member getVideoPlaybackQuality: unit -> Web.VideoPlaybackQuality
         /// <summary>
-        /// The HTMLVideoElement method **<c>requestPictureInPicture()</c>** issues an asynchronous request to display the video in picture-in-picture mode.
+        /// The **<c>requestPictureInPicture()</c>** method of the HTMLVideoElement interface issues an asynchronous request to display the video in picture-in-picture mode.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLVideoElement/requestPictureInPicture)
         /// </summary>
@@ -58085,7 +58556,7 @@ module Web =
         /// </summary>
         abstract member port: string with get, set
         /// <summary>
-        /// The **<c>protocol</c>** property of the HTMLAnchorElement interface is a string containing the protocol or scheme of the <area> element's href, including the final ":".
+        /// The **<c>protocol</c>** property of the HTMLAnchorElement interface is a string containing the protocol or scheme of the <a> element's href, including the final ":".
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLAnchorElement/protocol)
         /// </summary>
@@ -58352,7 +58823,7 @@ module Web =
         /// </summary>
         abstract member onversionchange: (Web.IDBVersionChangeEvent -> unit) option with get, set
         /// <summary>
-        /// The **<c>version</c>** property of the IDBDatabase interface is a 64-bit integer that contains the version of the connected database. When a database is first created, this attribute is an empty string.
+        /// The **<c>version</c>** read-only property of the IDBDatabase interface is non-negative integer that contains the version of the connected database.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBDatabase/version)
         /// </summary>
@@ -58610,7 +59081,7 @@ module Web =
     [<Global("IDBIndex")>]
     type IDBIndex =
         /// <summary>
-        /// The **<c>keyPath</c>** property of the IDBIndex interface returns the key path of the current index. If null, this index is not auto-populated.
+        /// The **<c>keyPath</c>** read-only property of the IDBIndex interface returns the key path of the current index. If null, this index is not auto-populated.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/keyPath)
         /// </summary>
@@ -58628,7 +59099,7 @@ module Web =
         /// </summary>
         abstract member name: string with get, set
         /// <summary>
-        /// The **<c>objectStore</c>** property of the IDBIndex interface returns the object store referenced by the current index.
+        /// The **<c>objectStore</c>** read-only property of the IDBIndex interface returns the object store referenced by the current index.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/objectStore)
         /// </summary>
@@ -58831,6 +59302,12 @@ module Web =
             queryOrOptions: Web.IDBKeyRange * ?count: float ->
                 Web.IDBRequest<ResizeArray<Web.IDBValidKey>>
 
+        /// <summary>
+        /// The **<c>getAllRecords()</c>** method of the IDBIndex interface retrieves all records (including index keys, primary keys, and values) from the index.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/getAllRecords)
+        /// </summary>
+        abstract member getAllRecords: ?options: Web.IDBGetAllOptions -> Web.IDBRequest
         /// <summary>
         /// The **<c>getKey()</c>** method of the IDBIndex interface returns an IDBRequest object, and, in a separate thread, finds either the primary key that corresponds to the given key in this index or the first corresponding primary key, if key is set to an IDBKeyRange.
         ///
@@ -59368,6 +59845,12 @@ module Web =
                 Web.IDBRequest<ResizeArray<Web.IDBValidKey>>
 
         /// <summary>
+        /// The **<c>getAllRecords()</c>** method of the IDBObjectStore interface retrieves all records (including primary keys and values) from the object store.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/getAllRecords)
+        /// </summary>
+        abstract member getAllRecords: ?options: Web.IDBGetAllOptions -> Web.IDBRequest
+        /// <summary>
         /// The **<c>getKey()</c>** method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, returns the key selected by the specified query. This is for retrieving specific records from an object store.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/getKey)
@@ -59796,6 +60279,22 @@ module Web =
             ``type``: string * listener: Web.EventListenerObject * options: Web.EventListenerOptions ->
                 unit
 
+    /// <summary>
+    /// The **<c>IDBRecord</c>** interface of the IndexedDB API represents a snapshot of a single record in an IDBObjectStore or IDBIndex.
+    ///
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBRecord)
+    /// </summary>
+    [<AllowNullLiteral>]
+    [<Interface>]
+    [<Global("IDBRecord")>]
+    type IDBRecord =
+        abstract member key: obj with get
+        abstract member primaryKey: obj with get
+        abstract member value: obj with get
+
+        [<ParamObject; Emit("$0")>]
+        static member Create(key: obj, primaryKey: obj, value: obj) : IDBRecord = nativeOnly
+
     [<AllowNullLiteral>]
     [<Interface>]
     type IDBRequestEventMap =
@@ -59821,7 +60320,7 @@ module Web =
             static member inline success: Key<Web.Event> = nativeOnly
 
     /// <summary>
-    /// The **<c>IDBRequest</c>** interface of the IndexedDB API provides access to results of asynchronous requests to databases and database objects using event handler attributes. Each reading and writing operation on a database is done using a request.
+    /// The **<c>IDBRequest</c>** interface of the IndexedDB API provides access to results of asynchronous requests to databases and database objects using event handler attributes.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBRequest)
     /// </summary>
@@ -60080,7 +60579,7 @@ module Web =
         /// </summary>
         abstract member durability: Web.IDBTransactionDurability with get
         /// <summary>
-        /// The **<c>IDBTransaction.error</c>** property of the IDBTransaction interface returns the type of error when there is an unsuccessful transaction.
+        /// The **<c>error</c>** read-only property of the IDBTransaction interface returns the type of error when there is an unsuccessful transaction.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBTransaction/error)
         /// </summary>
@@ -60345,7 +60844,7 @@ module Web =
         /// </summary>
         abstract member didTimeout: bool with get
         /// <summary>
-        /// The **<c>timeRemaining()</c>** method on the IdleDeadline interface returns the estimated number of milliseconds remaining in the current idle period. The callback can call this method at any time to determine how much time it can continue to work before it must return. For example, if the callback finishes a task and has another one to begin, it can call timeRemaining() to see if there's enough time to complete the next task. If there isn't, the callback can just return immediately, or look for other work to do with the remaining time.
+        /// The **<c>timeRemaining()</c>** method of the IdleDeadline interface returns the estimated number of milliseconds the user agent will remain idle for. The callback can call this method at any time to determine how much time it can continue to work before it must return. For example, if the callback finishes a task and has another one to begin, it can call timeRemaining() to see if there's enough time to complete the next task. If there isn't, the callback can just return immediately, or look for other work to do with the remaining time.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IdleDeadline/timeRemaining)
         /// </summary>
@@ -61036,7 +61535,7 @@ module Web =
         /// </summary>
         abstract member url: string with get
         /// <summary>
-        /// The **<c>toJSON()</c>** method of the LargestContentfulPaint interface is a serializer; it returns a JSON representation of the LargestContentfulPaint object.
+        /// The **<c>toJSON()</c>** method of the LargestContentfulPaint interface returns a JSON-serializable plain object representing the LargestContentfulPaint object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/LargestContentfulPaint/toJSON)
         /// </summary>
@@ -62133,7 +62632,7 @@ module Web =
                 change: Web.Event,
                 click: Web.PointerEvent,
                 close: Web.Event,
-                command: Web.Event,
+                command: Web.CommandEvent,
                 compositionend: Web.CompositionEvent,
                 compositionstart: Web.CompositionEvent,
                 compositionupdate: Web.CompositionEvent,
@@ -62292,7 +62791,7 @@ module Web =
             static member inline close: Key<Web.Event> = nativeOnly
 
             [<Emit("\"command\"")>]
-            static member inline command: Key<Web.Event> = nativeOnly
+            static member inline command: Key<Web.CommandEvent> = nativeOnly
 
             [<Emit("\"compositionend\"")>]
             static member inline compositionend: Key<Web.CompositionEvent> = nativeOnly
@@ -62742,7 +63241,7 @@ module Web =
     [<Global("MediaCapabilities")>]
     type MediaCapabilities =
         /// <summary>
-        /// The **<c>decodingInfo()</c>** method of the MediaCapabilities interface returns a promise that fulfils with information about how well the user agent can decode/display media with a given configuration.
+        /// The **<c>decodingInfo()</c>** method of the MediaCapabilities interface returns a promise that fulfills with information about how well the user agent can decode/display media with a given configuration.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaCapabilities/decodingInfo)
         /// </summary>
@@ -62794,7 +63293,7 @@ module Web =
         /// </summary>
         abstract member label: string with get
         /// <summary>
-        /// The **<c>toJSON()</c>** method of the MediaDeviceInfo interface is a serializer; it returns a JSON representation of the MediaDeviceInfo object.
+        /// The **<c>toJSON()</c>** method of the MediaDeviceInfo interface returns a JSON-serializable plain object representing the MediaDeviceInfo object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaDeviceInfo/toJSON)
         /// </summary>
@@ -62851,7 +63350,7 @@ module Web =
             ?options: Web.DisplayMediaStreamOptions -> JS.Promise<Web.MediaStream>
 
         /// <summary>
-        /// The **<c>getSupportedConstraints()</c>** method of the MediaDevices interface returns an object based on the MediaTrackSupportedConstraints dictionary, whose member fields each specify one of the constrainable properties the user agent understands.
+        /// The **<c>getSupportedConstraints()</c>** method of the MediaDevices interface returns an object whose member fields each specify one of the constrainable properties the user agent understands.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaDevices/getSupportedConstraints)
         /// </summary>
@@ -64852,7 +65351,7 @@ module Web =
         /// </summary>
         abstract member getConstraints: unit -> Web.MediaTrackConstraints
         /// <summary>
-        /// The **<c>getSettings()</c>** method of the MediaStreamTrack interface returns a MediaTrackSettings object containing the current values of each of the constrainable properties for the current MediaStreamTrack.
+        /// The **<c>getSettings()</c>** method of the MediaStreamTrack interface returns an object containing the current values of each of the constrainable properties for the current MediaStreamTrack.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaStreamTrack/getSettings)
         /// </summary>
@@ -65705,7 +66204,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MutationObserver/observe)
         /// </summary>
-        abstract member observe: target: Web.Node * ?options: Web.MutationObserverInit -> unit
+        abstract member observe: target: Web.Node * options: Web.MutationObserverInit -> unit
         /// <summary>
         /// The MutationObserver method **<c>takeRecords()</c>** returns a list of all matching DOM changes that have been detected but not yet processed by the observer's callback function, leaving the mutation queue empty.
         ///
@@ -65921,7 +66420,7 @@ module Web =
         /// </summary>
         abstract member navigationType: Web.NavigationType with get
         /// <summary>
-        /// The **<c>signal</c>** read-only property of the NavigateEvent interface returns an AbortSignal, which will become aborted if the navigation is cancelled (e.g., by the user pressing the browser's "Stop" button, or another navigation starting and thus cancelling the ongoing one).
+        /// The **<c>signal</c>** read-only property of the NavigateEvent interface returns an AbortSignal, which will become aborted if the navigation is canceled (e.g., by the user pressing the browser's "Stop" button, or another navigation starting and thus canceling the ongoing one).
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/NavigateEvent/signal)
         /// </summary>
@@ -66674,6 +67173,8 @@ module Web =
     [<Global("NavigationTransition")>]
     type NavigationTransition =
         /// <summary>
+        /// The **<c>committed</c>** read-only property of the NavigationTransition interface returns a Promise that fulfills when Navigation.currentEntry is updated and the new URL is displayed in the browser, marking the navigation as committed. This happens after all precommit handlers for the navigation are fulfilled.
+        ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/NavigationTransition/committed)
         /// </summary>
         abstract member committed: JS.Promise<unit> with get
@@ -66792,7 +67293,7 @@ module Web =
         /// </summary>
         abstract member permissions: Web.Permissions with get
         /// <summary>
-        /// The **<c>serial</c>** read-only property of the Navigator interface returns a Serial object which represents the entry point into the Web Serial API.
+        /// The **<c>serial</c>** read-only property of the Navigator interface returns a Serial object, which represents the entry point into the Web Serial API.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/serial)
         /// </summary>
@@ -67646,7 +68147,7 @@ module Web =
     type Notification =
         inherit Web.EventTarget
         /// <summary>
-        /// The **<c>actions</c>** read-only property of the Notification interface provides the actions available for users to choose from for interacting with the notification.
+        /// The **<c>actions</c>** read-only property of the Notification interface provides the actions available for users to select when interacting with the notification.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Notification/actions)
         /// </summary>
@@ -67670,7 +68171,7 @@ module Web =
         /// </summary>
         abstract member dir: Web.NotificationDirection with get
         /// <summary>
-        /// The **<c>icon</c>** read-only property of the Notification interface contains the URL of an icon to be displayed as part of the notification, as specified in the icon option of the Notification() constructor.
+        /// The **<c>icon</c>** read-only property of the Notification interface returns a string containing the URL of a small image that reinforces the notification — for example, an app logo or a photo of the message sender. It is displayed alongside the notification title and body.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Notification/icon)
         /// </summary>
@@ -67681,6 +68182,12 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Notification/lang)
         /// </summary>
         abstract member lang: string with get
+        /// <summary>
+        /// The **<c>navigate</c>** read-only property of the Notification interface contains the URL the user agent will navigate to when the user activates the notification.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Notification/navigate)
+        /// </summary>
+        abstract member navigate: string with get
         /// <summary>
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Notification/click_event)
         /// </summary>
@@ -68925,11 +69432,11 @@ module Web =
     [<Interface>]
     type PaintTimingMixin =
         /// <summary>
-        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/LargestContentfulPaint/paintTime)
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/InteractionContentfulPaint/paintTime)
         /// </summary>
         abstract member paintTime: Web.DOMHighResTimeStamp with get
         /// <summary>
-        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/LargestContentfulPaint/presentationTime)
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/InteractionContentfulPaint/presentationTime)
         /// </summary>
         abstract member presentationTime: Web.DOMHighResTimeStamp option with get
 
@@ -69209,7 +69716,7 @@ module Web =
         abstract member addPath: path: Web.Path2D * ?transform: Web.DOMMatrix2DInit -> unit
 
     /// <summary>
-    /// The **<c>ContactAddress</c>** interface of the Contact Picker API represents a physical address. Instances of this interface are retrieved from the address property of the objects returned by ContactsManager.getProperties().
+    /// The **<c>ContactAddress</c>** interface of the Contact Picker API represents a physical address. Instances of this interface are retrieved from the address property of the objects returned by ContactsManager.select().
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ContactAddress)
     /// </summary>
@@ -69278,7 +69785,7 @@ module Web =
         /// </summary>
         abstract member sortingCode: string with get
         /// <summary>
-        /// The **<c>toJSON()</c>** method of the ContactAddress interface is a standard serializer that returns a JSON representation of the ContactAddress object's properties.
+        /// The **<c>toJSON()</c>** method of the ContactAddress interface returns a JSON-serializable plain object representing the ContactAddress object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ContactAddress/toJSON)
         /// </summary>
@@ -69706,7 +70213,7 @@ module Web =
         /// </summary>
         abstract member retry: ?errorFields: Web.PaymentValidationErrors -> JS.Promise<unit>
         /// <summary>
-        /// The **<c>toJSON()</c>** method of the PaymentResponse interface is a serializer; it returns a JSON representation of the PaymentResponse object.
+        /// The **<c>toJSON()</c>** method of the PaymentResponse interface returns a JSON-serializable plain object representing the PaymentResponse object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PaymentResponse/toJSON)
         /// </summary>
@@ -69972,6 +70479,31 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/getEntriesByType)
         /// </summary>
+        [<Emit("$0.getEntriesByType('mark')")>]
+        abstract member getEntriesByType_mark: unit -> ResizeArray<Web.PerformanceMark>
+
+        /// <summary>
+        /// The **<c>getEntriesByType()</c>** method returns an array of PerformanceEntry objects currently present in the performance timeline for a given type.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/getEntriesByType)
+        /// </summary>
+        [<Emit("$0.getEntriesByType('measure')")>]
+        abstract member getEntriesByType_measure: unit -> ResizeArray<Web.PerformanceMeasure>
+
+        /// <summary>
+        /// The **<c>getEntriesByType()</c>** method returns an array of PerformanceEntry objects currently present in the performance timeline for a given type.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/getEntriesByType)
+        /// </summary>
+        [<Emit("$0.getEntriesByType('resource')")>]
+        abstract member getEntriesByType_resource:
+            unit -> ResizeArray<Web.PerformanceResourceTiming>
+
+        /// <summary>
+        /// The **<c>getEntriesByType()</c>** method returns an array of PerformanceEntry objects currently present in the performance timeline for a given type.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/getEntriesByType)
+        /// </summary>
         abstract member getEntriesByType: ``type``: string -> Web.PerformanceEntryList
 
         /// <summary>
@@ -70022,7 +70554,7 @@ module Web =
         /// </summary>
         abstract member setResourceTimingBufferSize: maxSize: float -> unit
         /// <summary>
-        /// The **<c>toJSON()</c>** method of the Performance interface is a serializer; it returns a JSON representation of the Performance object.
+        /// The **<c>toJSON()</c>** method of the Performance interface returns a JSON-serializable plain object representing the Performance object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/toJSON)
         /// </summary>
@@ -70218,7 +70750,7 @@ module Web =
         /// </summary>
         abstract member startTime: Web.DOMHighResTimeStamp with get
         /// <summary>
-        /// The **<c>toJSON()</c>** method is a serializer; it returns a JSON representation of the PerformanceEntry object.
+        /// The **<c>toJSON()</c>** method of the PerformanceEntry interface returns a JSON-serializable plain object representing the PerformanceEntry object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceEntry/toJSON)
         /// </summary>
@@ -70265,7 +70797,7 @@ module Web =
         /// </summary>
         abstract member target: Web.Node option with get
         /// <summary>
-        /// The **<c>toJSON()</c>** method of the PerformanceEventTiming interface is a serializer; it returns a JSON representation of the PerformanceEventTiming object.
+        /// The **<c>toJSON()</c>** method of the PerformanceEventTiming interface returns a JSON-serializable plain object representing the PerformanceEventTiming object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceEventTiming/toJSON)
         /// </summary>
@@ -70299,7 +70831,7 @@ module Web =
     type PerformanceMeasure =
         inherit Web.PerformanceEntry
         /// <summary>
-        /// The read-only **<c>detail</c>** property returns arbitrary metadata that was included in the mark upon construction (when using performance.measure().
+        /// The read-only **<c>detail</c>** property returns arbitrary metadata that was included in the measure upon construction (when using performance.measure()).
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceMeasure/detail)
         /// </summary>
@@ -70326,7 +70858,7 @@ module Web =
         abstract member ``type``: float with get
 
         /// <summary>
-        /// The **<c>toJSON()</c>** method of the PerformanceNavigation interface is a serializer; it returns a JSON representation of the PerformanceNavigation object.
+        /// The **<c>toJSON()</c>** method of the PerformanceNavigation interface returns a JSON-serializable plain object representing the PerformanceNavigation object.
         /// </summary>
         [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceNavigation/toJSON)")>]
         abstract member toJSON: unit -> obj
@@ -70407,7 +70939,7 @@ module Web =
         /// </summary>
         abstract member unloadEventStart: Web.DOMHighResTimeStamp with get
         /// <summary>
-        /// The **<c>toJSON()</c>** method of the PerformanceNavigationTiming interface is a serializer; it returns a JSON representation of the PerformanceNavigationTiming object.
+        /// The **<c>toJSON()</c>** method of the PerformanceNavigationTiming interface returns a JSON-serializable plain object representing the PerformanceNavigationTiming object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceNavigationTiming/toJSON)
         /// </summary>
@@ -70470,6 +71002,31 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserverEntryList/getEntriesByType)
         /// </summary>
+        [<Emit("$0.getEntriesByType('mark')")>]
+        abstract member getEntriesByType_mark: unit -> ResizeArray<Web.PerformanceMark>
+
+        /// <summary>
+        /// The **<c>getEntriesByType()</c>** method of the PerformanceObserverEntryList returns a list of explicitly observed performance entry objects for a given performance entry type. The list's members are determined by the set of entry types specified in the call to the observe() method. The list is available in the observer's callback function (as the first parameter in the callback).
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserverEntryList/getEntriesByType)
+        /// </summary>
+        [<Emit("$0.getEntriesByType('measure')")>]
+        abstract member getEntriesByType_measure: unit -> ResizeArray<Web.PerformanceMeasure>
+
+        /// <summary>
+        /// The **<c>getEntriesByType()</c>** method of the PerformanceObserverEntryList returns a list of explicitly observed performance entry objects for a given performance entry type. The list's members are determined by the set of entry types specified in the call to the observe() method. The list is available in the observer's callback function (as the first parameter in the callback).
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserverEntryList/getEntriesByType)
+        /// </summary>
+        [<Emit("$0.getEntriesByType('resource')")>]
+        abstract member getEntriesByType_resource:
+            unit -> ResizeArray<Web.PerformanceResourceTiming>
+
+        /// <summary>
+        /// The **<c>getEntriesByType()</c>** method of the PerformanceObserverEntryList returns a list of explicitly observed performance entry objects for a given performance entry type. The list's members are determined by the set of entry types specified in the call to the observe() method. The list is available in the observer's callback function (as the first parameter in the callback).
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserverEntryList/getEntriesByType)
+        /// </summary>
         abstract member getEntriesByType: ``type``: string -> Web.PerformanceEntryList
 
     /// <summary>
@@ -70484,7 +71041,7 @@ module Web =
         inherit Web.PerformanceEntry
         inherit Web.PaintTimingMixin
         /// <summary>
-        /// The **<c>toJSON()</c>** method of the PerformancePaintTiming interface is a serializer; it returns a JSON representation of the PerformancePaintTiming object.
+        /// The **<c>toJSON()</c>** method of the PerformancePaintTiming interface returns a JSON-serializable plain object representing the PerformancePaintTiming object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformancePaintTiming/toJSON)
         /// </summary>
@@ -70519,7 +71076,7 @@ module Web =
         /// </summary>
         abstract member contentType: string with get
         /// <summary>
-        /// The **<c>decodedBodySize</c>** read-only property returns the size (in octets) received from the fetch (HTTP or cache) of the message body after removing any applied content encoding (like gzip or Brotli). If the resource is retrieved from an application cache or local resources, it returns the size of the payload after removing any applied content encoding.
+        /// The **<c>decodedBodySize</c>** read-only property returns the size (in octets) received from the fetch (HTTP or cache) of the message body after removing any applied content encoding (like gzip or Brotli).
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceResourceTiming/decodedBodySize)
         /// </summary>
@@ -70543,7 +71100,7 @@ module Web =
         /// </summary>
         abstract member domainLookupStart: Web.DOMHighResTimeStamp with get
         /// <summary>
-        /// The **<c>encodedBodySize</c>** read-only property represents the size (in octets) received from the fetch (HTTP or cache) of the payload body before removing any applied content encodings (like gzip or Brotli). If the resource is retrieved from an application cache or a local resource, it must return the size of the payload body before removing any applied content encoding.
+        /// The **<c>encodedBodySize</c>** read-only property represents the size (in octets) received from the fetch (HTTP or cache) of the payload body before removing any applied content encodings (like gzip or Brotli).
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceResourceTiming/encodedBodySize)
         /// </summary>
@@ -70627,11 +71184,13 @@ module Web =
         /// </summary>
         abstract member serverTiming: ReadonlyArray<Web.PerformanceServerTiming> with get
         /// <summary>
-        /// The **<c>transferSize</c>** read-only property represents the size (in octets) of the fetched resource. The size includes the response header fields plus the response payload body (as defined by RFC7230).
+        /// The **<c>transferSize</c>** read-only property represents the size (in octets) of the fetched resource. This is the size of the response body plus a fixed value that stands in for the size of the response headers.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceResourceTiming/transferSize)
         /// </summary>
         abstract member transferSize: float with get
+        abstract member workerCacheLookupStart: Web.DOMHighResTimeStamp with get
+        abstract member workerRouterEvaluationStart: Web.DOMHighResTimeStamp with get
         /// <summary>
         /// The **<c>workerStart</c>** read-only property of the PerformanceResourceTiming interface returns a DOMHighResTimeStamp immediately before dispatching the FetchEvent if a Service Worker thread is already running, or immediately before starting the Service Worker thread if it is not already running. If the resource is not intercepted by a Service Worker the property will always return 0.
         ///
@@ -70639,7 +71198,7 @@ module Web =
         /// </summary>
         abstract member workerStart: Web.DOMHighResTimeStamp with get
         /// <summary>
-        /// The **<c>toJSON()</c>** method of the PerformanceResourceTiming interface is a serializer; it returns a JSON representation of the PerformanceResourceTiming object.
+        /// The **<c>toJSON()</c>** method of the PerformanceResourceTiming interface returns a JSON-serializable plain object representing the PerformanceResourceTiming object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceResourceTiming/toJSON)
         /// </summary>
@@ -70673,7 +71232,7 @@ module Web =
         /// </summary>
         abstract member name: string with get
         /// <summary>
-        /// The **<c>toJSON()</c>** method of the PerformanceServerTiming interface is a serializer; it returns a JSON representation of the PerformanceServerTiming object.
+        /// The **<c>toJSON()</c>** method of the PerformanceServerTiming interface returns a JSON-serializable plain object representing the PerformanceServerTiming object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceServerTiming/toJSON)
         /// </summary>
@@ -70772,7 +71331,7 @@ module Web =
         abstract member redirectEnd: float with get
 
         /// <summary>
-        /// The legacy **<c>PerformanceTiming.redirectStart</c>** read-only property returns an unsigned long long representing the moment, in milliseconds since the UNIX epoch, the first HTTP redirect starts. If there is no redirect, or if one of the redirect is not of the same origin, the value returned is 0.
+        /// The legacy **<c>PerformanceTiming.redirectStart</c>** read-only property returns an unsigned long long representing the moment, in milliseconds since the UNIX epoch, the first HTTP redirect starts. If there is no redirect, or if one of the redirects is not of the same origin, the value returned is 0.
         /// </summary>
         [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceTiming/redirectStart)")>]
         abstract member redirectStart: float with get
@@ -70814,7 +71373,7 @@ module Web =
         abstract member unloadEventStart: float with get
 
         /// <summary>
-        /// The legacy **<c>toJSON()</c>** method of the PerformanceTiming interface is a serializer; it returns a JSON representation of the PerformanceTiming object.
+        /// The **<c>toJSON()</c>** method of the PerformanceTiming interface returns a JSON-serializable plain object representing the PerformanceTiming object.
         /// </summary>
         [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceTiming/toJSON)")>]
         abstract member toJSON: unit -> obj
@@ -71097,7 +71656,7 @@ module Web =
     type PictureInPictureWindow =
         inherit Web.EventTarget
         /// <summary>
-        /// The read-only **<c>height</c>** property of the PictureInPictureWindow interface returns the height of the floating video window in pixels.
+        /// The **<c>height</c>** read-only property of the PictureInPictureWindow interface returns the height of the floating video window in pixels.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PictureInPictureWindow/height)
         /// </summary>
@@ -71107,7 +71666,7 @@ module Web =
         /// </summary>
         abstract member onresize: (Web.Event -> unit) option with get, set
         /// <summary>
-        /// The read-only **<c>width</c>** property of the PictureInPictureWindow interface returns the width of the floating video window in pixels.
+        /// The **<c>width</c>** read-only property of the PictureInPictureWindow interface returns the width of the floating video window in pixels.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PictureInPictureWindow/width)
         /// </summary>
@@ -71493,7 +72052,7 @@ module Web =
             nativeOnly
 
     /// <summary>
-    /// The **<c>ProcessingInstruction</c>** interface represents a processing instruction; that is, a Node which embeds an instruction targeting a specific application but that can be ignored by any other applications which don't recognize the instruction.
+    /// The **<c>ProcessingInstruction</c>** interface represents a processing instruction — a Node that embeds an instruction targeting a specific application, which can be ignored by any application that doesn't recognize the instruction.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ProcessingInstruction)
     /// </summary>
@@ -71605,7 +72164,7 @@ module Web =
         abstract member getClientExtensionResults: unit -> Web.AuthenticationExtensionsClientOutputs
 
         /// <summary>
-        /// The **<c>toJSON()</c>** method of the PublicKeyCredential interface returns a JSON type representation of a PublicKeyCredential.
+        /// The **<c>toJSON()</c>** method of the PublicKeyCredential interface returns a JSON-serializable plain object representing the PublicKeyCredential object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/toJSON)
         /// </summary>
@@ -71694,7 +72253,7 @@ module Web =
         /// </summary>
         abstract member getKey: name: Web.PushEncryptionKeyName -> obj option
         /// <summary>
-        /// The **<c>toJSON()</c>** method of the PushSubscription interface is a standard serializer: it returns a JSON representation of the subscription properties, providing a useful shortcut.
+        /// The **<c>toJSON()</c>** method of the PushSubscription interface returns a JSON-serializable plain object representing the PushSubscription object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PushSubscription/toJSON)
         /// </summary>
@@ -71800,7 +72359,7 @@ module Web =
         /// </summary>
         abstract member ontonechange: (Web.RTCDTMFToneChangeEvent -> unit) option with get, set
         /// <summary>
-        /// The RTCDTMFSender interface's **<c>toneBuffer</c>** property returns a string containing a list of the DTMF tones currently queued for sending to the remote peer over the RTCPeerConnection. To place tones into the buffer, call insertDTMF().
+        /// The **<c>toneBuffer</c>** read-only property of the RTCDTMFSender interface returns a string containing a list of the DTMF tones currently queued for sending to the remote peer over the RTCPeerConnection. To place tones into the buffer, call insertDTMF().
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDTMFSender/toneBuffer)
         /// </summary>
@@ -72392,6 +72951,11 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDtlsTransport/state)
         /// </summary>
         abstract member state: Web.RTCDtlsTransportState with get
+        /// <summary>
+        /// The **<c>getRemoteCertificates()</c>** method of the RTCDtlsTransport interface returns the certificate chain of the remote peer of the DTLS connection.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDtlsTransport/getRemoteCertificates)
+        /// </summary>
         abstract member getRemoteCertificates: unit -> ResizeArray<obj>
 
         /// <summary>
@@ -72613,7 +73177,7 @@ module Web =
         abstract member getMetadata: unit -> Web.RTCEncodedVideoFrameMetadata
 
     /// <summary>
-    /// The **<c>RTCError</c>** interface describes an error which has occurred while handling WebRTC operations. It's based upon the standard DOMException interface that describes general DOM errors.
+    /// The **<c>RTCError</c>** interface of the WebRTC API describes an error which has occurred while handling RTC operations. It's based upon the standard DOMException interface that describes general DOM errors.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCError)
     /// </summary>
@@ -72623,38 +73187,38 @@ module Web =
     type RTCError =
         inherit Web.DOMException
         /// <summary>
-        /// The RTCError interface's read-only **<c>errorDetail</c>** property is a string indicating the WebRTC-specific error code that occurred.
+        /// The **<c>errorDetail</c>** read-only property of the RTCError interface is a string indicating the WebRTC-specific error code that occurred.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCError/errorDetail)
         /// </summary>
         abstract member errorDetail: Web.RTCErrorDetailType with get
         /// <summary>
-        /// The RTCError read-only property **<c>receivedAlert</c>** specifies the fatal DTLS error which resulted in an alert being received from the remote peer.
+        /// The **<c>receivedAlert</c>** read-only property of the RTCError interface specifies the fatal DTLS error which resulted in an alert being received from the remote peer.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCError/receivedAlert)
         /// </summary>
         abstract member receivedAlert: float option with get
         /// <summary>
-        /// The read-only **<c>sctpCauseCode</c>** property in an RTCError object provides the SCTP cause code explaining why the SCTP negotiation failed, if the RTCError represents an SCTP error.
+        /// The **<c>sctpCauseCode</c>** read-only property of the RTCError interface provides the SCTP cause code explaining why the SCTP negotiation failed, if the RTCError represents an SCTP error.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCError/sctpCauseCode)
         /// </summary>
         abstract member sctpCauseCode: float option with get
         /// <summary>
-        /// The RTCError interface's read-only property **<c>sdpLineNumber</c>** specifies the line number within the SDP at which a syntax error occurred while parsing it.
+        /// The **<c>sdpLineNumber</c>** read-only property of the RTCError interface specifies the SDP message line number where a syntax error occurred.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCError/sdpLineNumber)
         /// </summary>
         abstract member sdpLineNumber: float option with get
         /// <summary>
-        /// The read-only **<c>sentAlert</c>** property in an RTCError object specifies the DTLS alert number occurred while sending data to the remote peer, if the error represents an outbound DTLS error.
+        /// The **<c>sentAlert</c>** read-only property of the RTCError interface specifies the DTLS alert number sent to the remote peer, if the error represents an outbound DTLS error.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCError/sentAlert)
         /// </summary>
         abstract member sentAlert: float option with get
 
     /// <summary>
-    /// The WebRTC API's **<c>RTCErrorEvent</c>** interface represents an error sent to a WebRTC object. It's based on the standard Event interface, but adds RTC-specific information describing the error, as shown below.
+    /// The **<c>RTCErrorEvent</c>** interface of the WebRTC API represents an error event sent to a WebRTC object. It inherits from the standard Event interface, adding RTC-specific information describing the error.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCErrorEvent)
     /// </summary>
@@ -72664,7 +73228,7 @@ module Web =
     type RTCErrorEvent =
         inherit Web.Event
         /// <summary>
-        /// The read-only RTCErrorEvent property **<c>error</c>** contains an RTCError object describing the details of the error which the event is announcing.
+        /// The **<c>error</c>** read-only property of the RTCErrorEvent interface contains an RTCError object that describes the WebRTC-specific details of the error.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCErrorEvent/error)
         /// </summary>
@@ -72764,7 +73328,7 @@ module Web =
         /// </summary>
         abstract member usernameFragment: string option with get
         /// <summary>
-        /// The RTCIceCandidate method **<c>toJSON()</c>** converts the RTCIceCandidate on which it's called into JSON.
+        /// The **<c>toJSON()</c>** method of the RTCIceCandidate interface returns a JSON-serializable plain object representing the RTCIceCandidate object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidate/toJSON)
         /// </summary>
@@ -72772,16 +73336,22 @@ module Web =
 
     /// <summary>
     /// The **<c>RTCIceCandidatePair</c>** dictionary describes a pair of ICE candidates which together comprise a description of a viable connection between two WebRTC endpoints. It is used as the return value from RTCIceTransport.getSelectedCandidatePair() to identify the currently-selected candidate pair identified by the ICE agent.
+    ///
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidatePair)
     /// </summary>
     [<AllowNullLiteral>]
     [<Interface>]
     type RTCIceCandidatePair =
         /// <summary>
-        /// The **<c>local</c>** property of the RTCIceCandidatePair dictionary specifies the RTCIceCandidate which describes the configuration of the local end of a viable WebRTC connection.
+        /// The **<c>local</c>** property of the RTCIceCandidatePair interface specifies the RTCIceCandidate that describes the configuration of the local end of a viable WebRTC connection.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidatePair/local)
         /// </summary>
         abstract member local: Web.RTCIceCandidate with get, set
         /// <summary>
-        /// The **<c>remote</c>** property of the RTCIceCandidatePair dictionary specifies the RTCIceCandidate describing the configuration of the remote end of a viable WebRTC connection.
+        /// The **<c>remote</c>** property of the RTCIceCandidatePair interface specifies the RTCIceCandidate that describes the configuration of the remote end of a viable WebRTC connection.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceCandidatePair/remote)
         /// </summary>
         abstract member remote: Web.RTCIceCandidate with get, set
 
@@ -72869,7 +73439,7 @@ module Web =
         /// </summary>
         abstract member state: Web.RTCIceTransportState with get
         /// <summary>
-        /// The **<c>getSelectedCandidatePair()</c>** method of the RTCIceTransport interface returns an RTCIceCandidatePair object containing the current best-choice pair of ICE candidates describing the configuration of the endpoints of the transport.
+        /// The **<c>getSelectedCandidatePair()</c>** method of the RTCIceTransport interface returns an RTCIceCandidatePair instance containing the current best-choice pair of ICE candidates describing the configuration of the endpoints of the transport.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCIceTransport/getSelectedCandidatePair)
         /// </summary>
@@ -73561,7 +74131,7 @@ module Web =
                 unit
 
     /// <summary>
-    /// The **<c>RTCPeerConnectionIceErrorEvent</c>** interface—based upon the Event interface—provides details pertaining to an ICE error announced by sending an icecandidateerror event to the RTCPeerConnection object.
+    /// The **<c>RTCPeerConnectionIceErrorEvent</c>** interface of the WebRTC API describes an error that occurred while handling ICE negotiation through a STUN or TURN server.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnectionIceErrorEvent)
     /// </summary>
@@ -73571,24 +74141,32 @@ module Web =
     type RTCPeerConnectionIceErrorEvent =
         inherit Web.Event
         /// <summary>
-        /// The RTCPeerConnectionIceErrorEvent property **<c>address</c>** is a string which indicates the local IP address being used to communicate with the STUN or TURN server during negotiations. The error which occurred involved this address.
+        /// The **<c>address</c>** property of the RTCPeerConnectionIceErrorEvent interface is a string that indicates the local IP address used to communicate with the STUN or TURN server when the error occurred.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnectionIceErrorEvent/address)
         /// </summary>
         abstract member address: string option with get
         /// <summary>
+        /// The **<c>errorCode</c>** property of the RTCPeerConnectionIceErrorEvent interface represents the STUN error code returned by the STUN or TURN server if there was an error during ICE negotiation.
+        ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnectionIceErrorEvent/errorCode)
         /// </summary>
         abstract member errorCode: float with get
         /// <summary>
+        /// The **<c>errorText</c>** property of the RTCPeerConnectionIceErrorEvent interface represents the STUN error reason text returned by the STUN or TURN server if there was an error during ICE negotiation.
+        ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnectionIceErrorEvent/errorText)
         /// </summary>
         abstract member errorText: string with get
         /// <summary>
+        /// The **<c>port</c>** property of the RTCPeerConnectionIceErrorEvent interface represents the port number over which communication with the STUN or TURN server is taking place.
+        ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnectionIceErrorEvent/port)
         /// </summary>
         abstract member port: float option with get
         /// <summary>
+        /// The **<c>url</c>** property of the RTCPeerConnectionIceErrorEvent interface is a string indicating the URL of the STUN or TURN server with which the error occurred.
+        ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCPeerConnectionIceErrorEvent/url)
         /// </summary>
         abstract member url: string with get
@@ -73690,7 +74268,7 @@ module Web =
     [<Global("RTCRtpSender")>]
     type RTCRtpSender =
         /// <summary>
-        /// The read-only **<c>dtmf</c>** property on the RTCRtpSender interface returns a RTCDTMFSender object which can be used to send DTMF tones over the RTCPeerConnection. See Using DTMF for details on how to make use of the returned RTCDTMFSender object.
+        /// The read-only **<c>dtmf</c>** property on the RTCRtpSender interface returns an RTCDTMFSender you can use to send DTMF tones on this sender's audio track.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpSender/dtmf)
         /// </summary>
@@ -73770,7 +74348,7 @@ module Web =
         /// </summary>
         abstract member direction: Web.RTCRtpTransceiverDirection with get, set
         /// <summary>
-        /// The read-only RTCRtpTransceiver interface's **<c>mid</c>** property specifies the negotiated media ID (mid) which the local and remote peers have agreed upon to uniquely identify the stream's pairing of sender and receiver.
+        /// The read-only RTCRtpTransceiver interface's **<c>mid</c>** property specifies the media ID (mid) which uniquely identifies the stream's pairing of sender and receiver.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCRtpTransceiver/mid)
         /// </summary>
@@ -74043,7 +74621,7 @@ module Web =
         /// </summary>
         abstract member ``type``: Web.RTCSdpType with get
         /// <summary>
-        /// The **<c>RTCSessionDescription.toJSON()</c>** method generates a JSON description of the object. Both properties, type and sdp, are contained in the generated JSON.
+        /// The **<c>toJSON()</c>** method of the RTCSessionDescription interface returns a JSON-serializable plain object representing the RTCSessionDescription object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCSessionDescription/toJSON)
         /// </summary>
@@ -74415,7 +74993,7 @@ module Web =
         abstract member releaseLock: unit -> unit
 
     /// <summary>
-    /// The **<c>ReadableStreamBYOBRequest</c>** interface of the Streams API represents a "pull request" for data from an underlying source that will made as a zero-copy transfer to a consumer (bypassing the stream's internal queues).
+    /// The **<c>ReadableStreamBYOBRequest</c>** interface of the Streams API represents a "pull request" for data from an underlying source that will be made as a zero-copy transfer to a consumer (bypassing the stream's internal queues).
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ReadableStreamBYOBRequest)
     /// </summary>
@@ -75006,7 +75584,7 @@ module Web =
         /// </summary>
         abstract member redirected: bool with get
         /// <summary>
-        /// The **<c>status</c>** read-only property of the Response interface contains the HTTP status codes of the response.
+        /// The **<c>status</c>** read-only property of the Response interface contains the HTTP status code of the response.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/status)
         /// </summary>
@@ -75046,6 +75624,7 @@ module Web =
     [<Global("SVGAElement")>]
     type SVGAElement =
         inherit Web.SVGGraphicsElement
+        inherit Web.HyperlinkElementUtils
         inherit Web.SVGURIReference
         /// <summary>
         /// The **<c>download</c>** property of the SVGAElement interface returns a string indicating that the browser should treat the linked URL as a download.
@@ -75054,20 +75633,19 @@ module Web =
         /// </summary>
         abstract member download: string with get, set
         /// <summary>
-        /// The **<c>hreflang</c>** property of the SVGAElement interface returns a string indicating the language of the linked resource.
-        ///
-        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGAElement/hreflang)
-        /// </summary>
-        abstract member hreflang: string with get, set
-        /// <summary>
         /// The **<c>ping</c>** property of the SVGAElement interface returns a string that reflects the ping attribute, containing a space-separated list of URLs to which, when the hyperlink is followed, POST requests with the body PING will be sent by the browser (in the background). Typically used for tracking.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGAElement/ping)
         /// </summary>
         abstract member ping: string with get, set
+        /// <summary>
+        /// The **<c>referrerPolicy</c>** property of the SVGAElement interface returns a string specifying which referrer to send when fetching the URL.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGAElement/referrerPolicy)
+        /// </summary>
         abstract member referrerPolicy: string with get, set
         /// <summary>
-        /// The **<c>rel</c>** property of the SVGAElement returns a string reflecting the value of the rel attribute of the SVG <a> element.
+        /// The **<c>rel</c>** property of the SVGAElement interface returns a string reflecting the value of the rel attribute of the SVG <a> element.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGAElement/rel)
         /// </summary>
@@ -75084,12 +75662,6 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGAElement/target)
         /// </summary>
         abstract member target: Web.SVGAnimatedString with get
-        /// <summary>
-        /// The **<c>type</c>** property of the SVGAElement interface returns a string indicating the MIME type of the linked resource.
-        ///
-        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGAElement/type)
-        /// </summary>
-        abstract member ``type``: string with get, set
 
         /// <summary>
         /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
@@ -75863,13 +76435,13 @@ module Web =
     [<Global("SVGAnimatedEnumeration")>]
     type SVGAnimatedEnumeration =
         /// <summary>
-        /// The **<c>animVal</c>** property of the SVGAnimatedEnumeration interface contains the current value of an SVG enumeration. If there is no animation, it is the same value as the baseVal.
+        /// The **<c>animVal</c>** read-only property of the SVGAnimatedEnumeration interface represents the value of an SVG enumeration.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGAnimatedEnumeration/animVal)
         /// </summary>
         abstract member animVal: float with get
         /// <summary>
-        /// The **<c>baseVal</c>** property of the SVGAnimatedEnumeration interface contains the initial value of an SVG enumeration.
+        /// The **<c>baseVal</c>** property of the SVGAnimatedEnumeration interface represents the value of an SVG enumeration.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGAnimatedEnumeration/baseVal)
         /// </summary>
@@ -76141,7 +76713,7 @@ module Web =
             nativeOnly
 
     /// <summary>
-    /// The **<c>SVGAnimationElement</c>** interface is the base interface for all of the animation element interfaces: SVGAnimateElement, SVGSetElement, SVGAnimateColorElement, SVGAnimateMotionElement and SVGAnimateTransformElement.
+    /// The **<c>SVGAnimationElement</c>** interface is the base interface for all of the animation element interfaces: SVGAnimateElement, SVGSetElement, SVGAnimateMotionElement and SVGAnimateTransformElement.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGAnimationElement)
     /// </summary>
@@ -77296,7 +77868,7 @@ module Web =
                 change: Web.Event,
                 click: Web.PointerEvent,
                 close: Web.Event,
-                command: Web.Event,
+                command: Web.CommandEvent,
                 compositionend: Web.CompositionEvent,
                 compositionstart: Web.CompositionEvent,
                 compositionupdate: Web.CompositionEvent,
@@ -77455,7 +78027,7 @@ module Web =
             static member inline close: Key<Web.Event> = nativeOnly
 
             [<Emit("\"command\"")>]
-            static member inline command: Key<Web.Event> = nativeOnly
+            static member inline command: Key<Web.CommandEvent> = nativeOnly
 
             [<Emit("\"compositionend\"")>]
             static member inline compositionend: Key<Web.CompositionEvent> = nativeOnly
@@ -77740,7 +78312,7 @@ module Web =
         inherit Web.HTMLOrSVGElement
 
         /// <summary>
-        /// The **<c>className</c>** property of the Element interface gets and sets the value of the class attribute of the specified element.
+        /// The **<c>className</c>** property of the Element interface reflects the element's class content attribute.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Element/className)
         /// </summary>
@@ -77748,13 +78320,13 @@ module Web =
         abstract member className: obj with get
 
         /// <summary>
-        /// The **<c>ownerSVGElement</c>** property of the SVGElement interface reflects the nearest ancestor <svg> element. null if the given element is the outermost <svg> element.
+        /// The **<c>ownerSVGElement</c>** read-only property of the SVGElement interface reflects the nearest ancestor <svg> element. null if the given element is the outermost <svg> element.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGElement/ownerSVGElement)
         /// </summary>
         abstract member ownerSVGElement: Web.SVGSVGElement option with get
         /// <summary>
-        /// The **<c>viewportElement</c>** property of the SVGElement interface represents the SVGElement which established the current viewport. Often the nearest ancestor <svg> element. null if the given element is the outermost <svg> element.
+        /// The **<c>viewportElement</c>** read-only property of the SVGElement interface represents the SVGElement which established the current viewport. Often the nearest ancestor <svg> element. null if the given element is the outermost <svg> element.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGElement/viewportElement)
         /// </summary>
@@ -83855,7 +84427,7 @@ module Web =
         /// </summary>
         abstract member transform: Web.SVGAnimatedTransformList with get
         /// <summary>
-        /// The **<c>SVGGraphicsElement.getBBox()</c>** method allows us to determine the coordinates of the smallest rectangle in which the object fits. The coordinates returned are with respect to the current SVG space (after the application of all geometry attributes on all the elements contained in the target element).
+        /// The **<c>getBBox()</c>** method of the SVGGraphicsElement interface returns the smallest rectangle that contains the element. The rectangle is measured in the user coordinate system of the element, with the geometry attributes of the element and its descendants applied.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGGraphicsElement/getBBox)
         /// </summary>
@@ -84243,7 +84815,7 @@ module Web =
     [<Global("SVGLength")>]
     type SVGLength =
         /// <summary>
-        /// The **<c>unitType</c>** property of the SVGLength interface that represents type of the value as specified by one of the SVG_LENGTHTYPE_* constants defined on this interface.
+        /// The **<c>unitType</c>** property of the SVGLength interface represents the type of the value as specified by one of the SVG_LENGTHTYPE_* constants defined on this interface.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGLength/unitType)
         /// </summary>
@@ -85181,7 +85753,7 @@ module Web =
         /// </summary>
         abstract member x: Web.SVGAnimatedLength with get
         /// <summary>
-        /// The read-onl**<c>y</c>** y property of the SVGMaskElement interface returns an SVGAnimatedLength object containing the value of the y attribute of the <mask>. It represents the y-axis coordinate of the top-left corner of the masking area.
+        /// The read-only **<c>y</c>** property of the SVGMaskElement interface returns an SVGAnimatedLength object containing the value of the y attribute of the <mask>. It represents the y-axis coordinate of the top-left corner of the masking area.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGMaskElement/y)
         /// </summary>
@@ -86890,7 +87462,7 @@ module Web =
                 change: Web.Event,
                 click: Web.PointerEvent,
                 close: Web.Event,
-                command: Web.Event,
+                command: Web.CommandEvent,
                 compositionend: Web.CompositionEvent,
                 compositionstart: Web.CompositionEvent,
                 compositionupdate: Web.CompositionEvent,
@@ -87069,7 +87641,7 @@ module Web =
             static member inline close: Key<Web.Event> = nativeOnly
 
             [<Emit("\"command\"")>]
-            static member inline command: Key<Web.Event> = nativeOnly
+            static member inline command: Key<Web.CommandEvent> = nativeOnly
 
             [<Emit("\"compositionend\"")>]
             static member inline compositionend: Key<Web.CompositionEvent> = nativeOnly
@@ -89440,13 +90012,19 @@ module Web =
         inherit Web.SVGTextContentElement
         inherit Web.SVGURIReference
         /// <summary>
-        /// The **<c>method</c>** read-only property of the SVGTextPathElement interface reflects the method attribute of the given <textPath> element. It takes one of the TEXTPATH_METHODTYPE_* constants defined on this interface.
+        /// The **<c>method</c>** read-only property of the SVGTextPathElement interface represents the method by which text should be rendered along the path.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextPathElement/method)
         /// </summary>
         abstract member ``method``: Web.SVGAnimatedEnumeration with get
         /// <summary>
-        /// The **<c>spacing</c>** read-only property of the SVGTextPathElement interface reflects the spacing attribute of the given <textPath> element. It takes one of the TEXTPATH_SPACINGTYPE_* constants defined on this interface.
+        /// The **<c>side</c>** read-only property of the SVGTextPathElement interface represents the side of the path that the text is placed on (relative to the path direction).
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextPathElement/side)
+        /// </summary>
+        abstract member side: Web.SVGAnimatedEnumeration with get
+        /// <summary>
+        /// The **<c>spacing</c>** read-only property of the SVGTextPathElement interface represents the spacing between typographic characters that are to be rendered along a path.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SVGTextPathElement/spacing)
         /// </summary>
@@ -89463,6 +90041,9 @@ module Web =
         abstract member TEXTPATH_SPACINGTYPE_UNKNOWN: int with get
         abstract member TEXTPATH_SPACINGTYPE_AUTO: int with get
         abstract member TEXTPATH_SPACINGTYPE_EXACT: int with get
+        abstract member TEXTPATH_SIDETYPE_UNKNOWN: int with get
+        abstract member TEXTPATH_SIDETYPE_LEFT: int with get
+        abstract member TEXTPATH_SIDETYPE_RIGHT: int with get
 
         /// <summary>
         /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
@@ -90644,9 +91225,9 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Scheduler/postTask)
         /// </summary>
-        abstract member postTask:
-            callback: Web.SchedulerPostTaskCallback * ?options: Web.SchedulerPostTaskOptions ->
-                JS.Promise<obj>
+        abstract member postTask<'T> :
+            callback: Web.SchedulerPostTaskCallback<'T> * ?options: Web.SchedulerPostTaskOptions ->
+                JS.Promise<'T>
 
         /// <summary>
         /// The **<c>yield()</c>** method of the Scheduler interface is used for yielding to the main thread during a task and continuing execution later, with the continuation scheduled as a prioritized task (see the Prioritized Task Scheduling API for more information). This allows long-running work to be broken up so the browser stays responsive.
@@ -91429,14 +92010,14 @@ module Web =
     type Serial =
         inherit Web.EventTarget
         /// <summary>
-        /// The **<c>getPorts()</c>** method of the Serial interface returns a Promise that resolves with an array of SerialPort objects representing serial ports connected to the host which the origin has permission to access.
+        /// The **<c>getPorts()</c>** method of the Serial interface returns a Promise that resolves with an array of SerialPort objects representing serial ports connected to the host that the origin has permission to access.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Serial/getPorts)
         /// </summary>
         abstract member getPorts: unit -> JS.Promise<ResizeArray<Web.SerialPort>>
 
         /// <summary>
-        /// The **<c>Serial.requestPort()</c>** method of the Serial interface presents the user with a dialog asking them to select a serial device to connect to. It returns a Promise that resolves with an instance of SerialPort representing the device chosen by the user.
+        /// The **<c>requestPort()</c>** method of the Serial interface presents the user with a dialog asking them to select a serial device to connect to. It returns a Promise that resolves with an instance of SerialPort representing the device chosen by the user.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Serial/requestPort)
         /// </summary>
@@ -91506,13 +92087,13 @@ module Web =
         /// </summary>
         abstract member writable: Web.WritableStream option with get
         /// <summary>
-        /// The **<c>SerialPort.close()</c>** method of the SerialPort interface returns a Promise that resolves when the port closes.
+        /// The **<c>close()</c>** method of the SerialPort interface returns a Promise that resolves when the port closes.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SerialPort/close)
         /// </summary>
         abstract member close: unit -> JS.Promise<unit>
         /// <summary>
-        /// The **<c>SerialPort.forget()</c>** method of the SerialPort interface returns a Promise that resolves when access to the serial port is revoked.
+        /// The **<c>forget()</c>** method of the SerialPort interface returns a Promise that resolves when access to the serial port is revoked.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SerialPort/forget)
         /// </summary>
@@ -91524,7 +92105,7 @@ module Web =
         /// </summary>
         abstract member getInfo: unit -> Web.SerialPortInfo
         /// <summary>
-        /// The **<c>SerialPort.getSignals()</c>** method of the SerialPort interface returns a Promise that resolves with an object containing the current state of the port's control signals.
+        /// The **<c>getSignals()</c>** method of the SerialPort interface returns a Promise that resolves with an object containing the current state of the port's control signals.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SerialPort/getSignals)
         /// </summary>
@@ -91743,7 +92324,7 @@ module Web =
         /// </summary>
         abstract member onstatechange: (Web.Event -> unit) option with get, set
         /// <summary>
-        /// Returns the ServiceWorker serialized script URL defined as part of ServiceWorkerRegistration. Must be on the same origin as the document that registers the ServiceWorker.
+        /// The **<c>scriptURL</c>** read-only property of the ServiceWorker interface returns the ServiceWorker serialized script URL defined as part of ServiceWorkerRegistration. Must be on the same origin as the document that registers the ServiceWorker.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ServiceWorker/scriptURL)
         /// </summary>
@@ -92544,7 +93125,7 @@ module Web =
         /// </summary>
         abstract member serializable: bool with get
         /// <summary>
-        /// The read-only **<c>slotAssignment</c>** property of the ShadowRoot interface returns the slot assignment mode for the shadow DOM tree. Nodes are either automatically assigned (named) or manually assigned (manual). The value of this property defined using the slotAssignment option when calling Element.attachShadow().
+        /// The read-only **<c>slotAssignment</c>** property of the ShadowRoot interface returns the slot assignment mode for the shadow DOM tree. Nodes are either automatically assigned based on name matching (named) or manually assigned (manual).
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ShadowRoot/slotAssignment)
         /// </summary>
@@ -92555,6 +93136,12 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ShadowRoot/getHTML)
         /// </summary>
         abstract member getHTML: ?options: Web.GetHTMLOptions -> string
+        /// <summary>
+        /// The **<c>setHTML()</c>** method of the ShadowRoot interface provides an XSS-safe method to parse and sanitize a string of HTML, which then replaces the existing tree in the Shadow DOM.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ShadowRoot/setHTML)
+        /// </summary>
+        abstract member setHTML: html: string * ?options: Web.SetHTMLOptions -> unit
         /// <summary>
         /// The **<c>setHTMLUnsafe()</c>** method of the ShadowRoot interface can be used to parse HTML input into a DocumentFragment, optionally filtering out unwanted elements and attributes, and then use it to replace the existing tree in the Shadow DOM.
         ///
@@ -93404,6 +93991,420 @@ module Web =
         abstract member Item: index: int -> Web.SourceBuffer with get, set
 
     /// <summary>
+    /// The **<c>SpeechGrammar</c>** interface of the Web Speech API represents a set of words or patterns of words for the recognition service to recognize.
+    /// </summary>
+    [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechGrammar)")>]
+    [<AllowNullLiteral>]
+    [<Interface>]
+    [<Global("SpeechGrammar")>]
+    type SpeechGrammar =
+        /// <summary>
+        /// The **<c>src</c>** property of the SpeechGrammar interface is used to get or set a string that contains the grammar within the SpeechGrammar object.
+        /// </summary>
+        [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechGrammar/src)")>]
+        abstract member src: string with get, set
+
+        /// <summary>
+        /// The optional **<c>weight</c>** property of the SpeechGrammar interface sets and returns the weight of the SpeechGrammar object.
+        /// </summary>
+        [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechGrammar/weight)")>]
+        abstract member weight: float with get, set
+
+        [<ParamObject; Emit("$0")>]
+        static member Create(src: string, weight: float) : SpeechGrammar = nativeOnly
+
+    /// <summary>
+    /// The **<c>SpeechGrammarList</c>** interface of the Web Speech API represents a list of SpeechGrammar objects containing words or patterns of words that we want the recognition service to recognize.
+    /// </summary>
+    [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechGrammarList)")>]
+    [<AllowNullLiteral>]
+    [<Interface>]
+    [<Global("SpeechGrammarList")>]
+    type SpeechGrammarList =
+        inherit Iterable<Web.SpeechGrammar>
+
+        /// <summary>
+        /// The **<c>length</c>** read-only property of the SpeechGrammarList interface returns the number of SpeechGrammar objects contained in the SpeechGrammarList.
+        /// </summary>
+        [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechGrammarList/length)")>]
+        abstract member length: float with get
+
+        /// <summary>
+        /// The **<c>addFromString()</c>** method of the SpeechGrammarList interface takes a grammar present in a specific string within the code base (e.g., stored in a variable) and adds it to the SpeechGrammarList as a new SpeechGrammar object.
+        /// </summary>
+        [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechGrammarList/addFromString)")>]
+        abstract member addFromString: string: string * ?weight: float -> unit
+
+        /// <summary>
+        /// The **<c>item</c>** getter of the SpeechGrammarList interface is a standard getter — it allows individual SpeechGrammar objects to be retrieved from the SpeechGrammarList using array syntax.
+        /// </summary>
+        [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechGrammarList/item)")>]
+        abstract member item: index: float -> Web.SpeechGrammar option
+
+        [<EmitIndexer>]
+        abstract member Item: index: int -> Web.SpeechGrammar with get, set
+
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type SpeechRecognitionEventMap =
+        abstract member audioend: Web.Event with get, set
+        abstract member audiostart: Web.Event with get, set
+        abstract member ``end``: Web.Event with get, set
+        abstract member error: Web.SpeechRecognitionErrorEvent with get, set
+        abstract member nomatch: Web.SpeechRecognitionEvent with get, set
+        abstract member result: Web.SpeechRecognitionEvent with get, set
+        abstract member soundend: Web.Event with get, set
+        abstract member soundstart: Web.Event with get, set
+        abstract member speechend: Web.Event with get, set
+        abstract member speechstart: Web.Event with get, set
+        abstract member start: Web.Event with get, set
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (
+                audioend: Web.Event,
+                audiostart: Web.Event,
+                ``end``: Web.Event,
+                error: Web.SpeechRecognitionErrorEvent,
+                nomatch: Web.SpeechRecognitionEvent,
+                result: Web.SpeechRecognitionEvent,
+                soundend: Web.Event,
+                soundstart: Web.Event,
+                speechend: Web.Event,
+                speechstart: Web.Event,
+                start: Web.Event
+            )
+            : SpeechRecognitionEventMap
+            =
+            nativeOnly
+
+    module SpeechRecognitionEventMap =
+
+        [<AllowNullLiteral>]
+        [<Interface>]
+        type Key<'V> = interface end
+
+        [<AbstractClass>]
+        [<Erase>]
+        type Keys =
+            [<Emit("\"audioend\"")>]
+            static member inline audioend: Key<Web.Event> = nativeOnly
+
+            [<Emit("\"audiostart\"")>]
+            static member inline audiostart: Key<Web.Event> = nativeOnly
+
+            [<Emit("\"end\"")>]
+            static member inline ``end``: Key<Web.Event> = nativeOnly
+
+            [<Emit("\"error\"")>]
+            static member inline error: Key<Web.SpeechRecognitionErrorEvent> = nativeOnly
+
+            [<Emit("\"nomatch\"")>]
+            static member inline nomatch: Key<Web.SpeechRecognitionEvent> = nativeOnly
+
+            [<Emit("\"result\"")>]
+            static member inline result: Key<Web.SpeechRecognitionEvent> = nativeOnly
+
+            [<Emit("\"soundend\"")>]
+            static member inline soundend: Key<Web.Event> = nativeOnly
+
+            [<Emit("\"soundstart\"")>]
+            static member inline soundstart: Key<Web.Event> = nativeOnly
+
+            [<Emit("\"speechend\"")>]
+            static member inline speechend: Key<Web.Event> = nativeOnly
+
+            [<Emit("\"speechstart\"")>]
+            static member inline speechstart: Key<Web.Event> = nativeOnly
+
+            [<Emit("\"start\"")>]
+            static member inline start: Key<Web.Event> = nativeOnly
+
+    /// <summary>
+    /// The **<c>SpeechRecognition</c>** interface of the Web Speech API is the controller interface for the recognition service; this also handles the SpeechRecognitionEvent sent from the recognition service.
+    /// Available only in secure contexts.
+    ///
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition)
+    /// </summary>
+    [<AllowNullLiteral>]
+    [<Interface>]
+    [<Global("SpeechRecognition")>]
+    type SpeechRecognition =
+        inherit Web.EventTarget
+        /// <summary>
+        /// The **<c>continuous</c>** property of the SpeechRecognition interface controls whether continuous results are returned for each recognition, or only a single result.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/continuous)
+        /// </summary>
+        abstract member continuous: bool with get, set
+        /// <summary>
+        /// The **<c>grammars</c>** property of the SpeechRecognition interface returns and sets a collection of SpeechGrammar objects that represent the grammars that will be understood by the current SpeechRecognition.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/grammars)
+        /// </summary>
+        abstract member grammars: Web.SpeechGrammarList with get, set
+        /// <summary>
+        /// The **<c>interimResults</c>** property of the SpeechRecognition interface controls whether interim results should be returned (true) or not (false). Interim results are results that are not yet final (e.g., the SpeechRecognitionResult.isFinal property is false).
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/interimResults)
+        /// </summary>
+        abstract member interimResults: bool with get, set
+        /// <summary>
+        /// The **<c>lang</c>** property of the SpeechRecognition interface returns and sets the language of the current SpeechRecognition. If not specified, this defaults to the HTML lang attribute value, or the user agent's language setting if that isn't set either.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/lang)
+        /// </summary>
+        abstract member lang: string with get, set
+        /// <summary>
+        /// The **<c>maxAlternatives</c>** property of the SpeechRecognition interface sets the maximum number of SpeechRecognitionAlternatives provided per SpeechRecognitionResult.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/maxAlternatives)
+        /// </summary>
+        abstract member maxAlternatives: float with get, set
+        /// <summary>
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/audioend_event)
+        /// </summary>
+        abstract member onaudioend: (Web.Event -> unit) option with get, set
+        /// <summary>
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/audiostart_event)
+        /// </summary>
+        abstract member onaudiostart: (Web.Event -> unit) option with get, set
+        /// <summary>
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/end_event)
+        /// </summary>
+        abstract member onend: (Web.Event -> unit) option with get, set
+        /// <summary>
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/error_event)
+        /// </summary>
+        abstract member onerror: (Web.SpeechRecognitionErrorEvent -> unit) option with get, set
+        /// <summary>
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/nomatch_event)
+        /// </summary>
+        abstract member onnomatch: (Web.SpeechRecognitionEvent -> unit) option with get, set
+        /// <summary>
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/result_event)
+        /// </summary>
+        abstract member onresult: (Web.SpeechRecognitionEvent -> unit) option with get, set
+        /// <summary>
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/soundend_event)
+        /// </summary>
+        abstract member onsoundend: (Web.Event -> unit) option with get, set
+        /// <summary>
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/soundstart_event)
+        /// </summary>
+        abstract member onsoundstart: (Web.Event -> unit) option with get, set
+        /// <summary>
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/speechend_event)
+        /// </summary>
+        abstract member onspeechend: (Web.Event -> unit) option with get, set
+        /// <summary>
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/speechstart_event)
+        /// </summary>
+        abstract member onspeechstart: (Web.Event -> unit) option with get, set
+        /// <summary>
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/start_event)
+        /// </summary>
+        abstract member onstart: (Web.Event -> unit) option with get, set
+        /// <summary>
+        /// The **<c>phrases</c>** property of the SpeechRecognition interface sets an array of SpeechRecognitionPhrase objects to be used for contextual biasing.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/phrases)
+        /// </summary>
+        abstract member phrases: ResizeArray<Web.SpeechRecognitionPhrase> with get, set
+        /// <summary>
+        /// The **<c>processLocally</c>** property of the SpeechRecognition interface specifies whether speech recognition must be performed locally on the user's device.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/processLocally)
+        /// </summary>
+        abstract member processLocally: bool with get, set
+        /// <summary>
+        /// The **<c>unspokenPunctuation</c>** property of the SpeechRecognition interface specifies whether the speech recognition engine will infer and insert punctuation marks based on the user's natural speech patterns.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/unspokenPunctuation)
+        /// </summary>
+        abstract member unspokenPunctuation: bool with get, set
+        /// <summary>
+        /// The **<c>abort()</c>** method of the Web Speech API stops the speech recognition service from listening to incoming audio, and doesn't attempt to return a SpeechRecognitionResult.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/abort)
+        /// </summary>
+        abstract member abort: unit -> unit
+        /// <summary>
+        /// The **<c>start()</c>** method of the Web Speech API starts the speech recognition service to listen for incoming audio (from a microphone or an audio track) and returns the results of that recognition.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/start)
+        /// </summary>
+        abstract member start: unit -> unit
+        /// <summary>
+        /// The **<c>start()</c>** method of the Web Speech API starts the speech recognition service to listen for incoming audio (from a microphone or an audio track) and returns the results of that recognition.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/start)
+        /// </summary>
+        abstract member start: audioTrack: Web.MediaStreamTrack -> unit
+        /// <summary>
+        /// The **<c>stop()</c>** method of the Web Speech API stops the speech recognition service from listening for incoming audio and attempts to return a SpeechRecognitionResult based on the results captured so far.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/stop)
+        /// </summary>
+        abstract member stop: unit -> unit
+
+        /// <summary>
+        /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
+        /// </summary>
+        abstract member addEventListener<'K> :
+            ``type``: Web.SpeechRecognitionEventMap.Key<'K> * listener: ('K -> unit) -> unit
+
+        /// <summary>
+        /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
+        /// </summary>
+        abstract member addEventListener<'K> :
+            ``type``: Web.SpeechRecognitionEventMap.Key<'K> * listener: ('K -> unit) * options: bool ->
+                unit
+
+        /// <summary>
+        /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
+        /// </summary>
+        abstract member addEventListener<'K> :
+            ``type``: Web.SpeechRecognitionEventMap.Key<'K> *
+            listener: ('K -> unit) *
+            options: Web.AddEventListenerOptions ->
+                unit
+
+        /// <summary>
+        /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
+        /// </summary>
+        abstract member addEventListener: ``type``: string * listener: Web.EventListener -> unit
+
+        /// <summary>
+        /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
+        /// </summary>
+        abstract member addEventListener:
+            ``type``: string * listener: Web.EventListener * options: bool -> unit
+
+        /// <summary>
+        /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
+        /// </summary>
+        abstract member addEventListener:
+            ``type``: string * listener: Web.EventListener * options: Web.AddEventListenerOptions ->
+                unit
+
+        /// <summary>
+        /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
+        /// </summary>
+        abstract member addEventListener:
+            ``type``: string * listener: Web.EventListenerObject -> unit
+
+        /// <summary>
+        /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
+        /// </summary>
+        abstract member addEventListener:
+            ``type``: string * listener: Web.EventListenerObject * options: bool -> unit
+
+        /// <summary>
+        /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/addEventListener)
+        /// </summary>
+        abstract member addEventListener:
+            ``type``: string *
+            listener: Web.EventListenerObject *
+            options: Web.AddEventListenerOptions ->
+                unit
+
+        /// <summary>
+        /// The **<c>removeEventListener()</c>** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
+        /// </summary>
+        abstract member removeEventListener<'K> :
+            ``type``: Web.SpeechRecognitionEventMap.Key<'K> * listener: ('K -> unit) -> unit
+
+        /// <summary>
+        /// The **<c>removeEventListener()</c>** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
+        /// </summary>
+        abstract member removeEventListener<'K> :
+            ``type``: Web.SpeechRecognitionEventMap.Key<'K> * listener: ('K -> unit) * options: bool ->
+                unit
+
+        /// <summary>
+        /// The **<c>removeEventListener()</c>** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
+        /// </summary>
+        abstract member removeEventListener<'K> :
+            ``type``: Web.SpeechRecognitionEventMap.Key<'K> *
+            listener: ('K -> unit) *
+            options: Web.EventListenerOptions ->
+                unit
+
+        /// <summary>
+        /// The **<c>removeEventListener()</c>** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
+        /// </summary>
+        abstract member removeEventListener: ``type``: string * listener: Web.EventListener -> unit
+
+        /// <summary>
+        /// The **<c>removeEventListener()</c>** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
+        /// </summary>
+        abstract member removeEventListener:
+            ``type``: string * listener: Web.EventListener * options: bool -> unit
+
+        /// <summary>
+        /// The **<c>removeEventListener()</c>** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
+        /// </summary>
+        abstract member removeEventListener:
+            ``type``: string * listener: Web.EventListener * options: Web.EventListenerOptions ->
+                unit
+
+        /// <summary>
+        /// The **<c>removeEventListener()</c>** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
+        /// </summary>
+        abstract member removeEventListener:
+            ``type``: string * listener: Web.EventListenerObject -> unit
+
+        /// <summary>
+        /// The **<c>removeEventListener()</c>** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
+        /// </summary>
+        abstract member removeEventListener:
+            ``type``: string * listener: Web.EventListenerObject * options: bool -> unit
+
+        /// <summary>
+        /// The **<c>removeEventListener()</c>** method of the EventTarget interface removes an event listener previously registered with EventTarget.addEventListener() from the target. The event listener to be removed is identified using a combination of the event type, the event listener function itself, and various optional options that may affect the matching process; see Matching event listeners for removal.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EventTarget/removeEventListener)
+        /// </summary>
+        abstract member removeEventListener:
+            ``type``: string * listener: Web.EventListenerObject * options: Web.EventListenerOptions ->
+                unit
+
+    /// <summary>
     /// The **<c>SpeechRecognitionAlternative</c>** interface of the Web Speech API represents a single word that has been recognized by the speech recognition service.
     /// Available only in secure contexts.
     ///
@@ -93479,6 +94480,32 @@ module Web =
         abstract member results: Web.SpeechRecognitionResultList with get
 
     /// <summary>
+    /// The **<c>SpeechRecognitionPhrase</c>** interface of the Web Speech API represents a phrase that can be passed to the speech recognition engine for contextual biasing.
+    /// Available only in secure contexts.
+    ///
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognitionPhrase)
+    /// </summary>
+    [<AllowNullLiteral>]
+    [<Interface>]
+    [<Global("SpeechRecognitionPhrase")>]
+    type SpeechRecognitionPhrase =
+        /// <summary>
+        /// The **<c>boost</c>** read-only property of the SpeechRecognitionPhrase interface returns a floating point number representing the weight you want to give the corresponding phrase.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognitionPhrase/boost)
+        /// </summary>
+        abstract member boost: float with get
+        /// <summary>
+        /// The **<c>phrase</c>** read-only property of the SpeechRecognitionPhrase interface returns a string containing the word or phrase you want boosted in the recognition engine's contextual bias.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognitionPhrase/phrase)
+        /// </summary>
+        abstract member phrase: string with get
+
+        [<ParamObject; Emit("$0")>]
+        static member Create(boost: float, phrase: string) : SpeechRecognitionPhrase = nativeOnly
+
+    /// <summary>
     /// The **<c>SpeechRecognitionResult</c>** interface of the Web Speech API represents a single recognition match, which may contain multiple SpeechRecognitionAlternative objects.
     /// Available only in secure contexts.
     ///
@@ -93506,7 +94533,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognitionResult/item)
         /// </summary>
-        abstract member item: index: float -> Web.SpeechRecognitionAlternative
+        abstract member item: index: float -> Web.SpeechRecognitionAlternative option
 
         [<EmitIndexer>]
         abstract member Item: index: int -> Web.SpeechRecognitionAlternative with get, set
@@ -93533,7 +94560,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognitionResultList/item)
         /// </summary>
-        abstract member item: index: float -> Web.SpeechRecognitionResult
+        abstract member item: index: float -> Web.SpeechRecognitionResult option
 
         [<EmitIndexer>]
         abstract member Item: index: int -> Web.SpeechRecognitionResult with get, set
@@ -94366,7 +95393,7 @@ module Web =
         inherit Web.StylePropertyMapReadOnly
 
         /// <summary>
-        /// The **<c>append()</c>** method of the StylePropertyMap interface adds the passed CSS value to the StylePropertyMap with the given property.
+        /// The **<c>append()</c>** method of the StylePropertyMap interface adds one or more values to the end of a list-valued CSS property's value list.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/StylePropertyMap/append)
         /// </summary>
@@ -94380,14 +95407,14 @@ module Web =
         /// </summary>
         abstract member clear: unit -> unit
         /// <summary>
-        /// The **<c>delete()</c>** method of the StylePropertyMap interface removes the CSS declaration with the given property.
+        /// The **<c>delete()</c>** method of the StylePropertyMap interface removes the CSS declaration using the given property.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/StylePropertyMap/delete)
         /// </summary>
         abstract member delete: property: string -> unit
 
         /// <summary>
-        /// The **<c>set()</c>** method of the StylePropertyMap interface changes the CSS declaration with the given property.
+        /// The **<c>set()</c>** method of the StylePropertyMap interface changes the CSS declaration using the given property.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/StylePropertyMap/set)
         /// </summary>
@@ -94405,13 +95432,13 @@ module Web =
     type StylePropertyMapReadOnly =
         inherit Iterable<string * Iterable<Web.CSSStyleValue>>
         /// <summary>
-        /// The **<c>size</c>** read-only property of the StylePropertyMapReadOnly interface returns an unsigned long integer containing the size of the StylePropertyMapReadOnly object.
+        /// The **<c>size</c>** read-only property of the StylePropertyMapReadOnly interface returns a positive integer containing the size of the StylePropertyMapReadOnly object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/StylePropertyMapReadOnly/size)
         /// </summary>
         abstract member size: float with get
         /// <summary>
-        /// The **<c>get()</c>** method of the StylePropertyMapReadOnly interface returns a CSSStyleValue object for the first value of the specified property.
+        /// The **<c>get()</c>** method of the StylePropertyMapReadOnly interface returns a CSSStyleValue-derived object for the first value of the specified property.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/StylePropertyMapReadOnly/get)
         /// </summary>
@@ -94468,25 +95495,25 @@ module Web =
         /// </summary>
         abstract member media: Web.MediaList with get, set
         /// <summary>
-        /// The **<c>ownerNode</c>** property of the StyleSheet interface returns the node that associates this style sheet with the document.
+        /// The **<c>ownerNode</c>** read-only property of the StyleSheet interface returns the node that associates this style sheet with the document.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/StyleSheet/ownerNode)
         /// </summary>
         abstract member ownerNode: U2<Web.Element, Web.ProcessingInstruction> option with get
         /// <summary>
-        /// The **<c>parentStyleSheet</c>** property of the StyleSheet interface returns the style sheet, if any, that is including the given style sheet.
+        /// The **<c>parentStyleSheet</c>** read-only property of the StyleSheet interface returns the style sheet, if any, that is including the given style sheet.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/StyleSheet/parentStyleSheet)
         /// </summary>
         abstract member parentStyleSheet: Web.CSSStyleSheet option with get
         /// <summary>
-        /// The **<c>title</c>** property of the StyleSheet interface returns the advisory title of the current style sheet.
+        /// The **<c>title</c>** read-only property of the StyleSheet interface returns the advisory title of the current style sheet.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/StyleSheet/title)
         /// </summary>
         abstract member title: string option with get
         /// <summary>
-        /// The **<c>type</c>** property of the StyleSheet interface specifies the style sheet language for the given style sheet.
+        /// The **<c>type</c>** read-only property of the StyleSheet interface specifies the style sheet language for the given style sheet.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/StyleSheet/type)
         /// </summary>
@@ -96118,7 +97145,7 @@ module Web =
         abstract member data: string with get
 
         /// <summary>
-        /// The **<c>initTextEvent</c>**Event() method of the TextEvent interface initializes the value of a TextEvent after it has been created.
+        /// The initTextEventEvent() method of the TextEvent interface initializes the value of a TextEvent after it has been created.
         /// </summary>
         [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/TextEvent/initTextEvent)")>]
         abstract member initTextEvent:
@@ -97291,6 +98318,12 @@ module Web =
     type TransitionEvent =
         inherit Web.Event
         /// <summary>
+        /// The **<c>animation</c>** read-only property of the TransitionEvent interface represents the animation associated with the event.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/TransitionEvent/animation)
+        /// </summary>
+        abstract member animation: Web.CSSTransition option with get
+        /// <summary>
         /// The **<c>TransitionEvent.elapsedTime</c>** read-only property is a float giving the amount of time the animation has been running, in seconds, when this event fired. This value is not affected by the transition-delay property.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/TransitionEvent/elapsedTime)
@@ -97509,7 +98542,7 @@ module Web =
         /// </summary>
         abstract member username: string with get, set
         /// <summary>
-        /// The **<c>toJSON()</c>** method of the URL interface returns a string containing a serialized version of the URL, although in practice it seems to have the same effect as URL.toString().
+        /// The **<c>toJSON()</c>** method of the URL interface returns a string representing the URL object. This is the same string that URL.toString() returns.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/toJSON)
         /// </summary>
@@ -98014,34 +99047,50 @@ module Web =
     [<Global("VTTRegion")>]
     type VTTRegion =
         /// <summary>
+        /// The **<c>id</c>** property of the VTTRegion interface is a string that identifies the region.
+        ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/VTTRegion/id)
         /// </summary>
         abstract member id: string with get, set
         /// <summary>
+        /// The **<c>lines</c>** property of the VTTRegion interface represents the height of the region, in number of lines.
+        ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/VTTRegion/lines)
         /// </summary>
         abstract member lines: float with get, set
         /// <summary>
+        /// The **<c>regionAnchorX</c>** property of the VTTRegion interface represents the x-coordinate of the region anchor, as a percentage of the region's width.
+        ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/VTTRegion/regionAnchorX)
         /// </summary>
         abstract member regionAnchorX: float with get, set
         /// <summary>
+        /// The **<c>regionAnchorY</c>** property of the VTTRegion interface represents the y-coordinate of the region anchor, as a percentage of the region's height.
+        ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/VTTRegion/regionAnchorY)
         /// </summary>
         abstract member regionAnchorY: float with get, set
         /// <summary>
+        /// The **<c>scroll</c>** property of the VTTRegion interface is an enumerated value indicating how existing cues in the region move when a new cue is added.
+        ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/VTTRegion/scroll)
         /// </summary>
         abstract member scroll: Web.ScrollSetting with get, set
         /// <summary>
+        /// The **<c>viewportAnchorX</c>** property of the VTTRegion interface represents the x-coordinate of the viewport anchor, as a percentage of the video's width.
+        ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/VTTRegion/viewportAnchorX)
         /// </summary>
         abstract member viewportAnchorX: float with get, set
         /// <summary>
+        /// The **<c>viewportAnchorY</c>** property of the VTTRegion interface represents the y-coordinate of the viewport anchor, as a percentage of the video's height.
+        ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/VTTRegion/viewportAnchorY)
         /// </summary>
         abstract member viewportAnchorY: float with get, set
         /// <summary>
+        /// The **<c>width</c>** property of the VTTRegion interface represents the width of the region, as a percentage of the video's width.
+        ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/VTTRegion/width)
         /// </summary>
         abstract member width: float with get, set
@@ -98191,7 +99240,7 @@ module Web =
         /// </summary>
         abstract member transfer: Web.VideoTransferCharacteristics option with get
         /// <summary>
-        /// The **<c>toJSON()</c>** method of the VideoColorSpace interface is a serializer that returns a JSON representation of the VideoColorSpace object.
+        /// The **<c>toJSON()</c>** method of the VideoColorSpace interface returns a JSON-serializable plain object representing the VideoColorSpace object.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/VideoColorSpace/toJSON)
         /// </summary>
@@ -98239,7 +99288,7 @@ module Web =
         /// </summary>
         abstract member ondequeue: (Web.Event -> unit) option with get, set
         /// <summary>
-        /// The **<c>state</c>** property of the VideoDecoder interface returns the current state of the underlying codec.
+        /// The **<c>state</c>** read-only property of the VideoDecoder interface returns the current state of the underlying codec.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/VideoDecoder/state)
         /// </summary>
@@ -98940,7 +99989,7 @@ module Web =
             static member inline scrollend: Key<Web.Event> = nativeOnly
 
     /// <summary>
-    /// The **<c>VisualViewport</c>** interface of the CSSOM view API represents the visual viewport for a given window. For a page containing iframes, each iframe, as well as the containing page, will have a unique window object. Each window on a page will have a unique VisualViewport representing the properties associated with that window.
+    /// The **<c>VisualViewport</c>** interface of the CSSOM view API represents the visual viewport for a given window. For a page containing frames, each <iframe> , as well as the containing page, will have a unique window object. Each window on a page will have a unique VisualViewport representing the properties associated with that window.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/VisualViewport)
     /// </summary>
@@ -99475,7 +100524,7 @@ module Web =
         abstract member restoreContext: unit -> unit
 
     /// <summary>
-    /// The **<c>WEBGL_multi_draw</c>** extension is part of the WebGL API and allows to render more than one primitive with a single function call. This can improve a WebGL application's performance as it reduces binding costs in the renderer and speeds up GPU thread time with uniform data.
+    /// The **<c>WEBGL_multi_draw</c>** extension is part of the WebGL API and allows you to render more than one primitive with a single function call. This can improve a WebGL application's performance as it reduces binding costs in the renderer and speeds up GPU thread time with uniform data.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WEBGL_multi_draw)
     /// </summary>
@@ -104892,7 +105941,7 @@ module Web =
     type WebGLTexture = interface end
 
     /// <summary>
-    /// The **<c>WebGLTransformFeedback</c>** interface is part of the WebGL 2 API and enables transform feedback, which is the process of capturing primitives generated by vertex processing. It allows to preserve the post-transform rendering state of an object and resubmit this data multiple times.
+    /// The **<c>WebGLTransformFeedback</c>** interface is part of the WebGL 2 API and enables transform feedback, which is the process of capturing primitives generated by vertex processing. It allows you to preserve the post-transform rendering state of an object and resubmit this data multiple times.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLTransformFeedback)
     /// </summary>
@@ -105219,6 +106268,8 @@ module Web =
     [<Interface>]
     [<Global("WebTransport")>]
     type WebTransport =
+        abstract member anticipatedConcurrentIncomingBidirectionalStreams: float option with get, set
+        abstract member anticipatedConcurrentIncomingUnidirectionalStreams: float option with get, set
         /// <summary>
         /// The **<c>closed</c>** read-only property of the WebTransport interface returns a promise that resolves when the transport is closed.
         ///
@@ -105238,6 +106289,12 @@ module Web =
         /// </summary>
         abstract member datagrams: Web.WebTransportDatagramDuplexStream with get
         /// <summary>
+        /// The **<c>draining</c>** read-only property of the WebTransport interface returns a Promise that fulfills when the server indicates that it would like the transport session to start draining, prior to closing it.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransport/draining)
+        /// </summary>
+        abstract member draining: JS.Promise<unit> with get
+        /// <summary>
         /// The **<c>incomingBidirectionalStreams</c>** read-only property of the WebTransport interface represents one or more bidirectional streams opened by the server. Returns a ReadableStream of WebTransportBidirectionalStream objects. Each one can be used to reliably read data from the server and write data back to it.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransport/incomingBidirectionalStreams)
@@ -105249,6 +106306,11 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransport/incomingUnidirectionalStreams)
         /// </summary>
         abstract member incomingUnidirectionalStreams: Web.ReadableStream with get
+        /// <summary>
+        /// The **<c>protocol</c>** read-only property of the WebTransport interface returns the application-specific protocol selected by the server.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransport/protocol)
+        /// </summary>
         abstract member protocol: string with get
         /// <summary>
         /// The **<c>ready</c>** read-only property of the WebTransport interface returns a promise that resolves when the transport is ready to use.
@@ -105262,6 +106324,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransport/reliability)
         /// </summary>
         abstract member reliability: Web.WebTransportReliabilityMode with get
+        abstract member responseHeaders: Web.Headers option with get
         /// <summary>
         /// The **<c>close()</c>** method of the WebTransport interface closes an ongoing WebTransport session.
         ///
@@ -105277,6 +106340,13 @@ module Web =
         abstract member createBidirectionalStream:
             ?options: Web.WebTransportSendStreamOptions ->
                 JS.Promise<Web.WebTransportBidirectionalStream>
+
+        /// <summary>
+        /// The **<c>createSendGroup()</c>** method of the WebTransport interface creates and returns a WebTransportSendGroup.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransport/createSendGroup)
+        /// </summary>
+        abstract member createSendGroup: unit -> Web.WebTransportSendGroup
 
         /// <summary>
         /// The **<c>createUnidirectionalStream()</c>** method of the WebTransport interface asynchronously opens a unidirectional stream.
@@ -105345,6 +106415,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/incomingMaxAge)
         /// </summary>
         abstract member incomingMaxAge: float option with get, set
+        abstract member incomingMaxBufferedDatagrams: float with get, set
         /// <summary>
         /// The **<c>maxDatagramSize</c>** read-only property of the WebTransportDatagramDuplexStream interface returns the maximum allowable size of outgoing datagrams, in bytes, that can be written to writable.
         ///
@@ -105363,6 +106434,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/outgoingMaxAge)
         /// </summary>
         abstract member outgoingMaxAge: float option with get, set
+        abstract member outgoingMaxBufferedDatagrams: float with get, set
         /// <summary>
         /// The **<c>readable</c>** read-only property of the WebTransportDatagramDuplexStream interface returns a ReadableStream instance that can be used to unreliably read incoming datagrams from the stream.
         ///
@@ -105376,20 +106448,37 @@ module Web =
         /// </summary>
         abstract member writable: Web.WritableStream with get
 
-        [<ParamObject; Emit("$0")>]
-        static member Create
-            (
-                incomingHighWaterMark: float,
-                maxDatagramSize: float,
-                outgoingHighWaterMark: float,
-                readable: Web.ReadableStream,
-                writable: Web.WritableStream,
-                ?incomingMaxAge: float,
-                ?outgoingMaxAge: float
-            )
-            : WebTransportDatagramDuplexStream
-            =
-            nativeOnly
+        /// <summary>
+        /// The **<c>createWritable()</c>** method of the WebTransportDatagramDuplexStream interface returns a WebTransportDatagramsWritable instance that can be used to write outgoing datagrams to the transport.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/createWritable)
+        /// </summary>
+        abstract member createWritable:
+            ?options: Web.WebTransportSendOptions -> Web.WebTransportDatagramsWritable
+
+    /// <summary>
+    /// The **<c>WebTransportDatagramsWritable</c>** interface of the WebTransport API is a specialized WritableStream that can be used to write outgoing datagrams to a WebTransport connection.
+    /// Available only in secure contexts.
+    ///
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramsWritable)
+    /// </summary>
+    [<AllowNullLiteral>]
+    [<Interface>]
+    [<Global("WebTransportDatagramsWritable")>]
+    type WebTransportDatagramsWritable =
+        inherit Web.WritableStream<Web.BufferSource>
+        /// <summary>
+        /// The **<c>sendGroup</c>** property of the WebTransportDatagramsWritable interface represents the WebTransportSendGroup that this WebTransportDatagramsWritable is grouped under for the purposes of sendOrder prioritization.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramsWritable/sendGroup)
+        /// </summary>
+        abstract member sendGroup: Web.WebTransportSendGroup option with get, set
+        /// <summary>
+        /// The **<c>sendOrder</c>** property of the WebTransportDatagramsWritable interface represents the priority of this stream's datagrams relative to other streams and datagrams in the same sendGroup, as an integer.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramsWritable/sendOrder)
+        /// </summary>
+        abstract member sendOrder: float with get, set
 
     /// <summary>
     /// The **<c>WebTransportError</c>** interface of the WebTransport API represents an error related to the API, which can arise from server errors, network connection problems, or client-initiated abort operations (for example, arising from a WritableStream.abort() call).
@@ -105425,13 +106514,30 @@ module Web =
     [<Interface>]
     [<Global("WebTransportReceiveStream")>]
     type WebTransportReceiveStream =
-        inherit Web.ReadableStream
+        inherit Web.ReadableStream<JS.Uint8Array>
         /// <summary>
         /// The **<c>getStats()</c>** method of the WebTransportReceiveStream interface asynchronously returns an object containing statistics for the current stream.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportReceiveStream/getStats)
         /// </summary>
         abstract member getStats: unit -> JS.Promise<Web.WebTransportReceiveStreamStats>
+
+    /// <summary>
+    /// The **<c>WebTransportSendGroup</c>** interface of the WebTransport API represents a group of streams and datagrams, within which relative send priority is determined by the sendOrder value of each member.
+    /// Available only in secure contexts.
+    ///
+    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportSendGroup)
+    /// </summary>
+    [<AllowNullLiteral>]
+    [<Interface>]
+    [<Global("WebTransportSendGroup")>]
+    type WebTransportSendGroup =
+        /// <summary>
+        /// The **<c>getStats()</c>** method of the WebTransportSendGroup interface returns a Promise that resolves to an object containing statistics aggregated across all of the WebTransportSendStream objects currently associated with this group. That is, every stream whose sendGroup is set to this WebTransportSendGroup.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportSendGroup/getStats)
+        /// </summary>
+        abstract member getStats: unit -> JS.Promise<Web.WebTransportSendStreamStats>
 
     /// <summary>
     /// The **<c>WebTransportSendStream</c>** interface of the WebTransport API is a specialized WritableStream that is used to send outbound data in both unidirectional or bidirectional WebTransport streams.
@@ -105443,7 +106549,13 @@ module Web =
     [<Interface>]
     [<Global("WebTransportSendStream")>]
     type WebTransportSendStream =
-        inherit Web.WritableStream
+        inherit Web.WritableStream<Web.BufferSource>
+        /// <summary>
+        /// The **<c>sendGroup</c>** property of the WebTransportSendStream interface represents the WebTransportSendGroup that this stream is grouped under for the purposes of sendOrder prioritization.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportSendStream/sendGroup)
+        /// </summary>
+        abstract member sendGroup: Web.WebTransportSendGroup option with get, set
         /// <summary>
         /// The **<c>sendOrder</c>** property of the WebTransportSendStream interface indicates the send priority of this stream relative to other streams for which the value has been set.
         ///
@@ -105527,7 +106639,7 @@ module Web =
                 change: Web.Event,
                 click: Web.PointerEvent,
                 close: Web.Event,
-                command: Web.Event,
+                command: Web.CommandEvent,
                 compositionend: Web.CompositionEvent,
                 compositionstart: Web.CompositionEvent,
                 compositionupdate: Web.CompositionEvent,
@@ -105705,7 +106817,7 @@ module Web =
             static member inline close: Key<Web.Event> = nativeOnly
 
             [<Emit("\"command\"")>]
-            static member inline command: Key<Web.Event> = nativeOnly
+            static member inline command: Key<Web.CommandEvent> = nativeOnly
 
             [<Emit("\"compositionend\"")>]
             static member inline compositionend: Key<Web.CompositionEvent> = nativeOnly
@@ -106273,25 +107385,25 @@ module Web =
         /// </summary>
         abstract member screen: Web.Screen with get
         /// <summary>
-        /// The **<c>Window.screenLeft</c>** read-only property returns the horizontal distance, in CSS pixels, from the left border of the user's browser viewport to the left side of the screen.
+        /// The **<c>screenLeft</c>** read-only property of the Window interface returns the horizontal distance, in CSS pixels, from the left border of the user's browser window to the left side of the screen.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/screenLeft)
         /// </summary>
         abstract member screenLeft: float with get
         /// <summary>
-        /// The **<c>Window.screenTop</c>** read-only property returns the vertical distance, in CSS pixels, from the top border of the user's browser viewport to the top side of the screen.
+        /// The **<c>screenTop</c>** read-only property of the Window interface returns the vertical distance, in CSS pixels, from the top border of the user's browser window to the top side of the screen.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/screenTop)
         /// </summary>
         abstract member screenTop: float with get
         /// <summary>
-        /// The **<c>Window.screenX</c>** read-only property returns the horizontal distance, in CSS pixels, of the left border of the user's browser viewport to the left side of the screen.
+        /// The **<c>screenX</c>** read-only property of the Window interface returns the horizontal distance, in CSS pixels, from the left border of the user's browser window to the left side of the screen.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/screenX)
         /// </summary>
         abstract member screenX: float with get
         /// <summary>
-        /// The **<c>Window.screenY</c>** read-only property returns the vertical distance, in CSS pixels, of the top border of the user's browser viewport to the top edge of the screen.
+        /// The **<c>screenY</c>** read-only property of the Window interface returns the vertical distance, in CSS pixels, from the top border of the user's browser window to the top side of the screen.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/screenY)
         /// </summary>
@@ -106346,7 +107458,7 @@ module Web =
         /// </summary>
         abstract member toolbar: Web.BarProp with get
         /// <summary>
-        /// Returns a reference to the **<c>top</c>**most window in the window hierarchy.
+        /// Returns a reference to the topmost window in the window hierarchy.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/top)
         /// </summary>
@@ -106417,7 +107529,7 @@ module Web =
             elt: Web.Element * ?pseudoElt: string -> Web.CSSStyleDeclaration
 
         /// <summary>
-        /// The **<c>getSelection()</c>** method of the Window interface returns the Selection object associated with the window's document, representing the range of text selected by the user or the current position of the caret.
+        /// The **<c>getSelection()</c>** method of the Window interface returns the Selection object associated with the window's document, representing the range of text selected by the user, or the current position of the caret.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/getSelection)
         /// </summary>
@@ -106517,37 +107629,37 @@ module Web =
         /// </summary>
         abstract member resizeTo: width: float * height: float -> unit
         /// <summary>
-        /// The **<c>Window.scroll()</c>** method scrolls the window to a particular place in the document.
+        /// The **<c>scroll()</c>** method of the Window interface scrolls the window to a particular place in the document.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scroll)
         /// </summary>
         abstract member scroll: ?options: Web.ScrollToOptions -> unit
         /// <summary>
-        /// The **<c>Window.scroll()</c>** method scrolls the window to a particular place in the document.
+        /// The **<c>scroll()</c>** method of the Window interface scrolls the window to a particular place in the document.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scroll)
         /// </summary>
         abstract member scroll: x: float * y: float -> unit
         /// <summary>
-        /// The **<c>Window.scrollBy()</c>** method scrolls the document in the window by the given amount.
+        /// The **<c>scrollBy()</c>** method of the Window interface scrolls the document in the window by the given amount.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollBy)
         /// </summary>
         abstract member scrollBy: ?options: Web.ScrollToOptions -> unit
         /// <summary>
-        /// The **<c>Window.scrollBy()</c>** method scrolls the document in the window by the given amount.
+        /// The **<c>scrollBy()</c>** method of the Window interface scrolls the document in the window by the given amount.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollBy)
         /// </summary>
         abstract member scrollBy: x: float * y: float -> unit
         /// <summary>
-        /// **<c>Window.scrollTo()</c>** scrolls to a particular set of coordinates in the document.
+        /// The **<c>scrollTo()</c>** method of the Window interface scrolls to a particular set of coordinates in the document.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollTo)
         /// </summary>
         abstract member scrollTo: ?options: Web.ScrollToOptions -> unit
         /// <summary>
-        /// **<c>Window.scrollTo()</c>** scrolls to a particular set of coordinates in the document.
+        /// The **<c>scrollTo()</c>** method of the Window interface scrolls to a particular set of coordinates in the document.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/scrollTo)
         /// </summary>
@@ -107878,13 +108990,13 @@ module Web =
         /// </summary>
         abstract member onreadystatechange: (Web.Event -> unit) option with get, set
         /// <summary>
-        /// The **<c>XMLHttpRequest.readyState</c>** property returns the state an XMLHttpRequest client is in. An XHR client exists in one of the following states:
+        /// The **<c>readyState</c>** read-only property of the XMLHttpRequest interface returns the state an XMLHttpRequest client is in. An XHR client exists in one of the following states:
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/XMLHttpRequest/readyState)
         /// </summary>
         abstract member readyState: float with get
         /// <summary>
-        /// The XMLHttpRequest **<c>response</c>** property returns the response's body content as an ArrayBuffer, a Blob, a Document, a JavaScript Object, or a string, depending on the value of the request's responseType property.
+        /// The **<c>response</c>** read-only property of the XMLHttpRequest interface returns the response's body content as an ArrayBuffer, a Blob, a Document, a JavaScript Object, or a string, depending on the value of the request's responseType property.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/XMLHttpRequest/response)
         /// </summary>
@@ -107932,7 +109044,7 @@ module Web =
         /// </summary>
         abstract member timeout: float with get, set
         /// <summary>
-        /// The XMLHttpRequest **<c>upload</c>** property returns an XMLHttpRequestUpload object that can be observed to monitor an upload's progress.
+        /// The **<c>upload</c>** read-only property of the XMLHttpRequest interface returns an XMLHttpRequestUpload object that can be observed to monitor an upload's progress.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/XMLHttpRequest/upload)
         /// </summary>
@@ -108637,7 +109749,7 @@ module Web =
         abstract member serializeToString: root: Web.Node -> string
 
     /// <summary>
-    /// The **<c>XPathEvaluator</c>** interface allows to compile and evaluate XPath expressions.
+    /// The **<c>XPathEvaluator</c>** interface allows you to compile and evaluate XPath expressions.
     ///
     /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/XPathEvaluator)
     /// </summary>
@@ -108790,64 +109902,59 @@ module Web =
 
     /// <summary>
     /// An **<c>XSLTProcessor</c>** applies an XSLT stylesheet transformation to an XML document to produce a new XML document as output. It has methods to load the XSLT stylesheet, to manipulate <xsl:param> parameter values, and to apply the transformation to documents.
-    ///
-    /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor)
     /// </summary>
+    [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor)")>]
     [<AllowNullLiteral>]
     [<Interface>]
     [<Global("XSLTProcessor")>]
     type XSLTProcessor =
         /// <summary>
         /// The **<c>clearParameters()</c>** method of the XSLTProcessor interface removes all parameters (<xsl:param>) and their values from the stylesheet imported in the processor. The XSLTProcessor will then use the default values specified in the XSLT stylesheet.
-        ///
-        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor/clearParameters)
         /// </summary>
+        [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor/clearParameters)")>]
         abstract member clearParameters: unit -> unit
+
         /// <summary>
         /// The **<c>getParameter()</c>** method of the XSLTProcessor interface returns the value of a parameter (<xsl:param>) from the stylesheet imported in the processor.
-        ///
-        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor/getParameter)
         /// </summary>
+        [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor/getParameter)")>]
         abstract member getParameter: namespaceURI: string option * localName: string -> obj
+
         /// <summary>
         /// The **<c>importStylesheet()</c>** method of the XSLTProcessor interface imports an XSLT stylesheet for the processor.
-        ///
-        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor/importStylesheet)
         /// </summary>
+        [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor/importStylesheet)")>]
         abstract member importStylesheet: style: Web.Node -> unit
+
         /// <summary>
         /// The **<c>removeParameter()</c>** method of the XSLTProcessor interface removes the parameter (<xsl:param>) and its value from the stylesheet imported in the processor.
-        ///
-        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor/removeParameter)
         /// </summary>
+        [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor/removeParameter)")>]
         abstract member removeParameter: namespaceURI: string option * localName: string -> unit
+
         /// <summary>
         /// The **<c>reset()</c>** method of the XSLTProcessor interface removes all parameters (<xsl:param>) and the XSLT stylesheet from the processor. The XSLTProcessor will then be in its original state when it was created.
-        ///
-        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor/reset)
         /// </summary>
+        [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor/reset)")>]
         abstract member reset: unit -> unit
 
         /// <summary>
         /// The **<c>setParameter()</c>** method of the XSLTProcessor interface sets the value of a parameter (<xsl:param>) in the stylesheet imported in the processor.
-        ///
-        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor/setParameter)
         /// </summary>
+        [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor/setParameter)")>]
         abstract member setParameter:
             namespaceURI: string option * localName: string * value: obj -> unit
 
         /// <summary>
         /// The **<c>transformToDocument()</c>** method of the XSLTProcessor interface transforms the provided Node source to a Document using the XSLT stylesheet associated with XSLTProcessor.
-        ///
-        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor/transformToDocument)
         /// </summary>
+        [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor/transformToDocument)")>]
         abstract member transformToDocument: source: Web.Node -> Web.Document
 
         /// <summary>
         /// The **<c>transformToFragment()</c>** method of the XSLTProcessor interface transforms a provided Node source to a DocumentFragment using the XSLT stylesheet associated with the XSLTProcessor.
-        ///
-        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor/transformToFragment)
         /// </summary>
+        [<Obsolete("[MDN Reference](https://developer.mozilla.org/docs/Web/API/XSLTProcessor/transformToFragment)")>]
         abstract member transformToFragment:
             source: Web.Node * output: Web.Document -> Web.DocumentFragment
 
@@ -109378,7 +110485,7 @@ module Web =
             abstract member CompileError: Web.WebAssembly_.Exports.CompileError.Type
 
             /// <summary>
-            /// The **<c>WebAssembly.Exception</c>** object represents a runtime exception thrown from WebAssembly to JavaScript, or thrown from JavaScript to a WebAssembly exception handler.
+            /// The **<c>WebAssembly.Exception</c>** object represents a runtime exception thrown in a Wasm module.
             ///
             /// [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/Exception)
             /// </summary>
@@ -109438,7 +110545,7 @@ module Web =
             abstract member Table: Web.WebAssembly_.Exports.Table.Type
 
             /// <summary>
-            /// The **<c>WebAssembly.Tag</c>** object defines a type of a WebAssembly exception that can be thrown to/from WebAssembly code.
+            /// The **<c>WebAssembly.Tag</c>** object represents a WebAssembly exception type that can be thrown in a Wasm module.
             ///
             /// [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/Tag)
             /// </summary>
@@ -109528,7 +110635,7 @@ module Web =
         type CompileError = interface end
 
         /// <summary>
-        /// The **<c>WebAssembly.Exception</c>** object represents a runtime exception thrown from WebAssembly to JavaScript, or thrown from JavaScript to a WebAssembly exception handler.
+        /// The **<c>WebAssembly.Exception</c>** object represents a runtime exception thrown in a Wasm module.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/Exception)
         /// </summary>
@@ -109536,19 +110643,19 @@ module Web =
         [<Interface>]
         type Exception =
             /// <summary>
-            /// The read-only **<c>stack</c>** property of an object instance of type WebAssembly.Exception may contain a stack trace.
+            /// The **<c>stack</c>** read-only property of the WebAssembly.Exception object may contain a stack trace.
             ///
             /// [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/Exception/stack)
             /// </summary>
             abstract member stack: string option with get
             /// <summary>
-            /// The **<c>getArg()</c>** prototype method of the Exception object can be used to get the value of a specified item in the exception's data arguments.
+            /// The **<c>getArg()</c>** method of the Exception object can be used to get the value of a specified item in the exception's data arguments.
             ///
             /// [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/Exception/getArg)
             /// </summary>
             abstract member getArg: exceptionTag: Web.WebAssembly_.Tag * index: float -> obj
             /// <summary>
-            /// The **<c>is()</c>** prototype method of the Exception object can be used to test if the Exception matches a given tag.
+            /// The **<c>is()</c>** method of the Exception object can be used to test if the Exception matches a given tag.
             ///
             /// [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/Exception/is)
             /// </summary>
@@ -109605,13 +110712,13 @@ module Web =
         /// </summary>
         [<AllowNullLiteral>]
         [<Interface>]
-        type Memory =
+        type Memory<'TArrayBuffer> =
             /// <summary>
             /// The read-only **<c>buffer</c>** prototype property of the WebAssembly.Memory object returns the buffer contained in the memory. Depending on whether or not the memory was constructed with shared: true, the buffer is either an ArrayBuffer or a SharedArrayBuffer.
             ///
             /// [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/Memory/buffer)
             /// </summary>
-            abstract member buffer: obj with get
+            abstract member buffer: 'TArrayBuffer with get
 
             /// <summary>
             /// The **<c>grow()</c>** prototype method of the WebAssembly.Memory object increases the size of the memory instance by a specified number of WebAssembly pages.
@@ -109621,8 +110728,8 @@ module Web =
             abstract member grow:
                 delta: Web.WebAssembly_.AddressValue -> Web.WebAssembly_.AddressValue
 
-            abstract member toFixedLengthBuffer: unit -> obj
-            abstract member toResizableBuffer: unit -> obj
+            abstract member toFixedLengthBuffer: unit -> 'TArrayBuffer
+            abstract member toResizableBuffer: unit -> 'TArrayBuffer
 
         /// <summary>
         /// A **<c>WebAssembly.Module</c>** object contains stateless WebAssembly code that has already been compiled by the browser — this can be efficiently shared with Workers, and instantiated multiple times.
@@ -109677,7 +110784,7 @@ module Web =
             abstract member set: index: Web.WebAssembly_.AddressValue * ?value: obj -> unit
 
         /// <summary>
-        /// The **<c>WebAssembly.Tag</c>** object defines a type of a WebAssembly exception that can be thrown to/from WebAssembly code.
+        /// The **<c>WebAssembly.Tag</c>** object represents a WebAssembly exception type that can be thrown in a Wasm module.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/Tag)
         /// </summary>
@@ -109954,6 +111061,8 @@ module Web =
 
         type Global = Global<Web.WebAssembly_.ValueType>
 
+        type Memory = Memory<obj>
+
         type GlobalDescriptor = GlobalDescriptor<Web.WebAssembly_.ValueType>
 
         module Exports =
@@ -110032,7 +111141,37 @@ module Web =
 
                     [<EmitConstructor>]
                     abstract member Create:
-                        descriptor: Web.WebAssembly_.MemoryDescriptor -> Web.WebAssembly_.Memory
+                        descriptor: Web.WebAssembly_.Exports.Memory.Type.Create.descriptor ->
+                            Web.WebAssembly_.Memory<obj>
+
+                    [<EmitConstructor>]
+                    abstract member Create:
+                        descriptor: Web.WebAssembly_.MemoryDescriptor ->
+                            Web.WebAssembly_.Memory<obj>
+
+                module Type =
+
+                    module Create =
+
+                        [<AllowNullLiteral>]
+                        [<Interface>]
+                        type descriptor =
+                            abstract member address: Web.WebAssembly_.AddressType option with get, set
+                            abstract member initial: Web.WebAssembly_.AddressValue with get, set
+                            abstract member maximum: Web.WebAssembly_.AddressValue option with get, set
+                            abstract member shared: bool option with get, set
+
+                            [<ParamObject; Emit("$0")>]
+                            static member Create
+                                (
+                                    initial: Web.WebAssembly_.AddressValue,
+                                    ?address: Web.WebAssembly_.AddressType,
+                                    ?maximum: Web.WebAssembly_.AddressValue,
+                                    ?shared: bool
+                                )
+                                : descriptor
+                                =
+                                nativeOnly
 
             module Module =
 
@@ -110221,7 +111360,7 @@ module Web =
         /// </summary>
         abstract member timeLog: label: string * [<ParamArray>] data: obj[] -> unit
         /// <summary>
-        /// The **<c>console.timeStamp()</c>** static method adds a single marker to the browser's Performance tool (Firefox bug 1387528, Chrome). This lets you correlate a point in your code with the other events recorded in the timeline, such as layout and paint events.
+        /// The **<c>console.timeStamp()</c>** static method adds a marker to a performance recording in developer tools that support it, such as the Chrome Performance panel and Firefox Profiler. This lets you correlate a point in your code with recorded events such as layout and painting.
         /// </summary>
         abstract member timeStamp: ?label: string -> unit
         /// <summary>
@@ -110324,7 +111463,7 @@ module Web =
         delegate of
             entries: ResizeArray<Web.ResizeObserverEntry> * observer: Web.ResizeObserver -> unit
 
-    type SchedulerPostTaskCallback = unit -> unit
+    type SchedulerPostTaskCallback<'T> = unit -> U2<'T, obj>
 
     type TransformerFlushCallback<'O> = Web.TransformStreamDefaultController<'O> -> U2<unit, obj>
 
@@ -110440,8 +111579,10 @@ module Web =
         abstract member pre: Web.HTMLPreElement with get, set
         abstract member progress: Web.HTMLProgressElement with get, set
         abstract member q: Web.HTMLQuoteElement with get, set
+        abstract member rb: Web.HTMLElement with get, set
         abstract member rp: Web.HTMLElement with get, set
         abstract member rt: Web.HTMLElement with get, set
+        abstract member rtc: Web.HTMLElement with get, set
         abstract member ruby: Web.HTMLElement with get, set
         abstract member s: Web.HTMLElement with get, set
         abstract member samp: Web.HTMLElement with get, set
@@ -110449,6 +111590,7 @@ module Web =
         abstract member search: Web.HTMLElement with get, set
         abstract member section: Web.HTMLElement with get, set
         abstract member select: Web.HTMLSelectElement with get, set
+        abstract member selectedcontent: Web.HTMLSelectedContentElement with get, set
         abstract member slot: Web.HTMLSlotElement with get, set
         abstract member small: Web.HTMLElement with get, set
         abstract member source: Web.HTMLSourceElement with get, set
@@ -110556,8 +111698,10 @@ module Web =
                 pre: Web.HTMLPreElement,
                 progress: Web.HTMLProgressElement,
                 q: Web.HTMLQuoteElement,
+                rb: Web.HTMLElement,
                 rp: Web.HTMLElement,
                 rt: Web.HTMLElement,
+                rtc: Web.HTMLElement,
                 ruby: Web.HTMLElement,
                 s: Web.HTMLElement,
                 samp: Web.HTMLElement,
@@ -110565,6 +111709,7 @@ module Web =
                 search: Web.HTMLElement,
                 section: Web.HTMLElement,
                 select: Web.HTMLSelectElement,
+                selectedcontent: Web.HTMLSelectedContentElement,
                 slot: Web.HTMLSlotElement,
                 small: Web.HTMLElement,
                 source: Web.HTMLSourceElement,
@@ -110836,11 +111981,17 @@ module Web =
             [<Emit("\"q\"")>]
             static member inline q: Key<Web.HTMLQuoteElement> = nativeOnly
 
+            [<Emit("\"rb\"")>]
+            static member inline rb: Key<Web.HTMLElement> = nativeOnly
+
             [<Emit("\"rp\"")>]
             static member inline rp: Key<Web.HTMLElement> = nativeOnly
 
             [<Emit("\"rt\"")>]
             static member inline rt: Key<Web.HTMLElement> = nativeOnly
+
+            [<Emit("\"rtc\"")>]
+            static member inline rtc: Key<Web.HTMLElement> = nativeOnly
 
             [<Emit("\"ruby\"")>]
             static member inline ruby: Key<Web.HTMLElement> = nativeOnly
@@ -110862,6 +112013,9 @@ module Web =
 
             [<Emit("\"select\"")>]
             static member inline select: Key<Web.HTMLSelectElement> = nativeOnly
+
+            [<Emit("\"selectedcontent\"")>]
+            static member inline selectedcontent: Key<Web.HTMLSelectedContentElement> = nativeOnly
 
             [<Emit("\"slot\"")>]
             static member inline slot: Key<Web.HTMLSlotElement> = nativeOnly
@@ -111703,8 +112857,10 @@ module Web =
         abstract member pre: Web.HTMLPreElement with get, set
         abstract member progress: Web.HTMLProgressElement with get, set
         abstract member q: Web.HTMLQuoteElement with get, set
+        abstract member rb: Web.HTMLElement with get, set
         abstract member rp: Web.HTMLElement with get, set
         abstract member rt: Web.HTMLElement with get, set
+        abstract member rtc: Web.HTMLElement with get, set
         abstract member ruby: Web.HTMLElement with get, set
         abstract member s: Web.HTMLElement with get, set
         abstract member samp: Web.HTMLElement with get, set
@@ -111712,6 +112868,7 @@ module Web =
         abstract member search: Web.HTMLElement with get, set
         abstract member section: Web.HTMLElement with get, set
         abstract member select: Web.HTMLSelectElement with get, set
+        abstract member selectedcontent: Web.HTMLSelectedContentElement with get, set
         abstract member slot: Web.HTMLSlotElement with get, set
         abstract member small: Web.HTMLElement with get, set
         abstract member source: Web.HTMLSourceElement with get, set
@@ -114243,7 +115400,8 @@ module Web =
         | Case8 of Web.AudioData
         | Case9 of Web.VideoFrame
         | Case10 of Web.RTCDataChannel
-        | Case11 of obj
+        | Case11 of Web.WebTransportDatagramsWritable
+        | Case12 of obj
 
         [<Emit("$0")>]
         static member op_Implicit(value: Web.OffscreenCanvas) : Transferable = nativeOnly
@@ -114306,6 +115464,14 @@ module Web =
         static member op_ErasedCast(value: Web.RTCDataChannel) : Transferable = nativeOnly
 
         [<Emit("$0")>]
+        static member op_Implicit(value: Web.WebTransportDatagramsWritable) : Transferable =
+            nativeOnly
+
+        [<Emit("$0")>]
+        static member op_ErasedCast(value: Web.WebTransportDatagramsWritable) : Transferable =
+            nativeOnly
+
+        [<Emit("$0")>]
         static member op_Implicit(value: obj) : Transferable = nativeOnly
 
         [<Emit("$0")>]
@@ -114353,7 +115519,11 @@ module Web =
 
         /// Unchecked, the value as <c>Case11</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase11: obj = nativeOnly
+        member _.AsCase11: Web.WebTransportDatagramsWritable = nativeOnly
+
+        /// Unchecked, the value as <c>Case12</c> whatever case it holds
+        [<Emit("$0")>]
+        member _.AsCase12: obj = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -114536,6 +115706,12 @@ module Web =
     type AppendMode =
         | segments
         | sequence
+
+    [<RequireQualifiedAccess>]
+    [<StringEnum(CaseRules.None)>]
+    type AriaNotifyPriority =
+        | high
+        | normal
 
     [<RequireQualifiedAccess>]
     [<StringEnum(CaseRules.None)>]
@@ -115055,9 +116231,13 @@ module Web =
         | ``one-minus-dst-alpha``
         | ``one-minus-src``
         | ``one-minus-src-alpha``
+        | ``one-minus-src1``
+        | ``one-minus-src1-alpha``
         | src
         | ``src-alpha``
         | ``src-alpha-saturated``
+        | src1
+        | ``src1-alpha``
         | zero
 
     [<RequireQualifiedAccess>]
@@ -115150,12 +116330,14 @@ module Web =
         | ``rg11b10ufloat-renderable``
         | ``shader-f16``
         | subgroups
+        | ``texture-component-swizzle``
         | ``texture-compression-astc``
         | ``texture-compression-astc-sliced-3d``
         | ``texture-compression-bc``
         | ``texture-compression-bc-sliced-3d``
         | ``texture-compression-etc2``
         | ``texture-formats-tier1``
+        | ``texture-formats-tier2``
         | ``timestamp-query``
 
     [<RequireQualifiedAccess>]
@@ -116365,6 +117547,14 @@ module Web =
 
     [<RequireQualifiedAccess>]
     [<StringEnum(CaseRules.None)>]
+    type SpeechRecognitionAvailabilityStatus =
+        | available
+        | downloadable
+        | downloading
+        | unavailable
+
+    [<RequireQualifiedAccess>]
+    [<StringEnum(CaseRules.None)>]
     type SpeechRecognitionErrorCode =
         | aborted
         | ``audio-capture``
@@ -116374,6 +117564,13 @@ module Web =
         | ``not-allowed``
         | ``phrases-not-supported``
         | ``service-not-allowed``
+
+    [<RequireQualifiedAccess>]
+    [<StringEnum(CaseRules.None)>]
+    type SpeechRecognitionQuality =
+        | command
+        | conversation
+        | dictation
 
     [<RequireQualifiedAccess>]
     [<StringEnum(CaseRules.None)>]
@@ -116617,6 +117814,8 @@ module Web =
 
     type QueuingStrategySize = QueuingStrategySize<obj>
 
+    type SchedulerPostTaskCallback = SchedulerPostTaskCallback<obj>
+
     type OptionalPostfixToken = OptionalPostfixToken<string>
 
     type OptionalPrefixToken = OptionalPrefixToken<string>
@@ -116676,14 +117875,6 @@ module Web =
         type constants =
             [<EmitIndexer>]
             abstract member Item: key: string -> Web.GPUPipelineConstantValue with get, set
-
-    module PushSubscriptionJSON =
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type keys =
-            [<EmitIndexer>]
-            abstract member Item: key: string -> string with get, set
 
     module RTCOutboundRtpStreamStats =
 
@@ -116877,6 +118068,12 @@ module Web =
             | ``lazy``
 
     module HTMLImageElement =
+
+        [<RequireQualifiedAccess>]
+        [<StringEnum(CaseRules.None)>]
+        type crossOrigin =
+            | anonymous
+            | ``use-credentials``
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
@@ -119368,6 +120565,13 @@ module Web =
                     ``type``: string * ?eventInitDict: Web.DeviceMotionEventInit ->
                         Web.DeviceMotionEvent
 
+                /// <summary>
+                /// The **<c>requestPermission()</c>** static method of the DeviceMotionEvent interface requests the user's permission to access device motion data from the accelerometer and gyroscope sensors. This method requires transient activation, meaning that it must be triggered by a UI event such as a button click.
+                ///
+                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DeviceMotionEvent/requestPermission_static)
+                /// </summary>
+                abstract member requestPermission: unit -> JS.Promise<Web.PermissionState>
+
         module DeviceOrientationEvent__ =
 
             [<AllowNullLiteral>]
@@ -119379,6 +120583,13 @@ module Web =
                 abstract member Create:
                     ``type``: string * ?eventInitDict: Web.DeviceOrientationEventInit ->
                         Web.DeviceOrientationEvent
+
+                /// <summary>
+                /// The **<c>requestPermission()</c>** static method of the DeviceOrientationEvent interface requests the user's permission to access device orientation data from the accelerometer and gyroscope sensors. It can also request permission to access magnetometer data when absolute orientation is needed. This method requires transient activation, meaning that it must be triggered by a UI event such as a button click.
+                ///
+                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DeviceOrientationEvent/requestPermission_static)
+                /// </summary>
+                abstract member requestPermission: unit -> JS.Promise<Web.PermissionState>
 
         module DigitalCredential__ =
 
@@ -119401,6 +120612,14 @@ module Web =
 
                 [<EmitConstructor>]
                 abstract member Create: unit -> Web.Document
+
+                /// <summary>
+                /// The **<c>parseHTML()</c>** static method of the Document object provides an XSS-safe method to parse and sanitize a string of HTML in order to create a new Document instance.
+                ///
+                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Document/parseHTML_static)
+                /// </summary>
+                abstract member parseHTML:
+                    html: string * ?options: Web.SetHTMLOptions -> Web.Document
 
                 /// <summary>
                 /// The **<c>parseHTMLUnsafe()</c>** static method of the Document object is used to parse HTML input, optionally filtering unwanted HTML elements and attributes, in order to create a new Document instance.
@@ -120861,6 +122080,16 @@ module Web =
                 [<EmitConstructor>]
                 abstract member Create: unit -> Web.HTMLSelectElement
 
+        module HTMLSelectedContentElement__ =
+
+            [<AllowNullLiteral>]
+            [<Interface>]
+            type Type =
+                abstract member prototype: Web.HTMLSelectedContentElement with get, set
+
+                [<EmitConstructor>]
+                abstract member Create: unit -> Web.HTMLSelectedContentElement
+
         module HTMLSlotElement__ =
 
             [<AllowNullLiteral>]
@@ -121224,6 +122453,16 @@ module Web =
 
                 [<EmitConstructor>]
                 abstract member Create: unit -> Web.IDBOpenDBRequest
+
+        module IDBRecord__ =
+
+            [<AllowNullLiteral>]
+            [<Interface>]
+            type Type =
+                abstract member prototype: Web.IDBRecord with get, set
+
+                [<EmitConstructor>]
+                abstract member Create: unit -> Web.IDBRecord
 
         module IDBRequest__ =
 
@@ -121810,7 +123049,7 @@ module Web =
                 abstract member Create: unit -> Web.MediaSource
 
                 /// <summary>
-                /// The **<c>canConstructInDedicatedWorker</c>** static property of the MediaSource interface returns true if MediaSource worker support is implemented, providing a low-latency feature detection mechanism.
+                /// The **<c>canConstructInDedicatedWorker</c>** read-only static property of the MediaSource interface returns true if MediaSource worker support is implemented, providing a low-latency feature detection mechanism.
                 ///
                 /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaSource/canConstructInDedicatedWorker_static)
                 /// </summary>
@@ -122200,7 +123439,7 @@ module Web =
                     title: string * ?options: Web.NotificationOptions -> Web.Notification
 
                 /// <summary>
-                /// The **<c>maxActions</c>** read-only static property of the Notification interface returns the maximum number of actions supported by the device and the User Agent. Effectively, this is the maximum number of elements in Notification.actions array which will be respected by the User Agent.
+                /// The **<c>maxActions</c>** read-only static property of the Notification interface returns the maximum number of actions that can be displayed in a notification.
                 ///
                 /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Notification/maxActions_static)
                 /// </summary>
@@ -122717,7 +123956,7 @@ module Web =
                     unit -> JS.Promise<Web.PublicKeyCredentialClientCapabilities>
 
                 /// <summary>
-                /// The **<c>isConditionalMediationAvailable()</c>** static method of the PublicKeyCredential interface returns a Promise which resolves to true if conditional mediation is available.
+                /// The **<c>isConditionalMediationAvailable()</c>** static method of the PublicKeyCredential interface returns a Promise which resolves to true if the device supports conditional get.
                 ///
                 /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/isConditionalMediationAvailable_static)
                 /// </summary>
@@ -123145,6 +124384,19 @@ module Web =
                 abstract member Create:
                     ?underlyingSource: Web.UnderlyingSource<'R> * ?strategy: Web.QueuingStrategy<'R> ->
                         Web.ReadableStream<'R>
+
+                /// <summary>
+                /// The **<c>ReadableStream.from()</c>** static method returns a ReadableStream from a provided iterable or async iterable object.
+                ///
+                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ReadableStream/from_static)
+                /// </summary>
+                abstract member from: asyncIterable: obj -> Web.ReadableStream
+                /// <summary>
+                /// The **<c>ReadableStream.from()</c>** static method returns a ReadableStream from a provided iterable or async iterable object.
+                ///
+                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ReadableStream/from_static)
+                /// </summary>
+                abstract member from: asyncIterable: Iterable<obj> -> Web.ReadableStream
 
             module Type =
 
@@ -124311,6 +125563,9 @@ module Web =
                 abstract member TEXTPATH_SPACINGTYPE_UNKNOWN: int with get
                 abstract member TEXTPATH_SPACINGTYPE_AUTO: int with get
                 abstract member TEXTPATH_SPACINGTYPE_EXACT: int with get
+                abstract member TEXTPATH_SIDETYPE_UNKNOWN: int with get
+                abstract member TEXTPATH_SIDETYPE_LEFT: int with get
+                abstract member TEXTPATH_SIDETYPE_RIGHT: int with get
 
         module SVGTextPositioningElement__ =
 
@@ -124589,6 +125844,52 @@ module Web =
                 [<EmitConstructor>]
                 abstract member Create: unit -> Web.SourceBufferList
 
+        module SpeechGrammar__ =
+
+            [<AllowNullLiteral>]
+            [<Interface>]
+            type Type =
+                abstract member prototype: Web.SpeechGrammar with get, set
+
+                [<EmitConstructor>]
+                abstract member Create: unit -> Web.SpeechGrammar
+
+        module SpeechGrammarList__ =
+
+            [<AllowNullLiteral>]
+            [<Interface>]
+            type Type =
+                abstract member prototype: Web.SpeechGrammarList with get, set
+
+                [<EmitConstructor>]
+                abstract member Create: unit -> Web.SpeechGrammarList
+
+        module SpeechRecognition__ =
+
+            [<AllowNullLiteral>]
+            [<Interface>]
+            type Type =
+                abstract member prototype: Web.SpeechRecognition with get, set
+
+                [<EmitConstructor>]
+                abstract member Create: unit -> Web.SpeechRecognition
+
+                /// <summary>
+                /// The **<c>available()</c>** static method of the Web Speech API checks whether the specified languages are available for speech recognition at the given quality level.
+                ///
+                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/available_static)
+                /// </summary>
+                abstract member available:
+                    options: Web.SpeechRecognitionOptions ->
+                        JS.Promise<Web.SpeechRecognitionAvailabilityStatus>
+
+                /// <summary>
+                /// The **<c>install()</c>** static method of the Web Speech API installs the required language packs for on-device speech recognition in the specified languages and quality level.
+                ///
+                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SpeechRecognition/install_static)
+                /// </summary>
+                abstract member install: options: Web.SpeechRecognitionOptions -> JS.Promise<bool>
+
         module SpeechRecognitionAlternative__ =
 
             [<AllowNullLiteral>]
@@ -124622,6 +125923,17 @@ module Web =
                 abstract member Create:
                     ``type``: string * eventInitDict: Web.SpeechRecognitionEventInit ->
                         Web.SpeechRecognitionEvent
+
+        module SpeechRecognitionPhrase__ =
+
+            [<AllowNullLiteral>]
+            [<Interface>]
+            type Type =
+                abstract member prototype: Web.SpeechRecognitionPhrase with get, set
+
+                [<EmitConstructor>]
+                abstract member Create:
+                    phrase: string * ?boost: float -> Web.SpeechRecognitionPhrase
 
         module SpeechRecognitionResult__ =
 
@@ -125417,7 +126729,7 @@ module Web =
                 abstract member prototype: Web.ViewTimeline with get, set
 
                 [<EmitConstructor>]
-                abstract member Create: ?options: Web.ViewTimelineOptions -> Web.ViewTimeline
+                abstract member Create: options: Web.ViewTimelineOptions -> Web.ViewTimeline
 
         module ViewTransition__ =
 
@@ -126568,6 +127880,13 @@ module Web =
                 abstract member Create:
                     url: Web.URL * ?options: Web.WebTransportOptions -> Web.WebTransport
 
+                /// <summary>
+                /// The **<c>supportsReliableOnly</c>** static read-only property of the WebTransport interface returns a boolean value that indicates whether the browser supports WebTransport sessions over exclusively reliable transports, such as HTTP/2. Such sessions can't send unreliable datagrams, which need HTTP/3 over QUIC.
+                ///
+                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransport/supportsReliableOnly_static)
+                /// </summary>
+                abstract member supportsReliableOnly: bool with get
+
         module WebTransportBidirectionalStream__ =
 
             [<AllowNullLiteral>]
@@ -126587,6 +127906,16 @@ module Web =
 
                 [<EmitConstructor>]
                 abstract member Create: unit -> Web.WebTransportDatagramDuplexStream
+
+        module WebTransportDatagramsWritable__ =
+
+            [<AllowNullLiteral>]
+            [<Interface>]
+            type Type =
+                abstract member prototype: Web.WebTransportDatagramsWritable with get, set
+
+                [<EmitConstructor>]
+                abstract member Create: unit -> Web.WebTransportDatagramsWritable
 
         module WebTransportError__ =
 
@@ -126609,6 +127938,16 @@ module Web =
 
                 [<EmitConstructor>]
                 abstract member Create: unit -> Web.WebTransportReceiveStream
+
+        module WebTransportSendGroup__ =
+
+            [<AllowNullLiteral>]
+            [<Interface>]
+            type Type =
+                abstract member prototype: Web.WebTransportSendGroup with get, set
+
+                [<EmitConstructor>]
+                abstract member Create: unit -> Web.WebTransportSendGroup
 
         module WebTransportSendStream__ =
 
