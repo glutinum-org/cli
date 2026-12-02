@@ -100,10 +100,12 @@ type T =
 <tr><td><code>(a: A) => R</code></td><td><code>A -> R</code></td></tr>
 <tr><td><code>(a: A, b: B) => R</code></td><td>a <code>delegate of a: A * b: B -> R</code></td></tr>
 <tr><td><code>type F = (a: A) => R</code></td><td><code>type F = A -> R</code></td></tr>
-<tr><td><code>{ x: T }</code> in a parameter</td><td>a class with a <code>ParamObject</code> constructor</td></tr>
-<tr><td><code>{ x: T }</code> elsewhere</td><td>an interface in the module of the parent</td></tr>
+<tr><td><code>{ x: T }</code></td><td>an interface in the module of the parent, with a <code>Create</code> member</td></tr>
+<tr><td><code>{ [key: string]: T }</code></td><td>an interface with an indexer and a <code>Create</code> that takes <code>seq&lt;string * T&gt;</code></td></tr>
+<tr><td><code>A &amp; B</code></td><td>an interface that inherits <code>A</code> and <code>B</code>, or <code>A</code> when no side is an interface</td></tr>
 <tr><td><code>Date</code></td><td><code>Date</code> of <code>Glutinum.Types</code>, built with <code>Date.Create</code></td></tr>
-<tr><td><code>Promise&lt;T&gt;</code>, <code>RegExp</code></td><td><code>JS.Promise&lt;T&gt;</code>, <code>RegExp</code></td></tr>
+<tr><td><code>Promise&lt;T&gt;</code></td><td><code>JS.Promise&lt;T&gt;</code></td></tr>
+<tr><td><code>RegExp</code></td><td><code>RegExp</code>, the .NET <code>Regex</code></td></tr>
 <tr><td><code>Map&lt;K, V&gt;</code>, <code>Set&lt;T&gt;</code></td><td><code>Map&lt;K, V&gt;</code>, <code>Set&lt;T&gt;</code> from <code>Fable.Core.JS</code></td></tr>
 <tr><td><code>HTMLElement</code> and the DOM</td><td><code>Glutinum.Web.HTMLElement</code></td></tr>
 <tr><td><code>Buffer</code> and the Node API</td><td><code>Glutinum.Node.Buffer</code></td></tr>
@@ -124,3 +126,11 @@ type T =
 <tr><td>a generic type parameter <code>T extends C</code></td><td><code>'T</code></td></tr>
 </tbody>
 </table>
+
+## Regular expressions
+
+`RegExp` is the .NET `Regex`. Fable compiles `Regex(pattern)` with the flags `g` and `u`. To set other flags, use `JS.RegExp.Create`:
+
+```fsharp
+let pattern = JS.RegExp.Create("^#", "i")
+```

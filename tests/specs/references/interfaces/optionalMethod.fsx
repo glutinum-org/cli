@@ -9,6 +9,8 @@ open System
 type Compare =
     abstract member asMethod: (string -> unit) option with get, set
     abstract member asProperty: (string -> unit) option with get, set
+    [<ParamObject; Emit("$0")>]
+    static member Create (?asMethod: (string -> unit), ?asProperty: (string -> unit)) : Compare = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]

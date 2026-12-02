@@ -42,6 +42,8 @@ module NodeLike =
         type Process =
             abstract member cwd: unit -> string
             abstract member platform: string with get, set
+            [<ParamObject; Emit("$0")>]
+            static member Create (cwd: (unit -> string), platform: string) : Process = nativeOnly
 
     module buffer =
 

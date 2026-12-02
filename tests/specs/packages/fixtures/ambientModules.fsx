@@ -41,6 +41,8 @@ module NodeLike =
             type PlatformPath =
                 abstract member join: [<ParamArray>] paths: string [] -> string
                 abstract member sep: string with get, set
+                [<ParamObject; Emit("$0")>]
+                static member Create (join: System.Delegate, sep: string) : PlatformPath = nativeOnly
 
         type PlatformPath =
             path_.PlatformPath

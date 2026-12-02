@@ -195,6 +195,40 @@ let tryResolveMembers (typeMemory: GlueType list) (info: GlueInterface) =
 
     resolve Set.empty info
 
+let methodAsProperty (glueMember: GlueMember) =
+    match glueMember with
+    | GlueMember.MethodSignature info when info.TypeParameters.IsEmpty ->
+        let functionType =
+            {
+                Documentation = []
+                Type = info.Type
+                TypeParameters =
+                    memberTypeParameterNames glueMember
+                    |> List.distinct
+                    |> List.map (fun name ->
+                        {
+                            Name = name
+                            Constraint = None
+                            Default = None
+                        }
+                    )
+                OwnTypeParameterNames = []
+                Parameters = info.Parameters
+            }
+
+        ({
+            Name = info.Name
+            Documentation = info.Documentation
+            Type = GlueType.FunctionType functionType
+            IsStatic = false
+            IsOptional = info.IsOptional
+            Accessor = GlueAccessor.ReadWrite
+            IsPrivate = false
+        }
+        : GlueProperty)
+        |> GlueMember.Property
+    | glueMember -> glueMember
+
 // `option<O extends Options>(key, options: O)`: `Options` is the argument through `O`
 let isCandidate (typeMemory: GlueType list) (info: GlueInterface) =
     let members = tryResolveMembers typeMemory info
@@ -206,6 +240,50 @@ let isCandidate (typeMemory: GlueType list) (info: GlueInterface) =
             |> List.forall (fun parameter ->
                 parameter.Type = GlueType.Primitive GluePrimitive.String
             ))
+
+    let inherits (heritageClauses: GlueType list) =
+        heritageClauses
+        |> List.exists (
+            function
+            | GlueType.TypeReference typeReference -> typeReference.FullName = info.FullName
+            | _ -> false
+        )
+
+    // A DOM object such as `Event`, `DOMPoint` or the mixin `CanvasFillStrokeStyles` is no object literal
+    let isPlatformObject =
+        lazy
+            (typeMemory
+             |> List.exists (
+                 function
+                 | GlueType.Variable variable -> variable.Name = info.Name
+                 | GlueType.ClassDeclaration classInfo ->
+                     classInfo.Name = info.Name || inherits classInfo.HeritageClauses
+                 | GlueType.Interface other -> inherits other.HeritageClauses
+                 | _ -> false
+             )
+             || members
+                |> Option.defaultValue info.Members
+                |> List.exists (
+                    function
+                    | GlueMember.Property property -> property.Accessor <> GlueAccessor.ReadWrite
+                    | _ -> false
+                ))
+
+    let isFunctionValue (members: GlueMember list) (signature: GlueMethodSignature) =
+        not isPlatformObject.Value
+        && info.Members |> List.contains (GlueMember.MethodSignature signature)
+        && signature.TypeParameters.IsEmpty
+        && not (signature.Name.StartsWith "[")
+        && not signature.Type.IsThisType
+        && members
+           |> List.filter (
+               function
+               | GlueMember.MethodSignature other -> other.Name = signature.Name
+               | _ -> false
+           )
+           |> List.length
+            =
+            1
 
     let hasOnlyProperties =
         match members with
@@ -221,6 +299,8 @@ let isCandidate (typeMemory: GlueType list) (info: GlueInterface) =
                    function
                    | GlueMember.Property property -> not (isUnionCaseName property.Name)
                    | GlueMember.IndexSignature indexSignature -> takesExtraFields indexSignature
+                   | GlueMember.MethodSignature info ->
+                       not (isUnionCaseName info.Name) && isFunctionValue members info
                    | _ -> false
                )
         | None -> false

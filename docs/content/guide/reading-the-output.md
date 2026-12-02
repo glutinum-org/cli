@@ -88,16 +88,35 @@ A named union, `type PathLike = string | Buffer | URL`, is an erased union of it
 
 ## Objects you construct
 
-A type literal used as a parameter, `options: { radius?: number }`, becomes a class with a `ParamObject` constructor. Named arguments build the object:
+An interface that describes a plain object gets a static `Create` member. Each property is a named argument. An optional property is an optional argument.
 
 ```fsharp
-L.circleMarker (paris, CircleMarkerOptions(radius = 12))
+Leaflet.CircleMarkerOptions.Create(radius = 12.0)
 ```
 
-An interface is built with `jsOptions`:
+A method of the interface is a function argument of `Create`:
 
 ```fsharp
-jsOptions<MapOptions> (fun options -> options.zoom <- Some 13)
+Tooltip.Create(pos = 0.0, create = fun view -> createView view)
+```
+
+An interface with methods gets no `Create` when:
+
+- A class or a global value has the same name, such as `Event`.
+- It has a read-only property.
+- Another type inherits it.
+- A method is overloaded, is generic or returns `this`.
+
+An object with only a string indexer, `{ [key: string]: string }`, gets a `Create` that takes its entries:
+
+```fsharp
+LineDecorationSpec.attributes.Create [ "class", "error"; "title", "Syntax error" ]
+```
+
+Use `jsOptions` to build an interface that has no `Create`:
+
+```fsharp
+jsOptions<MapOptions> (fun options -> options.zoom <- Some 13.0)
 ```
 
 ## Callbacks
@@ -108,13 +127,51 @@ A function type with one parameter is an F# lambda. With several it is a delegat
 app.get ("/users", RequestHandler(fun request response -> response.json users))
 ```
 
+A lambda converts to a delegate only at a method argument. To set a property or to annotate a lambda, use the delegate type:
+
+```fsharp
+handlers.mousedown <- Some(DOMEventHandlers.mousedown (fun event view -> U2.Case1 false))
+```
+
+A callback that returns `any` or `unknown` returns `unit`.
+
 ## Arrays and tuples
 
 An array is a `ResizeArray`. A `readonly` array in a return type is `ReadonlyArray` from `Glutinum.Types`, and a `ResizeArray` when it is a parameter, a case of a union with other cases, or the return type of a callback. A tuple is an F# tuple.
 
+To give a `ReadonlyArray`, convert the value with `ReadonlyArray.ofArray`, `ofList`, `ofSeq` or `ofResizeArray`:
+
+```fsharp
+open Glutinum.Types
+
+let names: ReadonlyArray<string> = ReadonlyArray.ofList [ "a"; "b" ]
+```
+
+A `number` is a `float`, also for a position or an index.
+
 ## Nested types
 
 A type declared inside another, such as the type of an option or an event map, lives in a module named after the parent, `Map.Options`, `Editor.on`.
+
+A type written inline in a function signature lives in a module named after the function, with the suffix `__`. The suffix prevents a conflict with the member of the same name. The `options` parameter of `hoverTooltip` is `Exports.hoverTooltip__.options`.
+
+A function type in a named type lives in a module named after that type, `DOMEventHandlers.mousedown`.
+
+## Intersections
+
+An intersection of interfaces, `A & B`, is an interface that inherits `A` and `B`. When no side is an interface, such as a union alias, the intersection is its first type.
+
+## Methods that return `this`
+
+A method that returns `this` returns the declaring type. Each subclass gets its own copy of a method that returns a type of `this`, such as `Range<this>`. On `Decoration`, `range` returns `Range<Decoration>`.
+
+## Event maps
+
+An event name is a key of the event map. The key gives the type of the event to the listener:
+
+```fsharp
+window.addEventListener (Web.WindowEventMap.Keys.keydown, fun event -> console.log event.key)
+```
 
 ## Namespaces
 

@@ -9,6 +9,8 @@ open System
 type BooleanMap =
     [<EmitIndexer>]
     abstract member Item: index: string -> bool with get, set
+    [<Emit("Object.fromEntries($0)")>]
+    static member Create (entries: seq<string * bool>) : BooleanMap = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

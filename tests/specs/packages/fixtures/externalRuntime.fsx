@@ -23,6 +23,8 @@ module DomLibUser =
         abstract member stats: Glutinum.Node.Stats with get, set
         abstract member onClick: listener: Glutinum.Web.EventListener -> unit
         abstract member ``open``: unit -> JS.Promise<Glutinum.Web.Response>
+        [<ParamObject; Emit("$0")>]
+        static member Create (element: Glutinum.Web.HTMLElement, stats: Glutinum.Node.Stats, onClick: (Glutinum.Web.EventListener -> unit), ``open``: (unit -> JS.Promise<Glutinum.Web.Response>)) : Widget = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]

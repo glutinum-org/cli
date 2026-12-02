@@ -10,6 +10,8 @@ type Circle =
     abstract member kind: string with get, set
     abstract member radius: float with get, set
     abstract member area: unit -> float
+    [<ParamObject; Emit("$0")>]
+    static member Create (kind: string, radius: float, area: (unit -> float)) : Circle = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]

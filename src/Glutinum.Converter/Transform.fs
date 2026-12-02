@@ -779,7 +779,14 @@ let private transformTypeLiteral
 
                 paramObjectCreateMembers context returnType typeLiteralInfo.Members
             else
-                []
+                dictionaryCreateMembers
+                    context
+                    (FSharpType.Mapped
+                        {
+                            Name = name
+                            TypeParameters = typeArguments typeParameterNames
+                        })
+                    typeLiteralInfo.Members
 
         let inheritance =
             TypeLiteral.tryFindIterableType context typeLiteralInfo.Members |> Option.toList
@@ -831,9 +838,10 @@ let private transformIntersectionOfReferences
     // would not compile
     let bases = inheritableBases context references
 
-    if bases.IsEmpty then
-        FSharpType.Object
-    else
+    match bases, references with
+    | [], first :: _ -> transformType context first
+    | [], [] -> FSharpType.Object
+    | _ ->
         let typeParameterNames =
             references |> List.collect typeParameterNames |> List.distinct
 
@@ -2095,6 +2103,8 @@ let private paramObjectParameters
                         Type = arrayAsInput info.Type
                     }
             )
+        | GlueMember.MethodSignature _ as glueMember ->
+            Some(ParamObjectCandidate.methodAsProperty glueMember)
         | glueMember -> Some glueMember
     )
     |> TransformMembers.toFSharpParameters context
@@ -2274,6 +2284,77 @@ let private paramObjectCreateMembers
         }
         |> FSharpMember.Method
     )
+
+// Fable compiles an F# tuple to a JavaScript array
+let private dictionaryCreateMembers
+    (context: TransformContext)
+    (returnType: FSharpType)
+    (members: GlueMember list)
+    : FSharpMember list
+    =
+    let withoutUndefined (glueType: GlueType) =
+        match glueType with
+        | GlueType.Union(GlueTypeUnion cases) ->
+            match cases |> List.filter ((<>) (GlueType.Primitive GluePrimitive.Undefined)) with
+            | [ single ] -> single
+            | cases -> GlueType.Union(GlueTypeUnion cases)
+        | glueType -> glueType
+
+    match members with
+    | [ GlueMember.IndexSignature {
+                                      Parameters = [ {
+                                                         Type = GlueType.Primitive GluePrimitive.String
+                                                     } ]
+                                      Type = valueType
+                                      IsReadOnly = false
+                                  } ] ->
+        let entries =
+            ({
+                Name = "seq"
+                FullName = ""
+                ModulePath = []
+                TypeArguments =
+                    [
+                        FSharpType.Tuple
+                            [
+                                FSharpType.Primitive FSharpPrimitive.String
+                                transformType
+                                    (context.PushScope "Item")
+                                    (arrayAsInput (withoutUndefined valueType))
+                            ]
+                    ]
+                Type = FSharpType.Discard
+            }
+            : FSharpTypeReference)
+            |> FSharpType.TypeReference
+
+        [
+            {
+                Attributes = [ FSharpAttribute.Text "Emit(\"Object.fromEntries($0)\")" ]
+                Name = "Create"
+                OriginalName = "Create"
+                Parameters =
+                    [
+                        {
+                            Attributes = []
+                            Name = "entries"
+                            IsOptional = false
+                            Type = entries
+                            OriginalGlueMember = None
+                        }
+                    ]
+                TypeParameters = []
+                Type = returnType
+                IsOptional = false
+                IsStatic = true
+                Accessor = None
+                Accessibility = FSharpAccessibility.Public
+                XmlDoc = []
+                Body = FSharpMemberInfoBody.NativeOnly
+            }
+            |> FSharpMember.Method
+        ]
+    | _ -> []
 
 let private transformParamObjectClass
     (context: TransformContext)
@@ -2491,15 +2572,18 @@ let private tryTransformCallableInterface
 
 let private transformInterface (context: TransformContext) (info: GlueInterface) : FSharpInterface =
     let info =
+        let thisType: GlueThisType =
+            {
+                Name = info.Name
+                TypeParameters = info.TypeParameters
+            }
+
         let heritageClauses, members =
-            withoutRedeclaredBases
-                context.TypeMemory
-                {
-                    Name = info.Name
-                    TypeParameters = info.TypeParameters
-                }
-                info.Members
-                info.HeritageClauses
+            withoutRedeclaredBases context.TypeMemory thisType info.Members info.HeritageClauses
+
+        let members =
+            members
+            @ Heritage.thisMembersOfBases context.TypeMemory thisType members heritageClauses
 
         { info with
             HeritageClauses = heritageClauses
@@ -4064,7 +4148,14 @@ let private aliasOfTypeLiteral (scope: AliasScope) (typeLiteralInfo: GlueTypeLit
             FullName = scope.Declaration.FullName
             Name = scope.Declaration.Name
             Members = typeLiteralInfo.Members
-            TypeParameters = scope.Declaration.TypeParameters
+            TypeParameters =
+                // F# infers a type parameter that no member uses from the expected type
+                if
+                    typeLiteralInfo.Members |> List.collect memberTypeParameterNames |> List.isEmpty
+                then
+                    []
+                else
+                    scope.Declaration.TypeParameters
             HeritageClauses = []
         }
         : GlueInterface)
@@ -4081,7 +4172,14 @@ let private aliasOfTypeLiteral (scope: AliasScope) (typeLiteralInfo: GlueTypeLit
 
             paramObjectCreateMembers context returnType typeLiteralInfo.Members
         else
-            []
+            dictionaryCreateMembers
+                context
+                (FSharpType.Mapped
+                    {
+                        Name = scope.Name
+                        TypeParameters = typeParameters
+                    })
+                typeLiteralInfo.Members
 
     aliasInterfaceOf
         scope
@@ -4501,19 +4599,24 @@ let private transformClassDeclaration
     let name, context = sanitizeTypeNameAndPushScope classDeclaration.Name context
 
     let classDeclaration =
+        let thisType: GlueThisType =
+            {
+                Name = classDeclaration.Name
+                TypeParameters = classDeclaration.TypeParameters
+            }
+
         let heritageClauses, members =
             withoutRedeclaredBases
                 context.TypeMemory
-                {
-                    Name = classDeclaration.Name
-                    TypeParameters = classDeclaration.TypeParameters
-                }
+                thisType
                 classDeclaration.Members
                 classDeclaration.HeritageClauses
 
         { classDeclaration with
             HeritageClauses = heritageClauses
-            Members = members
+            Members =
+                members
+                @ Heritage.thisMembersOfBases context.TypeMemory thisType members heritageClauses
         }
 
     let typeParametersResult =
@@ -4706,7 +4809,23 @@ let private transformToFsharp
             | None ->
                 let fsharpInterface = transformInterface context interfaceInfo
 
-                FSharpType.Interface fsharpInterface
+                let creates =
+                    if interfaceInfo.HeritageClauses.IsEmpty then
+                        dictionaryCreateMembers
+                            (context.PushScope fsharpInterface.Name)
+                            (FSharpType.Mapped
+                                {
+                                    Name = fsharpInterface.Name
+                                    TypeParameters = fsharpInterface.TypeParameters
+                                })
+                            interfaceInfo.Members
+                    else
+                        []
+
+                FSharpType.Interface
+                    { fsharpInterface with
+                        Members = fsharpInterface.Members @ creates
+                    }
                 :: keysModuleOf context interfaceInfo fsharpInterface
 
         | GlueType.Enum enumInfo -> transformEnum enumInfo |> List.singleton

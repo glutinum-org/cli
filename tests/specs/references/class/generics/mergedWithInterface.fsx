@@ -15,6 +15,8 @@ type Exports =
 type EventMap =
     [<EmitIndexer>]
     abstract member Item: key: string -> ResizeArray<obj> with get, set
+    [<Emit("Object.fromEntries($0)")>]
+    static member Create (entries: seq<string * ResizeArray<obj>>) : EventMap = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]

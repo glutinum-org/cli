@@ -25,6 +25,8 @@ type DynamicFeature<'RO> =
     abstract member registrationType: RegistrationType<'RO> with get, set
     abstract member register: options: 'RO -> ResizeArray<'RO>
     abstract member plain: float with get, set
+    [<ParamObject; Emit("$0")>]
+    static member Create (registrationType: RegistrationType<'RO>, register: ('RO -> ResizeArray<'RO>), plain: float) : DynamicFeature<'RO> = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]

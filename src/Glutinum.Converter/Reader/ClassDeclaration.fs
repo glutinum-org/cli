@@ -54,6 +54,28 @@ let readClassDeclaration
         )
         |> List.map reader.ReadDeclaration
 
+    let members =
+        let declaredNames =
+            classDeclaration.members
+            |> Seq.choose (fun element ->
+                if isNull element?name then
+                    None
+                else
+                    Some(identifierText element?name)
+            )
+            |> Set.ofSeq
+
+        let thisType =
+            {
+                Name = name.getText ()
+                TypeParameters = reader.ReadTypeParameters classDeclaration.typeParameters
+            }
+            |> GlueType.ThisType
+
+        members
+        @ (readInheritedNestedThisMethods reader classDeclaration.heritageClauses declaredNames
+           |> List.map (GlueSubstitution.substituteMember (Map.ofList [ "this", thisType ])))
+
     let isDefaultExport =
         ModifierUtil.HasModifier(classDeclaration.modifiers, Ts.SyntaxKind.DefaultKeyword)
         || Utils.isDefaultInExportList classDeclaration (name.getText ())

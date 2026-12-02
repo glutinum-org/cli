@@ -4378,6 +4378,20 @@ module TypeScript =
         abstract member get: (unit -> unit) option with get, set
         abstract member set: (obj -> unit) option with get, set
 
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (
+                ?configurable: bool,
+                ?enumerable: bool,
+                ?value: obj,
+                ?writable: bool,
+                ?get: (unit -> unit),
+                ?set: (obj -> unit)
+            )
+            : PropertyDescriptor
+            =
+            nativeOnly
+
     [<AllowNullLiteral>]
     [<Interface>]
     type PropertyDescriptorMap =
@@ -4543,11 +4557,17 @@ module TypeScript =
             [<EmitIndexer>]
             abstract member Item: k: string -> 'T with get, set
 
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create(entries: seq<string * 'T>) : fromEntries<'T> = nativeOnly
+
         [<AllowNullLiteral>]
         [<Interface>]
         type fromEntries_1 =
             [<EmitIndexer>]
             abstract member Item: k: string -> obj with get, set
+
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create(entries: seq<string * obj>) : fromEntries_1 = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -4565,6 +4585,9 @@ module TypeScript =
                 [<EmitIndexer>]
                 abstract member Item: s: string -> 'T with get, set
 
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create(entries: seq<string * 'T>) : o<'T> = nativeOnly
+
         module entries =
 
             [<AllowNullLiteral>]
@@ -4572,6 +4595,9 @@ module TypeScript =
             type o<'T> =
                 [<EmitIndexer>]
                 abstract member Item: s: string -> 'T with get, set
+
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create(entries: seq<string * 'T>) : o<'T> = nativeOnly
 
         module groupBy =
 

@@ -15,6 +15,8 @@ type Exports =
 type WithMethod =
     abstract member name: string with get, set
     abstract member toString: unit -> string
+    [<ParamObject; Emit("$0")>]
+    static member Create (name: string, toString: (unit -> string)) : WithMethod = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

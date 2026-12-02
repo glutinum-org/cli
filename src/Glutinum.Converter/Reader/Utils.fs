@@ -540,6 +540,98 @@ let resolveAlias (checker: Ts.TypeChecker) (symbol: Ts.Symbol) =
             None
     | _ -> Some symbol
 
+let rec private mentionsThisNode (node: Ts.Node) =
+    node.kind = Ts.SyntaxKind.ThisType
+    || ts.forEachChild (
+        node,
+        (fun child ->
+            if mentionsThisNode child then
+                Some true
+            else
+                None
+        )
+       )
+       |> Option.defaultValue false
+
+let private nestsThisNode (typeNode: Ts.TypeNode option) =
+    match typeNode with
+    | Some typeNode -> typeNode.kind <> Ts.SyntaxKind.ThisType && mentionsThisNode typeNode
+    | None -> false
+
+// The type memory of the transform has no declaration of a base from another package
+let readInheritedNestedThisMethods
+    (reader: ITypeScriptReader)
+    (heritageClauses: Ts.NodeArray<Ts.HeritageClause> option)
+    (declaredNames: Collections.Set<string>)
+    : GlueMember list
+    =
+    let nestsThis (element: Ts.Node) =
+        match element.kind with
+        | Ts.SyntaxKind.MethodDeclaration
+        | Ts.SyntaxKind.MethodSignature ->
+            let signature = element :?> Ts.SignatureDeclarationBase
+
+            not (
+                ModifierUtil.HasModifier(
+                    unbox<Ts.NodeArray<Ts.ModifierLike> option> element?modifiers,
+                    Ts.SyntaxKind.StaticKeyword
+                )
+            )
+            && (nestsThisNode signature.``type``
+                || signature.parameters
+                   |> Seq.exists (fun parameter -> nestsThisNode parameter.``type``))
+        | _ -> false
+
+    let key (declaration: Ts.Declaration) =
+        $"{declaration.getSourceFile().fileName}:{declaration.pos}"
+
+    let rec collect
+        (visited: Collections.Set<string>)
+        (taken: Collections.Set<string>)
+        (clauses: Ts.NodeArray<Ts.HeritageClause> option)
+        =
+        let bases =
+            clauseTypes clauses
+            |> List.collect (fun clauseType ->
+                reader.checker.getSymbolAtLocation clauseType.expression
+                |> Option.bind (resolveAlias reader.checker)
+                |> Option.bind (fun symbol -> symbol.declarations)
+                |> Option.map Seq.toList
+                |> Option.defaultValue []
+                |> List.filter (fun declaration ->
+                    (declaration.kind = Ts.SyntaxKind.ClassDeclaration
+                     || declaration.kind = Ts.SyntaxKind.InterfaceDeclaration)
+                    && isNull declaration?typeParameters
+                    && not (visited.Contains(key declaration))
+                )
+            )
+
+        let ownMethods =
+            bases
+            |> List.collect (fun declaration ->
+                (declaration?members: Ts.NodeArray<Ts.Node>)
+                |> Seq.toList
+                |> List.filter nestsThis
+                |> List.filter (fun element -> not (taken.Contains(identifierText element?name)))
+            )
+
+        let taken =
+            (taken, ownMethods)
+            ||> List.fold (fun taken element ->
+                Collections.Set.add (identifierText element?name) taken
+            )
+
+        let visited =
+            (visited, bases)
+            ||> List.fold (fun visited declaration -> Collections.Set.add (key declaration) visited)
+
+        (ownMethods
+         |> List.map (fun element -> reader.ReadDeclaration(element :?> Ts.Declaration)))
+        @ (bases
+           |> List.collect (fun declaration -> collect visited taken declaration?heritageClauses))
+
+    collect Collections.Set.empty declaredNames heritageClauses
+
 /// `type X` beside `export { x as X }` is one symbol flagged both `TypeAlias` and `Alias`
 let resolveValueAlias (checker: Ts.TypeChecker) (symbol: Ts.Symbol) =
     match symbol.flags with

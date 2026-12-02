@@ -64,9 +64,14 @@ let readMappedTypeNode (reader: ITypeScriptReader) (mappedTypeNode: Ts.MappedTyp
                 )
                 |> Error
 
-        match tryIdentitySource reader mappedTypeNode with
-        | Some source -> return source
-        | None ->
+        let parameterFreeAlias =
+            UtilityType.tryParameterFreeMappedAlias mappedTypeNode.parent
+            |> Option.bind (UtilityType.readParameterFreeMappedAlias reader)
+
+        match tryIdentitySource reader mappedTypeNode, parameterFreeAlias with
+        | Some source, _ -> return source
+        | None, Some typeLiteral -> return typeLiteral
+        | None, None ->
             return
                 {
                     TypeParameter = typParam

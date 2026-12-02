@@ -28,6 +28,8 @@ type Settings =
     abstract member update: unit -> unit
     abstract member update: value: string -> unit
     abstract member update: value: ResizeArray<string> -> unit
+    [<ParamObject; Emit("$0")>]
+    static member Create (update: (U2<string, ResizeArray<string>> option -> unit), ?optional: U2<string, ResizeArray<string>>, ?required: U2<string, ResizeArray<string>>) : Settings = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]

@@ -44,7 +44,7 @@ A method with a defaulted type parameter, `get<T = Element>(selector: string): T
 let days: ResizeArray<Date> = unbox (DateFns.eachDayOfInterval interval)
 ```
 
-`!!` does the same in an expression, and `createObj` builds an object a `ParamObject` class cannot:
+`!!` does the same in an expression. `createObj` builds an object that has no `Create` member:
 
 ```fsharp
 let feature = createObj [ "type" ==> "Feature"; "properties" ==> createObj [] ]

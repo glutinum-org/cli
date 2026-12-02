@@ -137,6 +137,8 @@ module Json =
         type Case5 =
             [<EmitIndexer>]
             abstract member Item: key: string -> Json with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * Json>) : Case5 = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

@@ -167,6 +167,63 @@ let private readMembers (reader: ITypeScriptReader) (contextNode: Ts.Node) (typ:
     |> List.collect (readPropertyMembers reader contextNode)
     |> List.distinct
 
+let tryParameterFreeMappedAlias (declaration: Ts.Node) =
+    if isNull declaration || declaration.kind <> Ts.SyntaxKind.TypeAliasDeclaration then
+        None
+    else
+        let alias = declaration :?> Ts.TypeAliasDeclaration
+
+        match alias.typeParameters with
+        | Some typeParameters when
+            typeParameters.Count > 0 && alias.``type``.kind = Ts.SyntaxKind.MappedType
+            ->
+            let names =
+                typeParameters
+                |> Seq.map (fun parameter -> identifierText parameter.name)
+                |> Set.ofSeq
+
+            let rec usesParameter (node: Ts.Node) =
+                let isThisParameter =
+                    node.kind = Ts.SyntaxKind.Parameter
+                    && identifierText !!(node :?> Ts.ParameterDeclaration).name = "this"
+
+                if isThisParameter then
+                    false
+                elif
+                    node.kind = Ts.SyntaxKind.TypeReference
+                    && names.Contains(entityNameText !!(node :?> Ts.TypeReferenceNode).typeName)
+                then
+                    true
+                else
+                    ts.forEachChild (
+                        node,
+                        (fun child ->
+                            if usesParameter child then
+                                Some true
+                            else
+                                None
+                        )
+                    )
+                    |> Option.defaultValue false
+
+            if usesParameter alias.``type`` then
+                None
+            else
+                Some alias
+        | _ -> None
+
+let readParameterFreeMappedAlias (reader: ITypeScriptReader) (alias: Ts.TypeAliasDeclaration) =
+    let members =
+        reader.checker.getTypeFromTypeNode alias.``type``
+        |> readMembers reader alias.``type``
+
+    if members.IsEmpty then
+        None
+    else
+        ({ Members = members; Id = None }: GlueTypeLiteral)
+        |> GlueType.TypeLiteral
+        |> Some
+
 /// <summary>
 /// When a generic type reference is applied with concrete type arguments
 /// (e.g. a custom utility type like <c>Picked&lt;User, "id"&gt;</c>), the
@@ -231,6 +288,15 @@ let tryExpandAnonymousObjectApplication
             )
             |> Option.defaultValue false
 
+        let isParameterFreeMappedAlias =
+            symbolAtLocation reader.checker !!typeReferenceNode.typeName
+            |> Option.bind (resolveAlias reader.checker)
+            |> Option.bind (fun symbol -> symbol.declarations)
+            |> Option.map (
+                Seq.exists (fun declaration -> (tryParameterFreeMappedAlias declaration).IsSome)
+            )
+            |> Option.defaultValue false
+
         let isInProgress =
             reader.InProgress.Expansions
             |> Seq.exists (fun inProgress -> obj.ReferenceEquals(inProgress, typ))
@@ -265,6 +331,7 @@ let tryExpandAnonymousObjectApplication
         | HasTypeFlags Ts.TypeFlags.Object when
             not isNamedDeclaration
             && not isObjectLiteralAlias
+            && not isParameterFreeMappedAlias
             && not isInProgress
             && not isGenericMapped
             ->

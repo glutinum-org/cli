@@ -18,6 +18,8 @@ module OptionsInline =
     type users =
         [<EmitIndexer>]
         abstract member Item: key: string -> string with get, set
+        [<Emit("Object.fromEntries($0)")>]
+        static member Create (entries: seq<string * string>) : users = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

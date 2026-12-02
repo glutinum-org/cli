@@ -27,6 +27,8 @@ module utils_d_exports_ =
 type MarkdownIt =
     abstract member utils: utils_d_exports_.Exports with get, set
     abstract member render: src: string -> string
+    [<ParamObject; Emit("$0")>]
+    static member Create (utils: utils_d_exports_.Exports, render: (string -> string)) : MarkdownIt = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

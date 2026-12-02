@@ -30590,6 +30590,9 @@ module Web =
         [<EmitIndexer>]
         abstract member Item: name: string -> string option with get, set
 
+        [<Emit("Object.fromEntries($0)")>]
+        static member Create(entries: seq<string * string>) : DOMStringMap = nativeOnly
+
     /// <summary>
     /// The **<c>DOMTokenList</c>** interface represents a set of space-separated tokens. Such a set is returned by Element.classList or HTMLLinkElement.relList, and many others.
     ///
@@ -61129,6 +61132,9 @@ module Web =
     type ImportMeta =
         abstract member url: string with get, set
         abstract member resolve: specifier: string -> string
+
+        [<ParamObject; Emit("$0")>]
+        static member Create(url: string, resolve: (string -> string)) : ImportMeta = nativeOnly
 
     /// <summary>
     /// The **<c>InputDeviceInfo</c>** interface of the Media Capture and Streams API gives access to the capabilities of the input device that it represents.

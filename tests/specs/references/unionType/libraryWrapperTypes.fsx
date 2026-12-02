@@ -14,6 +14,8 @@ type RegExp = Text.RegularExpressions.Regex
 type SerializedObject =
     [<EmitIndexer>]
     abstract member Item: key: string -> Serialized with get, set
+    [<Emit("Object.fromEntries($0)")>]
+    static member Create (entries: seq<string * Serialized>) : SerializedObject = nativeOnly
 
 [<RequireQualifiedAccess>]
 [<Erase>]

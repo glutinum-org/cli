@@ -42,6 +42,8 @@ module Service =
         type bodyParams =
             [<EmitIndexer>]
             abstract member Item: key: string -> obj with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * obj>) : bodyParams = nativeOnly
 
     module update =
 
@@ -50,6 +52,8 @@ module Service =
         type body =
             [<EmitIndexer>]
             abstract member Item: key: string -> obj with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * obj>) : body = nativeOnly
 
 module Exports =
 
@@ -60,6 +64,8 @@ module Exports =
         type payload =
             [<EmitIndexer>]
             abstract member Item: key: string -> obj with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * obj>) : payload = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

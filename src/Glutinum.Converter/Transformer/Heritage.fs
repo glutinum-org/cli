@@ -406,3 +406,101 @@ let withoutRedeclaredBases
 
     let members, kept = resolve Set.empty members heritageClauses
     kept, members
+
+let rec private mentionsThis (glueType: GlueType) =
+    match glueType with
+    | GlueType.ThisType _ -> true
+    | GlueType.TypeReference typeReference ->
+        typeReference.TypeArguments |> List.exists mentionsThis
+    | GlueType.Union(GlueTypeUnion cases) -> cases |> List.exists mentionsThis
+    | GlueType.Array innerType
+    | GlueType.ReadOnly innerType
+    | GlueType.OptionalType innerType -> mentionsThis innerType
+    | GlueType.TupleType elements -> elements |> List.exists mentionsThis
+    | GlueType.FunctionType functionType ->
+        mentionsThis functionType.Type
+        || functionType.Parameters
+           |> List.exists (fun parameter -> mentionsThis parameter.Type)
+    | _ -> false
+
+let private nestsThis (glueType: GlueType) =
+    match glueType with
+    | GlueType.ThisType _
+    | GlueType.OptionalType(GlueType.ThisType _) -> false
+    | glueType -> mentionsThis glueType
+
+// `get: IRouterMatcher<this>` of Express stays on `IRouter`, every router would repeat its overloads
+let private nestsThisInSignature (glueMember: GlueMember) =
+    let inSignature (returnType: GlueType) (parameters: GlueParameter list) =
+        nestsThis returnType
+        || parameters |> List.exists (fun parameter -> nestsThis parameter.Type)
+
+    match glueMember with
+    | GlueMember.Method info when not info.IsStatic -> inSignature info.Type info.Parameters
+    | GlueMember.MethodSignature info -> inSignature info.Type info.Parameters
+    | _ -> false
+
+let thisMembersOfBases
+    (typeMemory: GlueType list)
+    (thisType: GlueThisType)
+    (members: GlueMember list)
+    (heritageClauses: GlueType list)
+    : GlueMember list
+    =
+    let rec collect (visited: Set<string>) (heritageClauses: GlueType list) =
+        heritageClauses
+        |> List.collect (
+            function
+            | GlueType.TypeReference typeReference ->
+                let key =
+                    if typeReference.FullName <> "" then
+                        typeReference.FullName
+                    else
+                        typeReference.Name
+
+                match tryFindBase typeMemory typeReference with
+                | Some baseDeclaration when not (visited.Contains key) ->
+                    let substitutions =
+                        GlueSubstitution.ofTypeArguments
+                            baseDeclaration.TypeParameters
+                            typeReference.TypeArguments
+
+                    let withThis = substitutions |> Map.add "this" (GlueType.ThisType thisType)
+
+                    let ownMembers =
+                        baseDeclaration.Members
+                        |> List.filter nestsThisInSignature
+                        |> List.map (GlueSubstitution.substituteMember withThis)
+
+                    let baseClauses =
+                        baseDeclaration.HeritageClauses
+                        |> List.map (GlueSubstitution.substitute substitutions)
+
+                    [ ownMembers ] @ collect (visited.Add key) baseClauses
+                | _ -> []
+            | _ -> []
+        )
+
+    let declaredNames = members |> List.choose memberName |> Set.ofList
+
+    ((declaredNames, []), collect Set.empty heritageClauses)
+    ||> List.fold (fun (taken, acc) levelMembers ->
+        let added =
+            levelMembers
+            |> List.filter (fun glueMember ->
+                match memberName glueMember with
+                | Some name -> not (taken.Contains name)
+                | None -> false
+            )
+
+        let taken =
+            (taken, added)
+            ||> List.fold (fun taken glueMember ->
+                match memberName glueMember with
+                | Some name -> Set.add name taken
+                | None -> taken
+            )
+
+        taken, acc @ added
+    )
+    |> snd

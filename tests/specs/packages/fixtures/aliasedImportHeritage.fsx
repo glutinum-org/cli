@@ -33,6 +33,8 @@ StreamLanguage.define($0)""")>]
         type tokenTable =
             [<EmitIndexer>]
             abstract member Item: name: string -> string with get, set
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create (entries: seq<string * string>) : tokenTable = nativeOnly
 
 module StreamBase =
 

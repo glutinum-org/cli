@@ -7366,6 +7366,9 @@ module Node =
             [<EmitIndexer>]
             abstract member Item: key: string -> 'T option with get, set
 
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create(entries: seq<string * 'T>) : Dict<'T> = nativeOnly
+
         [<AllowNullLiteral>]
         [<Interface>]
         type ReadOnlyDict<'T> =
@@ -13325,6 +13328,17 @@ module Node =
         /// </summary>
         abstract member stackTraceLimit: float with get, set
 
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (
+                captureStackTrace: ErrorConstructor.captureStackTrace,
+                prepareStackTrace: ErrorConstructor.prepareStackTrace,
+                stackTraceLimit: float
+            )
+            : ErrorConstructor
+            =
+            nativeOnly
+
     [<Obsolete("Use `NodeJS.Module` instead.")>]
     [<AllowNullLiteral>]
     [<Interface>]
@@ -16520,6 +16534,13 @@ module Node =
         abstract member resolve: specifier: string * parent: string -> string
         abstract member resolve: specifier: string * parent: Node.url.URL -> string
 
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (dirname: string, filename: string, main: bool, url: string, resolve: ImportMeta.resolve)
+            : ImportMeta
+            =
+            nativeOnly
+
     type BroadcastChannel = Glutinum.Web.BroadcastChannel
 
     type MessageChannel = Glutinum.Web.MessageChannel
@@ -16779,6 +16800,17 @@ module Node =
             | _MINUS_1 = -1
             | ``0`` = 0
             | ``1`` = 1
+
+    module ErrorConstructor =
+
+        type captureStackTrace = delegate of targetObject: obj * ?constructorOpt: Action -> unit
+
+        type prepareStackTrace =
+            delegate of err: Exception * stackTraces: ResizeArray<Node.NodeJS.CallSite> -> unit
+
+    module ImportMeta =
+
+        type resolve = delegate of specifier: string * ?parent: U2<string, Node.url.URL> -> string
 
     module Exports =
 
@@ -37020,6 +37052,20 @@ module Node =
             /// <c>promiseResolve</c> is set.
             /// </summary>
             abstract member trackPromises: bool option with get, set
+
+            [<ParamObject; Emit("$0")>]
+            static member Create
+                (
+                    ?init: Node.async_hooks.HookCallbacks.init,
+                    ?before: (float -> unit),
+                    ?after: (float -> unit),
+                    ?promiseResolve: (float -> unit),
+                    ?destroy: (float -> unit),
+                    ?trackPromises: bool
+                )
+                : HookCallbacks
+                =
+                nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -80285,6 +80331,13 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             [<EmitIndexer>]
             abstract member Item: symbol: string -> Node.ffi.FunctionSignature with get, set
 
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create
+                (entries: seq<string * Node.ffi.FunctionSignature>)
+                : FunctionDefinitions
+                =
+                nativeOnly
+
         type CallbackFunction<'R, 'P> =
             delegate of [<ParamArray>] args: Node.ffi.CallbackFunction.args[] -> obj
 
@@ -80773,11 +80826,21 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                 [<EmitIndexer>]
                 abstract member Item: symbol: string -> bigint with get, set
 
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create(entries: seq<string * bigint>) : symbols = nativeOnly
+
             [<AllowNullLiteral>]
             [<Interface>]
             type getFunctions =
                 [<EmitIndexer>]
                 abstract member Item: symbol: string -> Node.ffi.WrappedFunction with get, set
+
+                [<Emit("Object.fromEntries($0)")>]
+                static member Create
+                    (entries: seq<string * Node.ffi.WrappedFunction>)
+                    : getFunctions
+                    =
+                    nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -190991,6 +191054,20 @@ Http2ServerRequest.isDisturbed($0)""")>]
             /// </summary>
             abstract member callback: bytesWritten: float * buffer: JS.Uint8Array -> bool
 
+            [<ParamObject; Emit("$0")>]
+            static member Create
+                (buffer: JS.Uint8Array, callback: Node.net.OnReadOpts.callback)
+                : OnReadOpts
+                =
+                nativeOnly
+
+            [<ParamObject; Emit("$0")>]
+            static member Create
+                (buffer: (unit -> JS.Uint8Array), callback: Node.net.OnReadOpts.callback)
+                : OnReadOpts
+                =
+                nativeOnly
+
         [<AllowNullLiteral>]
         [<Interface>]
         type TcpSocketConnectOpts =
@@ -195820,6 +195897,10 @@ SocketAddress.parse($0)""")>]
                     address: U2<string, ResizeArray<Node.dns.LookupAddress>> *
                     ?family: float ->
                         unit
+
+        module OnReadOpts =
+
+            type callback = delegate of bytesWritten: float * buffer: JS.Uint8Array -> bool
 
         module Socket =
 
@@ -252068,6 +252149,13 @@ WriteStream.isDisturbed($0)""")>]
             [<EmitIndexer>]
             abstract member Item: longOption: string -> Node.util.ParseArgsOptionDescriptor with get, set
 
+            [<Emit("Object.fromEntries($0)")>]
+            static member Create
+                (entries: seq<string * Node.util.ParseArgsOptionDescriptor>)
+                : ParseArgsOptionsConfig
+                =
+                nativeOnly
+
         [<AllowNullLiteral>]
         [<Interface>]
         type ParseArgsConfig =
@@ -253323,7 +253411,7 @@ WriteStream.isDisturbed($0)""")>]
                 [<ParamObject; Emit("$0")>]
                 static member Create
                     (
-                        values: Node.util.Exports.parseArgs__.values,
+                        values: Node.util.Exports.parseArgs__.values_1,
                         positionals: ResizeArray<string>,
                         ?tokens: ResizeArray<Node.util.Token>
                     )
@@ -253458,6 +253546,27 @@ WriteStream.isDisturbed($0)""")>]
                     [<EmitIndexer>]
                     abstract member Item:
                         longOption: string -> U3<string, bool, ResizeArray<U2<string, bool>>> option with get, set
+
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create
+                        (entries: seq<string * U3<string, bool, ResizeArray<U2<string, bool>>>>)
+                        : values
+                        =
+                        nativeOnly
+
+                [<AllowNullLiteral>]
+                [<Interface>]
+                type values_1 =
+                    [<EmitIndexer>]
+                    abstract member Item:
+                        longOption: string -> U3<string, bool, ResizeArray<U2<string, bool>>> option with get, set
+
+                    [<Emit("Object.fromEntries($0)")>]
+                    static member Create
+                        (entries: seq<string * U3<string, bool, ResizeArray<U2<string, bool>>>>)
+                        : values_1
+                        =
+                        nativeOnly
 
             module TextDecoder__ =
 
@@ -286822,6 +286931,21 @@ module UndiciTypes =
                 abstract member delete: origin: string -> unit
                 abstract member full: unit -> bool
 
+                [<ParamObject; Emit("$0")>]
+                static member Create
+                    (
+                        size: float,
+                        get:
+                            (string
+                                    -> UndiciTypes.interceptors.Interceptors_.DNSInterceptorOriginRecords option),
+                        set: UndiciTypes.interceptors.Interceptors_.DNSStorage.set,
+                        delete: (string -> unit),
+                        full: (unit -> bool)
+                    )
+                    : DNSStorage
+                    =
+                    nativeOnly
+
             [<AllowNullLiteral>]
             [<Interface>]
             type DNSInterceptorOpts =
@@ -286972,6 +287096,14 @@ module UndiciTypes =
                             nativeOnly
 
             module DNSStorage =
+
+                type set =
+                    delegate of
+                        origin: string *
+                        records:
+                            UndiciTypes.interceptors.Interceptors_.DNSInterceptorOriginRecords option *
+                        options: UndiciTypes.interceptors.Interceptors_.DNSStorage.set.options ->
+                            unit
 
                 module set =
 
@@ -289558,11 +289690,148 @@ module UndiciTypes =
                 /// </summary>
                 abstract member clientTtl: float option with get, set
 
+                [<ParamObject; Emit("$0")>]
+                static member Create
+                    (
+                        ?maxHeaderSize: float,
+                        ?headersTimeout: float,
+                        ?socketTimeout: obj,
+                        ?requestTimeout: obj,
+                        ?connectTimeout: float,
+                        ?bodyTimeout: float,
+                        ?idleTimeout: obj,
+                        ?keepAlive: obj,
+                        ?keepAliveTimeout: float,
+                        ?maxKeepAliveTimeout: obj,
+                        ?keepAliveMaxTimeout: float,
+                        ?keepAliveTimeoutThreshold: float,
+                        ?socketPath: string,
+                        ?pipelining: float,
+                        ?tls: obj,
+                        ?strictContentLength: bool,
+                        ?maxCachedSessions: float,
+                        ?maxRequestsPerClient: float,
+                        ?localAddress: string,
+                        ?maxResponseSize: float,
+                        ?webSocket: UndiciTypes.client.Client_.WebSocketOptions,
+                        ?autoSelectFamily: bool,
+                        ?autoSelectFamilyAttemptTimeout: float,
+                        ?allowH2: bool,
+                        ?maxConcurrentStreams: float,
+                        ?initialWindowSize: float,
+                        ?connectionWindowSize: float,
+                        ?pingInterval: float,
+                        ?factory: UndiciTypes.round_robin_pool.RoundRobinPool_.Options.factory,
+                        ?connections: float,
+                        ?clientTtl: float
+                    )
+                    : Options
+                    =
+                    nativeOnly
+
+                [<ParamObject; Emit("$0")>]
+                static member Create
+                    (
+                        connect:
+                            UndiciTypes.round_robin_pool.RoundRobinPool_.Options.connect.U2.Case1,
+                        ?maxHeaderSize: float,
+                        ?headersTimeout: float,
+                        ?socketTimeout: obj,
+                        ?requestTimeout: obj,
+                        ?connectTimeout: float,
+                        ?bodyTimeout: float,
+                        ?idleTimeout: obj,
+                        ?keepAlive: obj,
+                        ?keepAliveTimeout: float,
+                        ?maxKeepAliveTimeout: obj,
+                        ?keepAliveMaxTimeout: float,
+                        ?keepAliveTimeoutThreshold: float,
+                        ?socketPath: string,
+                        ?pipelining: float,
+                        ?tls: obj,
+                        ?strictContentLength: bool,
+                        ?maxCachedSessions: float,
+                        ?maxRequestsPerClient: float,
+                        ?localAddress: string,
+                        ?maxResponseSize: float,
+                        ?webSocket: UndiciTypes.client.Client_.WebSocketOptions,
+                        ?autoSelectFamily: bool,
+                        ?autoSelectFamilyAttemptTimeout: float,
+                        ?allowH2: bool,
+                        ?maxConcurrentStreams: float,
+                        ?initialWindowSize: float,
+                        ?connectionWindowSize: float,
+                        ?pingInterval: float,
+                        ?factory: UndiciTypes.round_robin_pool.RoundRobinPool_.Options.factory,
+                        ?connections: float,
+                        ?clientTtl: float
+                    )
+                    : Options
+                    =
+                    nativeOnly
+
+                [<ParamObject; Emit("$0")>]
+                static member Create
+                    (
+                        connect: UndiciTypes.connector.buildConnector_.connector,
+                        ?maxHeaderSize: float,
+                        ?headersTimeout: float,
+                        ?socketTimeout: obj,
+                        ?requestTimeout: obj,
+                        ?connectTimeout: float,
+                        ?bodyTimeout: float,
+                        ?idleTimeout: obj,
+                        ?keepAlive: obj,
+                        ?keepAliveTimeout: float,
+                        ?maxKeepAliveTimeout: obj,
+                        ?keepAliveMaxTimeout: float,
+                        ?keepAliveTimeoutThreshold: float,
+                        ?socketPath: string,
+                        ?pipelining: float,
+                        ?tls: obj,
+                        ?strictContentLength: bool,
+                        ?maxCachedSessions: float,
+                        ?maxRequestsPerClient: float,
+                        ?localAddress: string,
+                        ?maxResponseSize: float,
+                        ?webSocket: UndiciTypes.client.Client_.WebSocketOptions,
+                        ?autoSelectFamily: bool,
+                        ?autoSelectFamilyAttemptTimeout: float,
+                        ?allowH2: bool,
+                        ?maxConcurrentStreams: float,
+                        ?initialWindowSize: float,
+                        ?connectionWindowSize: float,
+                        ?pingInterval: float,
+                        ?factory: UndiciTypes.round_robin_pool.RoundRobinPool_.Options.factory,
+                        ?connections: float,
+                        ?clientTtl: float
+                    )
+                    : Options
+                    =
+                    nativeOnly
+
             module Options =
 
                 type factory =
                     delegate of
                         origin: Node.url.URL * opts: obj -> UndiciTypes.dispatcher.Dispatcher
+
+                module connect =
+
+                    module U2 =
+
+                        [<AllowNullLiteral>]
+                        [<Interface>]
+                        type Case1 =
+                            abstract member port: float option with get, set
+                            abstract member timeout: float option with get, set
+                            abstract member allowH2: bool option with get, set
+                            abstract member preferH2: bool option with get, set
+                            abstract member maxCachedSessions: float option with get, set
+                            abstract member socketPath: string option with get, set
+                            abstract member keepAlive: bool option with get, set
+                            abstract member keepAliveInitialDelay: float option with get, set
+                            abstract member typeOfService: float option with get, set
 
         type RoundRobinPoolStats = RoundRobinPool_.RoundRobinPoolStats
 
