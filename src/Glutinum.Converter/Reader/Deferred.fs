@@ -62,29 +62,59 @@ let private isDeclaredByType (typeParameter: Ts.TypeParameterDeclaration) =
         | _ -> false
     )
 
+/// `T = any` binds in `Compared` only: `{} extends T` has one answer, `T extends X` both branches
+type private Bindings =
+    {
+        Checked: Map<string, Ts.TypeNode>
+        Compared: Map<string, Ts.TypeNode>
+    }
+
 /// A type parameter of the declaring type stands for its default, else its constraint. One of a
 /// signature is the caller's to choose, `mount<Story = never>` keeps `Story`: only its
-/// constraint is known. `T = any` and `K extends keyof T` bind nothing
+/// constraint is known. `K extends keyof T` binds nothing
 let private boundTypeParameters (reader: ITypeScriptReader) (typeNode: Ts.TypeNode) =
-    (Map.empty, typeParametersInScope reader typeNode)
-    ||> List.fold (fun bound typeParameter ->
-        let name = identifierText typeParameter.name
+    let typeParameters = typeParametersInScope reader typeNode
 
-        let binding =
-            match typeParameter.``default``, typeParameter.``constraint`` with
-            | Some default_, _ when
-                isDeclaredByType typeParameter && default_.kind <> Ts.SyntaxKind.AnyKeyword
+    let checkedBindings =
+        (Map.empty, typeParameters)
+        ||> List.fold (fun bound typeParameter ->
+            let name = identifierText typeParameter.name
+
+            let binding =
+                match typeParameter.``default``, typeParameter.``constraint`` with
+                | Some default_, _ when
+                    isDeclaredByType typeParameter && default_.kind <> Ts.SyntaxKind.AnyKeyword
+                    ->
+                    Some default_
+                | Some _, _ -> None
+                | None, Some constraint_ when constraint_.kind <> Ts.SyntaxKind.TypeOperator ->
+                    Some constraint_
+                | _ -> None
+
+            match binding with
+            | Some binding when not (bound.ContainsKey name) -> bound.Add(name, binding)
+            | _ -> bound
+        )
+
+    let comparedBindings =
+        (checkedBindings, typeParameters)
+        ||> List.fold (fun bound typeParameter ->
+            let name = identifierText typeParameter.name
+
+            match typeParameter.``default`` with
+            | Some default_ when
+                isDeclaredByType typeParameter
+                && default_.kind = Ts.SyntaxKind.AnyKeyword
+                && not (bound.ContainsKey name)
                 ->
-                Some default_
-            | Some _, _ -> None
-            | None, Some constraint_ when constraint_.kind <> Ts.SyntaxKind.TypeOperator ->
-                Some constraint_
-            | _ -> None
+                bound.Add(name, default_)
+            | _ -> bound
+        )
 
-        match binding with
-        | Some binding when not (bound.ContainsKey name) -> bound.Add(name, binding)
-        | _ -> bound
-    )
+    {
+        Checked = checkedBindings
+        Compared = comparedBindings
+    }
 
 /// `T` of `JSHandle<T = any>`
 let isAnyTypeParameter (reader: ITypeScriptReader) (typeNode: Ts.TypeNode) =
@@ -297,7 +327,7 @@ let private isStillBound
 let rec private resolveWithBindings
     (checker: Ts.TypeChecker)
     (typeNode: Ts.TypeNode)
-    (bindings: Map<string, Ts.TypeNode>)
+    (bindings: Bindings)
     (bound: Map<string, Ts.TypeNode>)
     (typ: Ts.Type)
     : Ts.Type option
@@ -315,14 +345,20 @@ let rec private resolveWithBindings
         let bound =
             (bound, conditionals)
             ||> List.fold (fun bound conditional ->
-                (bound,
-                 typeParameterNamesOf checker conditional.checkType
-                 @ typeParameterNamesOf checker conditional.extendsType)
-                ||> List.fold (fun bound name ->
-                    match bindings.TryFind name with
-                    | Some binding when not (bound.ContainsKey name) -> bound.Add(name, binding)
+                let checkedNames = typeParameterNamesOf checker conditional.checkType
+
+                let comparedNames =
+                    typeParameterNamesOf checker conditional.extendsType
+                    |> List.filter (fun name -> not (List.contains name checkedNames))
+
+                let bind (candidates: Map<string, Ts.TypeNode>) bound name =
+                    match candidates.TryFind name with
+                    | Some binding when not (Map.containsKey name bound) ->
+                        Map.add name binding bound
                     | _ -> bound
-                )
+
+                let bound = (bound, checkedNames) ||> List.fold (bind bindings.Checked)
+                (bound, comparedNames) ||> List.fold (bind bindings.Compared)
             )
 
         // A synthesized conditional gets a new root each time, the loop ends on the bindings
@@ -392,7 +428,7 @@ let tryResolveDeferred (reader: ITypeScriptReader) (typeNode: Ts.TypeNode) : Glu
         not (isParseTreeNode typeNode)
         || not (standsForConditional checker Set.empty typeNode)
         || isWithinConstraint typeNode
-        || not (mentionsBoundTypeParameter bindings typeNode)
+        || not (mentionsBoundTypeParameter bindings.Compared typeNode)
     then
         None
     else

@@ -344,6 +344,7 @@ let private isSameKind (a: GlueMember) (b: GlueMember) =
 /// `getOne` in TypeScript, the subclass takes the base heritage and the members it does not redeclare
 let withoutRedeclaredBases
     (typeMemory: GlueType list)
+    (thisType: GlueThisType)
     (members: GlueMember list)
     (heritageClauses: GlueType list)
     : GlueType list * GlueMember list
@@ -372,7 +373,11 @@ let withoutRedeclaredBases
 
                     let baseMembers =
                         baseDeclaration.Members
-                        |> List.map (GlueSubstitution.substituteMember substitutions)
+                        |> List.map (
+                            GlueSubstitution.substituteMember (
+                                substitutions |> Map.add "this" (GlueType.ThisType thisType)
+                            )
+                        )
 
                     if hasCollision members baseMembers then
                         let names = members |> List.choose memberName |> Set.ofList

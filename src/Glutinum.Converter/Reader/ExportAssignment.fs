@@ -72,8 +72,14 @@ let readExportAssignment (reader: ITypeScriptReader) (exportNode: Ts.ExportAssig
         |> Option.bind (fun packageContext -> packageContext.DefaultExportName sourceFile.fileName)
 
     // `export = path` of a variable: the module is the variable
+    // `declare module "node:path" { namespace path { function join() } export = path }`
+    let isExportEqualsOfNamespace =
+        exportEqualsDeclarationKind = Some Ts.SyntaxKind.ModuleDeclaration
+        && exportNode.parent.kind = Ts.SyntaxKind.ModuleBlock
+
     let isExportEqualsOfVariable =
         exportEqualsDeclarationKind = Some Ts.SyntaxKind.VariableDeclaration
+        || isExportEqualsOfNamespace
 
     // `export = dayjs` of a function or a class: `module.exports` is the default import
     let isExportEqualsOfDeclaration =
@@ -106,6 +112,7 @@ let readExportAssignment (reader: ITypeScriptReader) (exportNode: Ts.ExportAssig
 
                     match declaredTypeNode with
                     | Some typeNode -> reader.ReadTypeNode typeNode
+                    | None when isExportEqualsOfNamespace -> GlueType.Primitive GluePrimitive.Any
                     | None ->
                         match tsTyp.flags with
                         | HasTypeFlags Ts.TypeFlags.Object ->

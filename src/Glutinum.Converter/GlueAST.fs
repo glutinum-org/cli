@@ -584,6 +584,8 @@ module GlueSubstitution =
             match Map.tryFind name substitutions with
             | Some replacement -> replacement
             | None -> glueType
+        // `this` can't name a type parameter, it is the key of the `this` type
+        | GlueType.ThisType _ -> Map.tryFind "this" substitutions |> Option.defaultValue glueType
         | GlueType.TypeReference typeReference ->
             GlueType.TypeReference
                 { typeReference with

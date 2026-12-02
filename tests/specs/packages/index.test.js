@@ -15,6 +15,7 @@ const fixtures = [
     "renamedImport",
     "unionAlias",
     "ambientModules",
+    "ambientNamespaceExportEquals",
     "globalScript",
     "externalRuntime",
     "globalAugmentation",

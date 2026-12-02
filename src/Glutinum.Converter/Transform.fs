@@ -2492,7 +2492,14 @@ let private tryTransformCallableInterface
 let private transformInterface (context: TransformContext) (info: GlueInterface) : FSharpInterface =
     let info =
         let heritageClauses, members =
-            withoutRedeclaredBases context.TypeMemory info.Members info.HeritageClauses
+            withoutRedeclaredBases
+                context.TypeMemory
+                {
+                    Name = info.Name
+                    TypeParameters = info.TypeParameters
+                }
+                info.Members
+                info.HeritageClauses
 
         { info with
             HeritageClauses = heritageClauses
@@ -3838,8 +3845,25 @@ let private tryAliasOfSelfReferencingArray (scope: AliasScope) (glueType: GlueTy
 
 /// `type Value = Foo[keyof Foo]` is the union of the member types
 let private aliasOfIndexedAccessType (scope: AliasScope) (glueType: GlueIndexedAccessType) =
-    match glueType.IndexType with
-    | GlueType.KeyOf(GlueType.Interface interfaceInfo) ->
+    match glueType.IndexType, glueType.ObjectType with
+    | GlueType.KeyOf(GlueType.Interface interfaceInfo as indexed),
+      GlueType.MappedType {
+                              TypeParameter = {
+                                                  Name = name
+                                                  Constraint = Some(GlueType.KeyOf(GlueType.Interface constraintInfo))
+                                              }
+                              Type = Some(GlueType.TypeParameter valueName)
+                          } when
+        name = valueName && constraintInfo.FullName = interfaceInfo.FullName
+        ->
+        match TypeAliasDeclaration.transformKeyOf scope.Context scope.Declaration.Name indexed with
+        | FSharpType.Discard -> aliasOf scope FSharpType.Object
+        | typ -> typ
+    | GlueType.KeyOf(GlueType.Interface interfaceInfo),
+      GlueType.TypeReference { FullName = fullName }
+    | GlueType.KeyOf(GlueType.Interface interfaceInfo), GlueType.Interface { FullName = fullName } when
+        fullName = interfaceInfo.FullName
+        ->
         interfaceInfo.Members
         |> List.collect (fun m ->
             match m with
@@ -3856,10 +3880,15 @@ let private aliasOfIndexedAccessType (scope: AliasScope) (glueType: GlueIndexedA
                 | _ -> [ typ ]
         )
         |> List.distinct
-        |> GlueTypeUnion
-        |> GlueType.Union
-        |> transformType scope.Context
-        |> aliasOf scope
+        |> function
+            | _ :: _ :: _ as cases when cases |> List.forall _.IsLiteral ->
+                aliasOfUnion scope cases (GlueType.Union(GlueTypeUnion cases))
+            | cases ->
+                cases
+                |> GlueTypeUnion
+                |> GlueType.Union
+                |> transformType scope.Context
+                |> aliasOf scope
     | _ -> aliasOf scope FSharpType.Discard
 
 let private aliasOfTypeReference (scope: AliasScope) (typeReference: GlueTypeReference) =
@@ -4475,6 +4504,10 @@ let private transformClassDeclaration
         let heritageClauses, members =
             withoutRedeclaredBases
                 context.TypeMemory
+                {
+                    Name = classDeclaration.Name
+                    TypeParameters = classDeclaration.TypeParameters
+                }
                 classDeclaration.Members
                 classDeclaration.HeritageClauses
 
