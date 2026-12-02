@@ -11,6 +11,72 @@ let private isScript (sourceFile: Ts.SourceFile) =
     not (ts.isExternalModule sourceFile)
     && (promotedAmbientModule sourceFile).IsNone
 
+let private unexportedDeclarationNames (checker: Ts.TypeChecker) (sourceFile: Ts.SourceFile) =
+    match checker.getSymbolAtLocation (unbox<Ts.Node> sourceFile) with
+    | Some moduleSymbol when
+        not (
+            moduleSymbol.exports.IsSome
+            && moduleSymbol.exports.Value.has (unbox<Ts.__String> "export=")
+        )
+        ->
+        let exports = checker.getExportsOfModule moduleSymbol
+
+        let exported =
+            exports
+            |> Seq.map (fun symbol -> resolveAlias checker symbol |> Option.defaultValue symbol)
+            |> ResizeArray
+
+        // `declare const wm: WebMidi; export { wm as WebMidi }`: the variable is read under its exported name
+        let exportNames = exports |> Seq.map _.name |> Set.ofSeq
+
+        let isExported (symbol: Ts.Symbol) =
+            exported |> Seq.exists (fun candidate -> obj.ReferenceEquals(candidate, symbol))
+
+        let declaredNames (statement: Ts.Statement) : Ts.Node list =
+            match statement.kind with
+            | Ts.SyntaxKind.FunctionDeclaration ->
+                (statement :?> Ts.FunctionDeclaration).name |> Option.map unbox |> Option.toList
+            | Ts.SyntaxKind.ClassDeclaration ->
+                (statement :?> Ts.ClassDeclaration).name |> Option.map unbox |> Option.toList
+            | Ts.SyntaxKind.ModuleDeclaration -> [ unbox (statement :?> Ts.ModuleDeclaration).name ]
+            | Ts.SyntaxKind.VariableStatement ->
+                (statement :?> Ts.VariableStatement).declarationList.declarations
+                |> Seq.map (fun declaration -> unbox<Ts.Node> declaration.name)
+                |> List.ofSeq
+            | _ -> []
+
+        sourceFile.statements
+        |> Seq.collect declaredNames
+        |> Seq.choose (fun name ->
+            checker.getSymbolAtLocation name
+            |> Option.filter (isExported >> not)
+            |> Option.map _.name
+        )
+        |> Set.ofSeq
+        |> fun names -> Set.difference names exportNames
+    | _ -> Set.empty
+
+// Asking the checker here changes the order TypeScript creates types in, and so the order of union cases
+let private typeofRoots (sourceFiles: Ts.SourceFile list) =
+    let roots = System.Collections.Generic.HashSet<string>()
+
+    let rec leftmost (entityName: Ts.Node) =
+        if entityName.kind = Ts.SyntaxKind.QualifiedName then
+            leftmost (unbox (entityName :?> Ts.QualifiedName).left)
+        else
+            entityName.getText ()
+
+    let rec visit (node: Ts.Node) : obj option =
+        if node.kind = Ts.SyntaxKind.TypeQuery then
+            roots.Add(leftmost (unbox (node :?> Ts.TypeQueryNode).exprName)) |> ignore
+
+        ts.forEachChild (node, visit)
+
+    for sourceFile in sourceFiles do
+        visit (unbox<Ts.Node> sourceFile) |> ignore
+
+    roots
+
 let private declarationKey (glueType: GlueType) =
     match glueType with
     | GlueType.Interface info -> Some("type", info.Name)
@@ -288,9 +354,22 @@ let readPackages
         let hoistedSpecifiers = ResizeArray<string * string>()
         let hoistedTypes = ResizeArray<GlueType>()
 
-        let withoutUnexported (fileName: string) (types: GlueType list) =
+        let typeofRoots = lazy (typeofRoots (filesOfPackage package))
+
+        let withoutValues (types: GlueType list) =
+            types
+            |> List.filter (
+                function
+                | GlueType.FunctionDeclaration _
+                | GlueType.Variable _
+                | GlueType.ExportDefault(GlueType.FunctionDeclaration _)
+                | GlueType.ExportDefault(GlueType.Variable _) -> false
+                | _ -> true
+            )
+
+        let markUnexported (isExported: string -> bool) (types: GlueType list) =
             let isUnexported (name: string) =
-                if packageContext.IsImportable(fileName, name) then
+                if isExported name then
                     false
                 else
                     unexported.Add name
@@ -310,7 +389,19 @@ let readPackages
                     && not (info.Name.StartsWith "\"" || info.Name.StartsWith "'")
                     && isUnexported info.Name
                     ->
-                    Some(GlueType.ModuleDeclaration { info with IsExported = false })
+                    let types =
+                        if typeofRoots.Value.Contains info.Name then
+                            info.Types
+                        else
+                            withoutValues info.Types
+
+                    Some(
+                        GlueType.ModuleDeclaration
+                            { info with
+                                IsExported = false
+                                Types = types
+                            }
+                    )
                 | glueType -> Some glueType
             )
 
@@ -359,6 +450,13 @@ let readPackages
                     |> Some
 
                 if fileName = package.EntryFile then
+                    let types =
+                        if ts.isExternalModule sourceFile then
+                            let unexportedNames = unexportedDeclarationNames checker sourceFile
+                            markUnexported (unexportedNames.Contains >> not) types
+                        else
+                            types
+
                     Some(Choice1Of2(scriptGlobals @ types, isScript sourceFile))
                 elif isScript sourceFile then
                     globals.AddRange scriptGlobals
@@ -368,7 +466,10 @@ let readPackages
                     else
                         fileModule types
                 else
-                    let types = withoutUnexported fileName types
+                    let types =
+                        markUnexported
+                            (fun name -> packageContext.IsImportable(fileName, name))
+                            types
 
                     // A declaration the root entry exports goes to the package module, the file
                     // keeps a module for the ones whose name is taken elsewhere
