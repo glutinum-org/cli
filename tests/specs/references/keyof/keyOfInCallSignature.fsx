@@ -24,7 +24,7 @@ module ContextVariableMap =
         [<Emit("\"metric\"")>]
         static member inline metric: Key<string> = nativeOnly
 
-type Get<'Key when 'Key :> obj> =
+type Get<'Key> =
     delegate of key: 'Key -> obj
 
 [<AllowNullLiteral>]

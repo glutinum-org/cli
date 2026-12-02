@@ -8,10 +8,10 @@ open System
 open Glutinum.Types.TypeScript
 
 type Nested =
-    ReadonlyArray<U2<obj, string>>
+    ReadonlyArray<Nested.Item>
 
 type Tree =
-    ResizeArray<U2<obj, float>>
+    ResizeArray<Tree.Item>
 
 [<RequireQualifiedAccess>]
 [<Erase>]
@@ -71,6 +71,62 @@ type Json =
     /// Unchecked, the value as <c>Case5</c> whatever case it holds
     [<Emit("$0")>]
     member _.AsCase5: Json.Cases.Case5 = nativeOnly
+
+module Nested =
+
+    [<RequireQualifiedAccess>]
+    [<Erase>]
+    type Item =
+        | Nested of Nested
+        | String of string
+
+        [<Emit("$0")>]
+        static member op_Implicit(value: Nested) : Item = nativeOnly
+
+        [<Emit("$0")>]
+        static member op_ErasedCast(value: Nested) : Item = nativeOnly
+
+        [<Emit("$0")>]
+        static member op_Implicit(value: string) : Item = nativeOnly
+
+        [<Emit("$0")>]
+        static member op_ErasedCast(value: string) : Item = nativeOnly
+
+        /// Unchecked, the value as <c>Nested</c> whatever case it holds
+        [<Emit("$0")>]
+        member _.AsNested: Nested = nativeOnly
+
+        /// Unchecked, the value as <c>String</c> whatever case it holds
+        [<Emit("$0")>]
+        member _.AsString: string = nativeOnly
+
+module Tree =
+
+    [<RequireQualifiedAccess>]
+    [<Erase>]
+    type Item =
+        | Tree of Tree
+        | Number of float
+
+        [<Emit("$0")>]
+        static member op_Implicit(value: Tree) : Item = nativeOnly
+
+        [<Emit("$0")>]
+        static member op_ErasedCast(value: Tree) : Item = nativeOnly
+
+        [<Emit("$0")>]
+        static member op_Implicit(value: float) : Item = nativeOnly
+
+        [<Emit("$0")>]
+        static member op_ErasedCast(value: float) : Item = nativeOnly
+
+        /// Unchecked, the value as <c>Tree</c> whatever case it holds
+        [<Emit("$0")>]
+        member _.AsTree: Tree = nativeOnly
+
+        /// Unchecked, the value as <c>Number</c> whatever case it holds
+        [<Emit("$0")>]
+        member _.AsNumber: float = nativeOnly
 
 module Json =
 

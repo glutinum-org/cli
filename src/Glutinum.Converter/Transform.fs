@@ -2934,6 +2934,8 @@ module private TypeParameterTransform =
                     sealedType = fsharpType,
                     default_ = default_
                 )
+            | FSharpType.Object ->
+                TypeParameter.TransformResult.Create(typeParameter.Name, default_ = default_)
             | fsharpType ->
                 TypeParameter.TransformResult.Create(
                     typeParameter.Name,
@@ -3752,6 +3754,49 @@ let private aliasOfUnion (scope: AliasScope) (cases: GlueType list) (unionType: 
             context.State.UnionAliasesBeingExpanded.Count - 1
         )
 
+let private tryAliasOfSelfReferencingArray (scope: AliasScope) (glueType: GlueType) =
+    let elementCases =
+        match glueType with
+        | GlueType.Array(GlueType.Union(GlueTypeUnion cases))
+        | GlueType.ReadOnly(GlueType.Array(GlueType.Union(GlueTypeUnion cases)))
+        | GlueType.TypeReference {
+                                     Name = "Array" | "ReadonlyArray"
+                                     TypeArguments = [ GlueType.Union(GlueTypeUnion cases) ]
+                                 } -> Some cases
+        | _ -> None
+
+    match elementCases with
+    | Some cases when
+        scope.TypeParameters.Value.TypeParameters.IsEmpty
+        && isSelfReferencingUnion scope.Declaration.Name cases
+        ->
+        let context = scope.Context
+        let itemContext = context.PushScope "Item"
+        let casesContext = itemContext.PushScope "Cases"
+
+        let caseTypes =
+            cases
+            |> List.filter (not << UnionOverloads.isNullish)
+            |> List.map arrayAsInput
+            |> List.mapi (fun index caseType ->
+                transformType (casesContext.PushScope $"Case%i{index + 1}") caseType
+            )
+            |> List.distinct
+
+        erasedUnion "Item" [] caseTypes |> FSharpType.Union |> itemContext.ExposeType
+
+        let item = referenceToExposed itemContext "Item" []
+
+        let arrayType =
+            match glueType with
+            | GlueType.Array _ -> FSharpType.ResizeArray item
+            | _ ->
+                context.ExposeReadonlyArray()
+                FSharpType.JSApi(FSharpJSApi.ReadonlyArray item)
+
+        Some(aliasOf scope arrayType)
+    | _ -> None
+
 /// `type Value = Foo[keyof Foo]` is the union of the member types
 let private aliasOfIndexedAccessType (scope: AliasScope) (glueType: GlueIndexedAccessType) =
     match glueType.IndexType with
@@ -3903,7 +3948,14 @@ let private aliasOfFunctionType (scope: AliasScope) (functionType: GlueFunctionT
 
     let declaredTypeParameters = scope.TypeParameters.Value.TypeParameters
 
-    if isLambdaSignature parameters [] declaredTypeParameters then
+    // F# rejects an abbreviation naming itself (FS0953), a delegate can
+    let isSelfReferencing =
+        functionType.Type :: (parameters |> List.map _.Type)
+        |> List.exists (fun glueType ->
+            replaceSelfReference scope.Declaration.Name glueType <> glueType
+        )
+
+    if not isSelfReferencing && isLambdaSignature parameters [] declaredTypeParameters then
         ({
             Parameters = parameters |> List.map (transformParameter context)
             ReturnType =
@@ -4053,91 +4105,99 @@ let private transformTypeAliasDeclaration
         | glueType -> replaceSelfReference glueTypeAliasDeclaration.Name glueType
 
     let fsharpType =
-        match aliasType with
-        | GlueType.Union(GlueTypeUnion cases) as unionType -> aliasOfUnion scope cases unionType
+        match tryAliasOfSelfReferencingArray scope glueTypeAliasDeclaration.Type, aliasType with
+        | Some fsharpType, _ -> fsharpType
+        | None, aliasType ->
 
-        | GlueType.KeyOf glueType ->
-            match
-                TypeAliasDeclaration.transformKeyOf context glueTypeAliasDeclaration.Name glueType
-            with
-            // `keyof StoreMutators<unknown, unknown>` of an empty registry has no key, the
-            // alias is still referenced by the re-exports
-            | FSharpType.Discard -> aliasOf scope FSharpType.Object
-            | typ -> typ
+            match aliasType with
+            | GlueType.Union(GlueTypeUnion cases) as unionType -> aliasOfUnion scope cases unionType
 
-        | GlueType.IndexedAccessType glueType -> aliasOfIndexedAccessType scope glueType
+            | GlueType.KeyOf glueType ->
+                match
+                    TypeAliasDeclaration.transformKeyOf
+                        context
+                        glueTypeAliasDeclaration.Name
+                        glueType
+                with
+                // `keyof StoreMutators<unknown, unknown>` of an empty registry has no key, the
+                // alias is still referenced by the re-exports
+                | FSharpType.Discard -> aliasOf scope FSharpType.Object
+                | typ -> typ
 
-        | GlueType.Literal literalInfo ->
-            TypeAliasDeclaration.transformLiteral scope.XmlDoc typeAliasName literalInfo
+            | GlueType.IndexedAccessType glueType -> aliasOfIndexedAccessType scope glueType
 
-        | GlueType.Primitive primitiveInfo ->
-            transformPrimitive primitiveInfo |> FSharpType.Primitive |> aliasOf scope
+            | GlueType.Literal literalInfo ->
+                TypeAliasDeclaration.transformLiteral scope.XmlDoc typeAliasName literalInfo
 
-        | GlueType.TemplateLiteral -> FSharpType.Primitive FSharpPrimitive.String |> aliasOf scope
+            | GlueType.Primitive primitiveInfo ->
+                transformPrimitive primitiveInfo |> FSharpType.Primitive |> aliasOf scope
 
-        | GlueType.TypeReference typeReference -> aliasOfTypeReference scope typeReference
+            | GlueType.TemplateLiteral ->
+                FSharpType.Primitive FSharpPrimitive.String |> aliasOf scope
 
-        | GlueType.Array glueType ->
-            transformType context (GlueType.Array glueType) |> aliasOf scope
+            | GlueType.TypeReference typeReference -> aliasOfTypeReference scope typeReference
 
-        | GlueType.UtilityType utilityType -> aliasOfUtilityType scope utilityType
+            | GlueType.Array glueType ->
+                transformType context (GlueType.Array glueType) |> aliasOf scope
 
-        | GlueType.FunctionType functionType -> aliasOfFunctionType scope functionType
+            | GlueType.UtilityType utilityType -> aliasOfUtilityType scope utilityType
 
-        // The scope avoids naming an anonymous element type after the alias
-        | GlueType.TupleType glueTypes ->
-            transformTupleType (context.PushScope "Item") glueTypes |> aliasOf scope
+            | GlueType.FunctionType functionType -> aliasOfFunctionType scope functionType
 
-        | GlueType.IntersectionType members ->
-            aliasInterface (TransformMembers.toFSharpMember context members) []
+            // The scope avoids naming an anonymous element type after the alias
+            | GlueType.TupleType glueTypes ->
+                transformTupleType (context.PushScope "Item") glueTypes |> aliasOf scope
 
-        | GlueType.IntersectionOfReferences(references, members) ->
-            match inheritableBases context references with
-            | [] -> aliasOf scope FSharpType.Object
-            | bases ->
+            | GlueType.IntersectionType members ->
+                aliasInterface (TransformMembers.toFSharpMember context members) []
+
+            | GlueType.IntersectionOfReferences(references, members) ->
+                match inheritableBases context references with
+                | [] -> aliasOf scope FSharpType.Object
+                | bases ->
+                    aliasInterface
+                        (TransformMembers.toFSharpMember context members)
+                        (bases |> List.map (transformType context))
+
+            | GlueType.TypeLiteral typeLiteralInfo -> aliasOfTypeLiteral scope typeLiteralInfo
+
+            | GlueType.Unknown -> aliasOf scope FSharpType.Object
+
+            | GlueType.TypeParameter typeParameterInfo ->
+                FSharpType.TypeParameter typeParameterInfo |> aliasOf scope
+
+            | GlueType.MappedType mappedType ->
                 aliasInterface
-                    (TransformMembers.toFSharpMember context members)
-                    (bases |> List.map (transformType context))
+                    (mappedType
+                     |> transformMappedTypeMembers context
+                     |> TransformMembers.toFSharpMember context)
+                    []
 
-        | GlueType.TypeLiteral typeLiteralInfo -> aliasOfTypeLiteral scope typeLiteralInfo
+            | GlueType.ConstructorType constructSignature ->
+                aliasOfConstructorType scope constructSignature
 
-        | GlueType.Unknown -> aliasOf scope FSharpType.Object
+            | GlueType.ReadOnly(GlueType.Array _ as glueType) ->
+                transformReadOnlyModifier context glueType |> aliasOf scope
 
-        | GlueType.TypeParameter typeParameterInfo ->
-            FSharpType.TypeParameter typeParameterInfo |> aliasOf scope
+            | GlueType.ReadOnly glueType ->
+                transformReadOnlyModifier (context.PushScope "Item") glueType |> aliasOf scope
 
-        | GlueType.MappedType mappedType ->
-            aliasInterface
-                (mappedType
-                 |> transformMappedTypeMembers context
-                 |> TransformMembers.toFSharpMember context)
-                []
-
-        | GlueType.ConstructorType constructSignature ->
-            aliasOfConstructorType scope constructSignature
-
-        | GlueType.ReadOnly(GlueType.Array _ as glueType) ->
-            transformReadOnlyModifier context glueType |> aliasOf scope
-
-        | GlueType.ReadOnly glueType ->
-            transformReadOnlyModifier (context.PushScope "Item") glueType |> aliasOf scope
-
-        // We don't know how to handle these types yet, so we default to obj
-        | GlueType.ClassDeclaration _
-        | GlueType.FileModule _
-        | GlueType.ReExport _
-        | GlueType.ConditionalType _
-        | GlueType.Enum _
-        | GlueType.Interface _
-        | GlueType.ModuleDeclaration _
-        | GlueType.TypeAliasDeclaration _
-        | GlueType.Discard
-        | GlueType.FunctionDeclaration _
-        | GlueType.ThisType _
-        | GlueType.Variable _
-        | GlueType.ExportDefault _
-        | GlueType.NamedTupleType _
-        | GlueType.OptionalType _ -> aliasOf scope FSharpType.Object
+            // We don't know how to handle these types yet, so we default to obj
+            | GlueType.ClassDeclaration _
+            | GlueType.FileModule _
+            | GlueType.ReExport _
+            | GlueType.ConditionalType _
+            | GlueType.Enum _
+            | GlueType.Interface _
+            | GlueType.ModuleDeclaration _
+            | GlueType.TypeAliasDeclaration _
+            | GlueType.Discard
+            | GlueType.FunctionDeclaration _
+            | GlueType.ThisType _
+            | GlueType.Variable _
+            | GlueType.ExportDefault _
+            | GlueType.NamedTupleType _
+            | GlueType.OptionalType _ -> aliasOf scope FSharpType.Object
 
     if scope.TypeParameters.IsValueCreated then
         let typeParameters = scope.TypeParameters.Value.TypeParameters

@@ -15,7 +15,7 @@ type User =
 
 [<AllowNullLiteral>]
 [<Interface>]
-type Picked<'T, 'K when 'K :> obj> =
+type Picked<'T, 'K> =
     interface end
 
 [<AllowNullLiteral>]

@@ -34,7 +34,7 @@ module UnboundTypeParameter =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type OmitKeyof<'TObject, 'TKey when 'TKey :> obj> =
+    type OmitKeyof<'TObject, 'TKey> =
         interface end
 
     [<AllowNullLiteral>]

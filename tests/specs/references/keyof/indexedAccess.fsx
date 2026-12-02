@@ -8,7 +8,7 @@ open System
 [<Erase>]
 type Exports =
     [<Import("get", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member get<'T, 'K when 'K :> obj> (config: 'T, key: 'K) : unit = nativeOnly
+    static member get<'T, 'K> (config: 'T, key: 'K) : unit = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]

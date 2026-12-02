@@ -205584,7 +205584,7 @@ URL.parse($0, $1)""")>]
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type TokenForOptions<'T, 'K when 'K :> obj> = interface end
+        type TokenForOptions<'T, 'K> = interface end
 
         [<AllowNullLiteral>]
         [<Interface>]

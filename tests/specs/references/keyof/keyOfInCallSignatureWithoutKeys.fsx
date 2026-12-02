@@ -16,7 +16,7 @@ module Empty =
     type Key<'V> =
         interface end
 
-type Get<'Key when 'Key :> obj> =
+type Get<'Key> =
     delegate of key: 'Key -> obj
 
 [<AllowNullLiteral>]

@@ -6,7 +6,7 @@ open System
 
 [<AllowNullLiteral>]
 [<Interface>]
-type OtherKeys<'T, 'K when 'K :> obj> =
+type OtherKeys<'T, 'K> =
     interface end
 
 (***)
