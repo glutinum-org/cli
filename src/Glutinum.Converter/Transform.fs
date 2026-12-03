@@ -4420,32 +4420,18 @@ let private transformTypeAliasDeclaration
 
 module private ReExport =
 
-    /// A constraint the transform writes the same way wherever it appears
-    let rec private isExpressible (glueType: GlueType) =
-        match glueType with
-        | GlueType.TypeReference _
-        | GlueType.Primitive _
-        | GlueType.Unknown -> true
-        // The transform keeps the wrapper and writes the inner type
-        | GlueType.ReadOnly innerType
-        | GlueType.Array innerType
-        | GlueType.OptionalType innerType -> isExpressible innerType
-        | GlueType.Union(GlueTypeUnion cases) -> cases |> List.forall isExpressible
-        | GlueType.TupleType elements -> elements |> List.forall isExpressible
-        | _ -> false
-
+    /// Only a `keyof` constraint is an F# constraint of the declaration
     let canForwardConstraints (typeParameters: GlueTypeParameter list) =
         typeParameters
         |> List.forall (fun typeParameter ->
             match typeParameter.Constraint with
-            | None
-            // Dropped by the transform
-            | Some(GlueType.TypeLiteral _)
-            | Some(GlueType.IntersectionType _)
-            | Some(GlueType.UtilityType _)
-            | Some(GlueType.MappedType _) -> true
-            | Some constraintType -> isExpressible constraintType
+            | Some(GlueType.KeyOf _) -> false
+            | _ -> true
         )
+
+    let withoutConstraints (typeParameters: GlueTypeParameter list) =
+        typeParameters
+        |> List.map (fun typeParameter -> { typeParameter with Constraint = None })
 
 let private transformReExport
     (context: TransformContext)
@@ -4475,7 +4461,9 @@ let private transformReExport
         []
     | Some(originalName, typeParameters) ->
         let name, context = sanitizeTypeNameAndPushScope reExport.Name context
-        let typeParameters = transformDeclarationTypeParameters context typeParameters
+
+        let typeParameters =
+            transformDeclarationTypeParameters context (ReExport.withoutConstraints typeParameters)
 
         let reExportAlias =
             ({
