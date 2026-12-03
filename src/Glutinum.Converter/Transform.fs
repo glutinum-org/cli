@@ -1179,7 +1179,9 @@ let private transformParameter
                                            Name = "ResizeArray"
                                            TypeArguments = [ underlyingType ]
                                        } -> underlyingType
-            | _ -> computedType
+            | FSharpType.JSApi(FSharpJSApi.ReadonlyArray underlyingType) -> underlyingType
+            // `...args: EventParams<Map, Ev>` is the tuple of the arguments, not one of them
+            | _ -> FSharpType.Object
         else
             computedType
 
