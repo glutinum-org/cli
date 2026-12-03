@@ -3998,8 +3998,7 @@ let private aliasOfIndexedAccessType (scope: AliasScope) (glueType: GlueIndexedA
         )
         |> List.distinct
         |> function
-            | _ :: _ :: _ as cases when cases |> List.forall _.IsLiteral ->
-                aliasOfUnion scope cases (GlueType.Union(GlueTypeUnion cases))
+            | _ :: _ :: _ as cases -> aliasOfUnion scope cases (GlueType.Union(GlueTypeUnion cases))
             | cases ->
                 cases
                 |> GlueTypeUnion

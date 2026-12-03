@@ -15,8 +15,42 @@ type ConfigTypeMap =
     [<ParamObject; Emit("$0")>]
     static member Create (methodA: float, methodB: bool, methodC: bool) : ConfigTypeMap = nativeOnly
 
+[<RequireQualifiedAccess>]
+[<Erase>]
 type ConfigType =
-    U3<string, float, bool>
+    | String of string
+    | Number of float
+    | Bool of bool
+
+    [<Emit("$0")>]
+    static member op_Implicit(value: string) : ConfigType = nativeOnly
+
+    [<Emit("$0")>]
+    static member op_ErasedCast(value: string) : ConfigType = nativeOnly
+
+    [<Emit("$0")>]
+    static member op_Implicit(value: float) : ConfigType = nativeOnly
+
+    [<Emit("$0")>]
+    static member op_ErasedCast(value: float) : ConfigType = nativeOnly
+
+    [<Emit("$0")>]
+    static member op_Implicit(value: bool) : ConfigType = nativeOnly
+
+    [<Emit("$0")>]
+    static member op_ErasedCast(value: bool) : ConfigType = nativeOnly
+
+    /// Unchecked, the value as <c>String</c> whatever case it holds
+    [<Emit("$0")>]
+    member _.AsString: string = nativeOnly
+
+    /// Unchecked, the value as <c>Number</c> whatever case it holds
+    [<Emit("$0")>]
+    member _.AsNumber: float = nativeOnly
+
+    /// Unchecked, the value as <c>Bool</c> whatever case it holds
+    [<Emit("$0")>]
+    member _.AsBool: bool = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"
