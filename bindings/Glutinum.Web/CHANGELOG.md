@@ -1,5 +1,5 @@
 ---
-last_commit_released: ffb5dd3ac2179fc89380b0be9b3795ce3f122ea4
+last_commit_released: 559c3cbe98aa5fd79a154633a5f00ed415cc2fc4
 name: Glutinum.Web
 ---
 
@@ -12,6 +12,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 This changelog is generated using [EasyBuild.ShipIt](https://github.com/easybuild-org/EasyBuild.ShipIt).
 
 ⚠ Only edit the front matter metadata at the top of this file. All other changes will be overwritten when a new release is created.
+
+## 1.0.0-beta.12 - 2026-12-03
+
+### 🐞 Bug Fixes
+
+* Create for methods and dictionaries, this in inherited methods ([183e5e4](https://github.com/glutinum-org/cli/commit/183e5e435266d09be64f90b68fb63e81fe5f8eda))
+
+<strong><small>[View changes on Github](https://github.com/glutinum-org/cli/compare/ffb5dd3ac2179fc89380b0be9b3795ce3f122ea4..559c3cbe98aa5fd79a154633a5f00ed415cc2fc4)</small></strong>
 
 ## 1.0.0-beta.11 - 2026-10-13
 
