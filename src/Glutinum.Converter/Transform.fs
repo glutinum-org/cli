@@ -3080,6 +3080,11 @@ module private TypeParameterTransform =
             | FSharpType.TypeReference { Name = "Action" } ->
                 TypeParameter.TransformResult.Create(typeParameter.Name, default_ = default_)
 
+            // `T extends object` takes any F# type
+            | FSharpType.Primitive FSharpPrimitive.Null
+            | FSharpType.Object ->
+                TypeParameter.TransformResult.Create(typeParameter.Name, default_ = default_)
+
             // Try to resolve sealed constraints
             //
             // A sealed constraint means that the type parameter can only be the specified type.

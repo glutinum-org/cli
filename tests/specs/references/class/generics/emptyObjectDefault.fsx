@@ -8,7 +8,7 @@ open System
 [<Erase>]
 type Exports =
     [<Import("TracingChannel", "REPLACE_ME_WITH_MODULE_NAME"); EmitConstructor>]
-    static member TracingChannel<'StoreType> () : TracingChannel<'StoreType> = nativeOnly
+    static member TracingChannel<'StoreType, 'ContextType> () : TracingChannel<'StoreType, 'ContextType> = nativeOnly
     [<Import("Named", "REPLACE_ME_WITH_MODULE_NAME"); EmitConstructor>]
     static member Named<'Options> () : Named<'Options> = nativeOnly
 

@@ -75,6 +75,30 @@ type private Bindings =
 let private boundTypeParameters (reader: ITypeScriptReader) (typeNode: Ts.TypeNode) =
     let typeParameters = typeParametersInScope reader typeNode
 
+    // `get<T, R = AxiosResponseDefault>(url: string)`: no argument infers `R`, its default applies
+    let isNotInferable (typeParameter: Ts.TypeParameterDeclaration) =
+        let name = identifierText typeParameter.name
+        let signature: Ts.Node = !!typeParameter.parent
+
+        let rec mentions (node: Ts.Node) =
+            (node.kind = Ts.SyntaxKind.TypeReference
+             && entityNameText !!(node :?> Ts.TypeReferenceNode).typeName = name)
+            || (ts.forEachChild (
+                   node,
+                   (fun child ->
+                       if mentions child then
+                           Some true
+                       else
+                           None
+                   )
+                )
+                |> Option.defaultValue false)
+
+        not (isNull signature)
+        && not (isDeclaredByType typeParameter)
+        && not (isNull signature?parameters)
+        && (signature?parameters: Ts.NodeArray<Ts.Node>) |> Seq.exists mentions |> not
+
     let checkedBindings =
         (Map.empty, typeParameters)
         ||> List.fold (fun bound typeParameter ->
@@ -83,7 +107,8 @@ let private boundTypeParameters (reader: ITypeScriptReader) (typeNode: Ts.TypeNo
             let binding =
                 match typeParameter.``default``, typeParameter.``constraint`` with
                 | Some default_, _ when
-                    isDeclaredByType typeParameter && default_.kind <> Ts.SyntaxKind.AnyKeyword
+                    (isDeclaredByType typeParameter || isNotInferable typeParameter)
+                    && default_.kind <> Ts.SyntaxKind.AnyKeyword
                     ->
                     Some default_
                 | Some _, _ -> None
