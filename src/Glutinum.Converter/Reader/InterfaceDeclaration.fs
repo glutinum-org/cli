@@ -32,26 +32,43 @@ let readInterfaceDeclaration
     let typeParameters =
         let own = reader.ReadTypeParameters declaration.typeParameters
 
+        let declarations =
+            reader.checker.getSymbolAtLocation declaration.name
+            |> Option.bind (fun symbol -> symbol.declarations)
+            |> Option.map Seq.toList
+            |> Option.defaultValue []
+
+        let others () =
+            declarations
+            |> List.filter (fun other ->
+                other.kind = Ts.SyntaxKind.InterfaceDeclaration
+                && not (obj.ReferenceEquals(other, declaration))
+            )
+            |> List.map (fun other ->
+                reader.ReadTypeParameters (other :?> Ts.InterfaceDeclaration).typeParameters
+            )
+
+        let mergesWithClass =
+            declarations
+            |> List.exists (fun other -> other.kind = Ts.SyntaxKind.ClassDeclaration)
+
+        // `interface Container {}` merged with `interface Container<C>` in another file
+        if own.IsEmpty && not mergesWithClass then
+            others ()
+            |> List.fold
+                (fun longest other ->
+                    if List.length other > List.length longest then
+                        other
+                    else
+                        longest
+                )
+                []
         // `interface AsyncIterator<T, TReturn, TNext>` merged with
         // `interface AsyncIterator<T, TReturn = any, TNext = any>` in another file
-        if own |> List.forall (fun typeParameter -> typeParameter.Default.IsSome) then
+        elif own |> List.forall (fun typeParameter -> typeParameter.Default.IsSome) then
             own
         else
-            let othersDefaults =
-                match reader.checker.getSymbolAtLocation declaration.name with
-                | Some symbol ->
-                    symbol.declarations
-                    |> Option.map Seq.toList
-                    |> Option.defaultValue []
-                    |> List.filter (fun other ->
-                        other.kind = Ts.SyntaxKind.InterfaceDeclaration
-                        && not (obj.ReferenceEquals(other, declaration))
-                    )
-                    |> List.map (fun other ->
-                        reader.ReadTypeParameters
-                            (other :?> Ts.InterfaceDeclaration).typeParameters
-                    )
-                | None -> []
+            let othersDefaults = others ()
 
             own
             |> List.mapi (fun index typeParameter ->

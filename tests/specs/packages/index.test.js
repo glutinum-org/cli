@@ -8,6 +8,7 @@ const __dirname = dirname(import.meta)
 // Each fixture is a package directory: a `package.json` pointing at an entry `.d.ts`
 // and the files it imports. The package is generated as a single `.fs` file.
 const fixtures = [
+    "globalInterfaceInTwoFiles",
     "multiFile",
     "duplicateTypes",
     "externalDependency",
