@@ -611,7 +611,8 @@ let readOmitOrPick
         match keysToOmitType.flags with
         | HasTypeFlags Ts.TypeFlags.TypeParameter
         | HasTypeFlags Ts.TypeFlags.Index
-        | HasTypeFlags Ts.TypeFlags.IndexedAccess -> true
+        | HasTypeFlags Ts.TypeFlags.IndexedAccess
+        | HasTypeFlags Ts.TypeFlags.Conditional -> true
         | _ -> false
 
     let tryReadValueOfKeys (typ: Ts.Type) =
