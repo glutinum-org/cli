@@ -19,6 +19,8 @@ type Exports =
     static member Map (element: string, ?options: MapOptions) : Map = nativeOnly
 ```
 
+A `const` whose type is a function type or `typeof` a function is a method, the same as a function declaration. A `const` whose type is a named alias or an object type is a property.
+
 Open the type to call them without the prefix:
 
 ```fsharp

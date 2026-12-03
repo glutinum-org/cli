@@ -1,0 +1,10 @@
+export declare const one: (x: number) => string;
+export declare const two: (x: number, y?: string) => void;
+export declare const gen: <T>(x: T) => T;
+export declare function marked<P = string>(src: string): P;
+export declare function marked(src: string, enabled: boolean): string;
+export declare const parse: typeof marked;
+export declare const options: (value: string) => typeof marked;
+export type Handler = (x: number) => void;
+export declare const handler: Handler;
+export declare const formatters: { a: (x: number) => string };

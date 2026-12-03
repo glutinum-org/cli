@@ -11,7 +11,7 @@ open Glutinum.Types.TypeScript
 [<Erase>]
 type Exports =
     [<Import("html", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member inline html: Exports.html__.Type = nativeOnly
+    static member html (strings: TemplateStringsArray, [<ParamArray>] values: obj []) : TemplateResult<ResultType> = nativeOnly
     [<Import("svg", "REPLACE_ME_WITH_MODULE_NAME")>]
     static member svg (strings: TemplateStringsArray) : TemplateResult<ResultType> = nativeOnly
     [<Import("any", "REPLACE_ME_WITH_MODULE_NAME")>]
@@ -38,13 +38,6 @@ type UncompiledTemplateResult =
 
 type TemplateResult =
     TemplateResult<ResultType>
-
-module Exports =
-
-    module html__ =
-
-        type Type =
-            delegate of strings: TemplateStringsArray * [<ParamArray>] values: obj [] -> TemplateResult<ResultType>
 
 (***)
 #r "nuget: Fable.Core"

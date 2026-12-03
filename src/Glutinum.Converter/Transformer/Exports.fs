@@ -193,6 +193,51 @@ let private exportVariable (scope: ExportScope) (info: GlueVariable) : ExportMem
     |> List.singleton
     |> fun members -> exportMembers members (Set.singleton name)
 
+/// `export const parse: typeof marked` is called like a function declaration
+let private signaturesOfFunctionValue (info: GlueVariable) : GlueFunctionDeclaration list =
+    let declaration
+        (typeParameters: GlueTypeParameter list)
+        (parameters: GlueParameter list)
+        (returnType: GlueType)
+        =
+        {
+            Documentation = info.Documentation
+            IsDeclared = true
+            Name = info.Name
+            Type = returnType
+            Parameters = parameters
+            TypeParameters = typeParameters
+        }
+
+    match info.Type with
+    | GlueType.FunctionType functionType ->
+        [
+            declaration
+                (functionType.TypeParameters
+                 |> List.filter (fun typeParameter ->
+                     List.contains typeParameter.Name functionType.OwnTypeParameterNames
+                 ))
+                functionType.Parameters
+                functionType.Type
+        ]
+    | GlueType.TypeLiteral { Members = _ :: _ as members } ->
+        let signatures =
+            members
+            |> List.choose (
+                function
+                | GlueMember.CallSignature signature -> Some signature
+                | _ -> None
+            )
+
+        if signatures.Length = members.Length then
+            signatures
+            |> List.map (fun signature ->
+                declaration signature.TypeParameters signature.Parameters signature.Type
+            )
+        else
+            []
+    | _ -> []
+
 /// `exports` are the exports left to read, the function included
 let private exportFunction
     (scope: ExportScope)
@@ -694,6 +739,14 @@ let transformExports
         )
         |> List.collect (
             function
+            | GlueType.Variable info as variable ->
+                match signaturesOfFunctionValue info with
+                | [] -> [ variable ]
+                | signatures -> signatures |> List.map GlueType.FunctionDeclaration
+            | glueType -> [ glueType ]
+        )
+        |> List.collect (
+            function
             | GlueType.FunctionDeclaration info
             | GlueType.ExportDefault(GlueType.FunctionDeclaration info) ->
                 KeyOfMaps.expandFunction context.State.KeyOfMaps info
@@ -773,7 +826,17 @@ let transformExports
         | head :: tail ->
             let added =
                 match head with
-                | GlueType.Variable info -> exportVariable scope info
+                | GlueType.Variable info ->
+                    match signaturesOfFunctionValue info with
+                    | [] -> exportVariable scope info
+                    // A member of the `export =` object, prepended after the overloads are expanded
+                    | signatures ->
+                        let added =
+                            signatures |> List.map (exportFunction scope seenNames glueTypes)
+
+                        exportMembers
+                            (added |> List.collect _.Members)
+                            (added |> List.map _.Names |> Set.unionMany)
 
                 | GlueType.FunctionDeclaration info -> exportFunction scope seenNames glueTypes info
 

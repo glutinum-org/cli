@@ -19,6 +19,7 @@ This table is maintained by hand and can fall behind the generator. When the out
 <tbody>
 <tr><td><code>function f(): void</code></td><td><code>static member f () : unit</code> on <code>Exports</code>, with <code>Import</code></td></tr>
 <tr><td><code>const x: number</code></td><td><code>static member inline x: float</code> on <code>Exports</code></td></tr>
+<tr><td><code>const f: (x: number) =&gt; string</code></td><td><code>static member f (x: float) : string</code> on <code>Exports</code></td></tr>
 <tr><td><code>class C</code></td><td>interface <code>C</code>, and <code>static member C ()</code> on <code>Exports</code> with <code>EmitConstructor</code></td></tr>
 <tr><td><code>static</code> member of a class</td><td><code>static member inline</code> on the interface, emitted as JavaScript</td></tr>
 <tr><td><code>interface I</code></td><td><code>[&lt;AllowNullLiteral&gt;] [&lt;Interface&gt;] type I</code></td></tr>

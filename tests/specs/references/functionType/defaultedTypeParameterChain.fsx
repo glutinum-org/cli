@@ -8,9 +8,9 @@ open System
 [<Erase>]
 type Exports =
     [<Import("a", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member inline a: (Context<obj, string> -> unit) = nativeOnly
+    static member a (c: Context<obj, string>) : unit = nativeOnly
     [<Import("b", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member inline b: (Context<obj, string> -> unit) = nativeOnly
+    static member b (c: Context<obj, string>) : unit = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]

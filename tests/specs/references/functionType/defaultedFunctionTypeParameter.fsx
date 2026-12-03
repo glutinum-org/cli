@@ -8,7 +8,7 @@ open System
 [<Erase>]
 type Exports =
     [<Import("validator", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member inline validator: Exports.validator__.Type<Exports.validator__.Type_1> = nativeOnly
+    static member validator<'VF> (target: string, validationFunc: 'VF) : unit = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -17,16 +17,6 @@ type Context<'E, 'P> =
 
 type Context<'E> =
     Context<'E, string>
-
-module Exports =
-
-    module validator__ =
-
-        type Type<'VF> =
-            delegate of target: string * validationFunc: 'VF -> unit
-
-        type Type_1 =
-            delegate of value: obj * c: Context<obj, string> -> unit
 
 (***)
 #r "nuget: Fable.Core"

@@ -8,19 +8,9 @@ open System
 [<Erase>]
 type Exports =
     [<Import("injectStore", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member inline injectStore: Exports.injectStore__.Type = nativeOnly
-
-module Exports =
-
-    module injectStore__ =
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type Type =
-            [<Emit("$0($1...)")>]
-            abstract member Invoke: storeFactory: string -> float
-            [<Emit("$0($1...)")>]
-            abstract member Invoke: unit -> float
+    static member injectStore (storeFactory: string) : float = nativeOnly
+    [<Import("injectStore", "REPLACE_ME_WITH_MODULE_NAME")>]
+    static member injectStore () : float = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

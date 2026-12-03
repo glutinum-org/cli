@@ -6,6 +6,41 @@ open TypeScript
 open Fable.Core.JsInterop
 open Glutinum.Converter.Reader.Utils
 
+/// `const parse: typeof marked` has the call signatures of `marked`
+let private signaturesOfFunctionValue
+    (reader: ITypeScriptReader)
+    (declaration: Ts.VariableDeclaration)
+    =
+    let typ = reader.checker.getTypeAtLocation declaration
+
+    let isOnlyCallable =
+        Seq.isEmpty (typ.getProperties ())
+        && Seq.isEmpty (reader.checker.getSignaturesOfType (typ, Ts.SignatureKind.Construct))
+
+    let declarations =
+        reader.checker.getSignaturesOfType (typ, Ts.SignatureKind.Call)
+        |> Seq.toList
+        |> List.choose (fun signature ->
+            match signature.declaration with
+            | Some declaration -> Some(unbox<Ts.SignatureDeclarationBase> declaration)
+            | None -> None
+        )
+
+    if isOnlyCallable && not declarations.IsEmpty then
+        declarations
+        |> List.map (fun signature ->
+            ({
+                TypeParameters = readMemberTypeParameters reader signature.typeParameters
+                Parameters = reader.ReadParameters signature.parameters
+                Type = reader.ReadTypeNode signature.``type``
+            }
+            : GlueCallSignature)
+            |> GlueMember.CallSignature
+        )
+        |> Some
+    else
+        None
+
 let readVariableStatement (reader: ITypeScriptReader) (statement: Ts.VariableStatement) : GlueType =
 
     let names =
@@ -50,6 +85,10 @@ let readVariableStatement (reader: ITypeScriptReader) (statement: Ts.VariableSta
                     |> reader.checker.getBaseTypeOfLiteralType
                     |> fun typ -> reader.checker.typeToTypeNode (typ, None, Some flags)
                     |> reader.ReadTypeNode
+                | Some typeNode, _ when typeNode.kind = Ts.SyntaxKind.TypeQuery ->
+                    match signaturesOfFunctionValue reader declaration with
+                    | Some members -> GlueType.TypeLiteral { Members = members; Id = None }
+                    | None -> reader.ReadTypeNode(Some typeNode)
                 | typeNode, _ -> reader.ReadTypeNode typeNode
 
             ({
