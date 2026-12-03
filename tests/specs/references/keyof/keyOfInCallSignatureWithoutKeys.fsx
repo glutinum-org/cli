@@ -16,8 +16,11 @@ module Empty =
     type Key<'V> =
         interface end
 
-type Get<'Key> =
-    delegate of key: 'Key -> obj
+[<AllowNullLiteral>]
+[<Interface>]
+type Get =
+    [<Emit("$0($1...)")>]
+    abstract member Invoke<'Key>: key: 'Key -> obj
 
 [<AllowNullLiteral>]
 [<Interface>]

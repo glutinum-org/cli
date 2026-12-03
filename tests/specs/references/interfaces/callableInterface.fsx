@@ -10,8 +10,11 @@ open System
 type EventListener =
     Event -> unit
 
-type Mapper<'T, 'U> =
-    delegate of value: 'T * index: float -> 'U
+[<AllowNullLiteral>]
+[<Interface>]
+type Mapper<'T> =
+    [<Emit("$0($1...)")>]
+    abstract member Invoke<'U>: value: 'T * index: float -> 'U
 
 [<AllowNullLiteral>]
 [<Interface>]

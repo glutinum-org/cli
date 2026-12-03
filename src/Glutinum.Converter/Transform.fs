@@ -2515,7 +2515,9 @@ let private tryTransformCallableInterface
         <= 1
 
     match info.Members, info.HeritageClauses with
-    | [ GlueMember.CallSignature callSignature ], [] when isDeclaredOnce ->
+    | [ GlueMember.CallSignature callSignature ], [] when
+        isDeclaredOnce && callSignature.TypeParameters.IsEmpty
+        ->
         let name, context = sanitizeTypeNameAndPushScope info.Name context
         let xmlDocInfo = transformComment info.Documentation
 
