@@ -401,6 +401,8 @@ type GlueType =
     | UtilityType of GlueUtilityType
     | MappedType of GlueMappedType
     | ConstructorType of GlueConstructSignature
+    /// `typeof SomeClass`, the class itself with its constructors and static members
+    | ClassConstructor of GlueTypeReference
     | ReadOnly of GlueType
     /// A `.d.ts` file (or a whole package) generated as an F# module in package mode
     | FileModule of GlueFileModule
@@ -460,6 +462,7 @@ type GlueType =
         | ConditionalType _
         | Unknown -> "obj"
         | ReExport info -> info.Name
+        | ClassConstructor info -> info.Name
         | UtilityType utilityType ->
             match utilityType with
             | GlueUtilityType.Partial _
@@ -516,6 +519,7 @@ type GlueType =
         | FileModule _
         | ReExport _
         | ConditionalType _
+        | ClassConstructor _
         | ConstructorType _ -> []
 
 and GlueFileModule =

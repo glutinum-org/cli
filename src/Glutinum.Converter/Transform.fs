@@ -956,9 +956,112 @@ let private transformMappedType
 
         mappedReference context name freeTypeParameterNames
 
+/// `typeof AxiosError` is `AxiosError.Constructor`, declared by the transform of the class
+let private transformClassConstructor (context: TransformContext) (reference: GlueTypeReference) =
+    let isDeclared =
+        context.TypeMemory
+        |> List.exists (
+            function
+            | GlueType.ClassDeclaration info -> info.FullName = reference.FullName
+            | _ -> false
+        )
+
+    if isDeclared then
+        let className = mapTypeNameToFableCoreAwareName context reference
+
+        // The module of the class takes the suffix `_` when it is named like the root module
+        let moduleName =
+            if
+                context.TypeLiteralsMemory.RootModuleName = Some(Naming.sanitizeTypeName className)
+            then
+                className + "_"
+            else
+                className
+
+        ({
+            Name = moduleName + ".Constructor"
+            FullName = reference.FullName + ".Constructor"
+            ModulePath = reference.ModulePath
+            TypeArguments = []
+            Type = FSharpType.Discard
+        }
+        : FSharpTypeReference)
+        |> FSharpType.TypeReference
+    else
+        FSharpType.Object
+
+/// The constructors of the class as `Create` and its static members, in the module of the class
+let private exposeClassConstructor (classContext: TransformContext) (info: GlueClassDeclaration) =
+    let context = classContext.PushScope "Constructor"
+
+    let instanceType =
+        ({
+            Name = info.Name
+            FullName = info.FullName
+            ModulePath = []
+            TypeArguments =
+                info.TypeParameters
+                |> List.map (fun typeParameter -> GlueType.TypeParameter typeParameter.Name)
+            IsStandardLibrary = false
+        }
+        : GlueTypeReference)
+        |> GlueType.TypeReference
+
+    let constructors =
+        if info.Constructors.IsEmpty then
+            [ { Documentation = []; Parameters = [] } ]
+        else
+            info.Constructors
+
+    let creates =
+        constructors
+        |> List.map (fun constructor ->
+            GlueMember.MethodSignature
+                {
+                    Name = "Create"
+                    Documentation = constructor.Documentation
+                    TypeParameters = info.TypeParameters
+                    Parameters = constructor.Parameters
+                    Type = instanceType
+                    IsOptional = false
+                }
+        )
+        |> TransformMembers.toFSharpMember context
+        |> List.map (
+            function
+            | FSharpMember.Method method ->
+                FSharpMember.Method
+                    { method with
+                        Attributes = FSharpAttribute.EmitConstructor :: method.Attributes
+                    }
+            | otherMember -> otherMember
+        )
+
+    let staticMembers =
+        info.Members
+        |> List.choose (
+            function
+            | GlueMember.Method method when method.IsStatic ->
+                Some(GlueMember.Method { method with IsStatic = false })
+            | GlueMember.Property property when property.IsStatic && not property.IsPrivate ->
+                Some(GlueMember.Property { property with IsStatic = false })
+            | GlueMember.GetAccessor accessor when accessor.IsStatic && not accessor.IsPrivate ->
+                Some(GlueMember.GetAccessor { accessor with IsStatic = false })
+            | _ -> None
+        )
+        |> TransformMembers.toFSharpMember context
+
+    { anonymousInterface context "Constructor" [] (creates @ staticMembers) [] with
+        OriginalName = ""
+    }
+    |> FSharpType.Interface
+    |> context.ExposeType
+
 let rec private transformType (context: TransformContext) (glueType: GlueType) : FSharpType =
     match glueType with
     | GlueType.Unknown -> FSharpType.Object
+
+    | GlueType.ClassConstructor reference -> transformClassConstructor context reference
 
     | GlueType.ConstructorType constructSignature ->
         ({
@@ -4383,6 +4486,8 @@ let private transformTypeAliasDeclaration
             | GlueType.ConstructorType constructSignature ->
                 aliasOfConstructorType scope constructSignature
 
+            | GlueType.ClassConstructor _ -> transformType context aliasType |> aliasOf scope
+
             | GlueType.ReadOnly(GlueType.Array _ as glueType) ->
                 transformReadOnlyModifier context glueType |> aliasOf scope
 
@@ -4626,6 +4731,9 @@ let private transformClassDeclaration
     : FSharpType list
     =
     let name, context = sanitizeTypeNameAndPushScope classDeclaration.Name context
+
+    if context.State.ClassConstructors.Contains classDeclaration.FullName then
+        exposeClassConstructor context classDeclaration
 
     let classDeclaration =
         let thisType: GlueThisType =
@@ -4933,6 +5041,7 @@ let private transformToFsharp
             | _ -> FSharpType.Discard |> List.singleton
 
         | GlueType.ConstructorType _
+        | GlueType.ClassConstructor _
         | GlueType.MappedType _
         | GlueType.FunctionType _
         | GlueType.TypeParameter _

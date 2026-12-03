@@ -135,25 +135,43 @@ let readTypeQueryNode (reader: ITypeScriptReader) (typeQueryNode: Ts.TypeQueryNo
 
                 match declaration.kind with
                 | Ts.SyntaxKind.ClassDeclaration ->
-                    // `typeof Action` is the constructor, the instance type arguments are unknown
-                    let typeArguments =
-                        match (declaration :?> Ts.ClassDeclaration).typeParameters with
-                        | Some typeParameters ->
-                            typeParameters
-                            |> Seq.toList
-                            |> List.map (fun _ -> GlueType.Primitive GluePrimitive.Any)
-                        | None -> []
+                    let reference: GlueTypeReference =
+                        {
+                            Name = declaredName symbol |> Option.defaultValue symbol.name
+                            FullName = checker.getFullyQualifiedName symbol
+                            ModulePath =
+                                modulePathForSymbol
+                                    checker
+                                    reader.PackageContext
+                                    false
+                                    (Some symbol)
+                            TypeArguments = []
+                            IsStandardLibrary = false
+                        }
 
-                    ({
-                        Name = declaredName symbol |> Option.defaultValue symbol.name
-                        FullName = checker.getFullyQualifiedName symbol
-                        ModulePath =
-                            modulePathForSymbol checker reader.PackageContext false (Some symbol)
-                        TypeArguments = typeArguments
-                        IsStandardLibrary = false
-                    }
-                    : GlueTypeReference)
-                    |> GlueType.TypeReference
+                    // `Request extends typeof IncomingMessage` is read back through `InstanceType<Request>`
+                    match typeQueryNode.parent.kind with
+                    | _ when isExternalToPackages checker reader.PackageContext (Some symbol) ->
+                        GlueType.TypeReference reference
+                    | Ts.SyntaxKind.TypeParameter
+                    | Ts.SyntaxKind.TypeReference
+                    | Ts.SyntaxKind.ExpressionWithTypeArguments ->
+                        let typeArguments =
+                            match (declaration :?> Ts.ClassDeclaration).typeParameters with
+                            | Some typeParameters ->
+                                typeParameters
+                                |> Seq.toList
+                                |> List.map (fun _ -> GlueType.Primitive GluePrimitive.Any)
+                            | None -> []
+
+                        GlueType.TypeReference
+                            { reference with
+                                TypeArguments = typeArguments
+                            }
+                    | _ ->
+                        // The transform of the class declares `Constructor` when the memory has the reference
+                        reader.TypeMemory.Add(GlueType.ClassConstructor reference)
+                        GlueType.ClassConstructor reference
 
                 // `typeof DomEvent` of a namespace is the `Exports` of its F# module
                 | Ts.SyntaxKind.ModuleDeclaration ->

@@ -97,6 +97,8 @@ type TransformState =
         UnionAliasesBeingExpanded: ResizeArray<string>
         /// The overloads a signature gets at most from its union parameters
         MaxOverloads: int
+        /// The classes read through `typeof`, their transform declares a `Constructor` interface
+        ClassConstructors: HashSet<string>
     }
 
     static member Create(typeMemory: GlueType list, maxOverloads: int) =
@@ -106,6 +108,14 @@ type TransformState =
             PartialHeritageBeingExpanded = ResizeArray()
             UnionAliasesBeingExpanded = ResizeArray()
             MaxOverloads = maxOverloads
+            ClassConstructors =
+                typeMemory
+                |> List.choose (
+                    function
+                    | GlueType.ClassConstructor reference -> Some reference.FullName
+                    | _ -> None
+                )
+                |> HashSet
         }
 
 /// The names of the anonymous types of a scope (`Exports.exec.callback`) of an F# module: a

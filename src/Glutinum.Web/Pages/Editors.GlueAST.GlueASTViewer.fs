@@ -587,6 +587,18 @@ type GlueASTViewer =
                 ]
                 context
 
+        | GlueType.ClassConstructor classReference ->
+            ASTViewer.renderNode
+                "ClassConstructor"
+                [
+                    GlueASTViewer.Name classReference.Name
+                    GlueASTViewer.FullName classReference.FullName
+                    ASTViewer.renderKeyValue
+                        "ModulePath"
+                        (String.concat "." classReference.ModulePath)
+                ]
+                context
+
     static member Render
         (types: GlueType list)
         (dispatch: Dispatch<'Msg>)

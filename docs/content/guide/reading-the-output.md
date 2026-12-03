@@ -51,6 +51,13 @@ type Map =
 
 The static members of a class are `static member inline` on the interface, emitted as JavaScript. A static member with the same name as an instance member gets the suffix `_`, such as `Pair.id_`.
 
+A value of type `typeof SomeClass` is the class itself. Its type is the interface `SomeClass.Constructor`, with a `Create` member for each constructor and the static members of the class:
+
+```fsharp
+let error = axios.AxiosError.Create("Request failed")
+axios.AxiosError.ERR_NETWORK
+```
+
 ## Optional members and parameters
 
 An optional property is an `option`. An optional parameter takes `?`:

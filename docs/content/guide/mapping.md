@@ -111,6 +111,7 @@ type T =
 <tr><td><code>HTMLElement</code> and the DOM</td><td><code>Glutinum.Web.HTMLElement</code></td></tr>
 <tr><td><code>Buffer</code> and the Node API</td><td><code>Glutinum.Node.Buffer</code></td></tr>
 <tr><td><code>typeof x</code></td><td>the type of <code>x</code></td></tr>
+<tr><td><code>typeof SomeClass</code></td><td><code>SomeClass.Constructor</code></td></tr>
 <tr><td><code>keyof T</code>, <code>T</code> known</td><td>a <code>StringEnum</code> of its keys</td></tr>
 <tr><td><code>T[K]</code>, <code>T</code> known</td><td>the type of the member</td></tr>
 <tr><td><code>`on${K}`</code></td><td>a <code>StringEnum</code> when it enumerates</td></tr>

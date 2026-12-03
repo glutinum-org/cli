@@ -17,7 +17,15 @@ type DayJs =
     interface end
 
 type PluginFunc =
-    DayJs -> unit
+    DayJs.Constructor -> unit
+
+module DayJs =
+
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type Constructor =
+        [<EmitConstructor>]
+        abstract member Create: unit -> DayJs
 
 (***)
 #r "nuget: Fable.Core"
