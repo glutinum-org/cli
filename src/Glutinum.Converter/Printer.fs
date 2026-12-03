@@ -554,6 +554,12 @@ let private printInterfaceMethod (printer: Printer) (methodInfo: FSharpMemberInf
 
     printer.NewLine
 
+// A line break in the attribute source puts `>]` left of `[<` in a deep module, an offside error
+let private emitString (macro: string) =
+    "\""
+    + macro.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("\n", "\\n")
+    + "\""
+
 let private printInterfaceProperty
     (printer: Printer)
     (interfaceInfo: FSharpInterface)
@@ -580,7 +586,7 @@ let private printInterfaceProperty
                 + propertyInfo.OriginalName
                 + "{{=$0}}"
 
-            printer.Write($"[<Emit(\"\"\"{macro}\"\"\")>]")
+            printer.Write($"[<Emit(%s{emitString macro})>]")
 
             printer.NewLine
 
@@ -689,9 +695,10 @@ let private printInterfaceStaticMember
 
     // Emitted as an `[<Emit>]` attribute rather than an `emitJsExpr` body so the binding
     // stays a pure interop assembly Fable can consume from its DLL without the F# source
-    printer.Write
-        $"[<Emit(\"\"\"import {{ %s{interfaceInfo.OriginalName} }} from \"{printer.ImportSpecifier}\";
-%s{interfaceInfo.OriginalName}.%s{staticMemberInfo.OriginalName}(%s{macroArguments})\"\"\")>]"
+    let macro =
+        $"import {{ %s{interfaceInfo.OriginalName} }} from \"{printer.ImportSpecifier}\";\n%s{interfaceInfo.OriginalName}.%s{staticMemberInfo.OriginalName}(%s{macroArguments})"
+
+    printer.Write $"[<Emit(%s{emitString macro})>]"
 
     printer.NewLine
 

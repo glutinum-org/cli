@@ -14,8 +14,7 @@ type Exports =
 [<Interface>]
 [<Import("Fuse", "REPLACE_ME_WITH_MODULE_NAME")>]
 type Fuse =
-    [<Emit("""import { Fuse } from "REPLACE_ME_WITH_MODULE_NAME";
-Fuse.member{{=$0}}""")>]
+    [<Emit("import { Fuse } from \"REPLACE_ME_WITH_MODULE_NAME\";\nFuse.member{{=$0}}")>]
     static member inline ``member``
         with get () : string =
             nativeOnly

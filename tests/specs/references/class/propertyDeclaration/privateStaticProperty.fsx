@@ -14,8 +14,7 @@ type Exports =
 [<Interface>]
 [<Import("SettingsContainer", "REPLACE_ME_WITH_MODULE_NAME")>]
 type SettingsContainer =
-    [<Emit("""import { SettingsContainer } from "REPLACE_ME_WITH_MODULE_NAME";
-SettingsContainer.#privateField{{=$0}}""")>]
+    [<Emit("import { SettingsContainer } from \"REPLACE_ME_WITH_MODULE_NAME\";\nSettingsContainer.#privateField{{=$0}}")>]
     static member inline private ``#privateField``
         with get () : obj =
             nativeOnly

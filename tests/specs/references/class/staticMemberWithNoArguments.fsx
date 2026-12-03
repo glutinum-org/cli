@@ -14,8 +14,7 @@ type Exports =
 [<Interface>]
 [<Import("Hello", "REPLACE_ME_WITH_MODULE_NAME")>]
 type Hello =
-    [<Emit("""import { Hello } from "REPLACE_ME_WITH_MODULE_NAME";
-Hello.SayHello()""")>]
+    [<Emit("import { Hello } from \"REPLACE_ME_WITH_MODULE_NAME\";\nHello.SayHello()")>]
     static member inline SayHello () : unit = nativeOnly
 
 (***)

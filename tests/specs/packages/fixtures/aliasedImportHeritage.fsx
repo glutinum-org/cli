@@ -22,8 +22,7 @@ module AliasedImportHeritage =
     [<Interface>]
     [<Import("StreamLanguage", "aliased-import-heritage")>]
     type StreamLanguage<'State> =
-        [<Emit("""import { StreamLanguage } from "aliased-import-heritage";
-StreamLanguage.define($0)""")>]
+        [<Emit("import { StreamLanguage } from \"aliased-import-heritage\";\nStreamLanguage.define($0)")>]
         static member inline define (spec: AliasedImportHeritage.StreamParser<'State>): AliasedImportHeritage.StreamLanguage<'State> = nativeOnly
 
     module StreamParser =

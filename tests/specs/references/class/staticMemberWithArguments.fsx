@@ -14,14 +14,11 @@ type Exports =
 [<Interface>]
 [<Import("Hello", "REPLACE_ME_WITH_MODULE_NAME")>]
 type Hello =
-    [<Emit("""import { Hello } from "REPLACE_ME_WITH_MODULE_NAME";
-Hello.SayHelloTo($0)""")>]
+    [<Emit("import { Hello } from \"REPLACE_ME_WITH_MODULE_NAME\";\nHello.SayHelloTo($0)")>]
     static member inline SayHelloTo (name: string): unit = nativeOnly
-    [<Emit("""import { Hello } from "REPLACE_ME_WITH_MODULE_NAME";
-Hello.SayHelloTo2Persons($0, $1)""")>]
+    [<Emit("import { Hello } from \"REPLACE_ME_WITH_MODULE_NAME\";\nHello.SayHelloTo2Persons($0, $1)")>]
     static member inline SayHelloTo2Persons (name1: string, name2: string): unit = nativeOnly
-    [<Emit("""import { Hello } from "REPLACE_ME_WITH_MODULE_NAME";
-Hello.SayHelloTo3Persons($0, $1, $2)""")>]
+    [<Emit("import { Hello } from \"REPLACE_ME_WITH_MODULE_NAME\";\nHello.SayHelloTo3Persons($0, $1, $2)")>]
     static member inline SayHelloTo3Persons (name1: string, name2: string, name3: string): unit = nativeOnly
 
 (***)

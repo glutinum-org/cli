@@ -14,8 +14,7 @@ type Exports =
 [<Interface>]
 [<Import("Class", "REPLACE_ME_WITH_MODULE_NAME")>]
 type Class =
-    [<Emit("""import { Class } from "REPLACE_ME_WITH_MODULE_NAME";
-Class.extend($0)""")>]
+    [<Emit("import { Class } from \"REPLACE_ME_WITH_MODULE_NAME\";\nClass.extend($0)")>]
     static member inline extend (props: obj): obj = nativeOnly
 
 (***)

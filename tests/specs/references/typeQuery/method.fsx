@@ -16,8 +16,7 @@ type Exports =
 [<Interface>]
 [<Import("Headers", "REPLACE_ME_WITH_MODULE_NAME")>]
 type Headers =
-    [<Emit("""import { Headers } from "REPLACE_ME_WITH_MODULE_NAME";
-Headers.parseParameters($0)""")>]
+    [<Emit("import { Headers } from \"REPLACE_ME_WITH_MODULE_NAME\";\nHeaders.parseParameters($0)")>]
     static member inline parseParameters (value: string): float = nativeOnly
     abstract member get: parser: (string -> float) -> float
 

@@ -18,8 +18,7 @@ type Disposable3 =
     /// Dispose this object.
     /// </summary>
     [<Obsolete("Use the static dispose method instead.")>]
-    [<Emit("""import { Disposable3 } from "REPLACE_ME_WITH_MODULE_NAME";
-Disposable3.dispose()""")>]
+    [<Emit("import { Disposable3 } from \"REPLACE_ME_WITH_MODULE_NAME\";\nDisposable3.dispose()")>]
     static member inline dispose () : obj = nativeOnly
 
 (***)
