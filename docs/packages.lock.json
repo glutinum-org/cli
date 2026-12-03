@@ -74,12 +74,12 @@
       },
       "Nacara.Plugin.Highlight.TreeSitter": {
         "type": "Direct",
-        "requested": "[1.0.0-beta.3, )",
-        "resolved": "1.0.0-beta.3",
-        "contentHash": "Uy5qoH7aQLQ7BVpOX/gBodg9Y5zHlbO5b8xWM2wfo9GXhDjXamycyQjIKkE5qxc2/ZA4hnAvMiQ7Iz4W/gFq3w==",
+        "requested": "[1.0.0-beta.4, )",
+        "resolved": "1.0.0-beta.4",
+        "contentHash": "ctCat2AAWotX03jLC5t8u2goYS8yeWJ7xAKDtq07OkRYMwlApRkwfZju8l/rQkprZd3YHS8Youw/1nvtxYRTQw==",
         "dependencies": {
           "FSharp.Core": "10.1.300",
-          "Nacara.Core": "2.0.0-beta.6"
+          "Nacara.Core": "2.0.0-beta.7"
         }
       },
       "Nacara.Plugin.Markdown": {
@@ -115,14 +115,14 @@
       },
       "Nacara.Theme.Default": {
         "type": "Direct",
-        "requested": "[1.0.0-beta.15, )",
-        "resolved": "1.0.0-beta.15",
-        "contentHash": "sRCbs0FVUTJNBFKdy7ZwlzS7IfzmKcLg+ll9rQl85UWQtGYEE29z4tpD9ESZCpPMFfGvwnA4PxtWk8XsrwARww==",
+        "requested": "[1.0.0-beta.16, )",
+        "resolved": "1.0.0-beta.16",
+        "contentHash": "O15xNezVpwWoPCdiytObeF/1oQTVxVPRUB8TV/vUrSf96RScZ+oBTHIpoioI21X92iS69kCUUVyBtwTeafrqYw==",
         "dependencies": {
           "FSharp.Core": "10.1.300",
           "Nacara.Core": "2.0.0-beta.7",
           "Nacara.Theme.Core": "1.0.0-beta.1",
-          "Nacara.Theme.Docs": "1.0.0-beta.1"
+          "Nacara.Theme.Docs": "1.0.0-beta.2"
         }
       },
       "Feliz.ViewEngine": {
@@ -162,8 +162,8 @@
       },
       "Nacara.Theme.Docs": {
         "type": "Transitive",
-        "resolved": "1.0.0-beta.1",
-        "contentHash": "XR0kQAhO2tAoJJh7ikSp0eO2grti5ph7kHnskzKBBMcZoKR5kDmZRfYJ4lcUFqkJKz3ZLgEYZbYh/Lnc4llP/g==",
+        "resolved": "1.0.0-beta.2",
+        "contentHash": "Dq9iwLB8Jnm5AJ0HwCZ/xvj52+vAN7x76u8gYGh+VTafZtQmeQ9NOl1prYU68G0U5nREOqE938Js8jX0g2CoXQ==",
         "dependencies": {
           "FSharp.Core": "10.1.300",
           "Nacara.Core": "2.0.0-beta.7",
