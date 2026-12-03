@@ -14213,9 +14213,8 @@ module Node =
             /// This function is only available on POSIX platforms (i.e. not Windows or
             /// Android).
             /// </summary>
-            [<ImportDefault("node:process")>]
-            [<Emit("$0.getgid")>]
-            static member inline getgid: (unit -> float) = nativeOnly
+            [<ImportDefault("node:process"); Emit("$0.getgid($1...)")>]
+            static member getgid() : float = nativeOnly
 
             /// <summary>
             /// The <c>process.setgid()</c> method sets the group identity of the process. (See [<c>setgid(2)</c>](http://man7.org/linux/man-pages/man2/setgid.2.html).) The <c>id</c> can be passed as either a
@@ -14244,9 +14243,8 @@ module Node =
             /// <param name="id">
             /// The group name or ID
             /// </param>
-            [<ImportDefault("node:process")>]
-            [<Emit("$0.setgid")>]
-            static member inline setgid: (U2<float, string> -> unit) = nativeOnly
+            [<ImportDefault("node:process"); Emit("$0.setgid($1...)")>]
+            static member setgid(id: U2<float, string>) : unit = nativeOnly
 
             /// <summary>
             /// The <c>process.getuid()</c> method returns the numeric user identity of the process.
@@ -14263,9 +14261,8 @@ module Node =
             /// This function is only available on POSIX platforms (i.e. not Windows or
             /// Android).
             /// </summary>
-            [<ImportDefault("node:process")>]
-            [<Emit("$0.getuid")>]
-            static member inline getuid: (unit -> float) = nativeOnly
+            [<ImportDefault("node:process"); Emit("$0.getuid($1...)")>]
+            static member getuid() : float = nativeOnly
 
             /// <summary>
             /// The <c>process.setuid(id)</c> method sets the user identity of the process. (See [<c>setuid(2)</c>](http://man7.org/linux/man-pages/man2/setuid.2.html).) The <c>id</c> can be passed as either a
@@ -14291,9 +14288,8 @@ module Node =
             /// Android).
             /// This feature is not available in <c>Worker</c> threads.
             /// </summary>
-            [<ImportDefault("node:process")>]
-            [<Emit("$0.setuid")>]
-            static member inline setuid: (U2<float, string> -> unit) = nativeOnly
+            [<ImportDefault("node:process"); Emit("$0.setuid($1...)")>]
+            static member setuid(id: U2<float, string>) : unit = nativeOnly
 
             /// <summary>
             /// The <c>process.geteuid()</c> method returns the numerical effective user identity of
@@ -14310,9 +14306,8 @@ module Node =
             /// This function is only available on POSIX platforms (i.e. not Windows or
             /// Android).
             /// </summary>
-            [<ImportDefault("node:process")>]
-            [<Emit("$0.geteuid")>]
-            static member inline geteuid: (unit -> float) = nativeOnly
+            [<ImportDefault("node:process"); Emit("$0.geteuid($1...)")>]
+            static member geteuid() : float = nativeOnly
 
             /// <summary>
             /// The <c>process.seteuid()</c> method sets the effective user identity of the process.
@@ -14341,9 +14336,8 @@ module Node =
             /// <param name="id">
             /// A user name or ID
             /// </param>
-            [<ImportDefault("node:process")>]
-            [<Emit("$0.seteuid")>]
-            static member inline seteuid: (U2<float, string> -> unit) = nativeOnly
+            [<ImportDefault("node:process"); Emit("$0.seteuid($1...)")>]
+            static member seteuid(id: U2<float, string>) : unit = nativeOnly
 
             /// <summary>
             /// The <c>process.getegid()</c> method returns the numerical effective group identity
@@ -14360,9 +14354,8 @@ module Node =
             /// This function is only available on POSIX platforms (i.e. not Windows or
             /// Android).
             /// </summary>
-            [<ImportDefault("node:process")>]
-            [<Emit("$0.getegid")>]
-            static member inline getegid: (unit -> float) = nativeOnly
+            [<ImportDefault("node:process"); Emit("$0.getegid($1...)")>]
+            static member getegid() : float = nativeOnly
 
             /// <summary>
             /// The <c>process.setegid()</c> method sets the effective group identity of the process.
@@ -14391,9 +14384,8 @@ module Node =
             /// <param name="id">
             /// A group name or ID
             /// </param>
-            [<ImportDefault("node:process")>]
-            [<Emit("$0.setegid")>]
-            static member inline setegid: (U2<float, string> -> unit) = nativeOnly
+            [<ImportDefault("node:process"); Emit("$0.setegid($1...)")>]
+            static member setegid(id: U2<float, string>) : unit = nativeOnly
 
             /// <summary>
             /// The <c>process.getgroups()</c> method returns an array with the supplementary group
@@ -14411,9 +14403,8 @@ module Node =
             /// This function is only available on POSIX platforms (i.e. not Windows or
             /// Android).
             /// </summary>
-            [<ImportDefault("node:process")>]
-            [<Emit("$0.getgroups")>]
-            static member inline getgroups: (unit -> ResizeArray<float>) = nativeOnly
+            [<ImportDefault("node:process"); Emit("$0.getgroups($1...)")>]
+            static member getgroups() : ResizeArray<float> = nativeOnly
 
             /// <summary>
             /// The <c>process.setgroups()</c> method sets the supplementary group IDs for the
@@ -14439,9 +14430,8 @@ module Node =
             /// Android).
             /// This feature is not available in <c>Worker</c> threads.
             /// </summary>
-            [<ImportDefault("node:process")>]
-            [<Emit("$0.setgroups")>]
-            static member inline setgroups: (ResizeArray<U2<string, float>> -> unit) = nativeOnly
+            [<ImportDefault("node:process"); Emit("$0.setgroups($1...)")>]
+            static member setgroups(groups: ResizeArray<U2<string, float>>) : unit = nativeOnly
 
             /// <summary>
             /// The <c>process.setUncaughtExceptionCaptureCallback()</c> function sets a function
@@ -49575,7 +49565,7 @@ module Node =
                 /// In the primary it can be obtained using <c>cluster.workers</c>. In a worker
                 /// it can be obtained using <c>cluster.worker</c>.
                 /// </summary>
-                abstract member Worker: Node.cluster.Worker with get, set
+                abstract member Worker: Node.cluster.Worker.Constructor with get, set
                 abstract member disconnect: ?callback: (unit -> unit) -> unit
                 /// <summary>
                 /// Spawn a new worker process.
@@ -49720,6 +49710,14 @@ module Node =
         type ClusterEventMap = cluster_.ClusterEventMap
 
         type Cluster = cluster_.Cluster
+
+        module Worker =
+
+            [<AllowNullLiteral>]
+            [<Interface>]
+            type Constructor =
+                [<EmitConstructor>]
+                abstract member Create: ?options: Node.cluster.cluster_.WorkerOptions -> Worker
 
     module console =
 
@@ -199160,13 +199158,26 @@ module Node =
             /// The querystring.encode() function is an alias for querystring.stringify().
             /// </summary>
             [<Import("encode", "node:querystring")>]
-            static member inline encode: Node.querystring.Exports.encode__.Type = nativeOnly
+            static member encode
+                (
+                    ?obj: Node.querystring.ParsedUrlQueryInput,
+                    ?sep: string,
+                    ?eq: string,
+                    ?options: Node.querystring.StringifyOptions
+                )
+                : string
+                =
+                nativeOnly
 
             /// <summary>
             /// The querystring.decode() function is an alias for querystring.parse().
             /// </summary>
             [<Import("decode", "node:querystring")>]
-            static member inline decode: Node.querystring.Exports.decode__.Type = nativeOnly
+            static member decode
+                (str: string, ?sep: string, ?eq: string, ?options: Node.querystring.ParseOptions)
+                : Node.querystring.ParsedUrlQuery
+                =
+                nativeOnly
 
             /// <summary>
             /// The <c>querystring.escape()</c> method performs URL percent-encoding on the given <c>str</c> in a manner that is optimized for the specific requirements of URL
@@ -199238,28 +199249,6 @@ module Node =
             inherit Node.NodeJS.Dict<
                 U5<string, float, bool, bigint, ResizeArray<U4<string, float, bool, bigint>>> option
                      >
-
-        module Exports =
-
-            module encode__ =
-
-                type Type =
-                    delegate of
-                        ?obj: Node.querystring.ParsedUrlQueryInput *
-                        ?sep: string *
-                        ?eq: string *
-                        ?options: Node.querystring.StringifyOptions ->
-                            string
-
-            module decode__ =
-
-                type Type =
-                    delegate of
-                        str: string *
-                        ?sep: string *
-                        ?eq: string *
-                        ?options: Node.querystring.ParseOptions ->
-                            Node.querystring.ParsedUrlQuery
 
     module quic =
 
@@ -281514,6 +281503,26 @@ module UndiciTypes =
                 type vary =
                     [<EmitIndexer>]
                     abstract member Item: key: string -> U2<string, ResizeArray<string>> option with get, set
+
+            module MemoryCacheStore =
+
+                [<AllowNullLiteral>]
+                [<Interface>]
+                type Constructor =
+                    [<EmitConstructor>]
+                    abstract member Create:
+                        ?opts: UndiciTypes.cache_interceptor.CacheHandler_.MemoryCacheStoreOpts ->
+                            MemoryCacheStore
+
+            module SqliteCacheStore =
+
+                [<AllowNullLiteral>]
+                [<Interface>]
+                type Constructor =
+                    [<EmitConstructor>]
+                    abstract member Create:
+                        ?opts: UndiciTypes.cache_interceptor.CacheHandler_.SqliteCacheStoreOpts ->
+                            SqliteCacheStore
 
         type CacheMethods = CacheHandler_.CacheMethods
 
