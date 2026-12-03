@@ -288,6 +288,17 @@ let private readTypeReference (reader: ITypeScriptReader) (typeNode: Ts.TypeNode
             UtilityType.tryExpandAnonymousObjectApplication reader typeReferenceNode
             |> Option.defaultWith (fun () -> UtilityType.readPick reader typeReferenceNode)
         | "Readonly" -> UtilityType.readReadonly reader typeReferenceNode
+        | "Awaited" when typeReferenceNode.typeArguments.IsSome ->
+            let rec awaited (glueType: GlueType) =
+                match glueType with
+                | GlueType.TypeReference {
+                                             Name = "Promise" | "PromiseLike"
+                                             IsStandardLibrary = true
+                                             TypeArguments = [ result ]
+                                         } -> awaited result
+                | glueType -> glueType
+
+            reader.ReadTypeNode typeReferenceNode.typeArguments.Value.[0] |> awaited
         | _ -> readTypeReference true
     else
         readTypeReference (isFromEsLib symbolOpt)
