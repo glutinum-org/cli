@@ -54,7 +54,7 @@ module NodeLike =
             static member isUtf8 (input: NodeLike.Buffer) : bool = nativeOnly
 
         type ImplicitArrayBuffer =
-            obj
+            JS.ArrayBuffer
 
     module fs =
 

@@ -86,8 +86,43 @@ let readExportAssignment (reader: ITypeScriptReader) (exportNode: Ts.ExportAssig
         exportEqualsDeclarationKind = Some Ts.SyntaxKind.FunctionDeclaration
         || exportEqualsDeclarationKind = Some Ts.SyntaxKind.ClassDeclaration
 
-    match symbolOpt with
-    | Some symbol ->
+    let importedClass =
+        match reader.PackageContext with
+        | Some packageContext when
+            exportNode.isExportEquals <> Some true
+            && exportNode.expression.kind = Ts.SyntaxKind.Identifier
+            ->
+            reader.checker.getSymbolAtLocation exportNode.expression
+            |> Option.filter (fun symbol ->
+                match symbol.flags with
+                | HasSymbolFlags Ts.SymbolFlags.Alias -> true
+                | _ -> false
+            )
+            |> Option.bind (resolveAlias reader.checker)
+            |> Option.bind (fun symbol -> symbol.declarations)
+            |> Option.bind (
+                Seq.tryFind (fun declaration -> declaration.kind = Ts.SyntaxKind.ClassDeclaration)
+            )
+            |> Option.filter (fun declaration ->
+                let declarationFile = declaration.getSourceFile().fileName |> String.normalizePath
+
+                declarationFile <> String.normalizePath sourceFile.fileName
+                && not (packageContext.IsExternal declarationFile)
+            )
+            |> Option.map (fun declaration ->
+                ({
+                    Name = (exportNode.expression :?> Ts.Identifier).getText()
+                    Declaration = reader.ReadNode declaration
+                    ModulePath = modulePathForDeclaration packageContext declaration
+                }
+                : GlueReExport)
+            )
+        | _ -> None
+
+    match symbolOpt, importedClass with
+    | Some _, Some reExport -> GlueType.ExportDefault(GlueType.ReExport reExport)
+    | None, _ -> GlueType.Discard
+    | Some symbol, None ->
         if
             symbol.name = "default"
             || isExportEqualsOfVariable
@@ -169,5 +204,3 @@ let readExportAssignment (reader: ITypeScriptReader) (exportNode: Ts.ExportAssig
             | _ -> GlueType.Discard
         else
             GlueType.Discard
-
-    | None -> GlueType.Discard

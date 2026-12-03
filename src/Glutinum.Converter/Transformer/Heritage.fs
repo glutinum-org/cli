@@ -34,7 +34,18 @@ let isSelfHeritage (fullName: string) (heritageClause: GlueType) =
 let isErrorHeritage (heritageClause: GlueType) =
     match heritageClause with
     | GlueType.TypeReference typeReference ->
-        typeReference.IsStandardLibrary && typeReference.Name = "Error"
+        typeReference.IsStandardLibrary
+        && List.contains
+            typeReference.Name
+            [
+                "Error"
+                "EvalError"
+                "RangeError"
+                "ReferenceError"
+                "SyntaxError"
+                "TypeError"
+                "URIError"
+            ]
     | _ -> false
 
 // `Array<T>` is generated as `ResizeArray<T>`, a class, which an interface can't inherit

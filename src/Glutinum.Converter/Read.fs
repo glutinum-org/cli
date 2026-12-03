@@ -487,6 +487,33 @@ let readPackages
                             | None -> false
                         )
 
+                    // `export { default as parse } from "./parse.js"`: the entry exports it by name
+                    let hoisted =
+                        let declaredValues =
+                            hoisted
+                            |> List.choose (
+                                function
+                                | GlueType.FunctionDeclaration info
+                                | GlueType.ExportDefault(GlueType.FunctionDeclaration info) ->
+                                    Some info.Name
+                                | GlueType.ClassDeclaration info
+                                | GlueType.ExportDefault(GlueType.ClassDeclaration info) ->
+                                    Some info.Name
+                                | _ -> None
+                            )
+                            |> set
+
+                        hoisted
+                        |> List.choose (
+                            function
+                            | GlueType.ExportDefault(GlueType.Variable info) when
+                                declaredValues.Contains info.Name
+                                ->
+                                None
+                            | GlueType.ExportDefault inner -> Some inner
+                            | glueType -> Some glueType
+                        )
+
                     if not hoisted.IsEmpty then
                         hoistedSpecifiers.AddRange(
                             packageContext.SymbolSpecifiers fileName |> Map.toSeq

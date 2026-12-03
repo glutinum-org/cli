@@ -17,6 +17,8 @@ let typedArrayNames =
             "Float64Array"
             "BigInt64Array"
             "BigUint64Array"
+            "DataView"
+            "ArrayBufferView"
         ]
 
 /// The iterators of the standard library are iterable, `Iterable<T>` of their first argument

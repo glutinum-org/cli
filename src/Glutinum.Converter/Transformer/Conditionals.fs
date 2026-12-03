@@ -98,8 +98,8 @@ let rec private isErrorClass (state: State) (visited: Set<string>) (fullName: st
         info.HeritageClauses
         |> List.exists (
             function
-            | GlueType.TypeReference typeReference ->
-                (typeReference.IsStandardLibrary && typeReference.Name = "Error")
+            | GlueType.TypeReference typeReference as heritageClause ->
+                Heritage.isErrorHeritage heritageClause
                 || (not (visited.Contains typeReference.FullName)
                     && isErrorClass state (visited.Add fullName) typeReference.FullName)
             | _ -> false

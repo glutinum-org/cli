@@ -4625,18 +4625,13 @@ let private transformClassDeclaration
     let errorInheritance, otherInheritance =
         classDeclaration.HeritageClauses
         |> List.filter (not << isSelfHeritage classDeclaration.FullName)
-        |> List.partition (fun heritageClause ->
-            match heritageClause with
-            | GlueType.TypeReference typeReference ->
-                typeReference.IsStandardLibrary && typeReference.Name = "Error"
-            | _ -> false
-        )
+        |> List.partition isErrorHeritage
 
     // A class extending an `Error` subclass has to be a class too
     let rec isErrorDerived (visited: string list) (heritageClause: GlueType) =
         match heritageClause with
         | GlueType.TypeReference typeReference ->
-            (typeReference.IsStandardLibrary && typeReference.Name = "Error")
+            isErrorHeritage heritageClause
             || (not (List.contains typeReference.Name visited)
                 && context.TypeMemory
                    |> List.exists (
@@ -5016,6 +5011,22 @@ let private transform
     // A re-exported value is exported again under its new name
     let glueAst =
         glueAst
+        |> List.collect (fun glueType ->
+            match glueType with
+            | GlueType.ExportDefault(GlueType.ReExport reExport) ->
+                [
+                    GlueType.ReExport reExport
+                    ({
+                        Name = reExport.Name
+                        Documentation = []
+                        Type = GlueType.Primitive GluePrimitive.Any
+                    }
+                    : GlueVariable)
+                    |> GlueType.Variable
+                    |> GlueType.ExportDefault
+                ]
+            | glueType -> [ glueType ]
+        )
         |> List.map (fun glueType ->
             match glueType with
             | GlueType.ReExport {
