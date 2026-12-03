@@ -7875,7 +7875,10 @@ module Web =
         abstract member iv: Web.BufferSource with get, set
 
         [<ParamObject; Emit("$0")>]
-        static member Create(name: string, iv: Web.BufferSource) : AesCbcParams = nativeOnly
+        static member Create(name: string, iv: JS.ArrayBuffer) : AesCbcParams = nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create(name: string, iv: JS.ArrayBufferView) : AesCbcParams = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -7885,8 +7888,12 @@ module Web =
         abstract member length: float with get, set
 
         [<ParamObject; Emit("$0")>]
+        static member Create(name: string, counter: JS.ArrayBuffer, length: float) : AesCtrParams =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
         static member Create
-            (name: string, counter: Web.BufferSource, length: float)
+            (name: string, counter: JS.ArrayBufferView, length: float)
             : AesCtrParams
             =
             nativeOnly
@@ -7909,11 +7916,43 @@ module Web =
         abstract member tagLength: float option with get, set
 
         [<ParamObject; Emit("$0")>]
+        static member Create(name: string, iv: JS.ArrayBuffer, ?tagLength: float) : AesGcmParams =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (name: string, iv: JS.ArrayBuffer, additionalData: JS.ArrayBuffer, ?tagLength: float)
+            : AesGcmParams
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (name: string, iv: JS.ArrayBuffer, additionalData: JS.ArrayBufferView, ?tagLength: float)
+            : AesGcmParams
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (name: string, iv: JS.ArrayBufferView, ?tagLength: float)
+            : AesGcmParams
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (name: string, iv: JS.ArrayBufferView, additionalData: JS.ArrayBuffer, ?tagLength: float)
+            : AesGcmParams
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
         static member Create
             (
                 name: string,
-                iv: Web.BufferSource,
-                ?additionalData: Web.BufferSource,
+                iv: JS.ArrayBufferView,
+                additionalData: JS.ArrayBufferView,
                 ?tagLength: float
             )
             : AesGcmParams
@@ -8158,18 +8197,33 @@ module Web =
         abstract member numberOfFrames: float with get, set
         abstract member sampleRate: float with get, set
         abstract member timestamp: float with get, set
-        abstract member transfer: ResizeArray<obj> option with get, set
+        abstract member transfer: ResizeArray<JS.ArrayBuffer> option with get, set
 
         [<ParamObject; Emit("$0")>]
         static member Create
             (
-                data: Web.AllowSharedBufferSource,
+                data: ArrayBufferLike,
                 format: Web.AudioSampleFormat,
                 numberOfChannels: float,
                 numberOfFrames: float,
                 sampleRate: float,
                 timestamp: float,
-                ?transfer: ResizeArray<obj>
+                ?transfer: ResizeArray<JS.ArrayBuffer>
+            )
+            : AudioDataInit
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (
+                data: JS.ArrayBufferView,
+                format: Web.AudioSampleFormat,
+                numberOfChannels: float,
+                numberOfFrames: float,
+                sampleRate: float,
+                timestamp: float,
+                ?transfer: ResizeArray<JS.ArrayBuffer>
             )
             : AudioDataInit
             =
@@ -8185,11 +8239,25 @@ module Web =
 
         [<ParamObject; Emit("$0")>]
         static member Create
+            (codec: string, numberOfChannels: float, sampleRate: float)
+            : AudioDecoderConfig
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (codec: string, numberOfChannels: float, sampleRate: float, description: ArrayBufferLike)
+            : AudioDecoderConfig
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
             (
                 codec: string,
                 numberOfChannels: float,
                 sampleRate: float,
-                ?description: Web.AllowSharedBufferSource
+                description: JS.ArrayBufferView
             )
             : AudioDecoderConfig
             =
@@ -8453,7 +8521,21 @@ module Web =
 
         [<ParamObject; Emit("$0")>]
         static member Create
-            (?read: bool, ?support: string, ?write: Web.BufferSource)
+            (?read: bool, ?support: string)
+            : AuthenticationExtensionsLargeBlobInputs
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (write: JS.ArrayBuffer, ?read: bool, ?support: string)
+            : AuthenticationExtensionsLargeBlobInputs
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (write: JS.ArrayBufferView, ?read: bool, ?support: string)
             : AuthenticationExtensionsLargeBlobInputs
             =
             nativeOnly
@@ -8475,13 +8557,13 @@ module Web =
     [<AllowNullLiteral>]
     [<Interface>]
     type AuthenticationExtensionsLargeBlobOutputs =
-        abstract member blob: obj option with get, set
+        abstract member blob: JS.ArrayBuffer option with get, set
         abstract member supported: bool option with get, set
         abstract member written: bool option with get, set
 
         [<ParamObject; Emit("$0")>]
         static member Create
-            (?blob: obj, ?supported: bool, ?written: bool)
+            (?blob: JS.ArrayBuffer, ?supported: bool, ?written: bool)
             : AuthenticationExtensionsLargeBlobOutputs
             =
             nativeOnly
@@ -8567,8 +8649,36 @@ module Web =
         abstract member second: Web.BufferSource option with get, set
 
         [<ParamObject; Emit("$0")>]
+        static member Create(first: JS.ArrayBuffer) : AuthenticationExtensionsPRFValues = nativeOnly
+
+        [<ParamObject; Emit("$0")>]
         static member Create
-            (first: Web.BufferSource, ?second: Web.BufferSource)
+            (first: JS.ArrayBuffer, second: JS.ArrayBuffer)
+            : AuthenticationExtensionsPRFValues
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (first: JS.ArrayBuffer, second: JS.ArrayBufferView)
+            : AuthenticationExtensionsPRFValues
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create(first: JS.ArrayBufferView) : AuthenticationExtensionsPRFValues =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (first: JS.ArrayBufferView, second: JS.ArrayBuffer)
+            : AuthenticationExtensionsPRFValues
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (first: JS.ArrayBufferView, second: JS.ArrayBufferView)
             : AuthenticationExtensionsPRFValues
             =
             nativeOnly
@@ -9842,17 +9952,30 @@ module Web =
         abstract member data: Web.AllowSharedBufferSource with get, set
         abstract member duration: float option with get, set
         abstract member timestamp: float with get, set
-        abstract member transfer: ResizeArray<obj> option with get, set
+        abstract member transfer: ResizeArray<JS.ArrayBuffer> option with get, set
         abstract member ``type``: Web.EncodedAudioChunkType with get, set
 
         [<ParamObject; Emit("$0")>]
         static member Create
             (
-                data: Web.AllowSharedBufferSource,
+                data: ArrayBufferLike,
                 timestamp: float,
                 ``type``: Web.EncodedAudioChunkType,
                 ?duration: float,
-                ?transfer: ResizeArray<obj>
+                ?transfer: ResizeArray<JS.ArrayBuffer>
+            )
+            : EncodedAudioChunkInit
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (
+                data: JS.ArrayBufferView,
+                timestamp: float,
+                ``type``: Web.EncodedAudioChunkType,
+                ?duration: float,
+                ?transfer: ResizeArray<JS.ArrayBuffer>
             )
             : EncodedAudioChunkInit
             =
@@ -9878,7 +10001,19 @@ module Web =
         [<ParamObject; Emit("$0")>]
         static member Create
             (
-                data: Web.AllowSharedBufferSource,
+                data: ArrayBufferLike,
+                timestamp: float,
+                ``type``: Web.EncodedVideoChunkType,
+                ?duration: float
+            )
+            : EncodedVideoChunkInit
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (
+                data: JS.ArrayBufferView,
                 timestamp: float,
                 ``type``: Web.EncodedVideoChunkType,
                 ?duration: float
@@ -11543,8 +11678,44 @@ module Web =
             (
                 name: string,
                 hash: Web.HashAlgorithmIdentifier,
-                info: Web.BufferSource,
-                salt: Web.BufferSource
+                info: JS.ArrayBuffer,
+                salt: JS.ArrayBuffer
+            )
+            : HkdfParams
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (
+                name: string,
+                hash: Web.HashAlgorithmIdentifier,
+                info: JS.ArrayBuffer,
+                salt: JS.ArrayBufferView
+            )
+            : HkdfParams
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (
+                name: string,
+                hash: Web.HashAlgorithmIdentifier,
+                info: JS.ArrayBufferView,
+                salt: JS.ArrayBuffer
+            )
+            : HkdfParams
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (
+                name: string,
+                hash: Web.HashAlgorithmIdentifier,
+                info: JS.ArrayBufferView,
+                salt: JS.ArrayBufferView
             )
             : HkdfParams
             =
@@ -11773,19 +11944,34 @@ module Web =
         abstract member desiredHeight: float option with get, set
         abstract member desiredWidth: float option with get, set
         abstract member preferAnimation: bool option with get, set
-        abstract member transfer: ResizeArray<obj> option with get, set
+        abstract member transfer: ResizeArray<JS.ArrayBuffer> option with get, set
         abstract member ``type``: string with get, set
 
         [<ParamObject; Emit("$0")>]
         static member Create
             (
-                data: Web.AllowSharedBufferSource,
+                data: ArrayBufferLike,
                 ``type``: string,
                 ?colorSpaceConversion: Web.ColorSpaceConversion,
                 ?desiredHeight: float,
                 ?desiredWidth: float,
                 ?preferAnimation: bool,
-                ?transfer: ResizeArray<obj>
+                ?transfer: ResizeArray<JS.ArrayBuffer>
+            )
+            : ImageDecoderInit
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (
+                data: JS.ArrayBufferView,
+                ``type``: string,
+                ?colorSpaceConversion: Web.ColorSpaceConversion,
+                ?desiredHeight: float,
+                ?desiredWidth: float,
+                ?preferAnimation: bool,
+                ?transfer: ResizeArray<JS.ArrayBuffer>
             )
             : ImageDecoderInit
             =
@@ -11800,7 +11986,7 @@ module Web =
                 ?desiredHeight: float,
                 ?desiredWidth: float,
                 ?preferAnimation: bool,
-                ?transfer: ResizeArray<obj>
+                ?transfer: ResizeArray<JS.ArrayBuffer>
             )
             : ImageDecoderInit
             =
@@ -12405,7 +12591,7 @@ module Web =
     [<Interface>]
     type MediaEncryptedEventInit =
         inherit Web.EventInit
-        abstract member initData: obj option with get, set
+        abstract member initData: JS.ArrayBuffer option with get, set
         abstract member initDataType: string option with get, set
 
         [<ParamObject; Emit("$0")>]
@@ -12414,7 +12600,7 @@ module Web =
                 ?bubbles: bool,
                 ?cancelable: bool,
                 ?composed: bool,
-                ?initData: obj,
+                ?initData: JS.ArrayBuffer,
                 ?initDataType: string
             )
             : MediaEncryptedEventInit
@@ -12436,13 +12622,13 @@ module Web =
     [<Interface>]
     type MediaKeyMessageEventInit =
         inherit Web.EventInit
-        abstract member message: obj with get, set
+        abstract member message: JS.ArrayBuffer with get, set
         abstract member messageType: Web.MediaKeyMessageType with get, set
 
         [<ParamObject; Emit("$0")>]
         static member Create
             (
-                message: obj,
+                message: JS.ArrayBuffer,
                 messageType: Web.MediaKeyMessageType,
                 ?bubbles: bool,
                 ?cancelable: bool,
@@ -13673,7 +13859,19 @@ module Web =
                 name: string,
                 hash: Web.HashAlgorithmIdentifier,
                 iterations: float,
-                salt: Web.BufferSource
+                salt: JS.ArrayBuffer
+            )
+            : Pbkdf2Params
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (
+                name: string,
+                hash: Web.HashAlgorithmIdentifier,
+                iterations: float,
+                salt: JS.ArrayBufferView
             )
             : Pbkdf2Params
             =
@@ -14045,7 +14243,24 @@ module Web =
         [<ParamObject; Emit("$0")>]
         static member Create
             (
-                challenge: Web.BufferSource,
+                challenge: JS.ArrayBuffer,
+                pubKeyCredParams: ResizeArray<Web.PublicKeyCredentialParameters>,
+                rp: Web.PublicKeyCredentialRpEntity,
+                user: Web.PublicKeyCredentialUserEntity,
+                ?attestation: Web.AttestationConveyancePreference,
+                ?authenticatorSelection: Web.AuthenticatorSelectionCriteria,
+                ?excludeCredentials: ResizeArray<Web.PublicKeyCredentialDescriptor>,
+                ?extensions: Web.AuthenticationExtensionsClientInputs,
+                ?timeout: float
+            )
+            : PublicKeyCredentialCreationOptions
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (
+                challenge: JS.ArrayBufferView,
                 pubKeyCredParams: ResizeArray<Web.PublicKeyCredentialParameters>,
                 rp: Web.PublicKeyCredentialRpEntity,
                 user: Web.PublicKeyCredentialUserEntity,
@@ -14104,7 +14319,18 @@ module Web =
         [<ParamObject; Emit("$0")>]
         static member Create
             (
-                id: Web.BufferSource,
+                id: JS.ArrayBuffer,
+                ``type``: Web.PublicKeyCredentialType,
+                ?transports: ResizeArray<Web.AuthenticatorTransport>
+            )
+            : PublicKeyCredentialDescriptor
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (
+                id: JS.ArrayBufferView,
                 ``type``: Web.PublicKeyCredentialType,
                 ?transports: ResizeArray<Web.AuthenticatorTransport>
             )
@@ -14160,7 +14386,21 @@ module Web =
         [<ParamObject; Emit("$0")>]
         static member Create
             (
-                challenge: Web.BufferSource,
+                challenge: JS.ArrayBuffer,
+                ?allowCredentials: ResizeArray<Web.PublicKeyCredentialDescriptor>,
+                ?extensions: Web.AuthenticationExtensionsClientInputs,
+                ?rpId: string,
+                ?timeout: float,
+                ?userVerification: Web.UserVerificationRequirement
+            )
+            : PublicKeyCredentialRequestOptions
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (
+                challenge: JS.ArrayBufferView,
                 ?allowCredentials: ResizeArray<Web.PublicKeyCredentialDescriptor>,
                 ?extensions: Web.AuthenticationExtensionsClientInputs,
                 ?rpId: string,
@@ -14215,7 +14455,14 @@ module Web =
 
         [<ParamObject; Emit("$0")>]
         static member Create
-            (name: string, displayName: string, id: Web.BufferSource)
+            (name: string, displayName: string, id: JS.ArrayBuffer)
+            : PublicKeyCredentialUserEntity
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (name: string, displayName: string, id: JS.ArrayBufferView)
             : PublicKeyCredentialUserEntity
             =
             nativeOnly
@@ -15726,7 +15973,13 @@ module Web =
         abstract member label: Web.BufferSource option with get, set
 
         [<ParamObject; Emit("$0")>]
-        static member Create(name: string, ?label: Web.BufferSource) : RsaOaepParams = nativeOnly
+        static member Create(name: string) : RsaOaepParams = nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create(name: string, label: JS.ArrayBuffer) : RsaOaepParams = nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create(name: string, label: JS.ArrayBufferView) : RsaOaepParams = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -16770,7 +17023,10 @@ module Web =
     type UnderlyingByteSource =
         abstract member autoAllocateChunkSize: float option with get, set
         abstract member cancel: Web.UnderlyingSourceCancelCallback option with get, set
-        abstract member pull: (Web.ReadableByteStreamController -> U2<unit, obj>) option with get, set
+
+        abstract member pull:
+            (Web.ReadableByteStreamController -> U2<unit, PromiseLike<unit>>) option with get, set
+
         abstract member start: (Web.ReadableByteStreamController -> unit) option with get, set
         abstract member ``type``: string with get, set
 
@@ -16780,7 +17036,7 @@ module Web =
                 ``type``: string,
                 ?autoAllocateChunkSize: float,
                 ?cancel: Web.UnderlyingSourceCancelCallback,
-                ?pull: (Web.ReadableByteStreamController -> U2<unit, obj>),
+                ?pull: (Web.ReadableByteStreamController -> U2<unit, PromiseLike<unit>>),
                 ?start: (Web.ReadableByteStreamController -> unit)
             )
             : UnderlyingByteSource
@@ -16791,7 +17047,10 @@ module Web =
     [<Interface>]
     type UnderlyingDefaultSource<'R> =
         abstract member cancel: Web.UnderlyingSourceCancelCallback option with get, set
-        abstract member pull: (Web.ReadableStreamDefaultController<'R> -> U2<unit, obj>) option with get, set
+
+        abstract member pull:
+            (Web.ReadableStreamDefaultController<'R> -> U2<unit, PromiseLike<unit>>) option with get, set
+
         abstract member start: (Web.ReadableStreamDefaultController<'R> -> unit) option with get, set
         abstract member ``type``: obj option with get, set
 
@@ -16799,7 +17058,7 @@ module Web =
         static member Create
             (
                 ?cancel: Web.UnderlyingSourceCancelCallback,
-                ?pull: (Web.ReadableStreamDefaultController<'R> -> U2<unit, obj>),
+                ?pull: (Web.ReadableStreamDefaultController<'R> -> U2<unit, PromiseLike<unit>>),
                 ?start: (Web.ReadableStreamDefaultController<'R> -> unit),
                 ?``type``: obj
             )
@@ -16968,7 +17227,40 @@ module Web =
                 ?codedHeight: float,
                 ?codedWidth: float,
                 ?colorSpace: Web.VideoColorSpaceInit,
-                ?description: Web.AllowSharedBufferSource,
+                ?displayAspectHeight: float,
+                ?displayAspectWidth: float,
+                ?hardwareAcceleration: Web.HardwareAcceleration,
+                ?optimizeForLatency: bool
+            )
+            : VideoDecoderConfig
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (
+                codec: string,
+                description: ArrayBufferLike,
+                ?codedHeight: float,
+                ?codedWidth: float,
+                ?colorSpace: Web.VideoColorSpaceInit,
+                ?displayAspectHeight: float,
+                ?displayAspectWidth: float,
+                ?hardwareAcceleration: Web.HardwareAcceleration,
+                ?optimizeForLatency: bool
+            )
+            : VideoDecoderConfig
+            =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create
+            (
+                codec: string,
+                description: JS.ArrayBufferView,
+                ?codedHeight: float,
+                ?codedWidth: float,
+                ?colorSpace: Web.VideoColorSpaceInit,
                 ?displayAspectHeight: float,
                 ?displayAspectWidth: float,
                 ?hardwareAcceleration: Web.HardwareAcceleration,
@@ -17395,7 +17687,11 @@ module Web =
         abstract member value: Web.BufferSource with get, set
 
         [<ParamObject; Emit("$0")>]
-        static member Create(algorithm: string, value: Web.BufferSource) : WebTransportHash =
+        static member Create(algorithm: string, value: JS.ArrayBuffer) : WebTransportHash =
+            nativeOnly
+
+        [<ParamObject; Emit("$0")>]
+        static member Create(algorithm: string, value: JS.ArrayBufferView) : WebTransportHash =
             nativeOnly
 
     [<AllowNullLiteral>]
@@ -19661,7 +19957,15 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioData/copyTo)
         /// </summary>
         abstract member copyTo:
-            destination: Web.AllowSharedBufferSource * options: Web.AudioDataCopyToOptions -> unit
+            destination: ArrayBufferLike * options: Web.AudioDataCopyToOptions -> unit
+
+        /// <summary>
+        /// The **<c>copyTo()</c>** method of the AudioData interface copies a plane of an AudioData object to a destination buffer.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AudioData/copyTo)
+        /// </summary>
+        abstract member copyTo:
+            destination: JS.ArrayBufferView * options: Web.AudioDataCopyToOptions -> unit
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -20442,6 +20746,8 @@ module Web =
     [<Interface>]
     [<Global("AudioParamMap")>]
     type AudioParamMap =
+        inherit ReadonlyMap<string, Web.AudioParam>
+
         abstract member forEach:
             callbackfn: AudioParamMap.forEach.callbackfn * ?thisArg: obj -> unit
 
@@ -20912,23 +21218,28 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorAssertionResponse/authenticatorData)
         /// </summary>
-        abstract member authenticatorData: obj with get
+        abstract member authenticatorData: JS.ArrayBuffer with get
         /// <summary>
         /// The **<c>signature</c>** read-only property of the AuthenticatorAssertionResponse interface is an ArrayBuffer object which is the signature of the authenticator for both AuthenticatorAssertionResponse.authenticatorData and a SHA-256 hash of the client data (AuthenticatorAssertionResponse.clientDataJSON).
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorAssertionResponse/signature)
         /// </summary>
-        abstract member signature: obj with get
+        abstract member signature: JS.ArrayBuffer with get
         /// <summary>
         /// The **<c>userHandle</c>** read-only property of the AuthenticatorAssertionResponse interface is an ArrayBuffer object providing an opaque identifier for the given user. Such an identifier can be used by the relying party's server to link the user account with its corresponding credentials and other data.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorAssertionResponse/userHandle)
         /// </summary>
-        abstract member userHandle: obj option with get
+        abstract member userHandle: JS.ArrayBuffer option with get
 
         [<ParamObject; Emit("$0")>]
         static member Create
-            (clientDataJSON: obj, authenticatorData: obj, signature: obj, ?userHandle: obj)
+            (
+                clientDataJSON: JS.ArrayBuffer,
+                authenticatorData: JS.ArrayBuffer,
+                signature: JS.ArrayBuffer,
+                ?userHandle: JS.ArrayBuffer
+            )
             : AuthenticatorAssertionResponse
             =
             nativeOnly
@@ -20949,19 +21260,19 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorAttestationResponse/attestationObject)
         /// </summary>
-        abstract member attestationObject: obj with get
+        abstract member attestationObject: JS.ArrayBuffer with get
         /// <summary>
         /// The **<c>getAuthenticatorData()</c>** method of the AuthenticatorAttestationResponse interface returns an ArrayBuffer containing the authenticator data contained within the AuthenticatorAttestationResponse.attestationObject property.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorAttestationResponse/getAuthenticatorData)
         /// </summary>
-        abstract member getAuthenticatorData: unit -> obj
+        abstract member getAuthenticatorData: unit -> JS.ArrayBuffer
         /// <summary>
         /// The **<c>getPublicKey()</c>** method of the AuthenticatorAttestationResponse interface returns an ArrayBuffer containing the DER SubjectPublicKeyInfo of the new credential (see Subject Public Key Info), or null if this is not available.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorAttestationResponse/getPublicKey)
         /// </summary>
-        abstract member getPublicKey: unit -> obj option
+        abstract member getPublicKey: unit -> JS.ArrayBuffer option
         /// <summary>
         /// The **<c>getPublicKeyAlgorithm()</c>** method of the AuthenticatorAttestationResponse interface returns a number that is equal to a COSE Algorithm Identifier, representing the cryptographic algorithm used for the new credential.
         ///
@@ -20990,10 +21301,10 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/AuthenticatorResponse/clientDataJSON)
         /// </summary>
-        abstract member clientDataJSON: obj with get
+        abstract member clientDataJSON: JS.ArrayBuffer with get
 
         [<ParamObject; Emit("$0")>]
-        static member Create(clientDataJSON: obj) : AuthenticatorResponse = nativeOnly
+        static member Create(clientDataJSON: JS.ArrayBuffer) : AuthenticatorResponse = nativeOnly
 
     /// <summary>
     /// The **<c>BarProp</c>** interface of the Document Object Model represents the web browser user interface elements that are exposed to scripts in web pages. Each of the following interface elements are represented by a BarProp object.
@@ -21247,7 +21558,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/BaseAudioContext/decodeAudioData)
         /// </summary>
         abstract member decodeAudioData:
-            audioData: obj *
+            audioData: JS.ArrayBuffer *
             ?successCallback: Web.DecodeSuccessCallback *
             ?errorCallback: Web.DecodeErrorCallback ->
                 JS.Promise<Web.AudioBuffer>
@@ -21522,7 +21833,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Blob/arrayBuffer)
         /// </summary>
-        abstract member arrayBuffer: unit -> JS.Promise<obj>
+        abstract member arrayBuffer: unit -> JS.Promise<JS.ArrayBuffer>
         /// <summary>
         /// The **<c>bytes()</c>** method of the Blob interface returns a Promise that resolves with a Uint8Array containing the contents of the blob as an array of bytes.
         ///
@@ -21591,7 +21902,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Request/arrayBuffer)
         /// </summary>
-        abstract member arrayBuffer: unit -> JS.Promise<obj>
+        abstract member arrayBuffer: unit -> JS.Promise<JS.ArrayBuffer>
         /// <summary>
         /// The **<c>blob()</c>** method of the Request interface reads the request body and returns it as a promise that resolves with a Blob.
         ///
@@ -21853,7 +22164,7 @@ module Web =
     [<Interface>]
     [<Global("ByteLengthQueuingStrategy")>]
     type ByteLengthQueuingStrategy =
-        inherit Web.QueuingStrategy<obj>
+        inherit Web.QueuingStrategy<JS.ArrayBufferView>
         /// <summary>
         /// The read-only **<c>ByteLengthQueuingStrategy.highWaterMark</c>** property returns the total number of bytes that can be contained in the internal queue before backpressure is applied.
         ///
@@ -21863,11 +22174,11 @@ module Web =
         /// <summary>
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ByteLengthQueuingStrategy/size)
         /// </summary>
-        abstract member size: chunk: obj -> float
+        abstract member size: chunk: JS.ArrayBufferView -> float
 
         [<ParamObject; Emit("$0")>]
         static member Create
-            (highWaterMark: float, size: Web.QueuingStrategySize<obj>)
+            (highWaterMark: float, size: Web.QueuingStrategySize<JS.ArrayBufferView>)
             : ByteLengthQueuingStrategy
             =
             nativeOnly
@@ -34547,7 +34858,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EncodedAudioChunk/copyTo)
         /// </summary>
-        abstract member copyTo: destination: Web.AllowSharedBufferSource -> unit
+        abstract member copyTo: destination: ArrayBufferLike -> unit
+        /// <summary>
+        /// The **<c>copyTo()</c>** method of the EncodedAudioChunk interface copies the encoded chunk of audio data.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EncodedAudioChunk/copyTo)
+        /// </summary>
+        abstract member copyTo: destination: JS.ArrayBufferView -> unit
 
     /// <summary>
     /// The **<c>EncodedVideoChunk</c>** interface of the WebCodecs API represents a chunk of encoded video data.
@@ -34587,7 +34904,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EncodedVideoChunk/copyTo)
         /// </summary>
-        abstract member copyTo: destination: Web.AllowSharedBufferSource -> unit
+        abstract member copyTo: destination: ArrayBufferLike -> unit
+        /// <summary>
+        /// The **<c>copyTo()</c>** method of the EncodedVideoChunk interface copies the encoded chunk of video data.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/EncodedVideoChunk/copyTo)
+        /// </summary>
+        abstract member copyTo: destination: JS.ArrayBufferView -> unit
 
     /// <summary>
     /// The **<c>ErrorEvent</c>** interface represents events providing information related to errors in scripts or in files.
@@ -34764,6 +35087,7 @@ module Web =
     [<Interface>]
     [<Global("EventCounts")>]
     type EventCounts =
+        inherit ReadonlyMap<string, float>
         abstract member forEach: callbackfn: EventCounts.forEach.callbackfn * ?thisArg: obj -> unit
 
     type EventListener = Web.Event -> unit
@@ -35357,7 +35681,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileReader/result)
         /// </summary>
-        abstract member result: U2<string, obj> option with get
+        abstract member result: U2<string, JS.ArrayBuffer> option with get
         /// <summary>
         /// The **<c>abort()</c>** method of the FileReader interface aborts the read operation. Upon return, the readyState will be DONE.
         ///
@@ -35859,7 +36183,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileSystemWritableFileStream/write)
         /// </summary>
-        abstract member write: data: Web.BufferSource -> JS.Promise<unit>
+        abstract member write: data: JS.ArrayBuffer -> JS.Promise<unit>
+        /// <summary>
+        /// The **<c>write()</c>** method of the FileSystemWritableFileStream interface writes content into the file the method is called on, at the current file cursor offset.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileSystemWritableFileStream/write)
+        /// </summary>
+        abstract member write: data: JS.ArrayBufferView -> JS.Promise<unit>
         /// <summary>
         /// The **<c>write()</c>** method of the FileSystemWritableFileStream interface writes content into the file the method is called on, at the current file cursor offset.
         ///
@@ -36596,12 +36926,14 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/GPUBuffer/destroy)
         /// </summary>
         abstract member destroy: unit -> unit
+
         /// <summary>
         /// The **<c>getMappedRange()</c>** method of the GPUBuffer interface returns an ArrayBuffer containing the mapped contents of the GPUBuffer in the specified range.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/GPUBuffer/getMappedRange)
         /// </summary>
-        abstract member getMappedRange: ?offset: Web.GPUSize64 * ?size: Web.GPUSize64 -> obj
+        abstract member getMappedRange:
+            ?offset: Web.GPUSize64 * ?size: Web.GPUSize64 -> JS.ArrayBuffer
 
         /// <summary>
         /// The **<c>mapAsync()</c>** method of the GPUBuffer interface maps the specified range of the GPUBuffer. It returns a Promise that resolves when the GPUBuffer's content is ready to be accessed. While the GPUBuffer is mapped it cannot be used in any GPU commands.
@@ -37596,7 +37928,20 @@ module Web =
         abstract member writeBuffer:
             buffer: Web.GPUBuffer *
             bufferOffset: Web.GPUSize64 *
-            data: Web.AllowSharedBufferSource *
+            data: ArrayBufferLike *
+            ?dataOffset: Web.GPUSize64 *
+            ?size: Web.GPUSize64 ->
+                unit
+
+        /// <summary>
+        /// The **<c>writeBuffer()</c>** method of the GPUQueue interface writes a provided data source into a given GPUBuffer.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/GPUQueue/writeBuffer)
+        /// </summary>
+        abstract member writeBuffer:
+            buffer: Web.GPUBuffer *
+            bufferOffset: Web.GPUSize64 *
+            data: JS.ArrayBufferView *
             ?dataOffset: Web.GPUSize64 *
             ?size: Web.GPUSize64 ->
                 unit
@@ -37608,7 +37953,7 @@ module Web =
         /// </summary>
         abstract member writeTexture:
             destination: Web.GPUTexelCopyTextureInfo *
-            data: Web.AllowSharedBufferSource *
+            data: ArrayBufferLike *
             dataLayout: Web.GPUTexelCopyBufferLayout *
             size: ResizeArray<Web.GPUIntegerCoordinate> ->
                 unit
@@ -37620,7 +37965,31 @@ module Web =
         /// </summary>
         abstract member writeTexture:
             destination: Web.GPUTexelCopyTextureInfo *
-            data: Web.AllowSharedBufferSource *
+            data: ArrayBufferLike *
+            dataLayout: Web.GPUTexelCopyBufferLayout *
+            size: Web.GPUExtent3DDict ->
+                unit
+
+        /// <summary>
+        /// The **<c>writeTexture()</c>** method of the GPUQueue interface writes a provided data source into a given GPUTexture.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/GPUQueue/writeTexture)
+        /// </summary>
+        abstract member writeTexture:
+            destination: Web.GPUTexelCopyTextureInfo *
+            data: JS.ArrayBufferView *
+            dataLayout: Web.GPUTexelCopyBufferLayout *
+            size: ResizeArray<Web.GPUIntegerCoordinate> ->
+                unit
+
+        /// <summary>
+        /// The **<c>writeTexture()</c>** method of the GPUQueue interface writes a provided data source into a given GPUTexture.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/GPUQueue/writeTexture)
+        /// </summary>
+        abstract member writeTexture:
+            destination: Web.GPUTexelCopyTextureInfo *
+            data: JS.ArrayBufferView *
             dataLayout: Web.GPUTexelCopyBufferLayout *
             size: Web.GPUExtent3DDict ->
                 unit
@@ -37650,7 +38019,19 @@ module Web =
         /// </summary>
         abstract member writeTexture:
             destination: Web.GPUTexelCopyTextureInfo *
-            data: Web.AllowSharedBufferSource *
+            data: ArrayBufferLike *
+            dataLayout: Web.GPUTexelCopyBufferLayout *
+            size: Iterable<Web.GPUIntegerCoordinate> ->
+                unit
+
+        /// <summary>
+        /// The **<c>writeTexture()</c>** method of the GPUQueue interface writes a provided data source into a given GPUTexture.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/GPUQueue/writeTexture)
+        /// </summary>
+        abstract member writeTexture:
+            destination: Web.GPUTexelCopyTextureInfo *
+            data: JS.ArrayBufferView *
             dataLayout: Web.GPUTexelCopyBufferLayout *
             size: Iterable<Web.GPUIntegerCoordinate> ->
                 unit
@@ -37900,6 +38281,8 @@ module Web =
     [<Interface>]
     [<Global("GPUSupportedFeatures")>]
     type GPUSupportedFeatures =
+        inherit ReadonlySet<string>
+
         abstract member forEach:
             callbackfn: GPUSupportedFeatures.forEach.callbackfn * ?thisArg: obj -> unit
 
@@ -58677,7 +59060,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBCursor/continue)
         /// </summary>
-        abstract member ``continue``: key: Web.BufferSource -> unit
+        abstract member ``continue``: key: JS.ArrayBuffer -> unit
+        /// <summary>
+        /// The **<c>continue()</c>** method of the IDBCursor interface advances the cursor to the next position along its direction, to the item whose key matches the optional key parameter. If no key is specified, the cursor advances to the immediate next position, based on its direction.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBCursor/continue)
+        /// </summary>
+        abstract member ``continue``: key: JS.ArrayBufferView -> unit
         /// <summary>
         /// The **<c>continue()</c>** method of the IDBCursor interface advances the cursor to the next position along its direction, to the item whose key matches the optional key parameter. If no key is specified, the cursor advances to the immediate next position, based on its direction.
         ///
@@ -58709,7 +59098,15 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBCursor/continuePrimaryKey)
         /// </summary>
         abstract member continuePrimaryKey:
-            key: Web.BufferSource * primaryKey: Web.IDBValidKey -> unit
+            key: JS.ArrayBuffer * primaryKey: Web.IDBValidKey -> unit
+
+        /// <summary>
+        /// The **<c>continuePrimaryKey()</c>** method of the IDBCursor interface advances the cursor to the item whose key matches the key parameter as well as whose primary key matches the primary key parameter.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBCursor/continuePrimaryKey)
+        /// </summary>
+        abstract member continuePrimaryKey:
+            key: JS.ArrayBufferView * primaryKey: Web.IDBValidKey -> unit
 
         /// <summary>
         /// The **<c>continuePrimaryKey()</c>** method of the IDBCursor interface advances the cursor to the item whose key matches the key parameter as well as whose primary key matches the primary key parameter.
@@ -59142,7 +59539,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/count)
         /// </summary>
-        abstract member count: query: Web.BufferSource -> Web.IDBRequest<float>
+        abstract member count: query: JS.ArrayBuffer -> Web.IDBRequest<float>
+        /// <summary>
+        /// The **<c>count()</c>** method of the IDBIndex interface returns an IDBRequest object, and in a separate thread, returns the number of records within a key range.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/count)
+        /// </summary>
+        abstract member count: query: JS.ArrayBufferView -> Web.IDBRequest<float>
         /// <summary>
         /// The **<c>count()</c>** method of the IDBIndex interface returns an IDBRequest object, and in a separate thread, returns the number of records within a key range.
         ///
@@ -59178,7 +59581,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/get)
         /// </summary>
-        abstract member get: query: Web.BufferSource -> Web.IDBRequest<obj>
+        abstract member get: query: JS.ArrayBuffer -> Web.IDBRequest<obj>
+        /// <summary>
+        /// The **<c>get()</c>** method of the IDBIndex interface returns an IDBRequest object, and, in a separate thread, finds either the value in the referenced object store that corresponds to the given key or the first corresponding value, if key is set to an IDBKeyRange.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/get)
+        /// </summary>
+        abstract member get: query: JS.ArrayBufferView -> Web.IDBRequest<obj>
         /// <summary>
         /// The **<c>get()</c>** method of the IDBIndex interface returns an IDBRequest object, and, in a separate thread, finds either the value in the referenced object store that corresponds to the given key or the first corresponding value, if key is set to an IDBKeyRange.
         ///
@@ -59228,7 +59637,15 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/getAll)
         /// </summary>
         abstract member getAll:
-            queryOrOptions: Web.BufferSource * ?count: float -> Web.IDBRequest<ResizeArray<obj>>
+            queryOrOptions: JS.ArrayBuffer * ?count: float -> Web.IDBRequest<ResizeArray<obj>>
+
+        /// <summary>
+        /// The **<c>getAll()</c>** method of the IDBIndex interface retrieves all objects that are inside the index.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/getAll)
+        /// </summary>
+        abstract member getAll:
+            queryOrOptions: JS.ArrayBufferView * ?count: float -> Web.IDBRequest<ResizeArray<obj>>
 
         /// <summary>
         /// The **<c>getAll()</c>** method of the IDBIndex interface retrieves all objects that are inside the index.
@@ -59284,7 +59701,16 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/getAllKeys)
         /// </summary>
         abstract member getAllKeys:
-            queryOrOptions: Web.BufferSource * ?count: float ->
+            queryOrOptions: JS.ArrayBuffer * ?count: float ->
+                Web.IDBRequest<ResizeArray<Web.IDBValidKey>>
+
+        /// <summary>
+        /// The **<c>getAllKeys()</c>** method of the IDBIndex interface asynchronously retrieves the primary keys of all objects inside the index, setting them as the result of the request object.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/getAllKeys)
+        /// </summary>
+        abstract member getAllKeys:
+            queryOrOptions: JS.ArrayBufferView * ?count: float ->
                 Web.IDBRequest<ResizeArray<Web.IDBValidKey>>
 
         /// <summary>
@@ -59334,7 +59760,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/getKey)
         /// </summary>
-        abstract member getKey: query: Web.BufferSource -> Web.IDBRequest<Web.IDBValidKey option>
+        abstract member getKey: query: JS.ArrayBuffer -> Web.IDBRequest<Web.IDBValidKey option>
+        /// <summary>
+        /// The **<c>getKey()</c>** method of the IDBIndex interface returns an IDBRequest object, and, in a separate thread, finds either the primary key that corresponds to the given key in this index or the first corresponding primary key, if key is set to an IDBKeyRange.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/getKey)
+        /// </summary>
+        abstract member getKey: query: JS.ArrayBufferView -> Web.IDBRequest<Web.IDBValidKey option>
 
         /// <summary>
         /// The **<c>getKey()</c>** method of the IDBIndex interface returns an IDBRequest object, and, in a separate thread, finds either the primary key that corresponds to the given key in this index or the first corresponding primary key, if key is set to an IDBKeyRange.
@@ -59390,7 +59822,16 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/openCursor)
         /// </summary>
         abstract member openCursor:
-            query: Web.BufferSource * ?direction: Web.IDBCursorDirection ->
+            query: JS.ArrayBuffer * ?direction: Web.IDBCursorDirection ->
+                Web.IDBRequest<Web.IDBCursorWithValue option>
+
+        /// <summary>
+        /// The **<c>openCursor()</c>** method of the IDBIndex interface returns an IDBRequest object, and, in a separate thread, creates a cursor over the specified key range.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/openCursor)
+        /// </summary>
+        abstract member openCursor:
+            query: JS.ArrayBufferView * ?direction: Web.IDBCursorDirection ->
                 Web.IDBRequest<Web.IDBCursorWithValue option>
 
         /// <summary>
@@ -59450,7 +59891,16 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/openKeyCursor)
         /// </summary>
         abstract member openKeyCursor:
-            query: Web.BufferSource * ?direction: Web.IDBCursorDirection ->
+            query: JS.ArrayBuffer * ?direction: Web.IDBCursorDirection ->
+                Web.IDBRequest<Web.IDBCursor option>
+
+        /// <summary>
+        /// The **<c>openKeyCursor()</c>** method of the IDBIndex interface returns an IDBRequest object, and, in a separate thread, creates a cursor over the specified key range, as arranged by this index.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBIndex/openKeyCursor)
+        /// </summary>
+        abstract member openKeyCursor:
+            query: JS.ArrayBufferView * ?direction: Web.IDBCursorDirection ->
                 Web.IDBRequest<Web.IDBCursor option>
 
         /// <summary>
@@ -59579,7 +60029,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/add)
         /// </summary>
-        abstract member add: value: obj * key: Web.BufferSource -> Web.IDBRequest<Web.IDBValidKey>
+        abstract member add: value: obj * key: JS.ArrayBuffer -> Web.IDBRequest<Web.IDBValidKey>
+        /// <summary>
+        /// The **<c>add()</c>** method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, creates a structured clone of the value, and stores the cloned value in the object store. This is for adding new records to an object store.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/add)
+        /// </summary>
+        abstract member add: value: obj * key: JS.ArrayBufferView -> Web.IDBRequest<Web.IDBValidKey>
 
         /// <summary>
         /// The **<c>add()</c>** method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, creates a structured clone of the value, and stores the cloned value in the object store. This is for adding new records to an object store.
@@ -59624,7 +60080,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/count)
         /// </summary>
-        abstract member count: query: Web.BufferSource -> Web.IDBRequest<float>
+        abstract member count: query: JS.ArrayBuffer -> Web.IDBRequest<float>
+        /// <summary>
+        /// The **<c>count()</c>** method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, returns the total number of records that match the provided key or IDBKeyRange. If no arguments are provided, it returns the total number of records in the store.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/count)
+        /// </summary>
+        abstract member count: query: JS.ArrayBufferView -> Web.IDBRequest<float>
         /// <summary>
         /// The **<c>count()</c>** method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, returns the total number of records that match the provided key or IDBKeyRange. If no arguments are provided, it returns the total number of records in the store.
         ///
@@ -59678,7 +60140,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/delete)
         /// </summary>
-        abstract member delete: query: Web.BufferSource -> Web.IDBRequest<obj>
+        abstract member delete: query: JS.ArrayBuffer -> Web.IDBRequest<obj>
+        /// <summary>
+        /// The **<c>delete()</c>** method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, deletes the specified record or records.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/delete)
+        /// </summary>
+        abstract member delete: query: JS.ArrayBufferView -> Web.IDBRequest<obj>
         /// <summary>
         /// The **<c>delete()</c>** method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, deletes the specified record or records.
         ///
@@ -59720,7 +60188,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/get)
         /// </summary>
-        abstract member get: query: Web.BufferSource -> Web.IDBRequest<obj>
+        abstract member get: query: JS.ArrayBuffer -> Web.IDBRequest<obj>
+        /// <summary>
+        /// The **<c>get()</c>** method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, returns the object selected by the specified key. This is for retrieving specific records from an object store.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/get)
+        /// </summary>
+        abstract member get: query: JS.ArrayBufferView -> Web.IDBRequest<obj>
         /// <summary>
         /// The **<c>get()</c>** method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, returns the object selected by the specified key. This is for retrieving specific records from an object store.
         ///
@@ -59770,7 +60244,15 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/getAll)
         /// </summary>
         abstract member getAll:
-            queryOrOptions: Web.BufferSource * ?count: float -> Web.IDBRequest<ResizeArray<obj>>
+            queryOrOptions: JS.ArrayBuffer * ?count: float -> Web.IDBRequest<ResizeArray<obj>>
+
+        /// <summary>
+        /// The **<c>getAll()</c>** method of the IDBObjectStore interface returns an IDBRequest object containing all objects in the object store matching the specified parameter or all objects in the store if no parameters are given.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/getAll)
+        /// </summary>
+        abstract member getAll:
+            queryOrOptions: JS.ArrayBufferView * ?count: float -> Web.IDBRequest<ResizeArray<obj>>
 
         /// <summary>
         /// The **<c>getAll()</c>** method of the IDBObjectStore interface returns an IDBRequest object containing all objects in the object store matching the specified parameter or all objects in the store if no parameters are given.
@@ -59826,7 +60308,16 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/getAllKeys)
         /// </summary>
         abstract member getAllKeys:
-            queryOrOptions: Web.BufferSource * ?count: float ->
+            queryOrOptions: JS.ArrayBuffer * ?count: float ->
+                Web.IDBRequest<ResizeArray<Web.IDBValidKey>>
+
+        /// <summary>
+        /// The **<c>getAllKeys()</c>** method of the IDBObjectStore interface returns an IDBRequest object retrieves record keys for all objects in the object store matching the specified parameter or all objects in the store if no parameters are given.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/getAllKeys)
+        /// </summary>
+        abstract member getAllKeys:
+            queryOrOptions: JS.ArrayBufferView * ?count: float ->
                 Web.IDBRequest<ResizeArray<Web.IDBValidKey>>
 
         /// <summary>
@@ -59876,7 +60367,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/getKey)
         /// </summary>
-        abstract member getKey: query: Web.BufferSource -> Web.IDBRequest<Web.IDBValidKey option>
+        abstract member getKey: query: JS.ArrayBuffer -> Web.IDBRequest<Web.IDBValidKey option>
+        /// <summary>
+        /// The **<c>getKey()</c>** method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, returns the key selected by the specified query. This is for retrieving specific records from an object store.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/getKey)
+        /// </summary>
+        abstract member getKey: query: JS.ArrayBufferView -> Web.IDBRequest<Web.IDBValidKey option>
 
         /// <summary>
         /// The **<c>getKey()</c>** method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, returns the key selected by the specified query. This is for retrieving specific records from an object store.
@@ -59938,7 +60435,16 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/openCursor)
         /// </summary>
         abstract member openCursor:
-            query: Web.BufferSource * ?direction: Web.IDBCursorDirection ->
+            query: JS.ArrayBuffer * ?direction: Web.IDBCursorDirection ->
+                Web.IDBRequest<Web.IDBCursorWithValue option>
+
+        /// <summary>
+        /// The **<c>openCursor()</c>** method of the IDBObjectStore interface returns an IDBRequest object, and, in a separate thread, returns a new IDBCursorWithValue object. Used for iterating through an object store with a cursor.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/openCursor)
+        /// </summary>
+        abstract member openCursor:
+            query: JS.ArrayBufferView * ?direction: Web.IDBCursorDirection ->
                 Web.IDBRequest<Web.IDBCursorWithValue option>
 
         /// <summary>
@@ -59998,7 +60504,16 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/openKeyCursor)
         /// </summary>
         abstract member openKeyCursor:
-            query: Web.BufferSource * ?direction: Web.IDBCursorDirection ->
+            query: JS.ArrayBuffer * ?direction: Web.IDBCursorDirection ->
+                Web.IDBRequest<Web.IDBCursor option>
+
+        /// <summary>
+        /// The **<c>openKeyCursor()</c>** method of the IDBObjectStore interface returns an IDBRequest object whose result will be set to an IDBCursor that can be used to iterate through matching results. Used for iterating through the keys of an object store with a cursor.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/openKeyCursor)
+        /// </summary>
+        abstract member openKeyCursor:
+            query: JS.ArrayBufferView * ?direction: Web.IDBCursorDirection ->
                 Web.IDBRequest<Web.IDBCursor option>
 
         /// <summary>
@@ -60048,7 +60563,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/put)
         /// </summary>
-        abstract member put: value: obj * key: Web.BufferSource -> Web.IDBRequest<Web.IDBValidKey>
+        abstract member put: value: obj * key: JS.ArrayBuffer -> Web.IDBRequest<Web.IDBValidKey>
+        /// <summary>
+        /// The **<c>put()</c>** method of the IDBObjectStore interface updates a given record in a database, or inserts a new record if the given item does not already exist.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/IDBObjectStore/put)
+        /// </summary>
+        abstract member put: value: obj * key: JS.ArrayBufferView -> Web.IDBRequest<Web.IDBValidKey>
 
         /// <summary>
         /// The **<c>put()</c>** method of the IDBObjectStore interface updates a given record in a database, or inserts a new record if the given item does not already exist.
@@ -61708,7 +62229,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/LockManager/request)
         /// </summary>
         abstract member request<'T> :
-            name: string * callback: Web.LockGrantedCallback<'T> -> JS.Promise<obj>
+            name: string * callback: Web.LockGrantedCallback<'T> -> JS.Promise<'T>
 
         /// <summary>
         /// The **<c>request()</c>** method of the LockManager interface requests a Lock object with parameters specifying its name and characteristics. The requested Lock is passed to a callback, while the function itself returns a Promise that resolves (or rejects) with the result of the callback after the lock is released, or rejects if the request is aborted.
@@ -61717,7 +62238,7 @@ module Web =
         /// </summary>
         abstract member request<'T> :
             name: string * options: Web.LockOptions * callback: Web.LockGrantedCallback<'T> ->
-                JS.Promise<obj>
+                JS.Promise<'T>
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -62155,6 +62676,7 @@ module Web =
     [<Interface>]
     [<Global("MIDIInputMap")>]
     type MIDIInputMap =
+        inherit ReadonlyMap<string, Web.MIDIInput>
         abstract member forEach: callbackfn: MIDIInputMap.forEach.callbackfn * ?thisArg: obj -> unit
 
     /// <summary>
@@ -62364,6 +62886,8 @@ module Web =
     [<Interface>]
     [<Global("MIDIOutputMap")>]
     type MIDIOutputMap =
+        inherit ReadonlyMap<string, Web.MIDIOutput>
+
         abstract member forEach:
             callbackfn: MIDIOutputMap.forEach.callbackfn * ?thisArg: obj -> unit
 
@@ -63558,7 +64082,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaEncryptedEvent/initData)
         /// </summary>
-        abstract member initData: obj option with get
+        abstract member initData: JS.ArrayBuffer option with get
         /// <summary>
         /// The read-only **<c>initDataType</c>** property of the MediaKeyMessageEvent returns a case-sensitive string describing the type of the initialization data associated with this event.
         ///
@@ -63622,7 +64146,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaKeyMessageEvent/message)
         /// </summary>
-        abstract member message: obj with get
+        abstract member message: JS.ArrayBuffer with get
         /// <summary>
         /// The **<c>MediaKeyMessageEvent.messageType</c>** read-only property indicates the type of message. It may be one of license-request, license-renewal, license-release, or individualization-request.
         ///
@@ -63714,7 +64238,15 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaKeySession/generateRequest)
         /// </summary>
         abstract member generateRequest:
-            initDataType: string * initData: Web.BufferSource -> JS.Promise<unit>
+            initDataType: string * initData: JS.ArrayBuffer -> JS.Promise<unit>
+
+        /// <summary>
+        /// The **<c>generateRequest()</c>** method of the MediaKeySession interface returns a Promise after generating a license request based on initialization data.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaKeySession/generateRequest)
+        /// </summary>
+        abstract member generateRequest:
+            initDataType: string * initData: JS.ArrayBufferView -> JS.Promise<unit>
 
         /// <summary>
         /// The **<c>load()</c>** method of the MediaKeySession interface returns a Promise that resolves to a boolean value after loading data for a specified session object.
@@ -63733,7 +64265,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaKeySession/update)
         /// </summary>
-        abstract member update: response: Web.BufferSource -> JS.Promise<unit>
+        abstract member update: response: JS.ArrayBuffer -> JS.Promise<unit>
+        /// <summary>
+        /// The **<c>update()</c>** method of the MediaKeySession interface loads messages and licenses to the CDM, and then returns a Promise.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaKeySession/update)
+        /// </summary>
+        abstract member update: response: JS.ArrayBufferView -> JS.Promise<unit>
 
         /// <summary>
         /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
@@ -63913,13 +64451,25 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaKeyStatusMap/get)
         /// </summary>
-        abstract member get: keyId: Web.BufferSource -> Web.MediaKeyStatus option
+        abstract member get: keyId: JS.ArrayBuffer -> Web.MediaKeyStatus option
+        /// <summary>
+        /// The **<c>get()</c>** method of the MediaKeyStatusMap interface returns the status value associated with the given key, or undefined if there is none.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaKeyStatusMap/get)
+        /// </summary>
+        abstract member get: keyId: JS.ArrayBufferView -> Web.MediaKeyStatus option
         /// <summary>
         /// The **<c>has()</c>** method of the MediaKeyStatusMap interface returns a Boolean, asserting whether a value has been associated with the given key.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaKeyStatusMap/has)
         /// </summary>
-        abstract member has: keyId: Web.BufferSource -> bool
+        abstract member has: keyId: JS.ArrayBuffer -> bool
+        /// <summary>
+        /// The **<c>has()</c>** method of the MediaKeyStatusMap interface returns a Boolean, asserting whether a value has been associated with the given key.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaKeyStatusMap/has)
+        /// </summary>
+        abstract member has: keyId: JS.ArrayBufferView -> bool
 
         abstract member forEach:
             callbackfn: MediaKeyStatusMap.forEach.callbackfn * ?thisArg: obj -> unit
@@ -63989,8 +64539,15 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaKeys/setServerCertificate)
         /// </summary>
+        abstract member setServerCertificate: serverCertificate: JS.ArrayBuffer -> JS.Promise<bool>
+
+        /// <summary>
+        /// The **<c>setServerCertificate()</c>** method of the MediaKeys interface provides a server certificate to be used to encrypt messages to the license server.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/MediaKeys/setServerCertificate)
+        /// </summary>
         abstract member setServerCertificate:
-            serverCertificate: Web.BufferSource -> JS.Promise<bool>
+            serverCertificate: JS.ArrayBufferView -> JS.Promise<bool>
 
     /// <summary>
     /// The **<c>MediaList</c>** interface represents the media queries of a stylesheet, e.g., those set using a <link> element's media attribute.
@@ -67378,7 +67935,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/sendBeacon)
         /// </summary>
-        abstract member sendBeacon: url: string * data: Web.BufferSource -> bool
+        abstract member sendBeacon: url: string * data: JS.ArrayBuffer -> bool
+        /// <summary>
+        /// The **<c>navigator.sendBeacon()</c>** method asynchronously sends an HTTP POST request containing a small amount of data to a web server.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/sendBeacon)
+        /// </summary>
+        abstract member sendBeacon: url: string * data: JS.ArrayBufferView -> bool
         /// <summary>
         /// The **<c>navigator.sendBeacon()</c>** method asynchronously sends an HTTP POST request containing a small amount of data to a web server.
         ///
@@ -67420,7 +67983,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/sendBeacon)
         /// </summary>
-        abstract member sendBeacon: url: Web.URL * data: Web.BufferSource -> bool
+        abstract member sendBeacon: url: Web.URL * data: JS.ArrayBuffer -> bool
+        /// <summary>
+        /// The **<c>navigator.sendBeacon()</c>** method asynchronously sends an HTTP POST request containing a small amount of data to a web server.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Navigator/sendBeacon)
+        /// </summary>
+        abstract member sendBeacon: url: Web.URL * data: JS.ArrayBufferView -> bool
         /// <summary>
         /// The **<c>navigator.sendBeacon()</c>** method asynchronously sends an HTTP POST request containing a small amount of data to a web server.
         ///
@@ -69937,7 +70506,8 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PaymentRequest/show)
         /// </summary>
-        abstract member show: detailsPromise: obj -> JS.Promise<Web.PaymentResponse>
+        abstract member show:
+            detailsPromise: PromiseLike<Web.PaymentDetailsUpdate> -> JS.Promise<Web.PaymentResponse>
 
         /// <summary>
         /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
@@ -70117,7 +70687,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PaymentRequestUpdateEvent/updateWith)
         /// </summary>
-        abstract member updateWith: detailsPromise: obj -> unit
+        abstract member updateWith: detailsPromise: PromiseLike<Web.PaymentDetailsUpdate> -> unit
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -72155,7 +72725,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PublicKeyCredential/rawId)
         /// </summary>
-        abstract member rawId: obj with get
+        abstract member rawId: JS.ArrayBuffer with get
         /// <summary>
         /// The **<c>response</c>** read-only property of the PublicKeyCredential interface is an AuthenticatorResponse object which is sent from the authenticator to the user agent for the creation/fetching of credentials. The information contained in this response will be used by the relying party's server to verify the demand is legitimate.
         ///
@@ -72257,7 +72827,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PushSubscription/getKey)
         /// </summary>
-        abstract member getKey: name: Web.PushEncryptionKeyName -> obj option
+        abstract member getKey: name: Web.PushEncryptionKeyName -> JS.ArrayBuffer option
         /// <summary>
         /// The **<c>toJSON()</c>** method of the PushSubscription interface returns a JSON-serializable plain object representing the PushSubscription object.
         ///
@@ -72286,7 +72856,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PushSubscriptionOptions/applicationServerKey)
         /// </summary>
-        abstract member applicationServerKey: obj option with get
+        abstract member applicationServerKey: JS.ArrayBuffer option with get
         /// <summary>
         /// The **<c>userVisibleOnly</c>** read-only property of the PushSubscriptionOptions interface indicates if the returned push subscription will only be used for messages whose effect is made visible to the user.
         ///
@@ -72296,7 +72866,7 @@ module Web =
 
         [<ParamObject; Emit("$0")>]
         static member Create
-            (userVisibleOnly: bool, ?applicationServerKey: obj)
+            (userVisibleOnly: bool, ?applicationServerKey: JS.ArrayBuffer)
             : PushSubscriptionOptions
             =
             nativeOnly
@@ -72724,7 +73294,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/send)
         /// </summary>
-        abstract member send: data: obj -> unit
+        abstract member send: data: JS.ArrayBuffer -> unit
+        /// <summary>
+        /// The **<c>send()</c>** method of the RTCDataChannel interface sends data across the data channel to the remote peer. This can be done any time except during the initial process of creating the underlying transport channel. Data sent before connecting is buffered if possible (or an error occurs if it's not possible), and is also buffered if sent while the connection is closing or closed.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDataChannel/send)
+        /// </summary>
+        abstract member send: data: JS.ArrayBufferView -> unit
 
         /// <summary>
         /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
@@ -72962,7 +73538,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCDtlsTransport/getRemoteCertificates)
         /// </summary>
-        abstract member getRemoteCertificates: unit -> ResizeArray<obj>
+        abstract member getRemoteCertificates: unit -> ResizeArray<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
@@ -73134,7 +73710,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCEncodedAudioFrame/data)
         /// </summary>
-        abstract member data: obj with get, set
+        abstract member data: JS.ArrayBuffer with get, set
         /// <summary>
         /// The **<c>timestamp</c>** read-only property of the RTCEncodedAudioFrame interface indicates the time at which frame sampling started.
         ///
@@ -73162,7 +73738,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/RTCEncodedVideoFrame/data)
         /// </summary>
-        abstract member data: obj with get, set
+        abstract member data: JS.ArrayBuffer with get, set
         /// <summary>
         /// The **<c>timestamp</c>** read-only property of the RTCEncodedVideoFrame interface indicates the time at which frame sampling started.
         ///
@@ -74642,6 +75218,8 @@ module Web =
     [<Interface>]
     [<Global("RTCStatsReport")>]
     type RTCStatsReport =
+        inherit ReadonlyMap<string, obj>
+
         abstract member forEach:
             callbackfn: RTCStatsReport.forEach.callbackfn * ?thisArg: obj -> unit
 
@@ -74890,7 +75468,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ReadableByteStreamController/enqueue)
         /// </summary>
-        abstract member enqueue: chunk: obj -> unit
+        abstract member enqueue: chunk: JS.ArrayBufferView -> unit
         /// <summary>
         /// The **<c>error()</c>** method of the ReadableByteStreamController interface causes any future interactions with the associated stream to error with the specified reason.
         ///
@@ -75024,7 +75602,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ReadableStreamBYOBRequest/respondWithNewView)
         /// </summary>
-        abstract member respondWithNewView: view: obj -> unit
+        abstract member respondWithNewView: view: JS.ArrayBufferView -> unit
 
     /// <summary>
     /// The **<c>ReadableStreamDefaultController</c>** interface of the Streams API represents a controller allowing control of a ReadableStream's state and internal queue. Default controllers are for streams that are not byte streams.
@@ -93619,7 +94197,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SourceBuffer/appendBuffer)
         /// </summary>
-        abstract member appendBuffer: data: Web.BufferSource -> unit
+        abstract member appendBuffer: data: JS.ArrayBuffer -> unit
+        /// <summary>
+        /// The **<c>appendBuffer()</c>** method of the SourceBuffer interface appends media segment data from an ArrayBuffer, a TypedArray or a DataView object to the SourceBuffer.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SourceBuffer/appendBuffer)
+        /// </summary>
+        abstract member appendBuffer: data: JS.ArrayBufferView -> unit
         /// <summary>
         /// The **<c>changeType()</c>** method of the SourceBuffer interface sets the MIME type that future calls to appendBuffer() should expect the new media data to conform to. This makes it possible to change codecs or container type mid-stream.
         ///
@@ -95584,8 +96168,8 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/decrypt)
         /// </summary>
         abstract member decrypt:
-            algorithm: Web.Algorithm * key: Web.CryptoKey * data: Web.BufferSource ->
-                JS.Promise<obj>
+            algorithm: Web.Algorithm * key: Web.CryptoKey * data: JS.ArrayBuffer ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>decrypt()</c>** method of the SubtleCrypto interface decrypts some encrypted data. It takes as arguments a key to decrypt with, some optional extra parameters, and the data to decrypt (also known as "ciphertext"). It returns a Promise which will be fulfilled with the decrypted data (also known as "plaintext").
@@ -95593,7 +96177,8 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/decrypt)
         /// </summary>
         abstract member decrypt:
-            algorithm: string * key: Web.CryptoKey * data: Web.BufferSource -> JS.Promise<obj>
+            algorithm: Web.Algorithm * key: Web.CryptoKey * data: JS.ArrayBufferView ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>decrypt()</c>** method of the SubtleCrypto interface decrypts some encrypted data. It takes as arguments a key to decrypt with, some optional extra parameters, and the data to decrypt (also known as "ciphertext"). It returns a Promise which will be fulfilled with the decrypted data (also known as "plaintext").
@@ -95601,8 +96186,8 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/decrypt)
         /// </summary>
         abstract member decrypt:
-            algorithm: Web.RsaOaepParams * key: Web.CryptoKey * data: Web.BufferSource ->
-                JS.Promise<obj>
+            algorithm: string * key: Web.CryptoKey * data: JS.ArrayBuffer ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>decrypt()</c>** method of the SubtleCrypto interface decrypts some encrypted data. It takes as arguments a key to decrypt with, some optional extra parameters, and the data to decrypt (also known as "ciphertext"). It returns a Promise which will be fulfilled with the decrypted data (also known as "plaintext").
@@ -95610,8 +96195,8 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/decrypt)
         /// </summary>
         abstract member decrypt:
-            algorithm: Web.AesCtrParams * key: Web.CryptoKey * data: Web.BufferSource ->
-                JS.Promise<obj>
+            algorithm: string * key: Web.CryptoKey * data: JS.ArrayBufferView ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>decrypt()</c>** method of the SubtleCrypto interface decrypts some encrypted data. It takes as arguments a key to decrypt with, some optional extra parameters, and the data to decrypt (also known as "ciphertext"). It returns a Promise which will be fulfilled with the decrypted data (also known as "plaintext").
@@ -95619,8 +96204,8 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/decrypt)
         /// </summary>
         abstract member decrypt:
-            algorithm: Web.AesCbcParams * key: Web.CryptoKey * data: Web.BufferSource ->
-                JS.Promise<obj>
+            algorithm: Web.RsaOaepParams * key: Web.CryptoKey * data: JS.ArrayBuffer ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>decrypt()</c>** method of the SubtleCrypto interface decrypts some encrypted data. It takes as arguments a key to decrypt with, some optional extra parameters, and the data to decrypt (also known as "ciphertext"). It returns a Promise which will be fulfilled with the decrypted data (also known as "plaintext").
@@ -95628,8 +96213,62 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/decrypt)
         /// </summary>
         abstract member decrypt:
-            algorithm: Web.AesGcmParams * key: Web.CryptoKey * data: Web.BufferSource ->
-                JS.Promise<obj>
+            algorithm: Web.RsaOaepParams * key: Web.CryptoKey * data: JS.ArrayBufferView ->
+                JS.Promise<JS.ArrayBuffer>
+
+        /// <summary>
+        /// The **<c>decrypt()</c>** method of the SubtleCrypto interface decrypts some encrypted data. It takes as arguments a key to decrypt with, some optional extra parameters, and the data to decrypt (also known as "ciphertext"). It returns a Promise which will be fulfilled with the decrypted data (also known as "plaintext").
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/decrypt)
+        /// </summary>
+        abstract member decrypt:
+            algorithm: Web.AesCtrParams * key: Web.CryptoKey * data: JS.ArrayBuffer ->
+                JS.Promise<JS.ArrayBuffer>
+
+        /// <summary>
+        /// The **<c>decrypt()</c>** method of the SubtleCrypto interface decrypts some encrypted data. It takes as arguments a key to decrypt with, some optional extra parameters, and the data to decrypt (also known as "ciphertext"). It returns a Promise which will be fulfilled with the decrypted data (also known as "plaintext").
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/decrypt)
+        /// </summary>
+        abstract member decrypt:
+            algorithm: Web.AesCtrParams * key: Web.CryptoKey * data: JS.ArrayBufferView ->
+                JS.Promise<JS.ArrayBuffer>
+
+        /// <summary>
+        /// The **<c>decrypt()</c>** method of the SubtleCrypto interface decrypts some encrypted data. It takes as arguments a key to decrypt with, some optional extra parameters, and the data to decrypt (also known as "ciphertext"). It returns a Promise which will be fulfilled with the decrypted data (also known as "plaintext").
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/decrypt)
+        /// </summary>
+        abstract member decrypt:
+            algorithm: Web.AesCbcParams * key: Web.CryptoKey * data: JS.ArrayBuffer ->
+                JS.Promise<JS.ArrayBuffer>
+
+        /// <summary>
+        /// The **<c>decrypt()</c>** method of the SubtleCrypto interface decrypts some encrypted data. It takes as arguments a key to decrypt with, some optional extra parameters, and the data to decrypt (also known as "ciphertext"). It returns a Promise which will be fulfilled with the decrypted data (also known as "plaintext").
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/decrypt)
+        /// </summary>
+        abstract member decrypt:
+            algorithm: Web.AesCbcParams * key: Web.CryptoKey * data: JS.ArrayBufferView ->
+                JS.Promise<JS.ArrayBuffer>
+
+        /// <summary>
+        /// The **<c>decrypt()</c>** method of the SubtleCrypto interface decrypts some encrypted data. It takes as arguments a key to decrypt with, some optional extra parameters, and the data to decrypt (also known as "ciphertext"). It returns a Promise which will be fulfilled with the decrypted data (also known as "plaintext").
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/decrypt)
+        /// </summary>
+        abstract member decrypt:
+            algorithm: Web.AesGcmParams * key: Web.CryptoKey * data: JS.ArrayBuffer ->
+                JS.Promise<JS.ArrayBuffer>
+
+        /// <summary>
+        /// The **<c>decrypt()</c>** method of the SubtleCrypto interface decrypts some encrypted data. It takes as arguments a key to decrypt with, some optional extra parameters, and the data to decrypt (also known as "ciphertext"). It returns a Promise which will be fulfilled with the decrypted data (also known as "plaintext").
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/decrypt)
+        /// </summary>
+        abstract member decrypt:
+            algorithm: Web.AesGcmParams * key: Web.CryptoKey * data: JS.ArrayBufferView ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>deriveBits()</c>** method of the SubtleCrypto interface can be used to derive an array of bits from a base key.
@@ -95637,7 +96276,8 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/deriveBits)
         /// </summary>
         abstract member deriveBits:
-            algorithm: Web.Algorithm * baseKey: Web.CryptoKey * ?length: float -> JS.Promise<obj>
+            algorithm: Web.Algorithm * baseKey: Web.CryptoKey * ?length: float ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>deriveBits()</c>** method of the SubtleCrypto interface can be used to derive an array of bits from a base key.
@@ -95645,7 +96285,8 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/deriveBits)
         /// </summary>
         abstract member deriveBits:
-            algorithm: string * baseKey: Web.CryptoKey * ?length: float -> JS.Promise<obj>
+            algorithm: string * baseKey: Web.CryptoKey * ?length: float ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>deriveBits()</c>** method of the SubtleCrypto interface can be used to derive an array of bits from a base key.
@@ -95654,7 +96295,7 @@ module Web =
         /// </summary>
         abstract member deriveBits:
             algorithm: Web.EcdhKeyDeriveParams * baseKey: Web.CryptoKey * ?length: float ->
-                JS.Promise<obj>
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>deriveBits()</c>** method of the SubtleCrypto interface can be used to derive an array of bits from a base key.
@@ -95662,7 +96303,8 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/deriveBits)
         /// </summary>
         abstract member deriveBits:
-            algorithm: Web.HkdfParams * baseKey: Web.CryptoKey * ?length: float -> JS.Promise<obj>
+            algorithm: Web.HkdfParams * baseKey: Web.CryptoKey * ?length: float ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>deriveBits()</c>** method of the SubtleCrypto interface can be used to derive an array of bits from a base key.
@@ -95670,7 +96312,8 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/deriveBits)
         /// </summary>
         abstract member deriveBits:
-            algorithm: Web.Pbkdf2Params * baseKey: Web.CryptoKey * ?length: float -> JS.Promise<obj>
+            algorithm: Web.Pbkdf2Params * baseKey: Web.CryptoKey * ?length: float ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>deriveKey()</c>** method of the SubtleCrypto interface can be used to derive a secret key from a master key.
@@ -95777,13 +96420,32 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/digest)
         /// </summary>
-        abstract member digest: algorithm: Web.Algorithm * data: Web.BufferSource -> JS.Promise<obj>
+        abstract member digest:
+            algorithm: Web.Algorithm * data: JS.ArrayBuffer -> JS.Promise<JS.ArrayBuffer>
+
         /// <summary>
         /// The **<c>digest()</c>** method of the SubtleCrypto interface generates a digest of the given data, using the specified hash function. A digest is a short fixed-length value derived from some variable-length input. Cryptographic digests should exhibit collision-resistance, meaning that it's hard to come up with two different inputs that have the same digest value.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/digest)
         /// </summary>
-        abstract member digest: algorithm: string * data: Web.BufferSource -> JS.Promise<obj>
+        abstract member digest:
+            algorithm: Web.Algorithm * data: JS.ArrayBufferView -> JS.Promise<JS.ArrayBuffer>
+
+        /// <summary>
+        /// The **<c>digest()</c>** method of the SubtleCrypto interface generates a digest of the given data, using the specified hash function. A digest is a short fixed-length value derived from some variable-length input. Cryptographic digests should exhibit collision-resistance, meaning that it's hard to come up with two different inputs that have the same digest value.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/digest)
+        /// </summary>
+        abstract member digest:
+            algorithm: string * data: JS.ArrayBuffer -> JS.Promise<JS.ArrayBuffer>
+
+        /// <summary>
+        /// The **<c>digest()</c>** method of the SubtleCrypto interface generates a digest of the given data, using the specified hash function. A digest is a short fixed-length value derived from some variable-length input. Cryptographic digests should exhibit collision-resistance, meaning that it's hard to come up with two different inputs that have the same digest value.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/digest)
+        /// </summary>
+        abstract member digest:
+            algorithm: string * data: JS.ArrayBufferView -> JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>encrypt()</c>** method of the SubtleCrypto interface encrypts data.
@@ -95791,8 +96453,8 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/encrypt)
         /// </summary>
         abstract member encrypt:
-            algorithm: Web.Algorithm * key: Web.CryptoKey * data: Web.BufferSource ->
-                JS.Promise<obj>
+            algorithm: Web.Algorithm * key: Web.CryptoKey * data: JS.ArrayBuffer ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>encrypt()</c>** method of the SubtleCrypto interface encrypts data.
@@ -95800,7 +96462,8 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/encrypt)
         /// </summary>
         abstract member encrypt:
-            algorithm: string * key: Web.CryptoKey * data: Web.BufferSource -> JS.Promise<obj>
+            algorithm: Web.Algorithm * key: Web.CryptoKey * data: JS.ArrayBufferView ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>encrypt()</c>** method of the SubtleCrypto interface encrypts data.
@@ -95808,8 +96471,8 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/encrypt)
         /// </summary>
         abstract member encrypt:
-            algorithm: Web.RsaOaepParams * key: Web.CryptoKey * data: Web.BufferSource ->
-                JS.Promise<obj>
+            algorithm: string * key: Web.CryptoKey * data: JS.ArrayBuffer ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>encrypt()</c>** method of the SubtleCrypto interface encrypts data.
@@ -95817,8 +96480,8 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/encrypt)
         /// </summary>
         abstract member encrypt:
-            algorithm: Web.AesCtrParams * key: Web.CryptoKey * data: Web.BufferSource ->
-                JS.Promise<obj>
+            algorithm: string * key: Web.CryptoKey * data: JS.ArrayBufferView ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>encrypt()</c>** method of the SubtleCrypto interface encrypts data.
@@ -95826,8 +96489,8 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/encrypt)
         /// </summary>
         abstract member encrypt:
-            algorithm: Web.AesCbcParams * key: Web.CryptoKey * data: Web.BufferSource ->
-                JS.Promise<obj>
+            algorithm: Web.RsaOaepParams * key: Web.CryptoKey * data: JS.ArrayBuffer ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>encrypt()</c>** method of the SubtleCrypto interface encrypts data.
@@ -95835,8 +96498,62 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/encrypt)
         /// </summary>
         abstract member encrypt:
-            algorithm: Web.AesGcmParams * key: Web.CryptoKey * data: Web.BufferSource ->
-                JS.Promise<obj>
+            algorithm: Web.RsaOaepParams * key: Web.CryptoKey * data: JS.ArrayBufferView ->
+                JS.Promise<JS.ArrayBuffer>
+
+        /// <summary>
+        /// The **<c>encrypt()</c>** method of the SubtleCrypto interface encrypts data.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/encrypt)
+        /// </summary>
+        abstract member encrypt:
+            algorithm: Web.AesCtrParams * key: Web.CryptoKey * data: JS.ArrayBuffer ->
+                JS.Promise<JS.ArrayBuffer>
+
+        /// <summary>
+        /// The **<c>encrypt()</c>** method of the SubtleCrypto interface encrypts data.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/encrypt)
+        /// </summary>
+        abstract member encrypt:
+            algorithm: Web.AesCtrParams * key: Web.CryptoKey * data: JS.ArrayBufferView ->
+                JS.Promise<JS.ArrayBuffer>
+
+        /// <summary>
+        /// The **<c>encrypt()</c>** method of the SubtleCrypto interface encrypts data.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/encrypt)
+        /// </summary>
+        abstract member encrypt:
+            algorithm: Web.AesCbcParams * key: Web.CryptoKey * data: JS.ArrayBuffer ->
+                JS.Promise<JS.ArrayBuffer>
+
+        /// <summary>
+        /// The **<c>encrypt()</c>** method of the SubtleCrypto interface encrypts data.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/encrypt)
+        /// </summary>
+        abstract member encrypt:
+            algorithm: Web.AesCbcParams * key: Web.CryptoKey * data: JS.ArrayBufferView ->
+                JS.Promise<JS.ArrayBuffer>
+
+        /// <summary>
+        /// The **<c>encrypt()</c>** method of the SubtleCrypto interface encrypts data.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/encrypt)
+        /// </summary>
+        abstract member encrypt:
+            algorithm: Web.AesGcmParams * key: Web.CryptoKey * data: JS.ArrayBuffer ->
+                JS.Promise<JS.ArrayBuffer>
+
+        /// <summary>
+        /// The **<c>encrypt()</c>** method of the SubtleCrypto interface encrypts data.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/encrypt)
+        /// </summary>
+        abstract member encrypt:
+            algorithm: Web.AesGcmParams * key: Web.CryptoKey * data: JS.ArrayBufferView ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>exportKey()</c>** method of the SubtleCrypto interface exports a key: that is, it takes as input a CryptoKey object and gives you the key in an external, portable format.
@@ -95852,7 +96569,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/exportKey)
         /// </summary>
         abstract member exportKey:
-            format: SubtleCrypto.exportKey.format * key: Web.CryptoKey -> JS.Promise<obj>
+            format: SubtleCrypto.exportKey.format * key: Web.CryptoKey -> JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>exportKey()</c>** method of the SubtleCrypto interface exports a key: that is, it takes as input a CryptoKey object and gives you the key in an external, portable format.
@@ -95860,7 +96577,8 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/exportKey)
         /// </summary>
         abstract member exportKey:
-            format: Web.KeyFormat * key: Web.CryptoKey -> JS.Promise<U2<obj, Web.JsonWebKey>>
+            format: Web.KeyFormat * key: Web.CryptoKey ->
+                JS.Promise<U2<JS.ArrayBuffer, Web.JsonWebKey>>
 
         /// <summary>
         /// The **<c>generateKey()</c>** method of the SubtleCrypto interface is used to generate a new key (for symmetric algorithms) or key pair (for public-key algorithms).
@@ -96038,7 +96756,7 @@ module Web =
         /// </summary>
         abstract member importKey:
             format: SubtleCrypto.importKey.format *
-            keyData: Web.BufferSource *
+            keyData: JS.ArrayBuffer *
             algorithm: Web.Algorithm *
             extractable: bool *
             keyUsages: ResizeArray<Web.KeyUsage> ->
@@ -96051,7 +96769,7 @@ module Web =
         /// </summary>
         abstract member importKey:
             format: SubtleCrypto.importKey.format *
-            keyData: Web.BufferSource *
+            keyData: JS.ArrayBuffer *
             algorithm: string *
             extractable: bool *
             keyUsages: ResizeArray<Web.KeyUsage> ->
@@ -96064,7 +96782,7 @@ module Web =
         /// </summary>
         abstract member importKey:
             format: SubtleCrypto.importKey.format *
-            keyData: Web.BufferSource *
+            keyData: JS.ArrayBuffer *
             algorithm: Web.RsaHashedImportParams *
             extractable: bool *
             keyUsages: ResizeArray<Web.KeyUsage> ->
@@ -96077,7 +96795,7 @@ module Web =
         /// </summary>
         abstract member importKey:
             format: SubtleCrypto.importKey.format *
-            keyData: Web.BufferSource *
+            keyData: JS.ArrayBuffer *
             algorithm: Web.EcKeyImportParams *
             extractable: bool *
             keyUsages: ResizeArray<Web.KeyUsage> ->
@@ -96090,7 +96808,7 @@ module Web =
         /// </summary>
         abstract member importKey:
             format: SubtleCrypto.importKey.format *
-            keyData: Web.BufferSource *
+            keyData: JS.ArrayBuffer *
             algorithm: Web.HmacImportParams *
             extractable: bool *
             keyUsages: ResizeArray<Web.KeyUsage> ->
@@ -96103,7 +96821,85 @@ module Web =
         /// </summary>
         abstract member importKey:
             format: SubtleCrypto.importKey.format *
-            keyData: Web.BufferSource *
+            keyData: JS.ArrayBuffer *
+            algorithm: Web.AesKeyAlgorithm *
+            extractable: bool *
+            keyUsages: ResizeArray<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>importKey()</c>** method of the SubtleCrypto interface imports a key: that is, it takes as input a key in an external, portable format and gives you a CryptoKey object that you can use in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
+        /// </summary>
+        abstract member importKey:
+            format: SubtleCrypto.importKey.format *
+            keyData: JS.ArrayBufferView *
+            algorithm: Web.Algorithm *
+            extractable: bool *
+            keyUsages: ResizeArray<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>importKey()</c>** method of the SubtleCrypto interface imports a key: that is, it takes as input a key in an external, portable format and gives you a CryptoKey object that you can use in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
+        /// </summary>
+        abstract member importKey:
+            format: SubtleCrypto.importKey.format *
+            keyData: JS.ArrayBufferView *
+            algorithm: string *
+            extractable: bool *
+            keyUsages: ResizeArray<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>importKey()</c>** method of the SubtleCrypto interface imports a key: that is, it takes as input a key in an external, portable format and gives you a CryptoKey object that you can use in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
+        /// </summary>
+        abstract member importKey:
+            format: SubtleCrypto.importKey.format *
+            keyData: JS.ArrayBufferView *
+            algorithm: Web.RsaHashedImportParams *
+            extractable: bool *
+            keyUsages: ResizeArray<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>importKey()</c>** method of the SubtleCrypto interface imports a key: that is, it takes as input a key in an external, portable format and gives you a CryptoKey object that you can use in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
+        /// </summary>
+        abstract member importKey:
+            format: SubtleCrypto.importKey.format *
+            keyData: JS.ArrayBufferView *
+            algorithm: Web.EcKeyImportParams *
+            extractable: bool *
+            keyUsages: ResizeArray<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>importKey()</c>** method of the SubtleCrypto interface imports a key: that is, it takes as input a key in an external, portable format and gives you a CryptoKey object that you can use in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
+        /// </summary>
+        abstract member importKey:
+            format: SubtleCrypto.importKey.format *
+            keyData: JS.ArrayBufferView *
+            algorithm: Web.HmacImportParams *
+            extractable: bool *
+            keyUsages: ResizeArray<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>importKey()</c>** method of the SubtleCrypto interface imports a key: that is, it takes as input a key in an external, portable format and gives you a CryptoKey object that you can use in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
+        /// </summary>
+        abstract member importKey:
+            format: SubtleCrypto.importKey.format *
+            keyData: JS.ArrayBufferView *
             algorithm: Web.AesKeyAlgorithm *
             extractable: bool *
             keyUsages: ResizeArray<Web.KeyUsage> ->
@@ -96115,8 +96911,8 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/sign)
         /// </summary>
         abstract member sign:
-            algorithm: Web.Algorithm * key: Web.CryptoKey * data: Web.BufferSource ->
-                JS.Promise<obj>
+            algorithm: Web.Algorithm * key: Web.CryptoKey * data: JS.ArrayBuffer ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>sign()</c>** method of the SubtleCrypto interface generates a digital signature.
@@ -96124,7 +96920,8 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/sign)
         /// </summary>
         abstract member sign:
-            algorithm: string * key: Web.CryptoKey * data: Web.BufferSource -> JS.Promise<obj>
+            algorithm: Web.Algorithm * key: Web.CryptoKey * data: JS.ArrayBufferView ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>sign()</c>** method of the SubtleCrypto interface generates a digital signature.
@@ -96132,8 +96929,8 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/sign)
         /// </summary>
         abstract member sign:
-            algorithm: Web.RsaPssParams * key: Web.CryptoKey * data: Web.BufferSource ->
-                JS.Promise<obj>
+            algorithm: string * key: Web.CryptoKey * data: JS.ArrayBuffer ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>sign()</c>** method of the SubtleCrypto interface generates a digital signature.
@@ -96141,8 +96938,44 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/sign)
         /// </summary>
         abstract member sign:
-            algorithm: Web.EcdsaParams * key: Web.CryptoKey * data: Web.BufferSource ->
-                JS.Promise<obj>
+            algorithm: string * key: Web.CryptoKey * data: JS.ArrayBufferView ->
+                JS.Promise<JS.ArrayBuffer>
+
+        /// <summary>
+        /// The **<c>sign()</c>** method of the SubtleCrypto interface generates a digital signature.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/sign)
+        /// </summary>
+        abstract member sign:
+            algorithm: Web.RsaPssParams * key: Web.CryptoKey * data: JS.ArrayBuffer ->
+                JS.Promise<JS.ArrayBuffer>
+
+        /// <summary>
+        /// The **<c>sign()</c>** method of the SubtleCrypto interface generates a digital signature.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/sign)
+        /// </summary>
+        abstract member sign:
+            algorithm: Web.RsaPssParams * key: Web.CryptoKey * data: JS.ArrayBufferView ->
+                JS.Promise<JS.ArrayBuffer>
+
+        /// <summary>
+        /// The **<c>sign()</c>** method of the SubtleCrypto interface generates a digital signature.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/sign)
+        /// </summary>
+        abstract member sign:
+            algorithm: Web.EcdsaParams * key: Web.CryptoKey * data: JS.ArrayBuffer ->
+                JS.Promise<JS.ArrayBuffer>
+
+        /// <summary>
+        /// The **<c>sign()</c>** method of the SubtleCrypto interface generates a digital signature.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/sign)
+        /// </summary>
+        abstract member sign:
+            algorithm: Web.EcdsaParams * key: Web.CryptoKey * data: JS.ArrayBufferView ->
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>unwrapKey()</c>** method of the SubtleCrypto interface "unwraps" a key. This means that it takes as its input a key that has been exported and then encrypted (also called "wrapped"). It decrypts the key and then imports it, returning a CryptoKey object that can be used in the Web Crypto API.
@@ -96151,7 +96984,7 @@ module Web =
         /// </summary>
         abstract member unwrapKey:
             format: Web.KeyFormat *
-            wrappedKey: Web.BufferSource *
+            wrappedKey: JS.ArrayBuffer *
             unwrappingKey: Web.CryptoKey *
             unwrapAlgorithm: Web.Algorithm *
             unwrappedKeyAlgorithm:
@@ -96173,7 +97006,7 @@ module Web =
         /// </summary>
         abstract member unwrapKey:
             format: Web.KeyFormat *
-            wrappedKey: Web.BufferSource *
+            wrappedKey: JS.ArrayBuffer *
             unwrappingKey: Web.CryptoKey *
             unwrapAlgorithm: string *
             unwrappedKeyAlgorithm:
@@ -96195,7 +97028,7 @@ module Web =
         /// </summary>
         abstract member unwrapKey:
             format: Web.KeyFormat *
-            wrappedKey: Web.BufferSource *
+            wrappedKey: JS.ArrayBuffer *
             unwrappingKey: Web.CryptoKey *
             unwrapAlgorithm: Web.RsaOaepParams *
             unwrappedKeyAlgorithm:
@@ -96217,7 +97050,7 @@ module Web =
         /// </summary>
         abstract member unwrapKey:
             format: Web.KeyFormat *
-            wrappedKey: Web.BufferSource *
+            wrappedKey: JS.ArrayBuffer *
             unwrappingKey: Web.CryptoKey *
             unwrapAlgorithm: Web.AesCtrParams *
             unwrappedKeyAlgorithm:
@@ -96239,7 +97072,7 @@ module Web =
         /// </summary>
         abstract member unwrapKey:
             format: Web.KeyFormat *
-            wrappedKey: Web.BufferSource *
+            wrappedKey: JS.ArrayBuffer *
             unwrappingKey: Web.CryptoKey *
             unwrapAlgorithm: Web.AesCbcParams *
             unwrappedKeyAlgorithm:
@@ -96261,7 +97094,139 @@ module Web =
         /// </summary>
         abstract member unwrapKey:
             format: Web.KeyFormat *
-            wrappedKey: Web.BufferSource *
+            wrappedKey: JS.ArrayBuffer *
+            unwrappingKey: Web.CryptoKey *
+            unwrapAlgorithm: Web.AesGcmParams *
+            unwrappedKeyAlgorithm:
+                U5<
+                    Web.AlgorithmIdentifier,
+                    Web.RsaHashedImportParams,
+                    Web.EcKeyImportParams,
+                    Web.HmacImportParams,
+                    Web.AesKeyAlgorithm
+                 > *
+            extractable: bool *
+            keyUsages: ResizeArray<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>unwrapKey()</c>** method of the SubtleCrypto interface "unwraps" a key. This means that it takes as its input a key that has been exported and then encrypted (also called "wrapped"). It decrypts the key and then imports it, returning a CryptoKey object that can be used in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/unwrapKey)
+        /// </summary>
+        abstract member unwrapKey:
+            format: Web.KeyFormat *
+            wrappedKey: JS.ArrayBufferView *
+            unwrappingKey: Web.CryptoKey *
+            unwrapAlgorithm: Web.Algorithm *
+            unwrappedKeyAlgorithm:
+                U5<
+                    Web.AlgorithmIdentifier,
+                    Web.RsaHashedImportParams,
+                    Web.EcKeyImportParams,
+                    Web.HmacImportParams,
+                    Web.AesKeyAlgorithm
+                 > *
+            extractable: bool *
+            keyUsages: ResizeArray<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>unwrapKey()</c>** method of the SubtleCrypto interface "unwraps" a key. This means that it takes as its input a key that has been exported and then encrypted (also called "wrapped"). It decrypts the key and then imports it, returning a CryptoKey object that can be used in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/unwrapKey)
+        /// </summary>
+        abstract member unwrapKey:
+            format: Web.KeyFormat *
+            wrappedKey: JS.ArrayBufferView *
+            unwrappingKey: Web.CryptoKey *
+            unwrapAlgorithm: string *
+            unwrappedKeyAlgorithm:
+                U5<
+                    Web.AlgorithmIdentifier,
+                    Web.RsaHashedImportParams,
+                    Web.EcKeyImportParams,
+                    Web.HmacImportParams,
+                    Web.AesKeyAlgorithm
+                 > *
+            extractable: bool *
+            keyUsages: ResizeArray<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>unwrapKey()</c>** method of the SubtleCrypto interface "unwraps" a key. This means that it takes as its input a key that has been exported and then encrypted (also called "wrapped"). It decrypts the key and then imports it, returning a CryptoKey object that can be used in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/unwrapKey)
+        /// </summary>
+        abstract member unwrapKey:
+            format: Web.KeyFormat *
+            wrappedKey: JS.ArrayBufferView *
+            unwrappingKey: Web.CryptoKey *
+            unwrapAlgorithm: Web.RsaOaepParams *
+            unwrappedKeyAlgorithm:
+                U5<
+                    Web.AlgorithmIdentifier,
+                    Web.RsaHashedImportParams,
+                    Web.EcKeyImportParams,
+                    Web.HmacImportParams,
+                    Web.AesKeyAlgorithm
+                 > *
+            extractable: bool *
+            keyUsages: ResizeArray<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>unwrapKey()</c>** method of the SubtleCrypto interface "unwraps" a key. This means that it takes as its input a key that has been exported and then encrypted (also called "wrapped"). It decrypts the key and then imports it, returning a CryptoKey object that can be used in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/unwrapKey)
+        /// </summary>
+        abstract member unwrapKey:
+            format: Web.KeyFormat *
+            wrappedKey: JS.ArrayBufferView *
+            unwrappingKey: Web.CryptoKey *
+            unwrapAlgorithm: Web.AesCtrParams *
+            unwrappedKeyAlgorithm:
+                U5<
+                    Web.AlgorithmIdentifier,
+                    Web.RsaHashedImportParams,
+                    Web.EcKeyImportParams,
+                    Web.HmacImportParams,
+                    Web.AesKeyAlgorithm
+                 > *
+            extractable: bool *
+            keyUsages: ResizeArray<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>unwrapKey()</c>** method of the SubtleCrypto interface "unwraps" a key. This means that it takes as its input a key that has been exported and then encrypted (also called "wrapped"). It decrypts the key and then imports it, returning a CryptoKey object that can be used in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/unwrapKey)
+        /// </summary>
+        abstract member unwrapKey:
+            format: Web.KeyFormat *
+            wrappedKey: JS.ArrayBufferView *
+            unwrappingKey: Web.CryptoKey *
+            unwrapAlgorithm: Web.AesCbcParams *
+            unwrappedKeyAlgorithm:
+                U5<
+                    Web.AlgorithmIdentifier,
+                    Web.RsaHashedImportParams,
+                    Web.EcKeyImportParams,
+                    Web.HmacImportParams,
+                    Web.AesKeyAlgorithm
+                 > *
+            extractable: bool *
+            keyUsages: ResizeArray<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>unwrapKey()</c>** method of the SubtleCrypto interface "unwraps" a key. This means that it takes as its input a key that has been exported and then encrypted (also called "wrapped"). It decrypts the key and then imports it, returning a CryptoKey object that can be used in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/unwrapKey)
+        /// </summary>
+        abstract member unwrapKey:
+            format: Web.KeyFormat *
+            wrappedKey: JS.ArrayBufferView *
             unwrappingKey: Web.CryptoKey *
             unwrapAlgorithm: Web.AesGcmParams *
             unwrappedKeyAlgorithm:
@@ -96284,8 +97249,44 @@ module Web =
         abstract member verify:
             algorithm: Web.Algorithm *
             key: Web.CryptoKey *
-            signature: Web.BufferSource *
-            data: Web.BufferSource ->
+            signature: JS.ArrayBuffer *
+            data: JS.ArrayBuffer ->
+                JS.Promise<bool>
+
+        /// <summary>
+        /// The **<c>verify()</c>** method of the SubtleCrypto interface verifies a digital signature.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/verify)
+        /// </summary>
+        abstract member verify:
+            algorithm: Web.Algorithm *
+            key: Web.CryptoKey *
+            signature: JS.ArrayBuffer *
+            data: JS.ArrayBufferView ->
+                JS.Promise<bool>
+
+        /// <summary>
+        /// The **<c>verify()</c>** method of the SubtleCrypto interface verifies a digital signature.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/verify)
+        /// </summary>
+        abstract member verify:
+            algorithm: Web.Algorithm *
+            key: Web.CryptoKey *
+            signature: JS.ArrayBufferView *
+            data: JS.ArrayBuffer ->
+                JS.Promise<bool>
+
+        /// <summary>
+        /// The **<c>verify()</c>** method of the SubtleCrypto interface verifies a digital signature.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/verify)
+        /// </summary>
+        abstract member verify:
+            algorithm: Web.Algorithm *
+            key: Web.CryptoKey *
+            signature: JS.ArrayBufferView *
+            data: JS.ArrayBufferView ->
                 JS.Promise<bool>
 
         /// <summary>
@@ -96296,8 +97297,44 @@ module Web =
         abstract member verify:
             algorithm: string *
             key: Web.CryptoKey *
-            signature: Web.BufferSource *
-            data: Web.BufferSource ->
+            signature: JS.ArrayBuffer *
+            data: JS.ArrayBuffer ->
+                JS.Promise<bool>
+
+        /// <summary>
+        /// The **<c>verify()</c>** method of the SubtleCrypto interface verifies a digital signature.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/verify)
+        /// </summary>
+        abstract member verify:
+            algorithm: string *
+            key: Web.CryptoKey *
+            signature: JS.ArrayBuffer *
+            data: JS.ArrayBufferView ->
+                JS.Promise<bool>
+
+        /// <summary>
+        /// The **<c>verify()</c>** method of the SubtleCrypto interface verifies a digital signature.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/verify)
+        /// </summary>
+        abstract member verify:
+            algorithm: string *
+            key: Web.CryptoKey *
+            signature: JS.ArrayBufferView *
+            data: JS.ArrayBuffer ->
+                JS.Promise<bool>
+
+        /// <summary>
+        /// The **<c>verify()</c>** method of the SubtleCrypto interface verifies a digital signature.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/verify)
+        /// </summary>
+        abstract member verify:
+            algorithm: string *
+            key: Web.CryptoKey *
+            signature: JS.ArrayBufferView *
+            data: JS.ArrayBufferView ->
                 JS.Promise<bool>
 
         /// <summary>
@@ -96308,8 +97345,44 @@ module Web =
         abstract member verify:
             algorithm: Web.RsaPssParams *
             key: Web.CryptoKey *
-            signature: Web.BufferSource *
-            data: Web.BufferSource ->
+            signature: JS.ArrayBuffer *
+            data: JS.ArrayBuffer ->
+                JS.Promise<bool>
+
+        /// <summary>
+        /// The **<c>verify()</c>** method of the SubtleCrypto interface verifies a digital signature.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/verify)
+        /// </summary>
+        abstract member verify:
+            algorithm: Web.RsaPssParams *
+            key: Web.CryptoKey *
+            signature: JS.ArrayBuffer *
+            data: JS.ArrayBufferView ->
+                JS.Promise<bool>
+
+        /// <summary>
+        /// The **<c>verify()</c>** method of the SubtleCrypto interface verifies a digital signature.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/verify)
+        /// </summary>
+        abstract member verify:
+            algorithm: Web.RsaPssParams *
+            key: Web.CryptoKey *
+            signature: JS.ArrayBufferView *
+            data: JS.ArrayBuffer ->
+                JS.Promise<bool>
+
+        /// <summary>
+        /// The **<c>verify()</c>** method of the SubtleCrypto interface verifies a digital signature.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/verify)
+        /// </summary>
+        abstract member verify:
+            algorithm: Web.RsaPssParams *
+            key: Web.CryptoKey *
+            signature: JS.ArrayBufferView *
+            data: JS.ArrayBufferView ->
                 JS.Promise<bool>
 
         /// <summary>
@@ -96320,8 +97393,44 @@ module Web =
         abstract member verify:
             algorithm: Web.EcdsaParams *
             key: Web.CryptoKey *
-            signature: Web.BufferSource *
-            data: Web.BufferSource ->
+            signature: JS.ArrayBuffer *
+            data: JS.ArrayBuffer ->
+                JS.Promise<bool>
+
+        /// <summary>
+        /// The **<c>verify()</c>** method of the SubtleCrypto interface verifies a digital signature.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/verify)
+        /// </summary>
+        abstract member verify:
+            algorithm: Web.EcdsaParams *
+            key: Web.CryptoKey *
+            signature: JS.ArrayBuffer *
+            data: JS.ArrayBufferView ->
+                JS.Promise<bool>
+
+        /// <summary>
+        /// The **<c>verify()</c>** method of the SubtleCrypto interface verifies a digital signature.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/verify)
+        /// </summary>
+        abstract member verify:
+            algorithm: Web.EcdsaParams *
+            key: Web.CryptoKey *
+            signature: JS.ArrayBufferView *
+            data: JS.ArrayBuffer ->
+                JS.Promise<bool>
+
+        /// <summary>
+        /// The **<c>verify()</c>** method of the SubtleCrypto interface verifies a digital signature.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/verify)
+        /// </summary>
+        abstract member verify:
+            algorithm: Web.EcdsaParams *
+            key: Web.CryptoKey *
+            signature: JS.ArrayBufferView *
+            data: JS.ArrayBufferView ->
                 JS.Promise<bool>
 
         /// <summary>
@@ -96334,7 +97443,7 @@ module Web =
             key: Web.CryptoKey *
             wrappingKey: Web.CryptoKey *
             wrapAlgorithm: Web.Algorithm ->
-                JS.Promise<obj>
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>wrapKey()</c>** method of the SubtleCrypto interface "wraps" a key. This means that it exports the key in an external, portable format, then encrypts the exported key. Wrapping a key helps protect it in untrusted environments, such as inside an otherwise unprotected data store or in transmission over an unprotected network.
@@ -96346,7 +97455,7 @@ module Web =
             key: Web.CryptoKey *
             wrappingKey: Web.CryptoKey *
             wrapAlgorithm: string ->
-                JS.Promise<obj>
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>wrapKey()</c>** method of the SubtleCrypto interface "wraps" a key. This means that it exports the key in an external, portable format, then encrypts the exported key. Wrapping a key helps protect it in untrusted environments, such as inside an otherwise unprotected data store or in transmission over an unprotected network.
@@ -96358,7 +97467,7 @@ module Web =
             key: Web.CryptoKey *
             wrappingKey: Web.CryptoKey *
             wrapAlgorithm: Web.RsaOaepParams ->
-                JS.Promise<obj>
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>wrapKey()</c>** method of the SubtleCrypto interface "wraps" a key. This means that it exports the key in an external, portable format, then encrypts the exported key. Wrapping a key helps protect it in untrusted environments, such as inside an otherwise unprotected data store or in transmission over an unprotected network.
@@ -96370,7 +97479,7 @@ module Web =
             key: Web.CryptoKey *
             wrappingKey: Web.CryptoKey *
             wrapAlgorithm: Web.AesCtrParams ->
-                JS.Promise<obj>
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>wrapKey()</c>** method of the SubtleCrypto interface "wraps" a key. This means that it exports the key in an external, portable format, then encrypts the exported key. Wrapping a key helps protect it in untrusted environments, such as inside an otherwise unprotected data store or in transmission over an unprotected network.
@@ -96382,7 +97491,7 @@ module Web =
             key: Web.CryptoKey *
             wrappingKey: Web.CryptoKey *
             wrapAlgorithm: Web.AesCbcParams ->
-                JS.Promise<obj>
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>wrapKey()</c>** method of the SubtleCrypto interface "wraps" a key. This means that it exports the key in an external, portable format, then encrypts the exported key. Wrapping a key helps protect it in untrusted environments, such as inside an otherwise unprotected data store or in transmission over an unprotected network.
@@ -96394,7 +97503,7 @@ module Web =
             key: Web.CryptoKey *
             wrappingKey: Web.CryptoKey *
             wrapAlgorithm: Web.AesGcmParams ->
-                JS.Promise<obj>
+                JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>deriveKey()</c>** method of the SubtleCrypto interface can be used to derive a secret key from a master key.
@@ -96521,7 +97630,7 @@ module Web =
         /// </summary>
         abstract member importKey:
             format: SubtleCrypto.importKey.format *
-            keyData: Web.BufferSource *
+            keyData: JS.ArrayBuffer *
             algorithm: Web.Algorithm *
             extractable: bool *
             keyUsages: Iterable<Web.KeyUsage> ->
@@ -96534,7 +97643,7 @@ module Web =
         /// </summary>
         abstract member importKey:
             format: SubtleCrypto.importKey.format *
-            keyData: Web.BufferSource *
+            keyData: JS.ArrayBuffer *
             algorithm: string *
             extractable: bool *
             keyUsages: Iterable<Web.KeyUsage> ->
@@ -96547,7 +97656,7 @@ module Web =
         /// </summary>
         abstract member importKey:
             format: SubtleCrypto.importKey.format *
-            keyData: Web.BufferSource *
+            keyData: JS.ArrayBuffer *
             algorithm: Web.RsaHashedImportParams *
             extractable: bool *
             keyUsages: Iterable<Web.KeyUsage> ->
@@ -96560,7 +97669,7 @@ module Web =
         /// </summary>
         abstract member importKey:
             format: SubtleCrypto.importKey.format *
-            keyData: Web.BufferSource *
+            keyData: JS.ArrayBuffer *
             algorithm: Web.EcKeyImportParams *
             extractable: bool *
             keyUsages: Iterable<Web.KeyUsage> ->
@@ -96573,7 +97682,7 @@ module Web =
         /// </summary>
         abstract member importKey:
             format: SubtleCrypto.importKey.format *
-            keyData: Web.BufferSource *
+            keyData: JS.ArrayBuffer *
             algorithm: Web.HmacImportParams *
             extractable: bool *
             keyUsages: Iterable<Web.KeyUsage> ->
@@ -96586,7 +97695,85 @@ module Web =
         /// </summary>
         abstract member importKey:
             format: SubtleCrypto.importKey.format *
-            keyData: Web.BufferSource *
+            keyData: JS.ArrayBuffer *
+            algorithm: Web.AesKeyAlgorithm *
+            extractable: bool *
+            keyUsages: Iterable<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>importKey()</c>** method of the SubtleCrypto interface imports a key: that is, it takes as input a key in an external, portable format and gives you a CryptoKey object that you can use in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
+        /// </summary>
+        abstract member importKey:
+            format: SubtleCrypto.importKey.format *
+            keyData: JS.ArrayBufferView *
+            algorithm: Web.Algorithm *
+            extractable: bool *
+            keyUsages: Iterable<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>importKey()</c>** method of the SubtleCrypto interface imports a key: that is, it takes as input a key in an external, portable format and gives you a CryptoKey object that you can use in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
+        /// </summary>
+        abstract member importKey:
+            format: SubtleCrypto.importKey.format *
+            keyData: JS.ArrayBufferView *
+            algorithm: string *
+            extractable: bool *
+            keyUsages: Iterable<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>importKey()</c>** method of the SubtleCrypto interface imports a key: that is, it takes as input a key in an external, portable format and gives you a CryptoKey object that you can use in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
+        /// </summary>
+        abstract member importKey:
+            format: SubtleCrypto.importKey.format *
+            keyData: JS.ArrayBufferView *
+            algorithm: Web.RsaHashedImportParams *
+            extractable: bool *
+            keyUsages: Iterable<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>importKey()</c>** method of the SubtleCrypto interface imports a key: that is, it takes as input a key in an external, portable format and gives you a CryptoKey object that you can use in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
+        /// </summary>
+        abstract member importKey:
+            format: SubtleCrypto.importKey.format *
+            keyData: JS.ArrayBufferView *
+            algorithm: Web.EcKeyImportParams *
+            extractable: bool *
+            keyUsages: Iterable<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>importKey()</c>** method of the SubtleCrypto interface imports a key: that is, it takes as input a key in an external, portable format and gives you a CryptoKey object that you can use in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
+        /// </summary>
+        abstract member importKey:
+            format: SubtleCrypto.importKey.format *
+            keyData: JS.ArrayBufferView *
+            algorithm: Web.HmacImportParams *
+            extractable: bool *
+            keyUsages: Iterable<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>importKey()</c>** method of the SubtleCrypto interface imports a key: that is, it takes as input a key in an external, portable format and gives you a CryptoKey object that you can use in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
+        /// </summary>
+        abstract member importKey:
+            format: SubtleCrypto.importKey.format *
+            keyData: JS.ArrayBufferView *
             algorithm: Web.AesKeyAlgorithm *
             extractable: bool *
             keyUsages: Iterable<Web.KeyUsage> ->
@@ -96599,7 +97786,7 @@ module Web =
         /// </summary>
         abstract member unwrapKey:
             format: Web.KeyFormat *
-            wrappedKey: Web.BufferSource *
+            wrappedKey: JS.ArrayBuffer *
             unwrappingKey: Web.CryptoKey *
             unwrapAlgorithm: Web.Algorithm *
             unwrappedKeyAlgorithm:
@@ -96621,7 +97808,7 @@ module Web =
         /// </summary>
         abstract member unwrapKey:
             format: Web.KeyFormat *
-            wrappedKey: Web.BufferSource *
+            wrappedKey: JS.ArrayBuffer *
             unwrappingKey: Web.CryptoKey *
             unwrapAlgorithm: string *
             unwrappedKeyAlgorithm:
@@ -96643,7 +97830,7 @@ module Web =
         /// </summary>
         abstract member unwrapKey:
             format: Web.KeyFormat *
-            wrappedKey: Web.BufferSource *
+            wrappedKey: JS.ArrayBuffer *
             unwrappingKey: Web.CryptoKey *
             unwrapAlgorithm: Web.RsaOaepParams *
             unwrappedKeyAlgorithm:
@@ -96665,7 +97852,7 @@ module Web =
         /// </summary>
         abstract member unwrapKey:
             format: Web.KeyFormat *
-            wrappedKey: Web.BufferSource *
+            wrappedKey: JS.ArrayBuffer *
             unwrappingKey: Web.CryptoKey *
             unwrapAlgorithm: Web.AesCtrParams *
             unwrappedKeyAlgorithm:
@@ -96687,7 +97874,7 @@ module Web =
         /// </summary>
         abstract member unwrapKey:
             format: Web.KeyFormat *
-            wrappedKey: Web.BufferSource *
+            wrappedKey: JS.ArrayBuffer *
             unwrappingKey: Web.CryptoKey *
             unwrapAlgorithm: Web.AesCbcParams *
             unwrappedKeyAlgorithm:
@@ -96709,7 +97896,139 @@ module Web =
         /// </summary>
         abstract member unwrapKey:
             format: Web.KeyFormat *
-            wrappedKey: Web.BufferSource *
+            wrappedKey: JS.ArrayBuffer *
+            unwrappingKey: Web.CryptoKey *
+            unwrapAlgorithm: Web.AesGcmParams *
+            unwrappedKeyAlgorithm:
+                U5<
+                    Web.AlgorithmIdentifier,
+                    Web.RsaHashedImportParams,
+                    Web.EcKeyImportParams,
+                    Web.HmacImportParams,
+                    Web.AesKeyAlgorithm
+                 > *
+            extractable: bool *
+            keyUsages: Iterable<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>unwrapKey()</c>** method of the SubtleCrypto interface "unwraps" a key. This means that it takes as its input a key that has been exported and then encrypted (also called "wrapped"). It decrypts the key and then imports it, returning a CryptoKey object that can be used in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/unwrapKey)
+        /// </summary>
+        abstract member unwrapKey:
+            format: Web.KeyFormat *
+            wrappedKey: JS.ArrayBufferView *
+            unwrappingKey: Web.CryptoKey *
+            unwrapAlgorithm: Web.Algorithm *
+            unwrappedKeyAlgorithm:
+                U5<
+                    Web.AlgorithmIdentifier,
+                    Web.RsaHashedImportParams,
+                    Web.EcKeyImportParams,
+                    Web.HmacImportParams,
+                    Web.AesKeyAlgorithm
+                 > *
+            extractable: bool *
+            keyUsages: Iterable<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>unwrapKey()</c>** method of the SubtleCrypto interface "unwraps" a key. This means that it takes as its input a key that has been exported and then encrypted (also called "wrapped"). It decrypts the key and then imports it, returning a CryptoKey object that can be used in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/unwrapKey)
+        /// </summary>
+        abstract member unwrapKey:
+            format: Web.KeyFormat *
+            wrappedKey: JS.ArrayBufferView *
+            unwrappingKey: Web.CryptoKey *
+            unwrapAlgorithm: string *
+            unwrappedKeyAlgorithm:
+                U5<
+                    Web.AlgorithmIdentifier,
+                    Web.RsaHashedImportParams,
+                    Web.EcKeyImportParams,
+                    Web.HmacImportParams,
+                    Web.AesKeyAlgorithm
+                 > *
+            extractable: bool *
+            keyUsages: Iterable<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>unwrapKey()</c>** method of the SubtleCrypto interface "unwraps" a key. This means that it takes as its input a key that has been exported and then encrypted (also called "wrapped"). It decrypts the key and then imports it, returning a CryptoKey object that can be used in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/unwrapKey)
+        /// </summary>
+        abstract member unwrapKey:
+            format: Web.KeyFormat *
+            wrappedKey: JS.ArrayBufferView *
+            unwrappingKey: Web.CryptoKey *
+            unwrapAlgorithm: Web.RsaOaepParams *
+            unwrappedKeyAlgorithm:
+                U5<
+                    Web.AlgorithmIdentifier,
+                    Web.RsaHashedImportParams,
+                    Web.EcKeyImportParams,
+                    Web.HmacImportParams,
+                    Web.AesKeyAlgorithm
+                 > *
+            extractable: bool *
+            keyUsages: Iterable<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>unwrapKey()</c>** method of the SubtleCrypto interface "unwraps" a key. This means that it takes as its input a key that has been exported and then encrypted (also called "wrapped"). It decrypts the key and then imports it, returning a CryptoKey object that can be used in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/unwrapKey)
+        /// </summary>
+        abstract member unwrapKey:
+            format: Web.KeyFormat *
+            wrappedKey: JS.ArrayBufferView *
+            unwrappingKey: Web.CryptoKey *
+            unwrapAlgorithm: Web.AesCtrParams *
+            unwrappedKeyAlgorithm:
+                U5<
+                    Web.AlgorithmIdentifier,
+                    Web.RsaHashedImportParams,
+                    Web.EcKeyImportParams,
+                    Web.HmacImportParams,
+                    Web.AesKeyAlgorithm
+                 > *
+            extractable: bool *
+            keyUsages: Iterable<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>unwrapKey()</c>** method of the SubtleCrypto interface "unwraps" a key. This means that it takes as its input a key that has been exported and then encrypted (also called "wrapped"). It decrypts the key and then imports it, returning a CryptoKey object that can be used in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/unwrapKey)
+        /// </summary>
+        abstract member unwrapKey:
+            format: Web.KeyFormat *
+            wrappedKey: JS.ArrayBufferView *
+            unwrappingKey: Web.CryptoKey *
+            unwrapAlgorithm: Web.AesCbcParams *
+            unwrappedKeyAlgorithm:
+                U5<
+                    Web.AlgorithmIdentifier,
+                    Web.RsaHashedImportParams,
+                    Web.EcKeyImportParams,
+                    Web.HmacImportParams,
+                    Web.AesKeyAlgorithm
+                 > *
+            extractable: bool *
+            keyUsages: Iterable<Web.KeyUsage> ->
+                JS.Promise<Web.CryptoKey>
+
+        /// <summary>
+        /// The **<c>unwrapKey()</c>** method of the SubtleCrypto interface "unwraps" a key. This means that it takes as its input a key that has been exported and then encrypted (also called "wrapped"). It decrypts the key and then imports it, returning a CryptoKey object that can be used in the Web Crypto API.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/unwrapKey)
+        /// </summary>
+        abstract member unwrapKey:
+            format: Web.KeyFormat *
+            wrappedKey: JS.ArrayBufferView *
             unwrappingKey: Web.CryptoKey *
             unwrapAlgorithm: Web.AesGcmParams *
             unwrappedKeyAlgorithm:
@@ -96997,6 +98316,18 @@ module Web =
     [<Global("TextDecoder")>]
     type TextDecoder =
         inherit Web.TextDecoderCommon
+        /// <summary>
+        /// The **<c>TextDecoder.decode()</c>** method returns a string containing text decoded from the buffer passed as a parameter.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/TextDecoder/decode)
+        /// </summary>
+        abstract member decode: unit -> string
+        /// <summary>
+        /// The **<c>TextDecoder.decode()</c>** method returns a string containing text decoded from the buffer passed as a parameter.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/TextDecoder/decode)
+        /// </summary>
+        abstract member decode: input: ArrayBufferLike * ?options: Web.TextDecodeOptions -> string
 
         /// <summary>
         /// The **<c>TextDecoder.decode()</c>** method returns a string containing text decoded from the buffer passed as a parameter.
@@ -97004,7 +98335,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/TextDecoder/decode)
         /// </summary>
         abstract member decode:
-            ?input: Web.AllowSharedBufferSource * ?options: Web.TextDecodeOptions -> string
+            input: JS.ArrayBufferView * ?options: Web.TextDecodeOptions -> string
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -99817,7 +101148,16 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/VideoFrame/copyTo)
         /// </summary>
         abstract member copyTo:
-            destination: Web.AllowSharedBufferSource * ?options: Web.VideoFrameCopyToOptions ->
+            destination: ArrayBufferLike * ?options: Web.VideoFrameCopyToOptions ->
+                JS.Promise<ResizeArray<Web.PlaneLayout>>
+
+        /// <summary>
+        /// The **<c>copyTo()</c>** method of the VideoFrame interface copies the contents of the VideoFrame to an ArrayBuffer.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/VideoFrame/copyTo)
+        /// </summary>
+        abstract member copyTo:
+            destination: JS.ArrayBufferView * ?options: Web.VideoFrameCopyToOptions ->
                 JS.Promise<ResizeArray<Web.PlaneLayout>>
 
     /// <summary>
@@ -101245,6 +102585,8 @@ module Web =
     [<Interface>]
     [<Global("WGSLLanguageFeatures")>]
     type WGSLLanguageFeatures =
+        inherit ReadonlySet<string>
+
         abstract member forEach:
             callbackfn: WGSLLanguageFeatures.forEach.callbackfn * ?thisArg: obj -> unit
 
@@ -101662,7 +103004,7 @@ module Web =
             height: Web.GLsizei *
             depth: Web.GLsizei *
             border: Web.GLint *
-            srcData: obj *
+            srcData: JS.ArrayBufferView *
             ?srcOffset: float *
             ?srcLengthOverride: Web.GLuint ->
                 unit
@@ -101697,7 +103039,7 @@ module Web =
             height: Web.GLsizei *
             depth: Web.GLsizei *
             format: Web.GLenum *
-            srcData: obj *
+            srcData: JS.ArrayBufferView *
             ?srcOffset: float *
             ?srcLengthOverride: Web.GLuint ->
                 unit
@@ -101851,7 +103193,7 @@ module Web =
         abstract member getBufferSubData:
             target: Web.GLenum *
             srcByteOffset: Web.GLintptr *
-            dstBuffer: obj *
+            dstBuffer: JS.ArrayBufferView *
             ?dstOffset: float *
             ?length: Web.GLuint ->
                 unit
@@ -102126,7 +103468,7 @@ module Web =
             border: Web.GLint *
             format: Web.GLenum *
             ``type``: Web.GLenum *
-            srcData: obj option ->
+            srcData: JS.ArrayBufferView option ->
                 unit
 
         /// <summary>
@@ -102142,7 +103484,7 @@ module Web =
             border: Web.GLint *
             format: Web.GLenum *
             ``type``: Web.GLenum *
-            srcData: obj *
+            srcData: JS.ArrayBufferView *
             srcOffset: float ->
                 unit
 
@@ -102319,7 +103661,7 @@ module Web =
             depth: Web.GLsizei *
             format: Web.GLenum *
             ``type``: Web.GLenum *
-            srcData: obj option *
+            srcData: JS.ArrayBufferView option *
             ?srcOffset: float ->
                 unit
 
@@ -103103,15 +104445,20 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/bufferData)
         /// </summary>
         abstract member bufferData:
-            target: Web.GLenum * srcData: Web.AllowSharedBufferSource option * usage: Web.GLenum ->
-                unit
+            target: Web.GLenum * srcData: ArrayBufferLike option * usage: Web.GLenum -> unit
+
+        /// <summary>
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/bufferData)
+        /// </summary>
+        abstract member bufferData:
+            target: Web.GLenum * srcData: JS.ArrayBufferView option * usage: Web.GLenum -> unit
 
         /// <summary>
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/bufferData)
         /// </summary>
         abstract member bufferData:
             target: Web.GLenum *
-            srcData: obj *
+            srcData: JS.ArrayBufferView *
             usage: Web.GLenum *
             srcOffset: float *
             ?length: Web.GLuint ->
@@ -103121,8 +104468,13 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/bufferSubData)
         /// </summary>
         abstract member bufferSubData:
-            target: Web.GLenum * dstByteOffset: Web.GLintptr * srcData: Web.AllowSharedBufferSource ->
-                unit
+            target: Web.GLenum * dstByteOffset: Web.GLintptr * srcData: ArrayBufferLike -> unit
+
+        /// <summary>
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/bufferSubData)
+        /// </summary>
+        abstract member bufferSubData:
+            target: Web.GLenum * dstByteOffset: Web.GLintptr * srcData: JS.ArrayBufferView -> unit
 
         /// <summary>
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGL2RenderingContext/bufferSubData)
@@ -103130,7 +104482,7 @@ module Web =
         abstract member bufferSubData:
             target: Web.GLenum *
             dstByteOffset: Web.GLintptr *
-            srcData: obj *
+            srcData: JS.ArrayBufferView *
             srcOffset: float *
             ?length: Web.GLuint ->
                 unit
@@ -103159,7 +104511,7 @@ module Web =
             width: Web.GLsizei *
             height: Web.GLsizei *
             border: Web.GLint *
-            srcData: obj *
+            srcData: JS.ArrayBufferView *
             ?srcOffset: float *
             ?srcLengthOverride: Web.GLuint ->
                 unit
@@ -103190,7 +104542,7 @@ module Web =
             width: Web.GLsizei *
             height: Web.GLsizei *
             format: Web.GLenum *
-            srcData: obj *
+            srcData: JS.ArrayBufferView *
             ?srcOffset: float *
             ?srcLengthOverride: Web.GLuint ->
                 unit
@@ -103205,7 +104557,7 @@ module Web =
             height: Web.GLsizei *
             format: Web.GLenum *
             ``type``: Web.GLenum *
-            dstData: obj option ->
+            dstData: JS.ArrayBufferView option ->
                 unit
 
         /// <summary>
@@ -103231,7 +104583,7 @@ module Web =
             height: Web.GLsizei *
             format: Web.GLenum *
             ``type``: Web.GLenum *
-            dstData: obj *
+            dstData: JS.ArrayBufferView *
             dstOffset: float ->
                 unit
 
@@ -103247,7 +104599,7 @@ module Web =
             border: Web.GLint *
             format: Web.GLenum *
             ``type``: Web.GLenum *
-            pixels: obj option ->
+            pixels: JS.ArrayBufferView option ->
                 unit
 
         /// <summary>
@@ -103466,7 +104818,7 @@ module Web =
             border: Web.GLint *
             format: Web.GLenum *
             ``type``: Web.GLenum *
-            srcData: obj *
+            srcData: JS.ArrayBufferView *
             srcOffset: float ->
                 unit
 
@@ -103482,7 +104834,7 @@ module Web =
             height: Web.GLsizei *
             format: Web.GLenum *
             ``type``: Web.GLenum *
-            pixels: obj option ->
+            pixels: JS.ArrayBufferView option ->
                 unit
 
         /// <summary>
@@ -103708,7 +105060,7 @@ module Web =
             height: Web.GLsizei *
             format: Web.GLenum *
             ``type``: Web.GLenum *
-            srcData: obj *
+            srcData: JS.ArrayBufferView *
             srcOffset: float ->
                 unit
 
@@ -105392,14 +106744,25 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/bufferData)
         /// </summary>
         abstract member bufferData:
-            target: Web.GLenum * data: Web.AllowSharedBufferSource option * usage: Web.GLenum ->
-                unit
+            target: Web.GLenum * data: ArrayBufferLike option * usage: Web.GLenum -> unit
+
+        /// <summary>
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/bufferData)
+        /// </summary>
+        abstract member bufferData:
+            target: Web.GLenum * data: JS.ArrayBufferView option * usage: Web.GLenum -> unit
 
         /// <summary>
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/bufferSubData)
         /// </summary>
         abstract member bufferSubData:
-            target: Web.GLenum * offset: Web.GLintptr * data: Web.AllowSharedBufferSource -> unit
+            target: Web.GLenum * offset: Web.GLintptr * data: ArrayBufferLike -> unit
+
+        /// <summary>
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/bufferSubData)
+        /// </summary>
+        abstract member bufferSubData:
+            target: Web.GLenum * offset: Web.GLintptr * data: JS.ArrayBufferView -> unit
 
         /// <summary>
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebGLRenderingContext/compressedTexImage2D)
@@ -105411,7 +106774,7 @@ module Web =
             width: Web.GLsizei *
             height: Web.GLsizei *
             border: Web.GLint *
-            data: obj ->
+            data: JS.ArrayBufferView ->
                 unit
 
         /// <summary>
@@ -105425,7 +106788,7 @@ module Web =
             width: Web.GLsizei *
             height: Web.GLsizei *
             format: Web.GLenum *
-            data: obj ->
+            data: JS.ArrayBufferView ->
                 unit
 
         /// <summary>
@@ -105438,7 +106801,7 @@ module Web =
             height: Web.GLsizei *
             format: Web.GLenum *
             ``type``: Web.GLenum *
-            pixels: obj option ->
+            pixels: JS.ArrayBufferView option ->
                 unit
 
         /// <summary>
@@ -105453,7 +106816,7 @@ module Web =
             border: Web.GLint *
             format: Web.GLenum *
             ``type``: Web.GLenum *
-            pixels: obj option ->
+            pixels: JS.ArrayBufferView option ->
                 unit
 
         /// <summary>
@@ -105552,7 +106915,7 @@ module Web =
             height: Web.GLsizei *
             format: Web.GLenum *
             ``type``: Web.GLenum *
-            pixels: obj option ->
+            pixels: JS.ArrayBufferView option ->
                 unit
 
         /// <summary>
@@ -106092,7 +107455,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebSocket/send)
         /// </summary>
-        abstract member send: data: Web.BufferSource -> unit
+        abstract member send: data: JS.ArrayBuffer -> unit
+        /// <summary>
+        /// The **<c>WebSocket.send()</c>** method enqueues the specified data to be transmitted to the server over the WebSocket connection, increasing the value of bufferedAmount by the number of bytes needed to contain the data. If the data can't be sent (for example, because it needs to be buffered but the buffer is full), the socket is closed automatically. The browser will throw an exception if you call send() when the connection is in the CONNECTING state. If you call send() when the connection is in the CLOSING or CLOSED states, the browser will silently discard the data.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebSocket/send)
+        /// </summary>
+        abstract member send: data: JS.ArrayBufferView -> unit
         /// <summary>
         /// The **<c>WebSocket.send()</c>** method enqueues the specified data to be transmitted to the server over the WebSocket connection, increasing the value of bufferedAmount by the number of bytes needed to contain the data. If the data can't be sent (for example, because it needs to be buffered but the buffer is full), the socket is closed automatically. The browser will throw an exception if you call send() when the connection is in the CONNECTING state. If you call send() when the connection is in the CLOSING or CLOSED states, the browser will silently discard the data.
         ///
@@ -109139,7 +110508,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/XMLHttpRequest/send)
         /// </summary>
-        abstract member send: body: Web.BufferSource -> unit
+        abstract member send: body: JS.ArrayBuffer -> unit
+        /// <summary>
+        /// The XMLHttpRequest method **<c>send()</c>** sends the request to the server.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/XMLHttpRequest/send)
+        /// </summary>
+        abstract member send: body: JS.ArrayBufferView -> unit
         /// <summary>
         /// The XMLHttpRequest method **<c>send()</c>** sends the request to the server.
         ///
@@ -110566,8 +111941,15 @@ module Web =
             /// </summary>
             [<Emit("$0.compile($1...)")>]
             abstract member compile:
-                bytes: Web.AllowSharedBufferSource *
-                ?options: Web.WebAssembly_.WebAssemblyCompileOptions ->
+                bytes: ArrayBufferLike * ?options: Web.WebAssembly_.WebAssemblyCompileOptions ->
+                    JS.Promise<Web.WebAssembly_.Module>
+
+            /// <summary>
+            /// [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/compile_static)
+            /// </summary>
+            [<Emit("$0.compile($1...)")>]
+            abstract member compile:
+                bytes: JS.ArrayBufferView * ?options: Web.WebAssembly_.WebAssemblyCompileOptions ->
                     JS.Promise<Web.WebAssembly_.Module>
 
             /// <summary>
@@ -110583,7 +111965,8 @@ module Web =
             /// </summary>
             [<Emit("$0.compileStreaming($1...)")>]
             abstract member compileStreaming:
-                source: obj * ?options: Web.WebAssembly_.WebAssemblyCompileOptions ->
+                source: PromiseLike<Web.Response> *
+                ?options: Web.WebAssembly_.WebAssemblyCompileOptions ->
                     JS.Promise<Web.WebAssembly_.Module>
 
             /// <summary>
@@ -110591,7 +111974,17 @@ module Web =
             /// </summary>
             [<Emit("$0.instantiate($1...)")>]
             abstract member instantiate:
-                bytes: Web.AllowSharedBufferSource *
+                bytes: ArrayBufferLike *
+                ?importObject: Web.WebAssembly_.Imports *
+                ?options: Web.WebAssembly_.WebAssemblyCompileOptions ->
+                    JS.Promise<Web.WebAssembly_.WebAssemblyInstantiatedSource>
+
+            /// <summary>
+            /// [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/instantiate_static)
+            /// </summary>
+            [<Emit("$0.instantiate($1...)")>]
+            abstract member instantiate:
+                bytes: JS.ArrayBufferView *
                 ?importObject: Web.WebAssembly_.Imports *
                 ?options: Web.WebAssembly_.WebAssemblyCompileOptions ->
                     JS.Promise<Web.WebAssembly_.WebAssemblyInstantiatedSource>
@@ -110616,7 +112009,7 @@ module Web =
             /// </summary>
             [<Emit("$0.instantiateStreaming($1...)")>]
             abstract member instantiateStreaming:
-                source: obj *
+                source: PromiseLike<Web.Response> *
                 ?importObject: Web.WebAssembly_.Imports *
                 ?options: Web.WebAssembly_.WebAssemblyCompileOptions ->
                     JS.Promise<Web.WebAssembly_.WebAssemblyInstantiatedSource>
@@ -110626,8 +112019,15 @@ module Web =
             /// </summary>
             [<Emit("$0.validate($1...)")>]
             abstract member validate:
-                bytes: Web.AllowSharedBufferSource *
-                ?options: Web.WebAssembly_.WebAssemblyCompileOptions ->
+                bytes: ArrayBufferLike * ?options: Web.WebAssembly_.WebAssemblyCompileOptions ->
+                    bool
+
+            /// <summary>
+            /// [MDN Reference](https://developer.mozilla.org/docs/WebAssembly/Reference/JavaScript_interface/validate_static)
+            /// </summary>
+            [<Emit("$0.validate($1...)")>]
+            abstract member validate:
+                bytes: JS.ArrayBufferView * ?options: Web.WebAssembly_.WebAssemblyCompileOptions ->
                     bool
 
             [<EmitIndexer>]
@@ -111067,7 +112467,7 @@ module Web =
 
         type Global = Global<Web.WebAssembly_.ValueType>
 
-        type Memory = Memory<obj>
+        type Memory = Memory<ArrayBufferLike>
 
         type GlobalDescriptor = GlobalDescriptor<Web.WebAssembly_.ValueType>
 
@@ -111148,12 +112548,12 @@ module Web =
                     [<EmitConstructor>]
                     abstract member Create:
                         descriptor: Web.WebAssembly_.Exports.Memory.Type.Create.descriptor ->
-                            Web.WebAssembly_.Memory<obj>
+                            Web.WebAssembly_.Memory<JS.ArrayBuffer>
 
                     [<EmitConstructor>]
                     abstract member Create:
                         descriptor: Web.WebAssembly_.MemoryDescriptor ->
-                            Web.WebAssembly_.Memory<obj>
+                            Web.WebAssembly_.Memory<ArrayBufferLike>
 
                 module Type =
 
@@ -111188,7 +112588,13 @@ module Web =
 
                     [<EmitConstructor>]
                     abstract member Create:
-                        bytes: Web.AllowSharedBufferSource *
+                        bytes: ArrayBufferLike *
+                        ?options: Web.WebAssembly_.WebAssemblyCompileOptions ->
+                            Web.WebAssembly_.Module
+
+                    [<EmitConstructor>]
+                    abstract member Create:
+                        bytes: JS.ArrayBufferView *
                         ?options: Web.WebAssembly_.WebAssemblyCompileOptions ->
                             Web.WebAssembly_.Module
 
@@ -111199,7 +112605,7 @@ module Web =
                     /// </summary>
                     abstract member customSections:
                         moduleObject: Web.WebAssembly_.Module * sectionName: string ->
-                            ResizeArray<obj>
+                            ResizeArray<JS.ArrayBuffer>
 
                     /// <summary>
                     /// The WebAssembly.**<c>Module.exports()</c>** static method returns an array containing descriptions of all the declared exports of the given Module.
@@ -111429,9 +112835,10 @@ module Web =
         delegate of
             mutations: ResizeArray<Web.MutationRecord> * observer: Web.MutationObserver -> unit
 
-    type NavigationInterceptHandler = unit -> U2<unit, obj>
+    type NavigationInterceptHandler = unit -> U2<unit, PromiseLike<unit>>
 
-    type NavigationPrecommitHandler = Web.NavigationPrecommitController -> U2<unit, obj>
+    type NavigationPrecommitHandler =
+        Web.NavigationPrecommitController -> U2<unit, PromiseLike<unit>>
 
     type NotificationPermissionCallback = Web.NotificationPermission -> unit
 
@@ -111469,28 +112876,33 @@ module Web =
         delegate of
             entries: ResizeArray<Web.ResizeObserverEntry> * observer: Web.ResizeObserver -> unit
 
-    type SchedulerPostTaskCallback<'T> = unit -> U2<'T, obj>
+    type SchedulerPostTaskCallback<'T> = unit -> U2<'T, PromiseLike<'T>>
 
-    type TransformerFlushCallback<'O> = Web.TransformStreamDefaultController<'O> -> U2<unit, obj>
+    type TransformerFlushCallback<'O> =
+        Web.TransformStreamDefaultController<'O> -> U2<unit, PromiseLike<unit>>
 
     type TransformerStartCallback<'O> = Web.TransformStreamDefaultController<'O> -> unit
 
     type TransformerTransformCallback<'I, 'O> =
         delegate of
-            chunk: 'I * controller: Web.TransformStreamDefaultController<'O> -> U2<unit, obj>
+            chunk: 'I * controller: Web.TransformStreamDefaultController<'O> ->
+                U2<unit, PromiseLike<unit>>
 
-    type UnderlyingSinkAbortCallback = obj option -> U2<unit, obj>
+    type UnderlyingSinkAbortCallback = obj option -> U2<unit, PromiseLike<unit>>
 
-    type UnderlyingSinkCloseCallback = unit -> U2<unit, obj>
+    type UnderlyingSinkCloseCallback = unit -> U2<unit, PromiseLike<unit>>
 
     type UnderlyingSinkStartCallback = Web.WritableStreamDefaultController -> unit
 
     type UnderlyingSinkWriteCallback<'W> =
-        delegate of chunk: 'W * controller: Web.WritableStreamDefaultController -> U2<unit, obj>
+        delegate of
+            chunk: 'W * controller: Web.WritableStreamDefaultController ->
+                U2<unit, PromiseLike<unit>>
 
-    type UnderlyingSourceCancelCallback = obj option -> U2<unit, obj>
+    type UnderlyingSourceCancelCallback = obj option -> U2<unit, PromiseLike<unit>>
 
-    type UnderlyingSourcePullCallback<'R> = Web.ReadableStreamController<'R> -> U2<unit, obj>
+    type UnderlyingSourcePullCallback<'R> =
+        Web.ReadableStreamController<'R> -> U2<unit, PromiseLike<unit>>
 
     type UnderlyingSourceStartCallback<'R> = Web.ReadableStreamController<'R> -> unit
 
@@ -112990,17 +114402,29 @@ module Web =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type AllowSharedBufferSource =
-        | Case1 of obj
+        | ArrayBufferLike of ArrayBufferLike
+        | ArrayBufferView of JS.ArrayBufferView
 
         [<Emit("$0")>]
-        static member op_Implicit(value: obj) : AllowSharedBufferSource = nativeOnly
+        static member op_Implicit(value: ArrayBufferLike) : AllowSharedBufferSource = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: obj) : AllowSharedBufferSource = nativeOnly
+        static member op_ErasedCast(value: ArrayBufferLike) : AllowSharedBufferSource = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: obj = nativeOnly
+        static member op_Implicit(value: JS.ArrayBufferView) : AllowSharedBufferSource = nativeOnly
+
+        [<Emit("$0")>]
+        static member op_ErasedCast(value: JS.ArrayBufferView) : AllowSharedBufferSource =
+            nativeOnly
+
+        /// Unchecked, the value as <c>ArrayBufferLike</c> whatever case it holds
+        [<Emit("$0")>]
+        member _.AsArrayBufferLike: ArrayBufferLike = nativeOnly
+
+        /// Unchecked, the value as <c>ArrayBufferView</c> whatever case it holds
+        [<Emit("$0")>]
+        member _.AsArrayBufferView: JS.ArrayBufferView = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<StringEnum(CaseRules.None)>]
@@ -113615,17 +115039,28 @@ module Web =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type BufferSource =
-        | Case1 of obj
+        | ArrayBuffer of JS.ArrayBuffer
+        | ArrayBufferView of JS.ArrayBufferView
 
         [<Emit("$0")>]
-        static member op_Implicit(value: obj) : BufferSource = nativeOnly
+        static member op_Implicit(value: JS.ArrayBuffer) : BufferSource = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: obj) : BufferSource = nativeOnly
+        static member op_ErasedCast(value: JS.ArrayBuffer) : BufferSource = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: obj = nativeOnly
+        static member op_Implicit(value: JS.ArrayBufferView) : BufferSource = nativeOnly
+
+        [<Emit("$0")>]
+        static member op_ErasedCast(value: JS.ArrayBufferView) : BufferSource = nativeOnly
+
+        /// Unchecked, the value as <c>ArrayBuffer</c> whatever case it holds
+        [<Emit("$0")>]
+        member _.AsArrayBuffer: JS.ArrayBuffer = nativeOnly
+
+        /// Unchecked, the value as <c>ArrayBufferView</c> whatever case it holds
+        [<Emit("$0")>]
+        member _.AsArrayBufferView: JS.ArrayBufferView = nativeOnly
 
     type COSEAlgorithmIdentifier = float
 
@@ -115396,18 +116831,18 @@ module Web =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type Transferable =
-        | Case1 of Web.OffscreenCanvas
-        | Case2 of Web.ImageBitmap
-        | Case3 of Web.MessagePort
-        | Case4 of Web.MediaSourceHandle
-        | Case5 of Web.ReadableStream
-        | Case6 of Web.WritableStream
-        | Case7 of Web.TransformStream
-        | Case8 of Web.AudioData
-        | Case9 of Web.VideoFrame
-        | Case10 of Web.RTCDataChannel
-        | Case11 of Web.WebTransportDatagramsWritable
-        | Case12 of obj
+        | OffscreenCanvas of Web.OffscreenCanvas
+        | ImageBitmap of Web.ImageBitmap
+        | MessagePort of Web.MessagePort
+        | MediaSourceHandle of Web.MediaSourceHandle
+        | ReadableStream of Web.ReadableStream
+        | WritableStream of Web.WritableStream
+        | TransformStream of Web.TransformStream
+        | AudioData of Web.AudioData
+        | VideoFrame of Web.VideoFrame
+        | RTCDataChannel of Web.RTCDataChannel
+        | WebTransportDatagramsWritable of Web.WebTransportDatagramsWritable
+        | ArrayBuffer of JS.ArrayBuffer
 
         [<Emit("$0")>]
         static member op_Implicit(value: Web.OffscreenCanvas) : Transferable = nativeOnly
@@ -115478,58 +116913,59 @@ module Web =
             nativeOnly
 
         [<Emit("$0")>]
-        static member op_Implicit(value: obj) : Transferable = nativeOnly
+        static member op_Implicit(value: JS.ArrayBuffer) : Transferable = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: obj) : Transferable = nativeOnly
+        static member op_ErasedCast(value: JS.ArrayBuffer) : Transferable = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>OffscreenCanvas</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Web.OffscreenCanvas = nativeOnly
+        member _.AsOffscreenCanvas: Web.OffscreenCanvas = nativeOnly
 
-        /// Unchecked, the value as <c>Case2</c> whatever case it holds
+        /// Unchecked, the value as <c>ImageBitmap</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase2: Web.ImageBitmap = nativeOnly
+        member _.AsImageBitmap: Web.ImageBitmap = nativeOnly
 
-        /// Unchecked, the value as <c>Case3</c> whatever case it holds
+        /// Unchecked, the value as <c>MessagePort</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase3: Web.MessagePort = nativeOnly
+        member _.AsMessagePort: Web.MessagePort = nativeOnly
 
-        /// Unchecked, the value as <c>Case4</c> whatever case it holds
+        /// Unchecked, the value as <c>MediaSourceHandle</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase4: Web.MediaSourceHandle = nativeOnly
+        member _.AsMediaSourceHandle: Web.MediaSourceHandle = nativeOnly
 
-        /// Unchecked, the value as <c>Case5</c> whatever case it holds
+        /// Unchecked, the value as <c>ReadableStream</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase5: Web.ReadableStream = nativeOnly
+        member _.AsReadableStream: Web.ReadableStream = nativeOnly
 
-        /// Unchecked, the value as <c>Case6</c> whatever case it holds
+        /// Unchecked, the value as <c>WritableStream</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase6: Web.WritableStream = nativeOnly
+        member _.AsWritableStream: Web.WritableStream = nativeOnly
 
-        /// Unchecked, the value as <c>Case7</c> whatever case it holds
+        /// Unchecked, the value as <c>TransformStream</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase7: Web.TransformStream = nativeOnly
+        member _.AsTransformStream: Web.TransformStream = nativeOnly
 
-        /// Unchecked, the value as <c>Case8</c> whatever case it holds
+        /// Unchecked, the value as <c>AudioData</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase8: Web.AudioData = nativeOnly
+        member _.AsAudioData: Web.AudioData = nativeOnly
 
-        /// Unchecked, the value as <c>Case9</c> whatever case it holds
+        /// Unchecked, the value as <c>VideoFrame</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase9: Web.VideoFrame = nativeOnly
+        member _.AsVideoFrame: Web.VideoFrame = nativeOnly
 
-        /// Unchecked, the value as <c>Case10</c> whatever case it holds
+        /// Unchecked, the value as <c>RTCDataChannel</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase10: Web.RTCDataChannel = nativeOnly
+        member _.AsRTCDataChannel: Web.RTCDataChannel = nativeOnly
 
-        /// Unchecked, the value as <c>Case11</c> whatever case it holds
+        /// Unchecked, the value as <c>WebTransportDatagramsWritable</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase11: Web.WebTransportDatagramsWritable = nativeOnly
+        member _.AsWebTransportDatagramsWritable: Web.WebTransportDatagramsWritable =
+            nativeOnly
 
-        /// Unchecked, the value as <c>Case12</c> whatever case it holds
+        /// Unchecked, the value as <c>ArrayBuffer</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase12: obj = nativeOnly
+        member _.AsArrayBuffer: JS.ArrayBuffer = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -120019,7 +121455,8 @@ module Web =
                     [<Interface>]
                     type items =
                         [<EmitIndexer>]
-                        abstract member Item: key: string -> U3<string, Web.Blob, obj> with get, set
+                        abstract member Item:
+                            key: string -> U3<string, Web.Blob, PromiseLike<U2<string, Web.Blob>>> with get, set
 
         module CloseEvent__ =
 
@@ -120980,8 +122417,13 @@ module Web =
 
                 [<EmitConstructor>]
                 abstract member Create:
+                    family: string * source: JS.ArrayBuffer * ?descriptors: Web.FontFaceDescriptors ->
+                        Web.FontFace
+
+                [<EmitConstructor>]
+                abstract member Create:
                     family: string *
-                    source: Web.BufferSource *
+                    source: JS.ArrayBufferView *
                     ?descriptors: Web.FontFaceDescriptors ->
                         Web.FontFace
 
@@ -124545,7 +125987,11 @@ module Web =
 
                 [<EmitConstructor>]
                 abstract member Create:
-                    body: Web.BufferSource * ?init: Web.ResponseInit -> Web.Response
+                    body: JS.ArrayBuffer * ?init: Web.ResponseInit -> Web.Response
+
+                [<EmitConstructor>]
+                abstract member Create:
+                    body: JS.ArrayBufferView * ?init: Web.ResponseInit -> Web.Response
 
                 [<EmitConstructor>]
                 abstract member Create: body: Web.FormData * ?init: Web.ResponseInit -> Web.Response
@@ -126714,8 +128160,11 @@ module Web =
 
                 [<EmitConstructor>]
                 abstract member Create:
-                    data: Web.AllowSharedBufferSource * init: Web.VideoFrameBufferInit ->
-                        Web.VideoFrame
+                    data: ArrayBufferLike * init: Web.VideoFrameBufferInit -> Web.VideoFrame
+
+                [<EmitConstructor>]
+                abstract member Create:
+                    data: JS.ArrayBufferView * init: Web.VideoFrameBufferInit -> Web.VideoFrame
 
         module VideoPlaybackQuality__ =
 

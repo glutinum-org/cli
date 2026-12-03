@@ -1659,7 +1659,7 @@ module TypeScript =
             /// if <c>target[propertyKey]</c> is an accessor property.
             /// </param>
             [<Emit("$0.get($1...)")>]
-            abstract member get<'P> : target: obj * propertyKey: 'P * ?receiver: obj -> obj
+            abstract member get<'T, 'P> : target: 'T * propertyKey: 'P * ?receiver: obj -> obj
 
             /// <summary>
             /// Gets the own property descriptor of the specified object.
@@ -1672,8 +1672,8 @@ module TypeScript =
             /// The property name.
             /// </param>
             [<Emit("$0.getOwnPropertyDescriptor($1...)")>]
-            abstract member getOwnPropertyDescriptor<'P> :
-                target: obj * propertyKey: 'P -> TypeScript.TypedPropertyDescriptor<obj> option
+            abstract member getOwnPropertyDescriptor<'T, 'P> :
+                target: 'T * propertyKey: 'P -> TypeScript.TypedPropertyDescriptor<obj> option
 
             /// <summary>
             /// Returns the prototype of an object.
@@ -1765,8 +1765,8 @@ module TypeScript =
             /// if <c>target[propertyKey]</c> is an accessor property.
             /// </param>
             [<Emit("$0.set($1...)")>]
-            abstract member set<'P> :
-                target: obj * propertyKey: 'P * value: obj * ?receiver: obj -> bool
+            abstract member set<'T, 'P> :
+                target: 'T * propertyKey: 'P * value: obj * ?receiver: obj -> bool
 
             [<Emit("$0.set($1...)")>]
             abstract member set:
@@ -2790,7 +2790,7 @@ module TypeScript =
                 [<Interface>]
                 type target<'R, 'A> =
                     [<EmitConstructor>]
-                    abstract member Create: [<ParamArray>] args: 'A[] -> 'R
+                    abstract member Create: [<ParamArray>] args: obj[] -> 'R
 
                 [<AllowNullLiteral>]
                 [<Interface>]
@@ -4509,7 +4509,33 @@ module TypeScript =
         [<EmitIndexer>]
         abstract member Item: n: int -> 'T with get
 
-    type ArrayBufferLike = U2<TypeScript.SharedArrayBuffer, JS.ArrayBuffer>
+    [<RequireQualifiedAccess>]
+    [<Erase>]
+    type ArrayBufferLike =
+        | SharedArrayBuffer of TypeScript.SharedArrayBuffer
+        | ArrayBuffer of JS.ArrayBuffer
+
+        [<Emit("$0")>]
+        static member op_Implicit(value: TypeScript.SharedArrayBuffer) : ArrayBufferLike =
+            nativeOnly
+
+        [<Emit("$0")>]
+        static member op_ErasedCast(value: TypeScript.SharedArrayBuffer) : ArrayBufferLike =
+            nativeOnly
+
+        [<Emit("$0")>]
+        static member op_Implicit(value: JS.ArrayBuffer) : ArrayBufferLike = nativeOnly
+
+        [<Emit("$0")>]
+        static member op_ErasedCast(value: JS.ArrayBuffer) : ArrayBufferLike = nativeOnly
+
+        /// Unchecked, the value as <c>SharedArrayBuffer</c> whatever case it holds
+        [<Emit("$0")>]
+        member _.AsSharedArrayBuffer: TypeScript.SharedArrayBuffer = nativeOnly
+
+        /// Unchecked, the value as <c>ArrayBuffer</c> whatever case it holds
+        [<Emit("$0")>]
+        member _.AsArrayBuffer: JS.ArrayBuffer = nativeOnly
 
     type Generator<'T, 'TReturn> = Generator<'T, 'TReturn, obj>
 
@@ -4526,8 +4552,6 @@ module TypeScript =
     type IterableIterator<'T, 'TReturn> = IterableIterator<'T, 'TReturn, obj>
 
     type IterableIterator<'T> = IterableIterator<'T, obj, obj>
-
-    type ProxyHandler = ProxyHandler<obj>
 
     module ReadonlyMap =
 

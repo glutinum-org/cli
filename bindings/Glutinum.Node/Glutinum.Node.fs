@@ -350,13 +350,14 @@ module Node =
     [<Interface>]
     type BufferConstructor =
         [<EmitConstructor>]
-        abstract member Create: str: string * ?encoding: Node.BufferEncoding -> Node.Buffer<obj>
+        abstract member Create:
+            str: string * ?encoding: Node.BufferEncoding -> Node.Buffer<JS.ArrayBuffer>
 
         [<EmitConstructor>]
-        abstract member Create: size: float -> Node.Buffer<obj>
+        abstract member Create: size: float -> Node.Buffer<JS.ArrayBuffer>
 
         [<EmitConstructor>]
-        abstract member Create: array: obj -> Node.Buffer<obj>
+        abstract member Create: array: ArrayLike<float> -> Node.Buffer<JS.ArrayBuffer>
 
         [<EmitConstructor>]
         abstract member Create: arrayBuffer: 'TArrayBuffer -> Node.Buffer<'TArrayBuffer>
@@ -477,7 +478,8 @@ module Node =
         /// <c>arrayBuffer.byteLength - byteOffset</c>.
         /// </param>
         abstract member from<'TArrayBuffer> :
-            arrayBuffer: 'TArrayBuffer * ?byteOffset: float * ?length: float -> Node.Buffer<obj>
+            arrayBuffer: 'TArrayBuffer * ?byteOffset: float * ?length: float ->
+                Node.Buffer<ArrayBufferLike>
 
         /// <summary>
         /// Allocates a new <c>Buffer</c> using an <c>array</c> of bytes in the range <c>0</c> – <c>255</c>.
@@ -589,7 +591,8 @@ module Node =
         /// <param name="encoding">
         /// The encoding of <c>string</c>. **Default:** <c>'utf8'</c>.
         /// </param>
-        abstract member from: string: string * ?encoding: Node.BufferEncoding -> Node.Buffer<obj>
+        abstract member from:
+            string: string * ?encoding: Node.BufferEncoding -> Node.Buffer<JS.ArrayBuffer>
 
         /// <summary>
         /// Allocates a new <c>Buffer</c> using an <c>array</c> of bytes in the range <c>0</c> – <c>255</c>.
@@ -703,7 +706,7 @@ module Node =
         /// </param>
         abstract member from:
             string: BufferConstructor.from.array * ?encoding: Node.BufferEncoding ->
-                Node.Buffer<obj>
+                Node.Buffer<JS.ArrayBuffer>
 
         /// <summary>
         /// Allocates a new <c>Buffer</c> using an <c>array</c> of bytes in the range <c>0</c> – <c>255</c>.
@@ -815,7 +818,9 @@ module Node =
         /// <param name="encoding">
         /// The encoding of <c>string</c>. **Default:** <c>'utf8'</c>.
         /// </param>
-        abstract member from: string: obj * ?encoding: Node.BufferEncoding -> Node.Buffer<obj>
+        abstract member from:
+            string: obj * ?encoding: Node.BufferEncoding -> Node.Buffer<JS.ArrayBuffer>
+
         /// <summary>
         /// Allocates a new <c>Buffer</c> using an <c>array</c> of bytes in the range <c>0</c> – <c>255</c>.
         /// Array entries outside that range will be truncated to fit into it.
@@ -920,14 +925,16 @@ module Node =
         /// <c>Buffer.from(string)</c> may also use the internal <c>Buffer</c> pool like
         /// <c>Buffer.allocUnsafe()</c> does.
         /// </summary>
-        abstract member from: arrayOrString: U2<obj, string> -> Node.Buffer<obj>
+        abstract member from:
+            arrayOrString: U2<ArrayLike<float>, string> -> Node.Buffer<JS.ArrayBuffer>
+
         /// <summary>
         /// Creates a new Buffer using the passed {data}
         /// </summary>
         /// <param name="values">
         /// to create a new Buffer
         /// </param>
-        abstract member ``of``: [<ParamArray>] items: float[] -> Node.Buffer<obj>
+        abstract member ``of``: [<ParamArray>] items: float[] -> Node.Buffer<JS.ArrayBuffer>
 
         /// <summary>
         /// Returns a new <c>Buffer</c> which is the result of concatenating all the <c>Buffer</c> instances in the <c>list</c> together.
@@ -972,7 +979,7 @@ module Node =
         /// Total length of the <c>Buffer</c> instances in <c>list</c> when concatenated.
         /// </param>
         abstract member concat:
-            list: ResizeArray<JS.Uint8Array> * ?totalLength: float -> Node.Buffer<obj>
+            list: ResizeArray<JS.Uint8Array> * ?totalLength: float -> Node.Buffer<JS.ArrayBuffer>
 
         /// <summary>
         /// Copies the underlying memory of <c>view</c> into a new <c>Buffer</c>.
@@ -996,7 +1003,8 @@ module Node =
         /// The number of elements from <c>view</c> to copy.
         /// </param>
         abstract member copyBytesFrom:
-            view: Node.NodeJS.TypedArray * ?offset: float * ?length: float -> Node.Buffer<obj>
+            view: Node.NodeJS.TypedArray * ?offset: float * ?length: float ->
+                Node.Buffer<JS.ArrayBuffer>
 
         /// <summary>
         /// Allocates a new <c>Buffer</c> of <c>size</c> bytes. If <c>fill</c> is <c>undefined</c>, the<c>Buffer</c> will be zero-filled.
@@ -1050,62 +1058,7 @@ module Node =
         /// <param name="encoding">
         /// If <c>fill</c> is a string, this is its encoding.
         /// </param>
-        abstract member alloc: size: float -> Node.Buffer<obj>
-
-        /// <summary>
-        /// Allocates a new <c>Buffer</c> of <c>size</c> bytes. If <c>fill</c> is <c>undefined</c>, the<c>Buffer</c> will be zero-filled.
-        ///
-        /// <code lang="js">
-        /// import { Buffer } from 'node:buffer';
-        ///
-        /// const buf = Buffer.alloc(5);
-        ///
-        /// console.log(buf);
-        /// // Prints: <Buffer 00 00 00 00 00>
-        /// </code>
-        ///
-        /// If <c>size</c> is larger than <see href="constants.MAX_LENGTH">constants.MAX_LENGTH</see> or smaller than 0, <c>ERR_OUT_OF_RANGE</c> is thrown.
-        ///
-        /// If <c>fill</c> is specified, the allocated <c>Buffer</c> will be initialized by calling <c>buf.fill(fill)</c>.
-        ///
-        /// <code lang="js">
-        /// import { Buffer } from 'node:buffer';
-        ///
-        /// const buf = Buffer.alloc(5, 'a');
-        ///
-        /// console.log(buf);
-        /// // Prints: <Buffer 61 61 61 61 61>
-        /// </code>
-        ///
-        /// If both <c>fill</c> and <c>encoding</c> are specified, the allocated <c>Buffer</c> will be
-        /// initialized by calling <c>buf.fill(fill, encoding)</c>.
-        ///
-        /// <code lang="js">
-        /// import { Buffer } from 'node:buffer';
-        ///
-        /// const buf = Buffer.alloc(11, 'aGVsbG8gd29ybGQ=', 'base64');
-        ///
-        /// console.log(buf);
-        /// // Prints: <Buffer 68 65 6c 6c 6f 20 77 6f 72 6c 64>
-        /// </code>
-        ///
-        /// Calling <c>Buffer.alloc()</c> can be measurably slower than the alternative <c>Buffer.allocUnsafe()</c> but ensures that the newly created <c>Buffer</c> instance
-        /// contents will never contain sensitive data from previous allocations, including
-        /// data that might not have been allocated for <c>Buffer</c>s.
-        ///
-        /// A <c>TypeError</c> will be thrown if <c>size</c> is not a number.
-        /// </summary>
-        /// <param name="size">
-        /// The desired length of the new <c>Buffer</c>.
-        /// </param>
-        /// <param name="fill">
-        /// A value to pre-fill the new <c>Buffer</c> with.
-        /// </param>
-        /// <param name="encoding">
-        /// If <c>fill</c> is a string, this is its encoding.
-        /// </param>
-        abstract member alloc:
-            size: float * fill: string * ?encoding: Node.BufferEncoding -> Node.Buffer<obj>
+        abstract member alloc: size: float -> Node.Buffer<JS.ArrayBuffer>
 
         /// <summary>
         /// Allocates a new <c>Buffer</c> of <c>size</c> bytes. If <c>fill</c> is <c>undefined</c>, the<c>Buffer</c> will be zero-filled.
@@ -1160,7 +1113,8 @@ module Node =
         /// If <c>fill</c> is a string, this is its encoding.
         /// </param>
         abstract member alloc:
-            size: float * fill: JS.Uint8Array * ?encoding: Node.BufferEncoding -> Node.Buffer<obj>
+            size: float * fill: string * ?encoding: Node.BufferEncoding ->
+                Node.Buffer<JS.ArrayBuffer>
 
         /// <summary>
         /// Allocates a new <c>Buffer</c> of <c>size</c> bytes. If <c>fill</c> is <c>undefined</c>, the<c>Buffer</c> will be zero-filled.
@@ -1215,7 +1169,64 @@ module Node =
         /// If <c>fill</c> is a string, this is its encoding.
         /// </param>
         abstract member alloc:
-            size: float * fill: float * ?encoding: Node.BufferEncoding -> Node.Buffer<obj>
+            size: float * fill: JS.Uint8Array * ?encoding: Node.BufferEncoding ->
+                Node.Buffer<JS.ArrayBuffer>
+
+        /// <summary>
+        /// Allocates a new <c>Buffer</c> of <c>size</c> bytes. If <c>fill</c> is <c>undefined</c>, the<c>Buffer</c> will be zero-filled.
+        ///
+        /// <code lang="js">
+        /// import { Buffer } from 'node:buffer';
+        ///
+        /// const buf = Buffer.alloc(5);
+        ///
+        /// console.log(buf);
+        /// // Prints: <Buffer 00 00 00 00 00>
+        /// </code>
+        ///
+        /// If <c>size</c> is larger than <see href="constants.MAX_LENGTH">constants.MAX_LENGTH</see> or smaller than 0, <c>ERR_OUT_OF_RANGE</c> is thrown.
+        ///
+        /// If <c>fill</c> is specified, the allocated <c>Buffer</c> will be initialized by calling <c>buf.fill(fill)</c>.
+        ///
+        /// <code lang="js">
+        /// import { Buffer } from 'node:buffer';
+        ///
+        /// const buf = Buffer.alloc(5, 'a');
+        ///
+        /// console.log(buf);
+        /// // Prints: <Buffer 61 61 61 61 61>
+        /// </code>
+        ///
+        /// If both <c>fill</c> and <c>encoding</c> are specified, the allocated <c>Buffer</c> will be
+        /// initialized by calling <c>buf.fill(fill, encoding)</c>.
+        ///
+        /// <code lang="js">
+        /// import { Buffer } from 'node:buffer';
+        ///
+        /// const buf = Buffer.alloc(11, 'aGVsbG8gd29ybGQ=', 'base64');
+        ///
+        /// console.log(buf);
+        /// // Prints: <Buffer 68 65 6c 6c 6f 20 77 6f 72 6c 64>
+        /// </code>
+        ///
+        /// Calling <c>Buffer.alloc()</c> can be measurably slower than the alternative <c>Buffer.allocUnsafe()</c> but ensures that the newly created <c>Buffer</c> instance
+        /// contents will never contain sensitive data from previous allocations, including
+        /// data that might not have been allocated for <c>Buffer</c>s.
+        ///
+        /// A <c>TypeError</c> will be thrown if <c>size</c> is not a number.
+        /// </summary>
+        /// <param name="size">
+        /// The desired length of the new <c>Buffer</c>.
+        /// </param>
+        /// <param name="fill">
+        /// A value to pre-fill the new <c>Buffer</c> with.
+        /// </param>
+        /// <param name="encoding">
+        /// If <c>fill</c> is a string, this is its encoding.
+        /// </param>
+        abstract member alloc:
+            size: float * fill: float * ?encoding: Node.BufferEncoding ->
+                Node.Buffer<JS.ArrayBuffer>
 
         /// <summary>
         /// Allocates a new <c>Buffer</c> of <c>size</c> bytes. If <c>size</c> is larger than <see href="constants.MAX_LENGTH">constants.MAX_LENGTH</see> or smaller than 0, <c>ERR_OUT_OF_RANGE</c> is thrown.
@@ -1253,7 +1264,7 @@ module Node =
         /// <param name="size">
         /// The desired length of the new <c>Buffer</c>.
         /// </param>
-        abstract member allocUnsafe: size: float -> Node.Buffer<obj>
+        abstract member allocUnsafe: size: float -> Node.Buffer<JS.ArrayBuffer>
         /// <summary>
         /// Allocates a new <c>Buffer</c> of <c>size</c> bytes. If <c>size</c> is larger than <see href="constants.MAX_LENGTH">constants.MAX_LENGTH</see> or smaller than 0, <c>ERR_OUT_OF_RANGE</c> is thrown. A zero-length <c>Buffer</c> is created if
         /// <c>size</c> is 0.
@@ -1299,7 +1310,7 @@ module Node =
         /// <param name="size">
         /// The desired length of the new <c>Buffer</c>.
         /// </param>
-        abstract member allocUnsafeSlow: size: float -> Node.Buffer<obj>
+        abstract member allocUnsafeSlow: size: float -> Node.Buffer<JS.ArrayBuffer>
         /// <summary>
         /// Returns <c>true</c> if <c>obj</c> is a <c>Buffer</c>, <c>false</c> otherwise.
         ///
@@ -1445,7 +1456,8 @@ module Node =
         /// <returns>
         /// The number of bytes contained within <c>string</c>.
         /// </returns>
-        abstract member byteLength: string: obj * ?encoding: Node.BufferEncoding -> float
+        abstract member byteLength:
+            string: ArrayBufferLike * ?encoding: Node.BufferEncoding -> float
 
         /// <summary>
         /// Compares <c>buf1</c> to <c>buf2</c>, typically for the purpose of sorting arrays of <c>Buffer</c> instances. This is equivalent to calling <c>buf1.compare(buf2)</c>.
@@ -1513,7 +1525,7 @@ module Node =
         /// Where the new <c>Buffer</c> will end (not inclusive).
         /// </param>
         [<Obsolete("Use `subarray` instead.")>]
-        abstract member slice: ?start: float * ?``end``: float -> Node.Buffer<obj>
+        abstract member slice: ?start: float * ?``end``: float -> Node.Buffer<JS.ArrayBuffer>
 
         /// <summary>
         /// Returns a new <c>Buffer</c> that references the same memory as the original, but
@@ -5201,10 +5213,10 @@ module Node =
         abstract member includes: value: JS.Uint8Array * encoding: Node.BufferEncoding -> bool
 
     [<Obsolete("This is intended for internal use, and will be removed once `@types/node` no longer supports\nTypeScript versions earlier than 5.7.")>]
-    type NonSharedBuffer = Node.Buffer<obj>
+    type NonSharedBuffer = Node.Buffer<JS.ArrayBuffer>
 
     [<Obsolete("This is intended for internal use, and will be removed once `@types/node` no longer supports\nTypeScript versions earlier than 5.7.")>]
-    type AllowSharedBuffer = Node.Buffer<obj>
+    type AllowSharedBuffer = Node.Buffer<ArrayBufferLike>
 
     module NodeJS =
 
@@ -7432,8 +7444,8 @@ module Node =
         [<RequireQualifiedAccess>]
         [<Erase>]
         type BufferSource =
-            | Case1 of Node.NodeJS.NonSharedArrayBufferView
-            | Case2 of obj
+            | NonSharedArrayBufferView of Node.NodeJS.NonSharedArrayBufferView
+            | ArrayBuffer of JS.ArrayBuffer
 
             [<Emit("$0")>]
             static member op_Implicit(value: Node.NodeJS.NonSharedArrayBufferView) : BufferSource =
@@ -7447,24 +7459,24 @@ module Node =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: obj) : BufferSource = nativeOnly
+            static member op_Implicit(value: JS.ArrayBuffer) : BufferSource = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: obj) : BufferSource = nativeOnly
+            static member op_ErasedCast(value: JS.ArrayBuffer) : BufferSource = nativeOnly
 
-            /// Unchecked, the value as <c>Case1</c> whatever case it holds
+            /// Unchecked, the value as <c>NonSharedArrayBufferView</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase1: Node.NodeJS.NonSharedArrayBufferView = nativeOnly
+            member _.AsNonSharedArrayBufferView: Node.NodeJS.NonSharedArrayBufferView = nativeOnly
 
-            /// Unchecked, the value as <c>Case2</c> whatever case it holds
+            /// Unchecked, the value as <c>ArrayBuffer</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase2: obj = nativeOnly
+            member _.AsArrayBuffer: JS.ArrayBuffer = nativeOnly
 
         [<RequireQualifiedAccess>]
         [<Erase>]
         type AllowSharedBufferSource =
-            | Case1 of Node.NodeJS.ArrayBufferView
-            | Case2 of obj
+            | ArrayBufferView of Node.NodeJS.ArrayBufferView
+            | ArrayBufferLike of ArrayBufferLike
 
             [<Emit("$0")>]
             static member op_Implicit
@@ -7481,18 +7493,19 @@ module Node =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: obj) : AllowSharedBufferSource = nativeOnly
+            static member op_Implicit(value: ArrayBufferLike) : AllowSharedBufferSource = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: obj) : AllowSharedBufferSource = nativeOnly
+            static member op_ErasedCast(value: ArrayBufferLike) : AllowSharedBufferSource =
+                nativeOnly
 
-            /// Unchecked, the value as <c>Case1</c> whatever case it holds
+            /// Unchecked, the value as <c>ArrayBufferView</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase1: Node.NodeJS.ArrayBufferView = nativeOnly
+            member _.AsArrayBufferView: Node.NodeJS.ArrayBufferView = nativeOnly
 
-            /// Unchecked, the value as <c>Case2</c> whatever case it holds
+            /// Unchecked, the value as <c>ArrayBufferLike</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase2: obj = nativeOnly
+            member _.AsArrayBufferLike: ArrayBufferLike = nativeOnly
 
         type Iterator<'T, 'TReturn> = Iterator<'T, 'TReturn, obj>
 
@@ -7685,8 +7698,8 @@ module Node =
         [<RequireQualifiedAccess>]
         [<Erase>]
         type ArrayBufferView<'TArrayBuffer> =
-            | Case1 of Node.NodeJS.TypedArray<'TArrayBuffer>
-            | Case2 of obj
+            | TypedArray of Node.NodeJS.TypedArray<'TArrayBuffer>
+            | DataView of JS.DataView
 
             [<Emit("$0")>]
             static member op_Implicit
@@ -7703,18 +7716,20 @@ module Node =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: obj) : ArrayBufferView<'TArrayBuffer> = nativeOnly
+            static member op_Implicit(value: JS.DataView) : ArrayBufferView<'TArrayBuffer> =
+                nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: obj) : ArrayBufferView<'TArrayBuffer> = nativeOnly
+            static member op_ErasedCast(value: JS.DataView) : ArrayBufferView<'TArrayBuffer> =
+                nativeOnly
 
-            /// Unchecked, the value as <c>Case1</c> whatever case it holds
+            /// Unchecked, the value as <c>TypedArray</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase1: Node.NodeJS.TypedArray<'TArrayBuffer> = nativeOnly
+            member _.AsTypedArray: Node.NodeJS.TypedArray<'TArrayBuffer> = nativeOnly
 
-            /// Unchecked, the value as <c>Case2</c> whatever case it holds
+            /// Unchecked, the value as <c>DataView</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase2: obj = nativeOnly
+            member _.AsDataView: JS.DataView = nativeOnly
 
         [<Obsolete("This is intended for internal use, and will be removed once `@types/node` no longer supports\nTypeScript versions earlier than 5.7.")>]
         type NonSharedUint8Array = JS.Uint8Array
@@ -7753,17 +7768,17 @@ module Node =
         type NonSharedFloat64Array = JS.Float64Array
 
         [<Obsolete("This is intended for internal use, and will be removed once `@types/node` no longer supports\nTypeScript versions earlier than 5.7.")>]
-        type NonSharedDataView = obj
+        type NonSharedDataView = JS.DataView
 
         [<Obsolete("This is intended for internal use, and will be removed once `@types/node` no longer supports\nTypeScript versions earlier than 5.7.")>]
-        type NonSharedTypedArray = Node.NodeJS.TypedArray<obj>
+        type NonSharedTypedArray = Node.NodeJS.TypedArray<JS.ArrayBuffer>
 
         [<Obsolete("This is intended for internal use, and will be removed once `@types/node` no longer supports\nTypeScript versions earlier than 5.7.")>]
-        type NonSharedArrayBufferView = Node.NodeJS.ArrayBufferView<obj>
+        type NonSharedArrayBufferView = Node.NodeJS.ArrayBufferView<JS.ArrayBuffer>
 
-        type TypedArray = TypedArray<obj>
+        type TypedArray = TypedArray<ArrayBufferLike>
 
-        type ArrayBufferView = ArrayBufferView<obj>
+        type ArrayBufferView = ArrayBufferView<ArrayBufferLike>
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -8216,23 +8231,16 @@ module Node =
 
         type ExitListener = delegate of [<ParamArray>] args: float[] -> unit
 
-        type MessageListener =
-            delegate of
-                [<ParamArray>] args:
-                    (U4<string, float, bool, obj> option * Node.child_process.SendHandle)[] ->
-                    unit
+        type MessageListener = delegate of [<ParamArray>] args: obj[] -> unit
 
         type RejectionHandledListener = delegate of [<ParamArray>] args: JS.Promise<obj>[] -> unit
 
         [<Obsolete("Global listener types will be removed in a future version.\nCallbacks passed directly to `process`'s EventEmitter methods\nhave their parameter types inferred automatically.")>]
         type SignalsListener = Node.NodeJS.Signals -> unit
 
-        type UncaughtExceptionListener =
-            delegate of
-                [<ParamArray>] args: (Exception * Node.NodeJS.UncaughtExceptionOrigin)[] -> unit
+        type UncaughtExceptionListener = delegate of [<ParamArray>] args: obj[] -> unit
 
-        type UnhandledRejectionListener =
-            delegate of [<ParamArray>] args: (obj * JS.Promise<obj>)[] -> unit
+        type UnhandledRejectionListener = delegate of [<ParamArray>] args: obj[] -> unit
 
         type WarningListener = delegate of [<ParamArray>] args: Exception[] -> unit
 
@@ -10558,7 +10566,7 @@ module Node =
             /// If Node.js was compiled _without_ <c>NODE_OPTIONS</c> support (shown in <see href="config">config</see>), <c>process.allowedNodeEnvironmentFlags</c> will
             /// contain what _would have_ been allowable.
             /// </summary>
-            abstract member allowedNodeEnvironmentFlags: obj with get, set
+            abstract member allowedNodeEnvironmentFlags: ReadonlySet<string> with get, set
             /// <summary>
             /// <c>process.report</c> is an object whose methods are used to generate diagnostic reports for the current process.
             /// Additional documentation is available in the [report documentation](https://nodejs.org/docs/latest-v26.x/api/report.html).
@@ -10782,7 +10790,7 @@ module Node =
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.``process``.ProcessEventMap.Key<'E> * [<ParamArray>] args: 'E[] ->
+                eventName: Node.``process``.ProcessEventMap.Key<'E> * [<ParamArray>] args: obj[] ->
                     bool
 
             /// <summary>
@@ -12956,7 +12964,8 @@ module Node =
                 /// The callback function to be called when the resource is finalized.
                 /// </param>
                 abstract member register<'T> :
-                    ref: 'T * callback: Node.NodeJS.Process.finalization.register.callback -> unit
+                    ref: 'T * callback: Node.NodeJS.Process.finalization.register.callback<'T> ->
+                        unit
 
                 /// <summary>
                 /// This function behaves exactly like the <c>register</c>, except that the callback will be called when the process emits the <c>beforeExit</c> event if <c>ref</c> object was not garbage collected.
@@ -12970,7 +12979,8 @@ module Node =
                 /// The callback function to be called when the resource is finalized.
                 /// </param>
                 abstract member registerBeforeExit<'T> :
-                    ref: 'T * callback: Node.NodeJS.Process.finalization.registerBeforeExit.callback ->
+                    ref: 'T *
+                    callback: Node.NodeJS.Process.finalization.registerBeforeExit.callback<'T> ->
                         unit
 
                 /// <summary>
@@ -13047,22 +13057,22 @@ module Node =
 
                 type register<'T> =
                     delegate of
-                        ref: 'T * callback: Node.NodeJS.Process.finalization.register.callback ->
+                        ref: 'T * callback: Node.NodeJS.Process.finalization.register.callback<'T> ->
                             unit
 
                 type registerBeforeExit<'T> =
                     delegate of
                         ref: 'T *
-                        callback: Node.NodeJS.Process.finalization.registerBeforeExit.callback ->
+                        callback: Node.NodeJS.Process.finalization.registerBeforeExit.callback<'T> ->
                             unit
 
                 module register =
 
-                    type callback = delegate of ref: obj * event: string -> unit
+                    type callback<'T> = delegate of ref: 'T * event: string -> unit
 
                 module registerBeforeExit =
 
-                    type callback = delegate of ref: obj * event: string -> unit
+                    type callback<'T> = delegate of ref: 'T * event: string -> unit
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -15138,7 +15148,7 @@ module Node =
             /// </summary>
             [<ImportDefault("node:process")>]
             [<Emit("$0.allowedNodeEnvironmentFlags")>]
-            static member inline allowedNodeEnvironmentFlags: obj = nativeOnly
+            static member inline allowedNodeEnvironmentFlags: ReadonlySet<string> = nativeOnly
 
             /// <summary>
             /// <c>process.report</c> is an object whose methods are used to generate diagnostic reports for the current process.
@@ -16366,7 +16376,7 @@ module Node =
                     /// </param>
                     abstract member register<'T> :
                         ref: 'T *
-                        callback: Node.``process``.Exports.finalization__.Type.register.callback ->
+                        callback: Node.``process``.Exports.finalization__.Type.register.callback<'T> ->
                             unit
 
                     /// <summary>
@@ -16383,7 +16393,9 @@ module Node =
                     abstract member registerBeforeExit<'T> :
                         ref: 'T *
                         callback:
-                            Node.``process``.Exports.finalization__.Type.registerBeforeExit.callback ->
+                            Node.``process``.Exports.finalization__.Type.registerBeforeExit.callback<
+                                'T
+                             > ->
                             unit
 
                     /// <summary>
@@ -16411,23 +16423,26 @@ module Node =
                     type register<'T> =
                         delegate of
                             ref: 'T *
-                            callback: Node.``process``.Exports.finalization__.Type.register.callback ->
+                            callback:
+                                Node.``process``.Exports.finalization__.Type.register.callback<'T> ->
                                 unit
 
                     type registerBeforeExit<'T> =
                         delegate of
                             ref: 'T *
                             callback:
-                                Node.``process``.Exports.finalization__.Type.registerBeforeExit.callback ->
+                                Node.``process``.Exports.finalization__.Type.registerBeforeExit.callback<
+                                    'T
+                                 > ->
                                 unit
 
                     module register =
 
-                        type callback = delegate of ref: obj * event: string -> unit
+                        type callback<'T> = delegate of ref: 'T * event: string -> unit
 
                     module registerBeforeExit =
 
-                        type callback = delegate of ref: obj * event: string -> unit
+                        type callback<'T> = delegate of ref: 'T * event: string -> unit
 
     type AbortController = Glutinum.Web.AbortController
 
@@ -16764,7 +16779,7 @@ module Node =
 
     type URLSearchParams = Glutinum.Web.URLSearchParams
 
-    type Buffer = Buffer<obj>
+    type Buffer = Buffer<ArrayBufferLike>
 
     module BufferConstructor =
 
@@ -16779,10 +16794,10 @@ module Node =
             [<AllowNullLiteral>]
             [<Interface>]
             type array =
-                abstract member valueOf: unit -> obj
+                abstract member valueOf: unit -> ArrayLike<float>
 
                 [<ParamObject; Emit("$0")>]
-                static member Create(valueOf: (unit -> unit)) : array = nativeOnly
+                static member Create(valueOf: (unit -> ArrayLike<float>)) : array = nativeOnly
 
     module Buffer =
 
@@ -16819,21 +16834,20 @@ module Node =
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.AbortController with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.AbortController
+
+                abstract member prototype: Node.AbortController with get, set
 
         module AbortSignal__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.AbortSignal with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.AbortSignal
 
+                abstract member prototype: Node.AbortSignal with get, set
                 abstract member abort: ?reason: obj -> Node.AbortSignal
                 abstract member any: signals: ResizeArray<Node.AbortSignal> -> Node.AbortSignal
                 abstract member timeout: milliseconds: float -> Node.AbortSignal
@@ -16843,20 +16857,18 @@ module Node =
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.Blob with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     ?blobParts: ResizeArray<Glutinum.Web.BlobPart> * ?options: Node.BlobPropertyBag ->
                         Node.Blob
+
+                abstract member prototype: Node.Blob with get, set
 
         module File__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.File with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     fileBits: ResizeArray<Glutinum.Web.BlobPart> *
@@ -16864,46 +16876,47 @@ module Node =
                     ?options: Node.FilePropertyBag ->
                         Node.File
 
+                abstract member prototype: Node.File with get, set
+
         module Crypto__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.Crypto with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.Crypto
+
+                abstract member prototype: Node.Crypto with get, set
 
         module CryptoKey__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.CryptoKey with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.CryptoKey
+
+                abstract member prototype: Node.CryptoKey with get, set
 
         module SubtleCrypto__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.SubtleCrypto with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.SubtleCrypto
+
+                abstract member prototype: Node.SubtleCrypto with get, set
 
         module DOMException__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.DOMException with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: ?message: string * ?name: string -> Node.DOMException
 
+                abstract member prototype: Node.DOMException with get, set
                 abstract member INDEX_SIZE_ERR: int with get
                 abstract member DOMSTRING_SIZE_ERR: int with get
                 abstract member HIERARCHY_REQUEST_ERR: int with get
@@ -16947,45 +16960,44 @@ module Node =
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.TextDecoder with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     ?label: string * ?options: Glutinum.Web.TextDecoderOptions -> Node.TextDecoder
+
+                abstract member prototype: Node.TextDecoder with get, set
 
         module TextEncoder__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.TextEncoder with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.TextEncoder
+
+                abstract member prototype: Node.TextEncoder with get, set
 
         module CustomEvent__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type<'T> =
-                abstract member prototype: Node.CustomEvent with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     ``type``: string * ?eventInitDict: Glutinum.Web.CustomEventInit<'T> ->
                         Node.CustomEvent<'T>
+
+                abstract member prototype: Node.CustomEvent<obj> with get, set
 
         module Event__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.Event with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     ``type``: string * ?eventInitDict: Glutinum.Web.EventInit -> Node.Event
 
+                abstract member prototype: Node.Event with get, set
                 abstract member NONE: int with get
                 abstract member CAPTURING_PHASE: int with get
                 abstract member AT_TARGET: int with get
@@ -16996,40 +17008,38 @@ module Node =
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.EventTarget with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.EventTarget
+
+                abstract member prototype: Node.EventTarget with get, set
 
         module CloseEvent__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.CloseEvent with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     ``type``: string * ?eventInitDict: Node.CloseEventInit -> Node.CloseEvent
+
+                abstract member prototype: Node.CloseEvent with get, set
 
         module ErrorEvent__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.ErrorEvent with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     ``type``: string * ?eventInitDict: Node.ErrorEventInit -> Node.ErrorEvent
+
+                abstract member prototype: Node.ErrorEvent with get, set
 
         module EventSource__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.EventSource with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     url: string * ?eventSourceInitDict: Node.EventSourceInit -> Node.EventSource
@@ -17038,6 +17048,7 @@ module Node =
                 abstract member Create:
                     url: Node.URL * ?eventSourceInitDict: Node.EventSourceInit -> Node.EventSource
 
+                abstract member prototype: Node.EventSource with get, set
                 abstract member CONNECTING: int with get
                 abstract member OPEN: int with get
                 abstract member CLOSED: int with get
@@ -17047,20 +17058,18 @@ module Node =
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.FormData with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     ?form: Glutinum.Web.HTMLFormElement * ?submitter: Glutinum.Web.HTMLElement ->
                         Node.FormData
+
+                abstract member prototype: Node.FormData with get, set
 
         module Headers__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.Headers with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.Headers
 
@@ -17073,23 +17082,26 @@ module Node =
                 [<EmitConstructor>]
                 abstract member Create: init: UndiciTypes.fetch.Headers -> Node.Headers
 
+                abstract member prototype: Node.Headers with get, set
+
         module MessageEvent__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.MessageEvent with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     ``type``: string * ?eventInitDict: Node.MessageEventInit -> Node.MessageEvent
+
+                abstract member prototype: Node.MessageEvent with get, set
 
         module Request__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.Request with get, set
+                [<EmitConstructor>]
+                abstract member Create: input: Node.URL * ?init: Node.RequestInit -> Node.Request
 
                 [<EmitConstructor>]
                 abstract member Create: input: string * ?init: Node.RequestInit -> Node.Request
@@ -17102,18 +17114,19 @@ module Node =
                 abstract member Create:
                     input: UndiciTypes.fetch.Request * ?init: Node.RequestInit -> Node.Request
 
-                [<EmitConstructor>]
-                abstract member Create: input: Node.URL * ?init: Node.RequestInit -> Node.Request
+                abstract member prototype: Node.Request with get, set
 
         module Response__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.Response with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.Response
+
+                [<EmitConstructor>]
+                abstract member Create:
+                    body: JS.ArrayBuffer * ?init: Node.ResponseInit -> Node.Response
 
                 [<EmitConstructor>]
                 abstract member Create: body: obj * ?init: Node.ResponseInit -> Node.Response
@@ -17141,29 +17154,10 @@ module Node =
                 [<EmitConstructor>]
                 abstract member Create: body: string * ?init: Node.ResponseInit -> Node.Response
 
-                /// <summary>
-                /// The **<c>error()</c>** static method of the Response interface returns a new Response object associated with a network error.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/error_static)
-                /// </summary>
+                abstract member prototype: Node.Response with get, set
                 abstract member error: unit -> Node.Response
-                /// <summary>
-                /// The **<c>json()</c>** static method of the Response interface returns a Response that contains the provided JSON data as body, and a Content-Type header which is set to application/json. The response status, status message, and additional headers can also be set.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/json_static)
-                /// </summary>
                 abstract member json: data: obj * ?init: Node.ResponseInit -> Node.Response
-                /// <summary>
-                /// The **<c>redirect()</c>** static method of the Response interface returns a Response resulting in a redirect to the specified URL.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/redirect_static)
-                /// </summary>
                 abstract member redirect: url: string * ?status: float -> Node.Response
-                /// <summary>
-                /// The **<c>redirect()</c>** static method of the Response interface returns a Response resulting in a redirect to the specified URL.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Response/redirect_static)
-                /// </summary>
                 abstract member redirect: url: Node.URL * ?status: float -> Node.Response
 
         module WebSocket__ =
@@ -17171,8 +17165,6 @@ module Node =
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.WebSocket with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: url: string -> Node.WebSocket
 
@@ -17193,6 +17185,7 @@ module Node =
                 abstract member Create:
                     url: Node.URL * protocols: ResizeArray<string> -> Node.WebSocket
 
+                abstract member prototype: Node.WebSocket with get, set
                 abstract member CONNECTING: int with get
                 abstract member OPEN: int with get
                 abstract member CLOSING: int with get
@@ -17203,99 +17196,93 @@ module Node =
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.BroadcastChannel with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: name: string -> Node.BroadcastChannel
+
+                abstract member prototype: Node.BroadcastChannel with get, set
 
         module MessageChannel__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.MessageChannel with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.MessageChannel
+
+                abstract member prototype: Node.MessageChannel with get, set
 
         module MessagePort__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.MessagePort with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.MessagePort
+
+                abstract member prototype: Node.MessagePort with get, set
 
         module Navigator__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.Navigator with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.Navigator
+
+                abstract member prototype: Node.Navigator with get, set
 
         module Performance__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.Performance with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.Performance
+
+                abstract member prototype: Node.Performance with get, set
 
         module PerformanceEntry__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.PerformanceEntry with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.PerformanceEntry
+
+                abstract member prototype: Node.PerformanceEntry with get, set
 
         module PerformanceMark__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.PerformanceMark with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     markName: string * ?markOptions: Glutinum.Web.PerformanceMarkOptions ->
                         Node.PerformanceMark
+
+                abstract member prototype: Node.PerformanceMark with get, set
 
         module PerformanceMeasure__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.PerformanceMeasure with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.PerformanceMeasure
+
+                abstract member prototype: Node.PerformanceMeasure with get, set
 
         module PerformanceObserver__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.PerformanceObserver with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     callback: Glutinum.Web.PerformanceObserverCallback -> Node.PerformanceObserver
 
-                /// <summary>
-                /// The static **<c>supportedEntryTypes</c>** read-only property of the PerformanceObserver interface returns an array of the entryType values supported by the user agent.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserver/supportedEntryTypes_static)
-                /// </summary>
+                abstract member prototype: Node.PerformanceObserver with get, set
                 abstract member supportedEntryTypes: ReadonlyArray<string> with get
 
         module PerformanceObserverEntryList__ =
@@ -17303,92 +17290,90 @@ module Node =
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.PerformanceObserverEntryList with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.PerformanceObserverEntryList
+
+                abstract member prototype: Node.PerformanceObserverEntryList with get, set
 
         module PerformanceResourceTiming__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.PerformanceResourceTiming with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.PerformanceResourceTiming
+
+                abstract member prototype: Node.PerformanceResourceTiming with get, set
 
         module Storage__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.Storage with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.Storage
+
+                abstract member prototype: Node.Storage with get, set
 
         module ByteLengthQueuingStrategy__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.ByteLengthQueuingStrategy with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     init: Glutinum.Web.QueuingStrategyInit -> Node.ByteLengthQueuingStrategy
+
+                abstract member prototype: Node.ByteLengthQueuingStrategy with get, set
 
         module CompressionStream__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.CompressionStream with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     format: Glutinum.Web.CompressionFormat -> Node.CompressionStream
+
+                abstract member prototype: Node.CompressionStream with get, set
 
         module CountQueuingStrategy__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.CountQueuingStrategy with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     init: Glutinum.Web.QueuingStrategyInit -> Node.CountQueuingStrategy
+
+                abstract member prototype: Node.CountQueuingStrategy with get, set
 
         module DecompressionStream__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.DecompressionStream with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     format: Glutinum.Web.CompressionFormat -> Node.DecompressionStream
+
+                abstract member prototype: Node.DecompressionStream with get, set
 
         module ReadableByteStreamController__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.ReadableByteStreamController with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.ReadableByteStreamController
+
+                abstract member prototype: Node.ReadableByteStreamController with get, set
 
         module ReadableStream__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type<'R> =
-                abstract member prototype: Node.ReadableStream with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     underlyingSource: Glutinum.Web.UnderlyingByteSource *
@@ -17407,6 +17392,8 @@ module Node =
                     ?strategy: Node.QueuingStrategy<'R> ->
                         Node.ReadableStream<'R>
 
+                abstract member prototype: Node.ReadableStream<obj> with get, set
+
             module Type =
 
                 module Create =
@@ -17424,72 +17411,70 @@ module Node =
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.ReadableStreamBYOBReader with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     stream: Node.ReadableStream<JS.Uint8Array> -> Node.ReadableStreamBYOBReader
+
+                abstract member prototype: Node.ReadableStreamBYOBReader with get, set
 
         module ReadableStreamBYOBRequest__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.ReadableStreamBYOBRequest with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.ReadableStreamBYOBRequest
+
+                abstract member prototype: Node.ReadableStreamBYOBRequest with get, set
 
         module ReadableStreamDefaultController__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.ReadableStreamDefaultController with get, set
-
                 [<EmitConstructor>]
-                abstract member Create: unit -> Node.ReadableStreamDefaultController
+                abstract member Create: unit -> Node.ReadableStreamDefaultController<obj>
+
+                abstract member prototype: Node.ReadableStreamDefaultController<obj> with get, set
 
         module ReadableStreamDefaultReader__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type<'R> =
-                abstract member prototype: Node.ReadableStreamDefaultReader with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     stream: Node.ReadableStream<'R> -> Node.ReadableStreamDefaultReader<'R>
+
+                abstract member prototype: Node.ReadableStreamDefaultReader<obj> with get, set
 
         module TextDecoderStream__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.TextDecoderStream with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     ?label: string * ?options: Glutinum.Web.TextDecoderOptions ->
                         Node.TextDecoderStream
+
+                abstract member prototype: Node.TextDecoderStream with get, set
 
         module TextEncoderStream__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.TextEncoderStream with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.TextEncoderStream
+
+                abstract member prototype: Node.TextEncoderStream with get, set
 
         module TransformStream__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type<'I, 'O> =
-                abstract member prototype: Node.TransformStream with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     ?transformer: Glutinum.Web.Transformer<'I, 'O> *
@@ -17497,57 +17482,57 @@ module Node =
                     ?readableStrategy: Node.QueuingStrategy<'O> ->
                         Node.TransformStream<'I, 'O>
 
+                abstract member prototype: Node.TransformStream<obj, obj> with get, set
+
         module TransformStreamDefaultController__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.TransformStreamDefaultController with get, set
-
                 [<EmitConstructor>]
-                abstract member Create: unit -> Node.TransformStreamDefaultController
+                abstract member Create: unit -> Node.TransformStreamDefaultController<obj>
+
+                abstract member prototype: Node.TransformStreamDefaultController<obj> with get, set
 
         module WritableStream__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type<'W> =
-                abstract member prototype: Node.WritableStream with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     ?underlyingSink: Glutinum.Web.UnderlyingSink<'W> *
                     ?strategy: Node.QueuingStrategy<'W> ->
                         Node.WritableStream<'W>
 
+                abstract member prototype: Node.WritableStream<obj> with get, set
+
         module WritableStreamDefaultController__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.WritableStreamDefaultController with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.WritableStreamDefaultController
+
+                abstract member prototype: Node.WritableStreamDefaultController with get, set
 
         module WritableStreamDefaultWriter__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type<'W> =
-                abstract member prototype: Node.WritableStreamDefaultWriter with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     stream: Node.WritableStream<'W> -> Node.WritableStreamDefaultWriter<'W>
+
+                abstract member prototype: Node.WritableStreamDefaultWriter<obj> with get, set
 
         module URL__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.URL with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: url: string -> Node.URL
 
@@ -17566,95 +17551,21 @@ module Node =
                 [<EmitConstructor>]
                 abstract member Create: url: Node.URL * ``base``: Node.URL -> Node.URL
 
-                /// <summary>
-                /// The **<c>URL.canParse()</c>** static method of the URL interface returns a boolean indicating whether or not an absolute URL, or a relative URL combined with a base URL, are parsable and valid.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/canParse_static)
-                /// </summary>
+                abstract member prototype: Node.URL with get, set
                 abstract member canParse: url: string -> bool
-                /// <summary>
-                /// The **<c>URL.canParse()</c>** static method of the URL interface returns a boolean indicating whether or not an absolute URL, or a relative URL combined with a base URL, are parsable and valid.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/canParse_static)
-                /// </summary>
                 abstract member canParse: url: string * ``base``: string -> bool
-                /// <summary>
-                /// The **<c>URL.canParse()</c>** static method of the URL interface returns a boolean indicating whether or not an absolute URL, or a relative URL combined with a base URL, are parsable and valid.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/canParse_static)
-                /// </summary>
                 abstract member canParse: url: string * ``base``: Node.URL -> bool
-                /// <summary>
-                /// The **<c>URL.canParse()</c>** static method of the URL interface returns a boolean indicating whether or not an absolute URL, or a relative URL combined with a base URL, are parsable and valid.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/canParse_static)
-                /// </summary>
                 abstract member canParse: url: Node.URL -> bool
-                /// <summary>
-                /// The **<c>URL.canParse()</c>** static method of the URL interface returns a boolean indicating whether or not an absolute URL, or a relative URL combined with a base URL, are parsable and valid.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/canParse_static)
-                /// </summary>
                 abstract member canParse: url: Node.URL * ``base``: string -> bool
-                /// <summary>
-                /// The **<c>URL.canParse()</c>** static method of the URL interface returns a boolean indicating whether or not an absolute URL, or a relative URL combined with a base URL, are parsable and valid.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/canParse_static)
-                /// </summary>
                 abstract member canParse: url: Node.URL * ``base``: Node.URL -> bool
-                /// <summary>
-                /// The **<c>createObjectURL()</c>** static method of the URL interface creates a string containing a blob URL pointing to the object given in the parameter.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/createObjectURL_static)
-                /// </summary>
                 abstract member createObjectURL: obj: Node.Blob -> string
-                /// <summary>
-                /// The **<c>createObjectURL()</c>** static method of the URL interface creates a string containing a blob URL pointing to the object given in the parameter.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/createObjectURL_static)
-                /// </summary>
                 abstract member createObjectURL: obj: Glutinum.Web.MediaSource -> string
-                /// <summary>
-                /// The **<c>URL.parse()</c>** static method of the URL interface returns a newly created URL object representing the URL defined by the parameters.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/parse_static)
-                /// </summary>
                 abstract member parse: url: string -> Node.URL option
-                /// <summary>
-                /// The **<c>URL.parse()</c>** static method of the URL interface returns a newly created URL object representing the URL defined by the parameters.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/parse_static)
-                /// </summary>
                 abstract member parse: url: string * ``base``: string -> Node.URL option
-                /// <summary>
-                /// The **<c>URL.parse()</c>** static method of the URL interface returns a newly created URL object representing the URL defined by the parameters.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/parse_static)
-                /// </summary>
                 abstract member parse: url: string * ``base``: Node.URL -> Node.URL option
-                /// <summary>
-                /// The **<c>URL.parse()</c>** static method of the URL interface returns a newly created URL object representing the URL defined by the parameters.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/parse_static)
-                /// </summary>
                 abstract member parse: url: Node.URL -> Node.URL option
-                /// <summary>
-                /// The **<c>URL.parse()</c>** static method of the URL interface returns a newly created URL object representing the URL defined by the parameters.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/parse_static)
-                /// </summary>
                 abstract member parse: url: Node.URL * ``base``: string -> Node.URL option
-                /// <summary>
-                /// The **<c>URL.parse()</c>** static method of the URL interface returns a newly created URL object representing the URL defined by the parameters.
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/parse_static)
-                /// </summary>
                 abstract member parse: url: Node.URL * ``base``: Node.URL -> Node.URL option
-                /// <summary>
-                /// The **<c>revokeObjectURL()</c>** static method of the URL interface releases an existing object URL which was previously created by calling URL.createObjectURL().
-                ///
-                /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/URL/revokeObjectURL_static)
-                /// </summary>
                 abstract member revokeObjectURL: url: string -> unit
 
         module URLPattern__ =
@@ -17662,8 +17573,6 @@ module Node =
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.URLPattern with get, set
-
                 [<EmitConstructor>]
                 abstract member Create:
                     input: string * baseURL: string * ?options: Glutinum.Web.URLPatternOptions ->
@@ -17700,15 +17609,18 @@ module Node =
                     input: Node.url.URLPatternInit * ?options: Glutinum.Web.URLPatternOptions ->
                         Node.URLPattern
 
+                abstract member prototype: Node.URLPattern with get, set
+
         module URLSearchParams__ =
 
             [<AllowNullLiteral>]
             [<Interface>]
             type Type =
-                abstract member prototype: Node.URLSearchParams with get, set
-
                 [<EmitConstructor>]
                 abstract member Create: unit -> Node.URLSearchParams
+
+                [<EmitConstructor>]
+                abstract member Create: init: string -> Node.URLSearchParams
 
                 [<EmitConstructor>]
                 abstract member Create:
@@ -17719,10 +17631,9 @@ module Node =
                     init: Exports.URLSearchParams__.Type.Create.init -> Node.URLSearchParams
 
                 [<EmitConstructor>]
-                abstract member Create: init: string -> Node.URLSearchParams
-
-                [<EmitConstructor>]
                 abstract member Create: init: Node.URLSearchParams -> Node.URLSearchParams
+
+                abstract member prototype: Node.URLSearchParams with get, set
 
             module Type =
 
@@ -37151,9 +37062,8 @@ module Node =
             /// <param name="type">
             /// An optional name to associate with the underlying <c>AsyncResource</c>.
             /// </param>
-            [<Emit("""import { AsyncResource } from "node:async_hooks";
-AsyncResource.bind($0, $1, $2)""")>]
-            static member inline bind(fn: 'Func, ?``type``: string, ?thisArg: 'ThisArg) : 'Func =
+            [<Emit("import { AsyncResource } from \"node:async_hooks\";\nAsyncResource.bind($0, $1, $2)")>]
+            static member inline bind_(fn: 'Func, ?``type``: string, ?thisArg: 'ThisArg) : 'Func =
                 nativeOnly
 
             /// <summary>
@@ -37277,8 +37187,7 @@ AsyncResource.bind($0, $1, $2)""")>]
             /// <returns>
             /// A new function that calls <c>fn</c> within the captured execution context.
             /// </returns>
-            [<Emit("""import { AsyncLocalStorage } from "node:async_hooks";
-AsyncLocalStorage.bind($0)""")>]
+            [<Emit("import { AsyncLocalStorage } from \"node:async_hooks\";\nAsyncLocalStorage.bind($0)")>]
             static member inline bind(fn: 'Func) : 'Func = nativeOnly
 
             /// <summary>
@@ -37310,8 +37219,7 @@ AsyncLocalStorage.bind($0)""")>]
             /// <returns>
             /// A new function with the signature <c>(fn: (...args) : R, ...args) : R</c>.
             /// </returns>
-            [<Emit("""import { AsyncLocalStorage } from "node:async_hooks";
-AsyncLocalStorage.snapshot()""")>]
+            [<Emit("import { AsyncLocalStorage } from \"node:async_hooks\";\nAsyncLocalStorage.snapshot()")>]
             static member inline snapshot
                 ()
                 : Node.async_hooks.AsyncLocalStorage.snapshot__<obj, obj>
@@ -37404,8 +37312,8 @@ AsyncLocalStorage.snapshot()""")>]
             /// }
             /// </code>
             /// </summary>
-            abstract member run<'R, 'TArgs> :
-                store: 'T * callback: System.Delegate * [<ParamArray>] args: 'TArgs[] -> 'R
+            abstract member run<'R> :
+                store: 'T * callback: System.Delegate * [<ParamArray>] args: obj[] -> 'R
 
             /// <summary>
             /// Runs a function synchronously outside of a context and returns its
@@ -37433,9 +37341,7 @@ AsyncLocalStorage.snapshot()""")>]
             /// }
             /// </code>
             /// </summary>
-            abstract member exit<'R, 'TArgs> :
-                callback: System.Delegate * [<ParamArray>] args: 'TArgs[] -> 'R
-
+            abstract member exit<'R> : callback: System.Delegate * [<ParamArray>] args: obj[] -> 'R
             /// <summary>
             /// Creates a disposable scope that enters the given store and automatically
             /// restores the previous store value when the scope is disposed. This method is
@@ -37767,7 +37673,7 @@ AsyncLocalStorage.snapshot()""")>]
         module AsyncLocalStorage =
 
             type snapshot__<'R, 'TArgs> =
-                delegate of fn: System.Delegate * [<ParamArray>] args: 'TArgs[] -> 'R
+                delegate of fn: System.Delegate * [<ParamArray>] args: obj[] -> 'R
 
     module buffer =
 
@@ -37784,7 +37690,19 @@ AsyncLocalStorage.snapshot()""")>]
             /// The input to validate.
             /// </param>
             [<Import("isUtf8", "node:buffer")>]
-            static member isUtf8(input: U2<obj, Node.NodeJS.TypedArray>) : bool = nativeOnly
+            static member isUtf8(input: JS.ArrayBuffer) : bool = nativeOnly
+
+            /// <summary>
+            /// This function returns <c>true</c> if <c>input</c> contains only valid UTF-8-encoded data,
+            /// including the case in which <c>input</c> is empty.
+            ///
+            /// Throws if the <c>input</c> is a detached array buffer.
+            /// </summary>
+            /// <param name="input">
+            /// The input to validate.
+            /// </param>
+            [<Import("isUtf8", "node:buffer")>]
+            static member isUtf8(input: obj) : bool = nativeOnly
 
             /// <summary>
             /// This function returns <c>true</c> if <c>input</c> contains only valid ASCII-encoded data,
@@ -37796,7 +37714,19 @@ AsyncLocalStorage.snapshot()""")>]
             /// The input to validate.
             /// </param>
             [<Import("isAscii", "node:buffer")>]
-            static member isAscii(input: U2<obj, Node.NodeJS.TypedArray>) : bool = nativeOnly
+            static member isAscii(input: JS.ArrayBuffer) : bool = nativeOnly
+
+            /// <summary>
+            /// This function returns <c>true</c> if <c>input</c> contains only valid ASCII-encoded data,
+            /// including the case in which <c>input</c> is empty.
+            ///
+            /// Throws if the <c>input</c> is a detached array buffer.
+            /// </summary>
+            /// <param name="input">
+            /// The input to validate.
+            /// </param>
+            [<Import("isAscii", "node:buffer")>]
+            static member isAscii(input: obj) : bool = nativeOnly
 
             [<Import("INSPECT_MAX_BYTES", "node:buffer")>]
             static member inline INSPECT_MAX_BYTES: float = nativeOnly
@@ -37892,7 +37822,7 @@ AsyncLocalStorage.snapshot()""")>]
             | binary
 
         [<Obsolete("This is intended for internal use, and will be removed once `@types/node` no longer supports\nTypeScript versions earlier than 5.7.")>]
-        type AllowSharedBuffer = Node.Buffer<obj>
+        type AllowSharedBuffer = Node.Buffer<ArrayBufferLike>
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -37933,7 +37863,7 @@ AsyncLocalStorage.snapshot()""")>]
             /// Where the new <c>Buffer</c> will end (not inclusive).
             /// </param>
             [<Obsolete("Use `subarray` instead.")>]
-            abstract member slice: ?start: float * ?``end``: float -> Node.Buffer<obj>
+            abstract member slice: ?start: float * ?``end``: float -> Node.Buffer<JS.ArrayBuffer>
 
             /// <summary>
             /// Returns a new <c>Buffer</c> that references the same memory as the original, but
@@ -41647,7 +41577,7 @@ AsyncLocalStorage.snapshot()""")>]
             abstract member includes: value: JS.Uint8Array * encoding: Node.BufferEncoding -> bool
 
         [<Obsolete("This is intended for internal use, and will be removed once `@types/node` no longer supports\nTypeScript versions earlier than 5.7.")>]
-        type NonSharedBuffer = Node.Buffer<obj>
+        type NonSharedBuffer = Node.Buffer<JS.ArrayBuffer>
 
         [<RequireQualifiedAccess>]
         [<Erase>]
@@ -41767,7 +41697,7 @@ AsyncLocalStorage.snapshot()""")>]
         type Blob =
             abstract member size: float with get
             abstract member ``type``: string with get
-            abstract member arrayBuffer: unit -> JS.Promise<obj>
+            abstract member arrayBuffer: unit -> JS.Promise<JS.ArrayBuffer>
             abstract member bytes: unit -> JS.Promise<Node.NodeJS.NonSharedUint8Array>
 
             abstract member slice:
@@ -41788,7 +41718,7 @@ AsyncLocalStorage.snapshot()""")>]
             abstract member name: string with get
             abstract member webkitRelativePath: string with get
 
-        type Buffer = Buffer<obj>
+        type Buffer = Buffer<ArrayBufferLike>
 
         module Buffer =
 
@@ -49911,11 +49841,17 @@ AsyncLocalStorage.snapshot()""")>]
                 /// respective stream. This option can not be used, if <c>inspectOptions.colors</c> is set as well.
                 /// </summary>
                 abstract member colorMode: Node.console.console_.ConsoleOptions.colorMode option with get, set
+
                 /// <summary>
                 /// Specifies options that are passed along to
                 /// [<c>util.inspect()</c>](https://nodejs.org/docs/latest-v26.x/api/util.html#utilinspectobject-options).
                 /// </summary>
-                abstract member inspectOptions: U2<Node.util.InspectOptions, obj> option with get, set
+                abstract member inspectOptions:
+                    U2<
+                        Node.util.InspectOptions,
+                        ReadonlyMap<Node.NodeJS.WritableStream, Node.util.InspectOptions>
+                     > option with get, set
+
                 /// <summary>
                 /// Set group indentation.
                 /// </summary>
@@ -49952,7 +49888,8 @@ AsyncLocalStorage.snapshot()""")>]
                 static member Create
                     (
                         stdout: Node.NodeJS.WritableStream,
-                        inspectOptions: obj,
+                        inspectOptions:
+                            ReadonlyMap<Node.NodeJS.WritableStream, Node.util.InspectOptions>,
                         ?stderr: Node.NodeJS.WritableStream,
                         ?ignoreErrors: bool,
                         ?colorMode: Node.console.console_.ConsoleOptions.colorMode,
@@ -50957,7 +50894,7 @@ AsyncLocalStorage.snapshot()""")>]
             /// </param>
             [<Import("createHmac", "node:crypto")>]
             static member createHmac
-                (algorithm: string, key: obj, ?options: Node.crypto.HmacOptions)
+                (algorithm: string, key: ArrayBufferLike, ?options: Node.crypto.HmacOptions)
                 : Node.crypto.Hmac
                 =
                 nativeOnly
@@ -51149,7 +51086,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherCCMTypes,
                     key: string,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     options: Node.crypto.CipherCCMOptions
                 )
                 : Node.crypto.CipherCCM
@@ -51234,7 +51171,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createCipheriv
                 (
                     algorithm: Node.crypto.CipherCCMTypes,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: string,
                     options: Node.crypto.CipherCCMOptions
                 )
@@ -51277,8 +51214,8 @@ AsyncLocalStorage.snapshot()""")>]
             static member createCipheriv
                 (
                     algorithm: Node.crypto.CipherCCMTypes,
-                    key: obj,
-                    iv: obj,
+                    key: ArrayBufferLike,
+                    iv: ArrayBufferLike,
                     options: Node.crypto.CipherCCMOptions
                 )
                 : Node.crypto.CipherCCM
@@ -51320,51 +51257,8 @@ AsyncLocalStorage.snapshot()""")>]
             static member createCipheriv
                 (
                     algorithm: Node.crypto.CipherCCMTypes,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: Node.NodeJS.ArrayBufferView,
-                    options: Node.crypto.CipherCCMOptions
-                )
-                : Node.crypto.CipherCCM
-                =
-                nativeOnly
-
-            /// <summary>
-            /// Creates and returns a <c>Cipher</c> object, with the given <c>algorithm</c>, <c>key</c> and
-            /// initialization vector (<c>iv</c>).
-            ///
-            /// The <c>options</c> argument controls stream behavior and is optional except when a
-            /// cipher in CCM or OCB mode (e.g. <c>'aes-128-ccm'</c>) is used. In that case, the<c>authTagLength</c> option is required and specifies the length of the
-            /// authentication tag in bytes, see <c>CCM mode</c>. In GCM mode, the <c>authTagLength</c>option is not required but can be used to set the length of the authentication
-            /// tag that will be returned by <c>getAuthTag()</c> and defaults to 16 bytes.
-            /// For <c>chacha20-poly1305</c>, the <c>authTagLength</c> option defaults to 16 bytes.
-            ///
-            /// The <c>algorithm</c> is dependent on OpenSSL, examples are <c>'aes192'</c>, etc. On
-            /// recent OpenSSL releases, <c>openssl list -cipher-algorithms</c> will
-            /// display the available cipher algorithms.
-            ///
-            /// The <c>key</c> is the raw key used by the <c>algorithm</c> and <c>iv</c> is an [initialization vector](https://en.wikipedia.org/wiki/Initialization_vector). Both arguments must be <c>'utf8'</c> encoded
-            /// strings,<c>Buffers</c>, <c>TypedArray</c>, or <c>DataView</c>s. The <c>key</c> may optionally be
-            /// a <c>KeyObject</c> of type <c>secret</c>. If the cipher does not need
-            /// an initialization vector, <c>iv</c> may be <c>null</c>.
-            ///
-            /// When passing strings for <c>key</c> or <c>iv</c>, please consider <c>caveats when using strings as inputs to cryptographic APIs</c>.
-            ///
-            /// Initialization vectors should be unpredictable and unique; ideally, they will be
-            /// cryptographically random. They do not have to be secret: IVs are typically just
-            /// added to ciphertext messages unencrypted. It may sound contradictory that
-            /// something has to be unpredictable and unique, but does not have to be secret;
-            /// remember that an attacker must not be able to predict ahead of time what a
-            /// given IV will be.
-            /// </summary>
-            /// <param name="options">
-            /// <c>stream.transform</c> options
-            /// </param>
-            [<Import("createCipheriv", "node:crypto")>]
-            static member createCipheriv
-                (
-                    algorithm: Node.crypto.CipherCCMTypes,
-                    key: Node.NodeJS.ArrayBufferView,
-                    iv: string,
                     options: Node.crypto.CipherCCMOptions
                 )
                 : Node.crypto.CipherCCM
@@ -51407,7 +51301,50 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherCCMTypes,
                     key: Node.NodeJS.ArrayBufferView,
-                    iv: obj,
+                    iv: string,
+                    options: Node.crypto.CipherCCMOptions
+                )
+                : Node.crypto.CipherCCM
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Creates and returns a <c>Cipher</c> object, with the given <c>algorithm</c>, <c>key</c> and
+            /// initialization vector (<c>iv</c>).
+            ///
+            /// The <c>options</c> argument controls stream behavior and is optional except when a
+            /// cipher in CCM or OCB mode (e.g. <c>'aes-128-ccm'</c>) is used. In that case, the<c>authTagLength</c> option is required and specifies the length of the
+            /// authentication tag in bytes, see <c>CCM mode</c>. In GCM mode, the <c>authTagLength</c>option is not required but can be used to set the length of the authentication
+            /// tag that will be returned by <c>getAuthTag()</c> and defaults to 16 bytes.
+            /// For <c>chacha20-poly1305</c>, the <c>authTagLength</c> option defaults to 16 bytes.
+            ///
+            /// The <c>algorithm</c> is dependent on OpenSSL, examples are <c>'aes192'</c>, etc. On
+            /// recent OpenSSL releases, <c>openssl list -cipher-algorithms</c> will
+            /// display the available cipher algorithms.
+            ///
+            /// The <c>key</c> is the raw key used by the <c>algorithm</c> and <c>iv</c> is an [initialization vector](https://en.wikipedia.org/wiki/Initialization_vector). Both arguments must be <c>'utf8'</c> encoded
+            /// strings,<c>Buffers</c>, <c>TypedArray</c>, or <c>DataView</c>s. The <c>key</c> may optionally be
+            /// a <c>KeyObject</c> of type <c>secret</c>. If the cipher does not need
+            /// an initialization vector, <c>iv</c> may be <c>null</c>.
+            ///
+            /// When passing strings for <c>key</c> or <c>iv</c>, please consider <c>caveats when using strings as inputs to cryptographic APIs</c>.
+            ///
+            /// Initialization vectors should be unpredictable and unique; ideally, they will be
+            /// cryptographically random. They do not have to be secret: IVs are typically just
+            /// added to ciphertext messages unencrypted. It may sound contradictory that
+            /// something has to be unpredictable and unique, but does not have to be secret;
+            /// remember that an attacker must not be able to predict ahead of time what a
+            /// given IV will be.
+            /// </summary>
+            /// <param name="options">
+            /// <c>stream.transform</c> options
+            /// </param>
+            [<Import("createCipheriv", "node:crypto")>]
+            static member createCipheriv
+                (
+                    algorithm: Node.crypto.CipherCCMTypes,
+                    key: Node.NodeJS.ArrayBufferView,
+                    iv: ArrayBufferLike,
                     options: Node.crypto.CipherCCMOptions
                 )
                 : Node.crypto.CipherCCM
@@ -51536,7 +51473,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherCCMTypes,
                     key: Node.crypto.KeyObject,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     options: Node.crypto.CipherCCMOptions
                 )
                 : Node.crypto.CipherCCM
@@ -51603,7 +51540,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherOCBTypes,
                     key: string,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     options: Node.crypto.CipherOCBOptions
                 )
                 : Node.crypto.CipherOCB
@@ -51626,7 +51563,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createCipheriv
                 (
                     algorithm: Node.crypto.CipherOCBTypes,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: string,
                     options: Node.crypto.CipherOCBOptions
                 )
@@ -51638,8 +51575,8 @@ AsyncLocalStorage.snapshot()""")>]
             static member createCipheriv
                 (
                     algorithm: Node.crypto.CipherOCBTypes,
-                    key: obj,
-                    iv: obj,
+                    key: ArrayBufferLike,
+                    iv: ArrayBufferLike,
                     options: Node.crypto.CipherOCBOptions
                 )
                 : Node.crypto.CipherOCB
@@ -51650,7 +51587,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createCipheriv
                 (
                     algorithm: Node.crypto.CipherOCBTypes,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: Node.NodeJS.ArrayBufferView,
                     options: Node.crypto.CipherOCBOptions
                 )
@@ -51675,7 +51612,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherOCBTypes,
                     key: Node.NodeJS.ArrayBufferView,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     options: Node.crypto.CipherOCBOptions
                 )
                 : Node.crypto.CipherOCB
@@ -51711,7 +51648,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherOCBTypes,
                     key: Node.crypto.KeyObject,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     options: Node.crypto.CipherOCBOptions
                 )
                 : Node.crypto.CipherOCB
@@ -51747,7 +51684,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherGCMTypes,
                     key: string,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     ?options: Node.crypto.CipherGCMOptions
                 )
                 : Node.crypto.CipherGCM
@@ -51770,7 +51707,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createCipheriv
                 (
                     algorithm: Node.crypto.CipherGCMTypes,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: string,
                     ?options: Node.crypto.CipherGCMOptions
                 )
@@ -51782,8 +51719,8 @@ AsyncLocalStorage.snapshot()""")>]
             static member createCipheriv
                 (
                     algorithm: Node.crypto.CipherGCMTypes,
-                    key: obj,
-                    iv: obj,
+                    key: ArrayBufferLike,
+                    iv: ArrayBufferLike,
                     ?options: Node.crypto.CipherGCMOptions
                 )
                 : Node.crypto.CipherGCM
@@ -51794,7 +51731,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createCipheriv
                 (
                     algorithm: Node.crypto.CipherGCMTypes,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: Node.NodeJS.ArrayBufferView,
                     ?options: Node.crypto.CipherGCMOptions
                 )
@@ -51819,7 +51756,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherGCMTypes,
                     key: Node.NodeJS.ArrayBufferView,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     ?options: Node.crypto.CipherGCMOptions
                 )
                 : Node.crypto.CipherGCM
@@ -51855,7 +51792,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherGCMTypes,
                     key: Node.crypto.KeyObject,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     ?options: Node.crypto.CipherGCMOptions
                 )
                 : Node.crypto.CipherGCM
@@ -51891,7 +51828,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherChaCha20Poly1305Types,
                     key: string,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     ?options: Node.crypto.CipherChaCha20Poly1305Options
                 )
                 : Node.crypto.CipherChaCha20Poly1305
@@ -51914,7 +51851,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createCipheriv
                 (
                     algorithm: Node.crypto.CipherChaCha20Poly1305Types,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: string,
                     ?options: Node.crypto.CipherChaCha20Poly1305Options
                 )
@@ -51926,8 +51863,8 @@ AsyncLocalStorage.snapshot()""")>]
             static member createCipheriv
                 (
                     algorithm: Node.crypto.CipherChaCha20Poly1305Types,
-                    key: obj,
-                    iv: obj,
+                    key: ArrayBufferLike,
+                    iv: ArrayBufferLike,
                     ?options: Node.crypto.CipherChaCha20Poly1305Options
                 )
                 : Node.crypto.CipherChaCha20Poly1305
@@ -51938,7 +51875,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createCipheriv
                 (
                     algorithm: Node.crypto.CipherChaCha20Poly1305Types,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: Node.NodeJS.ArrayBufferView,
                     ?options: Node.crypto.CipherChaCha20Poly1305Options
                 )
@@ -51963,7 +51900,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherChaCha20Poly1305Types,
                     key: Node.NodeJS.ArrayBufferView,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     ?options: Node.crypto.CipherChaCha20Poly1305Options
                 )
                 : Node.crypto.CipherChaCha20Poly1305
@@ -51999,7 +51936,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherChaCha20Poly1305Types,
                     key: Node.crypto.KeyObject,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     ?options: Node.crypto.CipherChaCha20Poly1305Options
                 )
                 : Node.crypto.CipherChaCha20Poly1305
@@ -52035,7 +51972,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: string,
                     key: string,
-                    iv: obj option,
+                    iv: ArrayBufferLike option,
                     ?options: Node.stream.Stream_.TransformOptions
                 )
                 : Node.crypto.Cipheriv
@@ -52058,7 +51995,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createCipheriv
                 (
                     algorithm: string,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: string option,
                     ?options: Node.stream.Stream_.TransformOptions
                 )
@@ -52070,8 +52007,8 @@ AsyncLocalStorage.snapshot()""")>]
             static member createCipheriv
                 (
                     algorithm: string,
-                    key: obj,
-                    iv: obj option,
+                    key: ArrayBufferLike,
+                    iv: ArrayBufferLike option,
                     ?options: Node.stream.Stream_.TransformOptions
                 )
                 : Node.crypto.Cipheriv
@@ -52082,7 +52019,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createCipheriv
                 (
                     algorithm: string,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: Node.NodeJS.ArrayBufferView option,
                     ?options: Node.stream.Stream_.TransformOptions
                 )
@@ -52107,7 +52044,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: string,
                     key: Node.NodeJS.ArrayBufferView,
-                    iv: obj option,
+                    iv: ArrayBufferLike option,
                     ?options: Node.stream.Stream_.TransformOptions
                 )
                 : Node.crypto.Cipheriv
@@ -52143,7 +52080,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: string,
                     key: Node.crypto.KeyObject,
-                    iv: obj option,
+                    iv: ArrayBufferLike option,
                     ?options: Node.stream.Stream_.TransformOptions
                 )
                 : Node.crypto.Cipheriv
@@ -52241,7 +52178,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherCCMTypes,
                     key: string,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     options: Node.crypto.CipherCCMOptions
                 )
                 : Node.crypto.DecipherCCM
@@ -52326,7 +52263,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createDecipheriv
                 (
                     algorithm: Node.crypto.CipherCCMTypes,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: string,
                     options: Node.crypto.CipherCCMOptions
                 )
@@ -52369,8 +52306,8 @@ AsyncLocalStorage.snapshot()""")>]
             static member createDecipheriv
                 (
                     algorithm: Node.crypto.CipherCCMTypes,
-                    key: obj,
-                    iv: obj,
+                    key: ArrayBufferLike,
+                    iv: ArrayBufferLike,
                     options: Node.crypto.CipherCCMOptions
                 )
                 : Node.crypto.DecipherCCM
@@ -52412,51 +52349,8 @@ AsyncLocalStorage.snapshot()""")>]
             static member createDecipheriv
                 (
                     algorithm: Node.crypto.CipherCCMTypes,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: Node.NodeJS.ArrayBufferView,
-                    options: Node.crypto.CipherCCMOptions
-                )
-                : Node.crypto.DecipherCCM
-                =
-                nativeOnly
-
-            /// <summary>
-            /// Creates and returns a <c>Decipheriv</c> object that uses the given <c>algorithm</c>, <c>key</c> and initialization vector (<c>iv</c>).
-            ///
-            /// The <c>options</c> argument controls stream behavior and is optional except when a
-            /// cipher in CCM or OCB mode (e.g. <c>'aes-128-ccm'</c>) is used. In that case, the
-            /// <c>authTagLength</c> option is required and specifies the length of the
-            /// authentication tag in bytes, see [CCM mode](https://nodejs.org/docs/latest-v26.x/api/crypto.html#ccm-mode).
-            /// For AES-GCM and <c>chacha20-poly1305</c>, the <c>authTagLength</c> option defaults to 16
-            /// bytes and must be set to a different value if a different length is used.
-            ///
-            /// The <c>algorithm</c> is dependent on OpenSSL, examples are <c>'aes192'</c>, etc. On
-            /// recent OpenSSL releases, <c>openssl list -cipher-algorithms</c> will
-            /// display the available cipher algorithms.
-            ///
-            /// The <c>key</c> is the raw key used by the <c>algorithm</c> and <c>iv</c> is an [initialization vector](https://en.wikipedia.org/wiki/Initialization_vector). Both arguments must be <c>'utf8'</c> encoded
-            /// strings,<c>Buffers</c>, <c>TypedArray</c>, or <c>DataView</c>s. The <c>key</c> may optionally be
-            /// a <c>KeyObject</c> of type <c>secret</c>. If the cipher does not need
-            /// an initialization vector, <c>iv</c> may be <c>null</c>.
-            ///
-            /// When passing strings for <c>key</c> or <c>iv</c>, please consider <c>caveats when using strings as inputs to cryptographic APIs</c>.
-            ///
-            /// Initialization vectors should be unpredictable and unique; ideally, they will be
-            /// cryptographically random. They do not have to be secret: IVs are typically just
-            /// added to ciphertext messages unencrypted. It may sound contradictory that
-            /// something has to be unpredictable and unique, but does not have to be secret;
-            /// remember that an attacker must not be able to predict ahead of time what a given
-            /// IV will be.
-            /// </summary>
-            /// <param name="options">
-            /// <c>stream.transform</c> options
-            /// </param>
-            [<Import("createDecipheriv", "node:crypto")>]
-            static member createDecipheriv
-                (
-                    algorithm: Node.crypto.CipherCCMTypes,
-                    key: Node.NodeJS.ArrayBufferView,
-                    iv: string,
                     options: Node.crypto.CipherCCMOptions
                 )
                 : Node.crypto.DecipherCCM
@@ -52499,7 +52393,50 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherCCMTypes,
                     key: Node.NodeJS.ArrayBufferView,
-                    iv: obj,
+                    iv: string,
+                    options: Node.crypto.CipherCCMOptions
+                )
+                : Node.crypto.DecipherCCM
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Creates and returns a <c>Decipheriv</c> object that uses the given <c>algorithm</c>, <c>key</c> and initialization vector (<c>iv</c>).
+            ///
+            /// The <c>options</c> argument controls stream behavior and is optional except when a
+            /// cipher in CCM or OCB mode (e.g. <c>'aes-128-ccm'</c>) is used. In that case, the
+            /// <c>authTagLength</c> option is required and specifies the length of the
+            /// authentication tag in bytes, see [CCM mode](https://nodejs.org/docs/latest-v26.x/api/crypto.html#ccm-mode).
+            /// For AES-GCM and <c>chacha20-poly1305</c>, the <c>authTagLength</c> option defaults to 16
+            /// bytes and must be set to a different value if a different length is used.
+            ///
+            /// The <c>algorithm</c> is dependent on OpenSSL, examples are <c>'aes192'</c>, etc. On
+            /// recent OpenSSL releases, <c>openssl list -cipher-algorithms</c> will
+            /// display the available cipher algorithms.
+            ///
+            /// The <c>key</c> is the raw key used by the <c>algorithm</c> and <c>iv</c> is an [initialization vector](https://en.wikipedia.org/wiki/Initialization_vector). Both arguments must be <c>'utf8'</c> encoded
+            /// strings,<c>Buffers</c>, <c>TypedArray</c>, or <c>DataView</c>s. The <c>key</c> may optionally be
+            /// a <c>KeyObject</c> of type <c>secret</c>. If the cipher does not need
+            /// an initialization vector, <c>iv</c> may be <c>null</c>.
+            ///
+            /// When passing strings for <c>key</c> or <c>iv</c>, please consider <c>caveats when using strings as inputs to cryptographic APIs</c>.
+            ///
+            /// Initialization vectors should be unpredictable and unique; ideally, they will be
+            /// cryptographically random. They do not have to be secret: IVs are typically just
+            /// added to ciphertext messages unencrypted. It may sound contradictory that
+            /// something has to be unpredictable and unique, but does not have to be secret;
+            /// remember that an attacker must not be able to predict ahead of time what a given
+            /// IV will be.
+            /// </summary>
+            /// <param name="options">
+            /// <c>stream.transform</c> options
+            /// </param>
+            [<Import("createDecipheriv", "node:crypto")>]
+            static member createDecipheriv
+                (
+                    algorithm: Node.crypto.CipherCCMTypes,
+                    key: Node.NodeJS.ArrayBufferView,
+                    iv: ArrayBufferLike,
                     options: Node.crypto.CipherCCMOptions
                 )
                 : Node.crypto.DecipherCCM
@@ -52628,7 +52565,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherCCMTypes,
                     key: Node.crypto.KeyObject,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     options: Node.crypto.CipherCCMOptions
                 )
                 : Node.crypto.DecipherCCM
@@ -52695,7 +52632,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherOCBTypes,
                     key: string,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     options: Node.crypto.CipherOCBOptions
                 )
                 : Node.crypto.DecipherOCB
@@ -52718,7 +52655,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createDecipheriv
                 (
                     algorithm: Node.crypto.CipherOCBTypes,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: string,
                     options: Node.crypto.CipherOCBOptions
                 )
@@ -52730,8 +52667,8 @@ AsyncLocalStorage.snapshot()""")>]
             static member createDecipheriv
                 (
                     algorithm: Node.crypto.CipherOCBTypes,
-                    key: obj,
-                    iv: obj,
+                    key: ArrayBufferLike,
+                    iv: ArrayBufferLike,
                     options: Node.crypto.CipherOCBOptions
                 )
                 : Node.crypto.DecipherOCB
@@ -52742,7 +52679,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createDecipheriv
                 (
                     algorithm: Node.crypto.CipherOCBTypes,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: Node.NodeJS.ArrayBufferView,
                     options: Node.crypto.CipherOCBOptions
                 )
@@ -52767,7 +52704,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherOCBTypes,
                     key: Node.NodeJS.ArrayBufferView,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     options: Node.crypto.CipherOCBOptions
                 )
                 : Node.crypto.DecipherOCB
@@ -52803,7 +52740,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherOCBTypes,
                     key: Node.crypto.KeyObject,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     options: Node.crypto.CipherOCBOptions
                 )
                 : Node.crypto.DecipherOCB
@@ -52839,7 +52776,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherGCMTypes,
                     key: string,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     ?options: Node.crypto.CipherGCMOptions
                 )
                 : Node.crypto.DecipherGCM
@@ -52862,7 +52799,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createDecipheriv
                 (
                     algorithm: Node.crypto.CipherGCMTypes,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: string,
                     ?options: Node.crypto.CipherGCMOptions
                 )
@@ -52874,8 +52811,8 @@ AsyncLocalStorage.snapshot()""")>]
             static member createDecipheriv
                 (
                     algorithm: Node.crypto.CipherGCMTypes,
-                    key: obj,
-                    iv: obj,
+                    key: ArrayBufferLike,
+                    iv: ArrayBufferLike,
                     ?options: Node.crypto.CipherGCMOptions
                 )
                 : Node.crypto.DecipherGCM
@@ -52886,7 +52823,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createDecipheriv
                 (
                     algorithm: Node.crypto.CipherGCMTypes,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: Node.NodeJS.ArrayBufferView,
                     ?options: Node.crypto.CipherGCMOptions
                 )
@@ -52911,7 +52848,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherGCMTypes,
                     key: Node.NodeJS.ArrayBufferView,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     ?options: Node.crypto.CipherGCMOptions
                 )
                 : Node.crypto.DecipherGCM
@@ -52947,7 +52884,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherGCMTypes,
                     key: Node.crypto.KeyObject,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     ?options: Node.crypto.CipherGCMOptions
                 )
                 : Node.crypto.DecipherGCM
@@ -52983,7 +52920,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherChaCha20Poly1305Types,
                     key: string,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     ?options: Node.crypto.CipherChaCha20Poly1305Options
                 )
                 : Node.crypto.DecipherChaCha20Poly1305
@@ -53006,7 +52943,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createDecipheriv
                 (
                     algorithm: Node.crypto.CipherChaCha20Poly1305Types,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: string,
                     ?options: Node.crypto.CipherChaCha20Poly1305Options
                 )
@@ -53018,8 +52955,8 @@ AsyncLocalStorage.snapshot()""")>]
             static member createDecipheriv
                 (
                     algorithm: Node.crypto.CipherChaCha20Poly1305Types,
-                    key: obj,
-                    iv: obj,
+                    key: ArrayBufferLike,
+                    iv: ArrayBufferLike,
                     ?options: Node.crypto.CipherChaCha20Poly1305Options
                 )
                 : Node.crypto.DecipherChaCha20Poly1305
@@ -53030,7 +52967,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createDecipheriv
                 (
                     algorithm: Node.crypto.CipherChaCha20Poly1305Types,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: Node.NodeJS.ArrayBufferView,
                     ?options: Node.crypto.CipherChaCha20Poly1305Options
                 )
@@ -53055,7 +52992,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherChaCha20Poly1305Types,
                     key: Node.NodeJS.ArrayBufferView,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     ?options: Node.crypto.CipherChaCha20Poly1305Options
                 )
                 : Node.crypto.DecipherChaCha20Poly1305
@@ -53091,7 +53028,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: Node.crypto.CipherChaCha20Poly1305Types,
                     key: Node.crypto.KeyObject,
-                    iv: obj,
+                    iv: ArrayBufferLike,
                     ?options: Node.crypto.CipherChaCha20Poly1305Options
                 )
                 : Node.crypto.DecipherChaCha20Poly1305
@@ -53127,7 +53064,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: string,
                     key: string,
-                    iv: obj option,
+                    iv: ArrayBufferLike option,
                     ?options: Node.stream.Stream_.TransformOptions
                 )
                 : Node.crypto.Decipheriv
@@ -53150,7 +53087,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createDecipheriv
                 (
                     algorithm: string,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: string option,
                     ?options: Node.stream.Stream_.TransformOptions
                 )
@@ -53162,8 +53099,8 @@ AsyncLocalStorage.snapshot()""")>]
             static member createDecipheriv
                 (
                     algorithm: string,
-                    key: obj,
-                    iv: obj option,
+                    key: ArrayBufferLike,
+                    iv: ArrayBufferLike option,
                     ?options: Node.stream.Stream_.TransformOptions
                 )
                 : Node.crypto.Decipheriv
@@ -53174,7 +53111,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createDecipheriv
                 (
                     algorithm: string,
-                    key: obj,
+                    key: ArrayBufferLike,
                     iv: Node.NodeJS.ArrayBufferView option,
                     ?options: Node.stream.Stream_.TransformOptions
                 )
@@ -53199,7 +53136,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: string,
                     key: Node.NodeJS.ArrayBufferView,
-                    iv: obj option,
+                    iv: ArrayBufferLike option,
                     ?options: Node.stream.Stream_.TransformOptions
                 )
                 : Node.crypto.Decipheriv
@@ -53235,7 +53172,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     algorithm: string,
                     key: Node.crypto.KeyObject,
-                    iv: obj option,
+                    iv: ArrayBufferLike option,
                     ?options: Node.stream.Stream_.TransformOptions
                 )
                 : Node.crypto.Decipheriv
@@ -53373,7 +53310,8 @@ AsyncLocalStorage.snapshot()""")>]
             /// of the passphrase is limited to 1024 bytes.
             /// </summary>
             [<Import("createPrivateKey", "node:crypto")>]
-            static member createPrivateKey(key: obj) : Node.crypto.KeyObject = nativeOnly
+            static member createPrivateKey(key: ArrayBufferLike) : Node.crypto.KeyObject =
+                nativeOnly
 
             /// <summary>
             /// Creates and returns a new key object containing a private key. If <c>key</c> is a
@@ -53476,7 +53414,7 @@ AsyncLocalStorage.snapshot()""")>]
             /// and it will be impossible to extract the private key from the returned object.
             /// </summary>
             [<Import("createPublicKey", "node:crypto")>]
-            static member createPublicKey(key: obj) : Node.crypto.KeyObject = nativeOnly
+            static member createPublicKey(key: ArrayBufferLike) : Node.crypto.KeyObject = nativeOnly
 
             /// <summary>
             /// Creates and returns a new key object containing a public key. If <c>key</c> is a
@@ -53538,7 +53476,7 @@ AsyncLocalStorage.snapshot()""")>]
             /// </param>
             [<Import("createSecretKey", "node:crypto")>]
             static member createSecretKey
-                (key: obj, ?encoding: Node.BufferEncoding)
+                (key: ArrayBufferLike, ?encoding: Node.BufferEncoding)
                 : Node.crypto.KeyObject
                 =
                 nativeOnly
@@ -53641,7 +53579,7 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("createDiffieHellman", "node:crypto")>]
             static member createDiffieHellman
                 (
-                    prime: obj,
+                    prime: ArrayBufferLike,
                     ?primeEncoding: Node.BufferEncoding,
                     ?generator: U2<float, Node.crypto.BinaryLike>,
                     ?generatorEncoding: Node.BufferEncoding
@@ -53678,7 +53616,7 @@ AsyncLocalStorage.snapshot()""")>]
 
             [<Import("createDiffieHellman", "node:crypto")>]
             static member createDiffieHellman
-                (prime: string, generator: obj, ?generatorEncoding: Node.BufferEncoding)
+                (prime: string, generator: ArrayBufferLike, ?generatorEncoding: Node.BufferEncoding)
                 : Node.crypto.DiffieHellman
                 =
                 nativeOnly
@@ -53696,21 +53634,14 @@ AsyncLocalStorage.snapshot()""")>]
 
             [<Import("createDiffieHellman", "node:crypto")>]
             static member createDiffieHellman
-                (prime: obj, generator: float, ?generatorEncoding: Node.BufferEncoding)
+                (prime: ArrayBufferLike, generator: float, ?generatorEncoding: Node.BufferEncoding)
                 : Node.crypto.DiffieHellman
                 =
                 nativeOnly
 
             [<Import("createDiffieHellman", "node:crypto")>]
             static member createDiffieHellman
-                (prime: obj, generator: string, ?generatorEncoding: Node.BufferEncoding)
-                : Node.crypto.DiffieHellman
-                =
-                nativeOnly
-
-            [<Import("createDiffieHellman", "node:crypto")>]
-            static member createDiffieHellman
-                (prime: obj, generator: obj, ?generatorEncoding: Node.BufferEncoding)
+                (prime: ArrayBufferLike, generator: string, ?generatorEncoding: Node.BufferEncoding)
                 : Node.crypto.DiffieHellman
                 =
                 nativeOnly
@@ -53718,7 +53649,18 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("createDiffieHellman", "node:crypto")>]
             static member createDiffieHellman
                 (
-                    prime: obj,
+                    prime: ArrayBufferLike,
+                    generator: ArrayBufferLike,
+                    ?generatorEncoding: Node.BufferEncoding
+                )
+                : Node.crypto.DiffieHellman
+                =
+                nativeOnly
+
+            [<Import("createDiffieHellman", "node:crypto")>]
+            static member createDiffieHellman
+                (
+                    prime: ArrayBufferLike,
                     generator: Node.NodeJS.ArrayBufferView,
                     ?generatorEncoding: Node.BufferEncoding
                 )
@@ -53752,7 +53694,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member createDiffieHellman
                 (
                     prime: Node.NodeJS.ArrayBufferView,
-                    generator: obj,
+                    generator: ArrayBufferLike,
                     ?generatorEncoding: Node.BufferEncoding
                 )
                 : Node.crypto.DiffieHellman
@@ -53896,7 +53838,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member pbkdf2
                 (
                     password: string,
-                    salt: obj,
+                    salt: ArrayBufferLike,
                     iterations: float,
                     keylen: float,
                     digest: string,
@@ -53991,7 +53933,7 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("pbkdf2", "node:crypto")>]
             static member pbkdf2
                 (
-                    password: obj,
+                    password: ArrayBufferLike,
                     salt: string,
                     iterations: float,
                     keylen: float,
@@ -54039,8 +53981,8 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("pbkdf2", "node:crypto")>]
             static member pbkdf2
                 (
-                    password: obj,
-                    salt: obj,
+                    password: ArrayBufferLike,
+                    salt: ArrayBufferLike,
                     iterations: float,
                     keylen: float,
                     digest: string,
@@ -54087,7 +54029,7 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("pbkdf2", "node:crypto")>]
             static member pbkdf2
                 (
-                    password: obj,
+                    password: ArrayBufferLike,
                     salt: Node.NodeJS.ArrayBufferView,
                     iterations: float,
                     keylen: float,
@@ -54184,7 +54126,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member pbkdf2
                 (
                     password: Node.NodeJS.ArrayBufferView,
-                    salt: obj,
+                    salt: ArrayBufferLike,
                     iterations: float,
                     keylen: float,
                     digest: string,
@@ -54307,7 +54249,13 @@ AsyncLocalStorage.snapshot()""")>]
             /// </summary>
             [<Import("pbkdf2Sync", "node:crypto")>]
             static member pbkdf2Sync
-                (password: string, salt: obj, iterations: float, keylen: float, digest: string)
+                (
+                    password: string,
+                    salt: ArrayBufferLike,
+                    iterations: float,
+                    keylen: float,
+                    digest: string
+                )
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -54383,42 +54331,13 @@ AsyncLocalStorage.snapshot()""")>]
             /// </summary>
             [<Import("pbkdf2Sync", "node:crypto")>]
             static member pbkdf2Sync
-                (password: obj, salt: string, iterations: float, keylen: float, digest: string)
-                : Node.NonSharedBuffer
-                =
-                nativeOnly
-
-            /// <summary>
-            /// Provides a synchronous Password-Based Key Derivation Function 2 (PBKDF2)
-            /// implementation. A selected HMAC digest algorithm specified by <c>digest</c> is
-            /// applied to derive a key of the requested byte length (<c>keylen</c>) from the <c>password</c>, <c>salt</c> and <c>iterations</c>.
-            ///
-            /// If an error occurs an <c>Error</c> will be thrown, otherwise the derived key will be
-            /// returned as a <c>Buffer</c>.
-            ///
-            /// The <c>iterations</c> argument must be a number set as high as possible. The
-            /// higher the number of iterations, the more secure the derived key will be,
-            /// but will take a longer amount of time to complete.
-            ///
-            /// The <c>salt</c> should be as unique as possible. It is recommended that a salt is
-            /// random and at least 16 bytes long. See [NIST SP 800-132](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-132.pdf) for details.
-            ///
-            /// When passing strings for <c>password</c> or <c>salt</c>, please consider <c>caveats when using strings as inputs to cryptographic APIs</c>.
-            ///
-            /// <code lang="js">
-            /// const {
-            ///   pbkdf2Sync,
-            /// } = await import('node:crypto');
-            ///
-            /// const key = pbkdf2Sync('secret', 'salt', 100000, 64, 'sha512');
-            /// console.log(key.toString('hex'));  // '3745e48...08d59ae'
-            /// </code>
-            ///
-            /// An array of supported digest functions can be retrieved using <see href="getHashes">getHashes</see>.
-            /// </summary>
-            [<Import("pbkdf2Sync", "node:crypto")>]
-            static member pbkdf2Sync
-                (password: obj, salt: obj, iterations: float, keylen: float, digest: string)
+                (
+                    password: ArrayBufferLike,
+                    salt: string,
+                    iterations: float,
+                    keylen: float,
+                    digest: string
+                )
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -54454,7 +54373,48 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("pbkdf2Sync", "node:crypto")>]
             static member pbkdf2Sync
                 (
-                    password: obj,
+                    password: ArrayBufferLike,
+                    salt: ArrayBufferLike,
+                    iterations: float,
+                    keylen: float,
+                    digest: string
+                )
+                : Node.NonSharedBuffer
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Provides a synchronous Password-Based Key Derivation Function 2 (PBKDF2)
+            /// implementation. A selected HMAC digest algorithm specified by <c>digest</c> is
+            /// applied to derive a key of the requested byte length (<c>keylen</c>) from the <c>password</c>, <c>salt</c> and <c>iterations</c>.
+            ///
+            /// If an error occurs an <c>Error</c> will be thrown, otherwise the derived key will be
+            /// returned as a <c>Buffer</c>.
+            ///
+            /// The <c>iterations</c> argument must be a number set as high as possible. The
+            /// higher the number of iterations, the more secure the derived key will be,
+            /// but will take a longer amount of time to complete.
+            ///
+            /// The <c>salt</c> should be as unique as possible. It is recommended that a salt is
+            /// random and at least 16 bytes long. See [NIST SP 800-132](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-132.pdf) for details.
+            ///
+            /// When passing strings for <c>password</c> or <c>salt</c>, please consider <c>caveats when using strings as inputs to cryptographic APIs</c>.
+            ///
+            /// <code lang="js">
+            /// const {
+            ///   pbkdf2Sync,
+            /// } = await import('node:crypto');
+            ///
+            /// const key = pbkdf2Sync('secret', 'salt', 100000, 64, 'sha512');
+            /// console.log(key.toString('hex'));  // '3745e48...08d59ae'
+            /// </code>
+            ///
+            /// An array of supported digest functions can be retrieved using <see href="getHashes">getHashes</see>.
+            /// </summary>
+            [<Import("pbkdf2Sync", "node:crypto")>]
+            static member pbkdf2Sync
+                (
+                    password: ArrayBufferLike,
                     salt: Node.NodeJS.ArrayBufferView,
                     iterations: float,
                     keylen: float,
@@ -54537,7 +54497,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member pbkdf2Sync
                 (
                     password: Node.NodeJS.ArrayBufferView,
-                    salt: obj,
+                    salt: ArrayBufferLike,
                     iterations: float,
                     keylen: float,
                     digest: string
@@ -54780,8 +54740,12 @@ AsyncLocalStorage.snapshot()""")>]
             /// </returns>
             [<Import("randomFillSync", "node:crypto")>]
             static member randomFillSync
-                (buffer: U2<obj, Node.NodeJS.ArrayBufferView>, ?offset: float, ?size: float)
-                : U2<obj, Node.NodeJS.ArrayBufferView>
+                (
+                    buffer: U2<ArrayBufferLike, Node.NodeJS.ArrayBufferView>,
+                    ?offset: float,
+                    ?size: float
+                )
+                : U2<ArrayBufferLike, Node.NodeJS.ArrayBufferView>
                 =
                 nativeOnly
 
@@ -54870,7 +54834,7 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("randomFill", "node:crypto")>]
             static member randomFill
                 (
-                    buffer: U2<obj, Node.NodeJS.ArrayBufferView>,
+                    buffer: U2<ArrayBufferLike, Node.NodeJS.ArrayBufferView>,
                     callback: Node.crypto.Exports.randomFill__.callback
                 )
                 : unit
@@ -54880,7 +54844,7 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("randomFill", "node:crypto")>]
             static member randomFill
                 (
-                    buffer: U2<obj, Node.NodeJS.ArrayBufferView>,
+                    buffer: U2<ArrayBufferLike, Node.NodeJS.ArrayBufferView>,
                     offset: float,
                     callback: Node.crypto.Exports.randomFill__.callback
                 )
@@ -54891,7 +54855,7 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("randomFill", "node:crypto")>]
             static member randomFill
                 (
-                    buffer: U2<obj, Node.NodeJS.ArrayBufferView>,
+                    buffer: U2<ArrayBufferLike, Node.NodeJS.ArrayBufferView>,
                     offset: float,
                     size: float,
                     callback: Node.crypto.Exports.randomFill__.callback
@@ -54982,7 +54946,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member scrypt
                 (
                     password: string,
-                    salt: obj,
+                    salt: ArrayBufferLike,
                     keylen: float,
                     callback: Node.crypto.Exports.scrypt__.callback
                 )
@@ -55071,7 +55035,7 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("scrypt", "node:crypto")>]
             static member scrypt
                 (
-                    password: obj,
+                    password: ArrayBufferLike,
                     salt: string,
                     keylen: float,
                     callback: Node.crypto.Exports.scrypt__.callback
@@ -55116,8 +55080,8 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("scrypt", "node:crypto")>]
             static member scrypt
                 (
-                    password: obj,
-                    salt: obj,
+                    password: ArrayBufferLike,
+                    salt: ArrayBufferLike,
                     keylen: float,
                     callback: Node.crypto.Exports.scrypt__.callback
                 )
@@ -55161,7 +55125,7 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("scrypt", "node:crypto")>]
             static member scrypt
                 (
-                    password: obj,
+                    password: ArrayBufferLike,
                     salt: Node.NodeJS.ArrayBufferView,
                     keylen: float,
                     callback: Node.crypto.Exports.scrypt__.callback
@@ -55252,7 +55216,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member scrypt
                 (
                     password: Node.NodeJS.ArrayBufferView,
-                    salt: obj,
+                    salt: ArrayBufferLike,
                     keylen: float,
                     callback: Node.crypto.Exports.scrypt__.callback
                 )
@@ -55322,7 +55286,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member scrypt
                 (
                     password: string,
-                    salt: obj,
+                    salt: ArrayBufferLike,
                     keylen: float,
                     options: Node.crypto.ScryptOptions,
                     callback: Node.crypto.Exports.scrypt__.callback
@@ -55347,7 +55311,7 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("scrypt", "node:crypto")>]
             static member scrypt
                 (
-                    password: obj,
+                    password: ArrayBufferLike,
                     salt: string,
                     keylen: float,
                     options: Node.crypto.ScryptOptions,
@@ -55360,8 +55324,8 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("scrypt", "node:crypto")>]
             static member scrypt
                 (
-                    password: obj,
-                    salt: obj,
+                    password: ArrayBufferLike,
+                    salt: ArrayBufferLike,
                     keylen: float,
                     options: Node.crypto.ScryptOptions,
                     callback: Node.crypto.Exports.scrypt__.callback
@@ -55373,7 +55337,7 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("scrypt", "node:crypto")>]
             static member scrypt
                 (
-                    password: obj,
+                    password: ArrayBufferLike,
                     salt: Node.NodeJS.ArrayBufferView,
                     keylen: float,
                     options: Node.crypto.ScryptOptions,
@@ -55400,7 +55364,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member scrypt
                 (
                     password: Node.NodeJS.ArrayBufferView,
-                    salt: obj,
+                    salt: ArrayBufferLike,
                     keylen: float,
                     options: Node.crypto.ScryptOptions,
                     callback: Node.crypto.Exports.scrypt__.callback
@@ -55489,7 +55453,12 @@ AsyncLocalStorage.snapshot()""")>]
             /// </summary>
             [<Import("scryptSync", "node:crypto")>]
             static member scryptSync
-                (password: string, salt: obj, keylen: float, ?options: Node.crypto.ScryptOptions)
+                (
+                    password: string,
+                    salt: ArrayBufferLike,
+                    keylen: float,
+                    ?options: Node.crypto.ScryptOptions
+                )
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -55566,43 +55535,12 @@ AsyncLocalStorage.snapshot()""")>]
             /// </summary>
             [<Import("scryptSync", "node:crypto")>]
             static member scryptSync
-                (password: obj, salt: string, keylen: float, ?options: Node.crypto.ScryptOptions)
-                : Node.NonSharedBuffer
-                =
-                nativeOnly
-
-            /// <summary>
-            /// Provides a synchronous [scrypt](https://en.wikipedia.org/wiki/Scrypt) implementation. Scrypt is a password-based
-            /// key derivation function that is designed to be expensive computationally and
-            /// memory-wise in order to make brute-force attacks unrewarding.
-            ///
-            /// The <c>salt</c> should be as unique as possible. It is recommended that a salt is
-            /// random and at least 16 bytes long. See [NIST SP 800-132](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-132.pdf) for details.
-            ///
-            /// When passing strings for <c>password</c> or <c>salt</c>, please consider <c>caveats when using strings as inputs to cryptographic APIs</c>.
-            ///
-            /// An exception is thrown when key derivation fails, otherwise the derived key is
-            /// returned as a <c>Buffer</c>.
-            ///
-            /// An exception is thrown when any of the input arguments specify invalid values
-            /// or types.
-            ///
-            /// <code lang="js">
-            /// const {
-            ///   scryptSync,
-            /// } = await import('node:crypto');
-            /// // Using the factory defaults.
-            ///
-            /// const key1 = scryptSync('password', 'salt', 64);
-            /// console.log(key1.toString('hex'));  // '3745e48...08d59ae'
-            /// // Using a custom N parameter. Must be a power of two.
-            /// const key2 = scryptSync('password', 'salt', 64, { N: 1024 });
-            /// console.log(key2.toString('hex'));  // '3745e48...aa39b34'
-            /// </code>
-            /// </summary>
-            [<Import("scryptSync", "node:crypto")>]
-            static member scryptSync
-                (password: obj, salt: obj, keylen: float, ?options: Node.crypto.ScryptOptions)
+                (
+                    password: ArrayBufferLike,
+                    salt: string,
+                    keylen: float,
+                    ?options: Node.crypto.ScryptOptions
+                )
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -55639,7 +55577,48 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("scryptSync", "node:crypto")>]
             static member scryptSync
                 (
-                    password: obj,
+                    password: ArrayBufferLike,
+                    salt: ArrayBufferLike,
+                    keylen: float,
+                    ?options: Node.crypto.ScryptOptions
+                )
+                : Node.NonSharedBuffer
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Provides a synchronous [scrypt](https://en.wikipedia.org/wiki/Scrypt) implementation. Scrypt is a password-based
+            /// key derivation function that is designed to be expensive computationally and
+            /// memory-wise in order to make brute-force attacks unrewarding.
+            ///
+            /// The <c>salt</c> should be as unique as possible. It is recommended that a salt is
+            /// random and at least 16 bytes long. See [NIST SP 800-132](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-132.pdf) for details.
+            ///
+            /// When passing strings for <c>password</c> or <c>salt</c>, please consider <c>caveats when using strings as inputs to cryptographic APIs</c>.
+            ///
+            /// An exception is thrown when key derivation fails, otherwise the derived key is
+            /// returned as a <c>Buffer</c>.
+            ///
+            /// An exception is thrown when any of the input arguments specify invalid values
+            /// or types.
+            ///
+            /// <code lang="js">
+            /// const {
+            ///   scryptSync,
+            /// } = await import('node:crypto');
+            /// // Using the factory defaults.
+            ///
+            /// const key1 = scryptSync('password', 'salt', 64);
+            /// console.log(key1.toString('hex'));  // '3745e48...08d59ae'
+            /// // Using a custom N parameter. Must be a power of two.
+            /// const key2 = scryptSync('password', 'salt', 64, { N: 1024 });
+            /// console.log(key2.toString('hex'));  // '3745e48...aa39b34'
+            /// </code>
+            /// </summary>
+            [<Import("scryptSync", "node:crypto")>]
+            static member scryptSync
+                (
+                    password: ArrayBufferLike,
                     salt: Node.NodeJS.ArrayBufferView,
                     keylen: float,
                     ?options: Node.crypto.ScryptOptions
@@ -55722,7 +55701,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member scryptSync
                 (
                     password: Node.NodeJS.ArrayBufferView,
-                    salt: obj,
+                    salt: ArrayBufferLike,
                     keylen: float,
                     ?options: Node.crypto.ScryptOptions
                 )
@@ -55800,7 +55779,7 @@ AsyncLocalStorage.snapshot()""")>]
             /// </summary>
             [<Import("publicEncrypt", "node:crypto")>]
             static member publicEncrypt
-                (key: obj, buffer: Node.crypto.BinaryLike)
+                (key: ArrayBufferLike, buffer: Node.crypto.BinaryLike)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -55936,7 +55915,7 @@ AsyncLocalStorage.snapshot()""")>]
             /// </summary>
             [<Import("publicDecrypt", "node:crypto")>]
             static member publicDecrypt
-                (key: obj, buffer: Node.crypto.BinaryLike)
+                (key: ArrayBufferLike, buffer: Node.crypto.BinaryLike)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -56066,7 +56045,7 @@ AsyncLocalStorage.snapshot()""")>]
             /// </summary>
             [<Import("privateDecrypt", "node:crypto")>]
             static member privateDecrypt
-                (privateKey: obj, buffer: Node.crypto.BinaryLike)
+                (privateKey: ArrayBufferLike, buffer: Node.crypto.BinaryLike)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -56170,7 +56149,7 @@ AsyncLocalStorage.snapshot()""")>]
             /// </summary>
             [<Import("privateEncrypt", "node:crypto")>]
             static member privateEncrypt
-                (privateKey: obj, buffer: Node.crypto.BinaryLike)
+                (privateKey: ArrayBufferLike, buffer: Node.crypto.BinaryLike)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -56346,34 +56325,7 @@ AsyncLocalStorage.snapshot()""")>]
             /// not introduce timing vulnerabilities.
             /// </summary>
             [<Import("timingSafeEqual", "node:crypto")>]
-            static member timingSafeEqual(a: obj, b: obj) : bool = nativeOnly
-
-            /// <summary>
-            /// This function compares the underlying bytes that represent the given <c>ArrayBuffer</c>, <c>TypedArray</c>, or <c>DataView</c> instances using a constant-time
-            /// algorithm.
-            ///
-            /// This function does not leak timing information that
-            /// would allow an attacker to guess one of the values. This is suitable for
-            /// comparing HMAC digests or secret values like authentication cookies or [capability urls](https://www.w3.org/TR/capability-urls/).
-            ///
-            /// <c>a</c> and <c>b</c> must both be <c>Buffer</c>s, <c>TypedArray</c>s, or <c>DataView</c>s, and they
-            /// must have the same byte length. An error is thrown if <c>a</c> and <c>b</c> have
-            /// different byte lengths.
-            ///
-            /// If at least one of <c>a</c> and <c>b</c> is a <c>TypedArray</c> with more than one byte per
-            /// entry, such as <c>Uint16Array</c>, the result will be computed using the platform
-            /// byte order.
-            ///
-            /// **When both of the inputs are <c>Float32Array</c>s or <c>Float64Array</c>s, this function might return unexpected results due to IEEE 754**
-            /// **encoding of floating-point numbers. In particular, neither <c>x === y</c> nor <c>Object.is(x, y)</c> implies that the byte representations of two floating-point**
-            /// **numbers <c>x</c> and <c>y</c> are equal.**
-            ///
-            /// Use of <c>crypto.timingSafeEqual</c> does not guarantee that the _surrounding_ code
-            /// is timing-safe. Care should be taken to ensure that the surrounding code does
-            /// not introduce timing vulnerabilities.
-            /// </summary>
-            [<Import("timingSafeEqual", "node:crypto")>]
-            static member timingSafeEqual(a: obj, b: Node.NodeJS.ArrayBufferView) : bool =
+            static member timingSafeEqual(a: ArrayBufferLike, b: ArrayBufferLike) : bool =
                 nativeOnly
 
             /// <summary>
@@ -56401,7 +56353,41 @@ AsyncLocalStorage.snapshot()""")>]
             /// not introduce timing vulnerabilities.
             /// </summary>
             [<Import("timingSafeEqual", "node:crypto")>]
-            static member timingSafeEqual(a: Node.NodeJS.ArrayBufferView, b: obj) : bool =
+            static member timingSafeEqual
+                (a: ArrayBufferLike, b: Node.NodeJS.ArrayBufferView)
+                : bool
+                =
+                nativeOnly
+
+            /// <summary>
+            /// This function compares the underlying bytes that represent the given <c>ArrayBuffer</c>, <c>TypedArray</c>, or <c>DataView</c> instances using a constant-time
+            /// algorithm.
+            ///
+            /// This function does not leak timing information that
+            /// would allow an attacker to guess one of the values. This is suitable for
+            /// comparing HMAC digests or secret values like authentication cookies or [capability urls](https://www.w3.org/TR/capability-urls/).
+            ///
+            /// <c>a</c> and <c>b</c> must both be <c>Buffer</c>s, <c>TypedArray</c>s, or <c>DataView</c>s, and they
+            /// must have the same byte length. An error is thrown if <c>a</c> and <c>b</c> have
+            /// different byte lengths.
+            ///
+            /// If at least one of <c>a</c> and <c>b</c> is a <c>TypedArray</c> with more than one byte per
+            /// entry, such as <c>Uint16Array</c>, the result will be computed using the platform
+            /// byte order.
+            ///
+            /// **When both of the inputs are <c>Float32Array</c>s or <c>Float64Array</c>s, this function might return unexpected results due to IEEE 754**
+            /// **encoding of floating-point numbers. In particular, neither <c>x === y</c> nor <c>Object.is(x, y)</c> implies that the byte representations of two floating-point**
+            /// **numbers <c>x</c> and <c>y</c> are equal.**
+            ///
+            /// Use of <c>crypto.timingSafeEqual</c> does not guarantee that the _surrounding_ code
+            /// is timing-safe. Care should be taken to ensure that the surrounding code does
+            /// not introduce timing vulnerabilities.
+            /// </summary>
+            [<Import("timingSafeEqual", "node:crypto")>]
+            static member timingSafeEqual
+                (a: Node.NodeJS.ArrayBufferView, b: ArrayBufferLike)
+                : bool
+                =
                 nativeOnly
 
             /// <summary>
@@ -56588,7 +56574,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member sign
                 (
                     algorithm: string option,
-                    data: obj,
+                    data: ArrayBufferLike,
                     key:
                         U4<
                             Node.crypto.KeyLike,
@@ -56656,7 +56642,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member sign
                 (
                     algorithm: string option,
-                    data: obj,
+                    data: ArrayBufferLike,
                     key:
                         U4<
                             Node.crypto.KeyLike,
@@ -56760,7 +56746,7 @@ AsyncLocalStorage.snapshot()""")>]
                             Node.crypto.VerifyPublicKeyInput,
                             Node.crypto.VerifyJsonWebKeyInput
                          >,
-                    signature: obj
+                    signature: ArrayBufferLike
                 )
                 : bool
                 =
@@ -56830,7 +56816,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member verify
                 (
                     algorithm: string option,
-                    data: obj,
+                    data: ArrayBufferLike,
                     key:
                         U4<
                             Node.crypto.KeyLike,
@@ -56869,7 +56855,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member verify
                 (
                     algorithm: string option,
-                    data: obj,
+                    data: ArrayBufferLike,
                     key:
                         U4<
                             Node.crypto.KeyLike,
@@ -56877,7 +56863,7 @@ AsyncLocalStorage.snapshot()""")>]
                             Node.crypto.VerifyPublicKeyInput,
                             Node.crypto.VerifyJsonWebKeyInput
                          >,
-                    signature: obj
+                    signature: ArrayBufferLike
                 )
                 : bool
                 =
@@ -56908,7 +56894,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member verify
                 (
                     algorithm: string option,
-                    data: obj,
+                    data: ArrayBufferLike,
                     key:
                         U4<
                             Node.crypto.KeyLike,
@@ -56994,7 +56980,7 @@ AsyncLocalStorage.snapshot()""")>]
                             Node.crypto.VerifyPublicKeyInput,
                             Node.crypto.VerifyJsonWebKeyInput
                          >,
-                    signature: obj
+                    signature: ArrayBufferLike
                 )
                 : bool
                 =
@@ -57070,7 +57056,7 @@ AsyncLocalStorage.snapshot()""")>]
                             Node.crypto.VerifyPublicKeyInput,
                             Node.crypto.VerifyJsonWebKeyInput
                          >,
-                    signature: obj,
+                    signature: ArrayBufferLike,
                     callback: Node.crypto.Exports.verify__.callback
                 )
                 : unit
@@ -57100,7 +57086,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member verify
                 (
                     algorithm: string option,
-                    data: obj,
+                    data: ArrayBufferLike,
                     key:
                         U4<
                             Node.crypto.KeyLike,
@@ -57119,7 +57105,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member verify
                 (
                     algorithm: string option,
-                    data: obj,
+                    data: ArrayBufferLike,
                     key:
                         U4<
                             Node.crypto.KeyLike,
@@ -57127,7 +57113,7 @@ AsyncLocalStorage.snapshot()""")>]
                             Node.crypto.VerifyPublicKeyInput,
                             Node.crypto.VerifyJsonWebKeyInput
                          >,
-                    signature: obj,
+                    signature: ArrayBufferLike,
                     callback: Node.crypto.Exports.verify__.callback
                 )
                 : unit
@@ -57138,7 +57124,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member verify
                 (
                     algorithm: string option,
-                    data: obj,
+                    data: ArrayBufferLike,
                     key:
                         U4<
                             Node.crypto.KeyLike,
@@ -57184,7 +57170,7 @@ AsyncLocalStorage.snapshot()""")>]
                             Node.crypto.VerifyPublicKeyInput,
                             Node.crypto.VerifyJsonWebKeyInput
                          >,
-                    signature: obj,
+                    signature: ArrayBufferLike,
                     callback: Node.crypto.Exports.verify__.callback
                 )
                 : unit
@@ -57229,7 +57215,10 @@ AsyncLocalStorage.snapshot()""")>]
             /// If the <c>callback</c> function is provided this function uses libuv's threadpool.
             /// </summary>
             [<Import("decapsulate", "node:crypto")>]
-            static member decapsulate(key: string, ciphertext: obj) : Node.NonSharedBuffer =
+            static member decapsulate
+                (key: string, ciphertext: ArrayBufferLike)
+                : Node.NonSharedBuffer
+                =
                 nativeOnly
 
             /// <summary>
@@ -57276,29 +57265,8 @@ AsyncLocalStorage.snapshot()""")>]
             /// If the <c>callback</c> function is provided this function uses libuv's threadpool.
             /// </summary>
             [<Import("decapsulate", "node:crypto")>]
-            static member decapsulate(key: obj, ciphertext: obj) : Node.NonSharedBuffer = nativeOnly
-
-            /// <summary>
-            /// Key decapsulation using a KEM algorithm with a private key.
-            ///
-            /// Supported key types and their KEM algorithms are:
-            ///
-            /// * <c>'rsa'</c> RSA Secret Value Encapsulation
-            /// * <c>'ec'</c> DHKEM(P-256, HKDF-SHA256), DHKEM(P-384, HKDF-SHA256), DHKEM(P-521, HKDF-SHA256)
-            /// * <c>'x25519'</c> DHKEM(X25519, HKDF-SHA256)
-            /// * <c>'x448'</c> DHKEM(X448, HKDF-SHA512)
-            /// * <c>'ml-kem-512'</c> ML-KEM
-            /// * <c>'ml-kem-768'</c> ML-KEM
-            /// * <c>'ml-kem-1024'</c> ML-KEM
-            ///
-            /// If <c>key</c> is not a <see href="KeyObject">KeyObject</see>, this function behaves as if <c>key</c> had been
-            /// passed to <c>crypto.createPrivateKey()</c>.
-            ///
-            /// If the <c>callback</c> function is provided this function uses libuv's threadpool.
-            /// </summary>
-            [<Import("decapsulate", "node:crypto")>]
             static member decapsulate
-                (key: obj, ciphertext: Node.NodeJS.ArrayBufferView)
+                (key: ArrayBufferLike, ciphertext: ArrayBufferLike)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -57323,7 +57291,32 @@ AsyncLocalStorage.snapshot()""")>]
             /// </summary>
             [<Import("decapsulate", "node:crypto")>]
             static member decapsulate
-                (key: Node.NodeJS.ArrayBufferView, ciphertext: obj)
+                (key: ArrayBufferLike, ciphertext: Node.NodeJS.ArrayBufferView)
+                : Node.NonSharedBuffer
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Key decapsulation using a KEM algorithm with a private key.
+            ///
+            /// Supported key types and their KEM algorithms are:
+            ///
+            /// * <c>'rsa'</c> RSA Secret Value Encapsulation
+            /// * <c>'ec'</c> DHKEM(P-256, HKDF-SHA256), DHKEM(P-384, HKDF-SHA256), DHKEM(P-521, HKDF-SHA256)
+            /// * <c>'x25519'</c> DHKEM(X25519, HKDF-SHA256)
+            /// * <c>'x448'</c> DHKEM(X448, HKDF-SHA512)
+            /// * <c>'ml-kem-512'</c> ML-KEM
+            /// * <c>'ml-kem-768'</c> ML-KEM
+            /// * <c>'ml-kem-1024'</c> ML-KEM
+            ///
+            /// If <c>key</c> is not a <see href="KeyObject">KeyObject</see>, this function behaves as if <c>key</c> had been
+            /// passed to <c>crypto.createPrivateKey()</c>.
+            ///
+            /// If the <c>callback</c> function is provided this function uses libuv's threadpool.
+            /// </summary>
+            [<Import("decapsulate", "node:crypto")>]
+            static member decapsulate
+                (key: Node.NodeJS.ArrayBufferView, ciphertext: ArrayBufferLike)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -57373,7 +57366,7 @@ AsyncLocalStorage.snapshot()""")>]
             /// </summary>
             [<Import("decapsulate", "node:crypto")>]
             static member decapsulate
-                (key: Node.crypto.KeyObject, ciphertext: obj)
+                (key: Node.crypto.KeyObject, ciphertext: ArrayBufferLike)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -57423,7 +57416,7 @@ AsyncLocalStorage.snapshot()""")>]
             /// </summary>
             [<Import("decapsulate", "node:crypto")>]
             static member decapsulate
-                (key: Node.crypto.PrivateKeyInput, ciphertext: obj)
+                (key: Node.crypto.PrivateKeyInput, ciphertext: ArrayBufferLike)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -57473,7 +57466,7 @@ AsyncLocalStorage.snapshot()""")>]
             /// </summary>
             [<Import("decapsulate", "node:crypto")>]
             static member decapsulate
-                (key: Node.crypto.RawPrivateKeyInput, ciphertext: obj)
+                (key: Node.crypto.RawPrivateKeyInput, ciphertext: ArrayBufferLike)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -57523,7 +57516,7 @@ AsyncLocalStorage.snapshot()""")>]
             /// </summary>
             [<Import("decapsulate", "node:crypto")>]
             static member decapsulate
-                (key: Node.crypto.JsonWebKeyInput, ciphertext: obj)
+                (key: Node.crypto.JsonWebKeyInput, ciphertext: ArrayBufferLike)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -57555,7 +57548,11 @@ AsyncLocalStorage.snapshot()""")>]
 
             [<Import("decapsulate", "node:crypto")>]
             static member decapsulate
-                (key: string, ciphertext: obj, callback: Node.crypto.Exports.decapsulate__.callback)
+                (
+                    key: string,
+                    ciphertext: ArrayBufferLike,
+                    callback: Node.crypto.Exports.decapsulate__.callback
+                )
                 : unit
                 =
                 nativeOnly
@@ -57573,7 +57570,11 @@ AsyncLocalStorage.snapshot()""")>]
 
             [<Import("decapsulate", "node:crypto")>]
             static member decapsulate
-                (key: obj, ciphertext: obj, callback: Node.crypto.Exports.decapsulate__.callback)
+                (
+                    key: ArrayBufferLike,
+                    ciphertext: ArrayBufferLike,
+                    callback: Node.crypto.Exports.decapsulate__.callback
+                )
                 : unit
                 =
                 nativeOnly
@@ -57581,7 +57582,7 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("decapsulate", "node:crypto")>]
             static member decapsulate
                 (
-                    key: obj,
+                    key: ArrayBufferLike,
                     ciphertext: Node.NodeJS.ArrayBufferView,
                     callback: Node.crypto.Exports.decapsulate__.callback
                 )
@@ -57593,7 +57594,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member decapsulate
                 (
                     key: Node.NodeJS.ArrayBufferView,
-                    ciphertext: obj,
+                    ciphertext: ArrayBufferLike,
                     callback: Node.crypto.Exports.decapsulate__.callback
                 )
                 : unit
@@ -57615,7 +57616,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member decapsulate
                 (
                     key: Node.crypto.KeyObject,
-                    ciphertext: obj,
+                    ciphertext: ArrayBufferLike,
                     callback: Node.crypto.Exports.decapsulate__.callback
                 )
                 : unit
@@ -57637,7 +57638,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member decapsulate
                 (
                     key: Node.crypto.PrivateKeyInput,
-                    ciphertext: obj,
+                    ciphertext: ArrayBufferLike,
                     callback: Node.crypto.Exports.decapsulate__.callback
                 )
                 : unit
@@ -57659,7 +57660,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member decapsulate
                 (
                     key: Node.crypto.RawPrivateKeyInput,
-                    ciphertext: obj,
+                    ciphertext: ArrayBufferLike,
                     callback: Node.crypto.Exports.decapsulate__.callback
                 )
                 : unit
@@ -57681,7 +57682,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member decapsulate
                 (
                     key: Node.crypto.JsonWebKeyInput,
-                    ciphertext: obj,
+                    ciphertext: ArrayBufferLike,
                     callback: Node.crypto.Exports.decapsulate__.callback
                 )
                 : unit
@@ -57763,7 +57764,8 @@ AsyncLocalStorage.snapshot()""")>]
             /// If the <c>callback</c> function is provided this function uses libuv's threadpool.
             /// </summary>
             [<Import("encapsulate", "node:crypto")>]
-            static member encapsulate(key: obj) : Node.crypto.Exports.encapsulate__ = nativeOnly
+            static member encapsulate(key: ArrayBufferLike) : Node.crypto.Exports.encapsulate__ =
+                nativeOnly
 
             /// <summary>
             /// Key encapsulation using a KEM algorithm with a public key.
@@ -57899,7 +57901,7 @@ AsyncLocalStorage.snapshot()""")>]
 
             [<Import("encapsulate", "node:crypto")>]
             static member encapsulate
-                (key: obj, callback: Node.crypto.Exports.encapsulate__.callback)
+                (key: ArrayBufferLike, callback: Node.crypto.Exports.encapsulate__.callback)
                 : unit
                 =
                 nativeOnly
@@ -58121,7 +58123,7 @@ AsyncLocalStorage.snapshot()""")>]
             /// the encoded <c>TypedArray</c> into this API instead.
             /// </param>
             [<Import("hash", "node:crypto")>]
-            static member hash(algorithm: string, data: obj) : string = nativeOnly
+            static member hash(algorithm: string, data: ArrayBufferLike) : string = nativeOnly
 
             /// <summary>
             /// A utility for creating one-shot hash digests of data. It can be faster than
@@ -58164,7 +58166,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member hash
                 (
                     algorithm: string,
-                    data: obj,
+                    data: ArrayBufferLike,
                     options: Node.crypto.OneShotDigestOptionsWithStringEncoding
                 )
                 : string
@@ -58210,7 +58212,7 @@ AsyncLocalStorage.snapshot()""")>]
             /// </param>
             [<Import("hash", "node:crypto")>]
             static member hash
-                (algorithm: string, data: obj, options: Node.BufferEncoding)
+                (algorithm: string, data: ArrayBufferLike, options: Node.BufferEncoding)
                 : string
                 =
                 nativeOnly
@@ -58357,7 +58359,11 @@ AsyncLocalStorage.snapshot()""")>]
 
             [<Import("hash", "node:crypto")>]
             static member hash
-                (algorithm: string, data: obj, options: Node.crypto.Exports.hash__.options)
+                (
+                    algorithm: string,
+                    data: ArrayBufferLike,
+                    options: Node.crypto.Exports.hash__.options
+                )
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -58382,7 +58388,11 @@ AsyncLocalStorage.snapshot()""")>]
 
             [<Import("hash", "node:crypto")>]
             static member hash
-                (algorithm: string, data: obj, options: Node.crypto.Exports.hash__.options_1)
+                (
+                    algorithm: string,
+                    data: ArrayBufferLike,
+                    options: Node.crypto.Exports.hash__.options_1
+                )
                 : U2<string, Node.NonSharedBuffer>
                 =
                 nativeOnly
@@ -58527,7 +58537,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     digest: string,
                     ikm: string,
-                    salt: obj,
+                    salt: ArrayBufferLike,
                     info: Node.crypto.BinaryLike,
                     keylen: float,
                     callback: Node.crypto.Exports.hkdf__.callback
@@ -58626,7 +58636,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member hkdf
                 (
                     digest: string,
-                    ikm: obj,
+                    ikm: ArrayBufferLike,
                     salt: string,
                     info: Node.crypto.BinaryLike,
                     keylen: float,
@@ -58676,8 +58686,8 @@ AsyncLocalStorage.snapshot()""")>]
             static member hkdf
                 (
                     digest: string,
-                    ikm: obj,
-                    salt: obj,
+                    ikm: ArrayBufferLike,
+                    salt: ArrayBufferLike,
                     info: Node.crypto.BinaryLike,
                     keylen: float,
                     callback: Node.crypto.Exports.hkdf__.callback
@@ -58726,7 +58736,7 @@ AsyncLocalStorage.snapshot()""")>]
             static member hkdf
                 (
                     digest: string,
-                    ikm: obj,
+                    ikm: ArrayBufferLike,
                     salt: Node.NodeJS.ArrayBufferView,
                     info: Node.crypto.BinaryLike,
                     keylen: float,
@@ -58827,7 +58837,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     digest: string,
                     ikm: Node.NodeJS.ArrayBufferView,
-                    salt: obj,
+                    salt: ArrayBufferLike,
                     info: Node.crypto.BinaryLike,
                     keylen: float,
                     callback: Node.crypto.Exports.hkdf__.callback
@@ -58977,7 +58987,7 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     digest: string,
                     ikm: Node.crypto.KeyObject,
-                    salt: obj,
+                    salt: ArrayBufferLike,
                     info: Node.crypto.BinaryLike,
                     keylen: float,
                     callback: Node.crypto.Exports.hkdf__.callback
@@ -59080,7 +59090,7 @@ AsyncLocalStorage.snapshot()""")>]
                     info: Node.crypto.BinaryLike,
                     keylen: float
                 )
-                : obj
+                : JS.ArrayBuffer
                 =
                 nativeOnly
 
@@ -59121,8 +59131,14 @@ AsyncLocalStorage.snapshot()""")>]
             /// </param>
             [<Import("hkdfSync", "node:crypto")>]
             static member hkdfSync
-                (digest: string, ikm: string, salt: obj, info: Node.crypto.BinaryLike, keylen: float)
-                : obj
+                (
+                    digest: string,
+                    ikm: string,
+                    salt: ArrayBufferLike,
+                    info: Node.crypto.BinaryLike,
+                    keylen: float
+                )
+                : JS.ArrayBuffer
                 =
                 nativeOnly
 
@@ -59170,91 +59186,7 @@ AsyncLocalStorage.snapshot()""")>]
                     info: Node.crypto.BinaryLike,
                     keylen: float
                 )
-                : obj
-                =
-                nativeOnly
-
-            /// <summary>
-            /// Provides a synchronous HKDF key derivation function as defined in RFC 5869\. The
-            /// given <c>ikm</c>, <c>salt</c> and <c>info</c> are used with the <c>digest</c> to derive a key of <c>keylen</c> bytes.
-            ///
-            /// The successfully generated <c>derivedKey</c> will be returned as an [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer).
-            ///
-            /// An error will be thrown if any of the input arguments specify invalid values or
-            /// types, or if the derived key cannot be generated.
-            ///
-            /// <code lang="js">
-            /// import { Buffer } from 'node:buffer';
-            /// const {
-            ///   hkdfSync,
-            /// } = await import('node:crypto');
-            ///
-            /// const derivedKey = hkdfSync('sha512', 'key', 'salt', 'info', 64);
-            /// console.log(Buffer.from(derivedKey).toString('hex'));  // '24156e2...5391653'
-            /// </code>
-            /// </summary>
-            /// <param name="digest">
-            /// The digest algorithm to use.
-            /// </param>
-            /// <param name="ikm">
-            /// The input keying material. Must be provided but can be zero-length.
-            /// </param>
-            /// <param name="salt">
-            /// The salt value. Must be provided but can be zero-length.
-            /// </param>
-            /// <param name="info">
-            /// Additional info value. Must be provided but can be zero-length, and cannot be more than 1024 bytes.
-            /// </param>
-            /// <param name="keylen">
-            /// The length of the key to generate. Must be greater than 0. The maximum allowable value is <c>255</c> times the number of bytes produced by the selected digest function (e.g. <c>sha512</c>
-            /// generates 64-byte hashes, making the maximum HKDF output 16320 bytes).
-            /// </param>
-            [<Import("hkdfSync", "node:crypto")>]
-            static member hkdfSync
-                (digest: string, ikm: obj, salt: string, info: Node.crypto.BinaryLike, keylen: float)
-                : obj
-                =
-                nativeOnly
-
-            /// <summary>
-            /// Provides a synchronous HKDF key derivation function as defined in RFC 5869\. The
-            /// given <c>ikm</c>, <c>salt</c> and <c>info</c> are used with the <c>digest</c> to derive a key of <c>keylen</c> bytes.
-            ///
-            /// The successfully generated <c>derivedKey</c> will be returned as an [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer).
-            ///
-            /// An error will be thrown if any of the input arguments specify invalid values or
-            /// types, or if the derived key cannot be generated.
-            ///
-            /// <code lang="js">
-            /// import { Buffer } from 'node:buffer';
-            /// const {
-            ///   hkdfSync,
-            /// } = await import('node:crypto');
-            ///
-            /// const derivedKey = hkdfSync('sha512', 'key', 'salt', 'info', 64);
-            /// console.log(Buffer.from(derivedKey).toString('hex'));  // '24156e2...5391653'
-            /// </code>
-            /// </summary>
-            /// <param name="digest">
-            /// The digest algorithm to use.
-            /// </param>
-            /// <param name="ikm">
-            /// The input keying material. Must be provided but can be zero-length.
-            /// </param>
-            /// <param name="salt">
-            /// The salt value. Must be provided but can be zero-length.
-            /// </param>
-            /// <param name="info">
-            /// Additional info value. Must be provided but can be zero-length, and cannot be more than 1024 bytes.
-            /// </param>
-            /// <param name="keylen">
-            /// The length of the key to generate. Must be greater than 0. The maximum allowable value is <c>255</c> times the number of bytes produced by the selected digest function (e.g. <c>sha512</c>
-            /// generates 64-byte hashes, making the maximum HKDF output 16320 bytes).
-            /// </param>
-            [<Import("hkdfSync", "node:crypto")>]
-            static member hkdfSync
-                (digest: string, ikm: obj, salt: obj, info: Node.crypto.BinaryLike, keylen: float)
-                : obj
+                : JS.ArrayBuffer
                 =
                 nativeOnly
 
@@ -59297,12 +59229,108 @@ AsyncLocalStorage.snapshot()""")>]
             static member hkdfSync
                 (
                     digest: string,
-                    ikm: obj,
+                    ikm: ArrayBufferLike,
+                    salt: string,
+                    info: Node.crypto.BinaryLike,
+                    keylen: float
+                )
+                : JS.ArrayBuffer
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Provides a synchronous HKDF key derivation function as defined in RFC 5869\. The
+            /// given <c>ikm</c>, <c>salt</c> and <c>info</c> are used with the <c>digest</c> to derive a key of <c>keylen</c> bytes.
+            ///
+            /// The successfully generated <c>derivedKey</c> will be returned as an [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer).
+            ///
+            /// An error will be thrown if any of the input arguments specify invalid values or
+            /// types, or if the derived key cannot be generated.
+            ///
+            /// <code lang="js">
+            /// import { Buffer } from 'node:buffer';
+            /// const {
+            ///   hkdfSync,
+            /// } = await import('node:crypto');
+            ///
+            /// const derivedKey = hkdfSync('sha512', 'key', 'salt', 'info', 64);
+            /// console.log(Buffer.from(derivedKey).toString('hex'));  // '24156e2...5391653'
+            /// </code>
+            /// </summary>
+            /// <param name="digest">
+            /// The digest algorithm to use.
+            /// </param>
+            /// <param name="ikm">
+            /// The input keying material. Must be provided but can be zero-length.
+            /// </param>
+            /// <param name="salt">
+            /// The salt value. Must be provided but can be zero-length.
+            /// </param>
+            /// <param name="info">
+            /// Additional info value. Must be provided but can be zero-length, and cannot be more than 1024 bytes.
+            /// </param>
+            /// <param name="keylen">
+            /// The length of the key to generate. Must be greater than 0. The maximum allowable value is <c>255</c> times the number of bytes produced by the selected digest function (e.g. <c>sha512</c>
+            /// generates 64-byte hashes, making the maximum HKDF output 16320 bytes).
+            /// </param>
+            [<Import("hkdfSync", "node:crypto")>]
+            static member hkdfSync
+                (
+                    digest: string,
+                    ikm: ArrayBufferLike,
+                    salt: ArrayBufferLike,
+                    info: Node.crypto.BinaryLike,
+                    keylen: float
+                )
+                : JS.ArrayBuffer
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Provides a synchronous HKDF key derivation function as defined in RFC 5869\. The
+            /// given <c>ikm</c>, <c>salt</c> and <c>info</c> are used with the <c>digest</c> to derive a key of <c>keylen</c> bytes.
+            ///
+            /// The successfully generated <c>derivedKey</c> will be returned as an [ArrayBuffer](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/ArrayBuffer).
+            ///
+            /// An error will be thrown if any of the input arguments specify invalid values or
+            /// types, or if the derived key cannot be generated.
+            ///
+            /// <code lang="js">
+            /// import { Buffer } from 'node:buffer';
+            /// const {
+            ///   hkdfSync,
+            /// } = await import('node:crypto');
+            ///
+            /// const derivedKey = hkdfSync('sha512', 'key', 'salt', 'info', 64);
+            /// console.log(Buffer.from(derivedKey).toString('hex'));  // '24156e2...5391653'
+            /// </code>
+            /// </summary>
+            /// <param name="digest">
+            /// The digest algorithm to use.
+            /// </param>
+            /// <param name="ikm">
+            /// The input keying material. Must be provided but can be zero-length.
+            /// </param>
+            /// <param name="salt">
+            /// The salt value. Must be provided but can be zero-length.
+            /// </param>
+            /// <param name="info">
+            /// Additional info value. Must be provided but can be zero-length, and cannot be more than 1024 bytes.
+            /// </param>
+            /// <param name="keylen">
+            /// The length of the key to generate. Must be greater than 0. The maximum allowable value is <c>255</c> times the number of bytes produced by the selected digest function (e.g. <c>sha512</c>
+            /// generates 64-byte hashes, making the maximum HKDF output 16320 bytes).
+            /// </param>
+            [<Import("hkdfSync", "node:crypto")>]
+            static member hkdfSync
+                (
+                    digest: string,
+                    ikm: ArrayBufferLike,
                     salt: Node.NodeJS.ArrayBufferView,
                     info: Node.crypto.BinaryLike,
                     keylen: float
                 )
-                : obj
+                : JS.ArrayBuffer
                 =
                 nativeOnly
 
@@ -59350,7 +59378,7 @@ AsyncLocalStorage.snapshot()""")>]
                     info: Node.crypto.BinaryLike,
                     keylen: float
                 )
-                : obj
+                : JS.ArrayBuffer
                 =
                 nativeOnly
 
@@ -59394,11 +59422,11 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     digest: string,
                     ikm: Node.NodeJS.ArrayBufferView,
-                    salt: obj,
+                    salt: ArrayBufferLike,
                     info: Node.crypto.BinaryLike,
                     keylen: float
                 )
-                : obj
+                : JS.ArrayBuffer
                 =
                 nativeOnly
 
@@ -59446,7 +59474,7 @@ AsyncLocalStorage.snapshot()""")>]
                     info: Node.crypto.BinaryLike,
                     keylen: float
                 )
-                : obj
+                : JS.ArrayBuffer
                 =
                 nativeOnly
 
@@ -59494,7 +59522,7 @@ AsyncLocalStorage.snapshot()""")>]
                     info: Node.crypto.BinaryLike,
                     keylen: float
                 )
-                : obj
+                : JS.ArrayBuffer
                 =
                 nativeOnly
 
@@ -59538,11 +59566,11 @@ AsyncLocalStorage.snapshot()""")>]
                 (
                     digest: string,
                     ikm: Node.crypto.KeyObject,
-                    salt: obj,
+                    salt: ArrayBufferLike,
                     info: Node.crypto.BinaryLike,
                     keylen: float
                 )
-                : obj
+                : JS.ArrayBuffer
                 =
                 nativeOnly
 
@@ -59590,7 +59618,7 @@ AsyncLocalStorage.snapshot()""")>]
                     info: Node.crypto.BinaryLike,
                     keylen: float
                 )
-                : obj
+                : JS.ArrayBuffer
                 =
                 nativeOnly
 
@@ -59717,12 +59745,12 @@ AsyncLocalStorage.snapshot()""")>]
             /// The size (in bits) of the prime to generate.
             /// </param>
             [<Import("generatePrimeSync", "node:crypto")>]
-            static member generatePrimeSync(size: float) : obj = nativeOnly
+            static member generatePrimeSync(size: float) : JS.ArrayBuffer = nativeOnly
 
             [<Import("generatePrimeSync", "node:crypto")>]
             static member generatePrimeSync
                 (size: float, options: Node.crypto.GeneratePrimeOptionsArrayBuffer)
-                : obj
+                : JS.ArrayBuffer
                 =
                 nativeOnly
 
@@ -59736,7 +59764,7 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("generatePrimeSync", "node:crypto")>]
             static member generatePrimeSync
                 (size: float, options: Node.crypto.GeneratePrimeOptions)
-                : U2<obj, bigint>
+                : U2<JS.ArrayBuffer, bigint>
                 =
                 nativeOnly
 
@@ -59748,7 +59776,7 @@ AsyncLocalStorage.snapshot()""")>]
             /// </param>
             [<Import("checkPrime", "node:crypto")>]
             static member checkPrime
-                (value: obj, callback: Node.crypto.Exports.checkPrime__.callback)
+                (value: ArrayBufferLike, callback: Node.crypto.Exports.checkPrime__.callback)
                 : unit
                 =
                 nativeOnly
@@ -59785,7 +59813,7 @@ AsyncLocalStorage.snapshot()""")>]
             [<Import("checkPrime", "node:crypto")>]
             static member checkPrime
                 (
-                    value: obj,
+                    value: ArrayBufferLike,
                     options: Node.crypto.CheckPrimeOptions,
                     callback: Node.crypto.Exports.checkPrime__.callback
                 )
@@ -59826,7 +59854,7 @@ AsyncLocalStorage.snapshot()""")>]
             /// </returns>
             [<Import("checkPrimeSync", "node:crypto")>]
             static member checkPrimeSync
-                (candidate: obj, ?options: Node.crypto.CheckPrimeOptions)
+                (candidate: ArrayBufferLike, ?options: Node.crypto.CheckPrimeOptions)
                 : bool
                 =
                 nativeOnly
@@ -60121,9 +60149,8 @@ AsyncLocalStorage.snapshot()""")>]
             /// <returns>
             /// The challenge component of the <c>spkac</c> data structure, which includes a public key and a challenge.
             /// </returns>
-            [<Emit("""import { Certificate } from "node:crypto";
-Certificate.exportChallenge($0, $1)""")>]
-            static member inline exportChallenge
+            [<Emit("import { Certificate } from \"node:crypto\";\nCertificate.exportChallenge($0, $1)")>]
+            static member inline exportChallenge_
                 (spkac: string, ?encoding: Node.BufferEncoding)
                 : Node.NonSharedBuffer
                 =
@@ -60144,10 +60171,9 @@ Certificate.exportChallenge($0, $1)""")>]
             /// <returns>
             /// The challenge component of the <c>spkac</c> data structure, which includes a public key and a challenge.
             /// </returns>
-            [<Emit("""import { Certificate } from "node:crypto";
-Certificate.exportChallenge($0, $1)""")>]
-            static member inline exportChallenge
-                (spkac: obj, ?encoding: Node.BufferEncoding)
+            [<Emit("import { Certificate } from \"node:crypto\";\nCertificate.exportChallenge($0, $1)")>]
+            static member inline exportChallenge_
+                (spkac: ArrayBufferLike, ?encoding: Node.BufferEncoding)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -60167,9 +60193,8 @@ Certificate.exportChallenge($0, $1)""")>]
             /// <returns>
             /// The challenge component of the <c>spkac</c> data structure, which includes a public key and a challenge.
             /// </returns>
-            [<Emit("""import { Certificate } from "node:crypto";
-Certificate.exportChallenge($0, $1)""")>]
-            static member inline exportChallenge
+            [<Emit("import { Certificate } from \"node:crypto\";\nCertificate.exportChallenge($0, $1)")>]
+            static member inline exportChallenge_
                 (spkac: Node.NodeJS.ArrayBufferView, ?encoding: Node.BufferEncoding)
                 : Node.NonSharedBuffer
                 =
@@ -60190,9 +60215,8 @@ Certificate.exportChallenge($0, $1)""")>]
             /// <returns>
             /// The public key component of the <c>spkac</c> data structure, which includes a public key and a challenge.
             /// </returns>
-            [<Emit("""import { Certificate } from "node:crypto";
-Certificate.exportPublicKey($0, $1)""")>]
-            static member inline exportPublicKey
+            [<Emit("import { Certificate } from \"node:crypto\";\nCertificate.exportPublicKey($0, $1)")>]
+            static member inline exportPublicKey_
                 (spkac: string, ?encoding: Node.BufferEncoding)
                 : Node.NonSharedBuffer
                 =
@@ -60213,10 +60237,9 @@ Certificate.exportPublicKey($0, $1)""")>]
             /// <returns>
             /// The public key component of the <c>spkac</c> data structure, which includes a public key and a challenge.
             /// </returns>
-            [<Emit("""import { Certificate } from "node:crypto";
-Certificate.exportPublicKey($0, $1)""")>]
-            static member inline exportPublicKey
-                (spkac: obj, ?encoding: Node.BufferEncoding)
+            [<Emit("import { Certificate } from \"node:crypto\";\nCertificate.exportPublicKey($0, $1)")>]
+            static member inline exportPublicKey_
+                (spkac: ArrayBufferLike, ?encoding: Node.BufferEncoding)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -60236,9 +60259,8 @@ Certificate.exportPublicKey($0, $1)""")>]
             /// <returns>
             /// The public key component of the <c>spkac</c> data structure, which includes a public key and a challenge.
             /// </returns>
-            [<Emit("""import { Certificate } from "node:crypto";
-Certificate.exportPublicKey($0, $1)""")>]
-            static member inline exportPublicKey
+            [<Emit("import { Certificate } from \"node:crypto\";\nCertificate.exportPublicKey($0, $1)")>]
+            static member inline exportPublicKey_
                 (spkac: Node.NodeJS.ArrayBufferView, ?encoding: Node.BufferEncoding)
                 : Node.NonSharedBuffer
                 =
@@ -60260,9 +60282,11 @@ Certificate.exportPublicKey($0, $1)""")>]
             /// <returns>
             /// <c>true</c> if the given <c>spkac</c> data structure is valid, <c>false</c> otherwise.
             /// </returns>
-            [<Emit("""import { Certificate } from "node:crypto";
-Certificate.verifySpkac($0, $1)""")>]
-            static member inline verifySpkac(spkac: string, ?encoding: Node.BufferEncoding) : bool =
+            [<Emit("import { Certificate } from \"node:crypto\";\nCertificate.verifySpkac($0, $1)")>]
+            static member inline verifySpkac_
+                (spkac: string, ?encoding: Node.BufferEncoding)
+                : bool
+                =
                 nativeOnly
 
             /// <summary>
@@ -60281,9 +60305,11 @@ Certificate.verifySpkac($0, $1)""")>]
             /// <returns>
             /// <c>true</c> if the given <c>spkac</c> data structure is valid, <c>false</c> otherwise.
             /// </returns>
-            [<Emit("""import { Certificate } from "node:crypto";
-Certificate.verifySpkac($0, $1)""")>]
-            static member inline verifySpkac(spkac: obj, ?encoding: Node.BufferEncoding) : bool =
+            [<Emit("import { Certificate } from \"node:crypto\";\nCertificate.verifySpkac($0, $1)")>]
+            static member inline verifySpkac_
+                (spkac: ArrayBufferLike, ?encoding: Node.BufferEncoding)
+                : bool
+                =
                 nativeOnly
 
             /// <summary>
@@ -60302,9 +60328,8 @@ Certificate.verifySpkac($0, $1)""")>]
             /// <returns>
             /// <c>true</c> if the given <c>spkac</c> data structure is valid, <c>false</c> otherwise.
             /// </returns>
-            [<Emit("""import { Certificate } from "node:crypto";
-Certificate.verifySpkac($0, $1)""")>]
-            static member inline verifySpkac
+            [<Emit("import { Certificate } from \"node:crypto\";\nCertificate.verifySpkac($0, $1)")>]
+            static member inline verifySpkac_
                 (spkac: Node.NodeJS.ArrayBufferView, ?encoding: Node.BufferEncoding)
                 : bool
                 =
@@ -60330,7 +60355,7 @@ Certificate.verifySpkac($0, $1)""")>]
             /// </returns>
             [<Obsolete>]
             abstract member exportChallenge:
-                spkac: obj * ?encoding: Node.BufferEncoding -> Node.NonSharedBuffer
+                spkac: ArrayBufferLike * ?encoding: Node.BufferEncoding -> Node.NonSharedBuffer
 
             /// <param name="encoding">
             /// The <c>encoding</c> of the <c>spkac</c> string.
@@ -60364,7 +60389,7 @@ Certificate.verifySpkac($0, $1)""")>]
             /// </returns>
             [<Obsolete>]
             abstract member exportPublicKey:
-                spkac: obj * ?encoding: Node.BufferEncoding -> Node.NonSharedBuffer
+                spkac: ArrayBufferLike * ?encoding: Node.BufferEncoding -> Node.NonSharedBuffer
 
             /// <param name="encoding">
             /// The encoding of the spkac string.
@@ -60396,7 +60421,8 @@ Certificate.verifySpkac($0, $1)""")>]
             /// <c>false</c> otherwise.
             /// </returns>
             [<Obsolete>]
-            abstract member verifySpkac: spkac: obj * ?encoding: Node.BufferEncoding -> bool
+            abstract member verifySpkac:
+                spkac: ArrayBufferLike * ?encoding: Node.BufferEncoding -> bool
 
             /// <param name="encoding">
             /// The <c>encoding</c> of the <c>spkac</c> string.
@@ -61161,8 +61187,7 @@ Certificate.verifySpkac($0, $1)""")>]
             /// // Prints: 32 (symmetric key size in bytes)
             /// </code>
             /// </summary>
-            [<Emit("""import { KeyObject } from "node:crypto";
-KeyObject.from($0)""")>]
+            [<Emit("import { KeyObject } from \"node:crypto\";\nKeyObject.from($0)")>]
             static member inline from
                 (key: Node.crypto.webcrypto_.CryptoKey)
                 : Node.crypto.KeyObject
@@ -61313,9 +61338,9 @@ KeyObject.from($0)""")>]
         [<RequireQualifiedAccess>]
         [<Erase>]
         type BinaryLike =
-            | Case1 of string
-            | Case2 of obj
-            | Case3 of Node.NodeJS.ArrayBufferView
+            | String of string
+            | ArrayBufferLike of ArrayBufferLike
+            | ArrayBufferView of Node.NodeJS.ArrayBufferView
 
             [<Emit("$0")>]
             static member op_Implicit(value: string) : BinaryLike = nativeOnly
@@ -61324,10 +61349,10 @@ KeyObject.from($0)""")>]
             static member op_ErasedCast(value: string) : BinaryLike = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: obj) : BinaryLike = nativeOnly
+            static member op_Implicit(value: ArrayBufferLike) : BinaryLike = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: obj) : BinaryLike = nativeOnly
+            static member op_ErasedCast(value: ArrayBufferLike) : BinaryLike = nativeOnly
 
             [<Emit("$0")>]
             static member op_Implicit(value: Node.NodeJS.ArrayBufferView) : BinaryLike = nativeOnly
@@ -61336,17 +61361,17 @@ KeyObject.from($0)""")>]
             static member op_ErasedCast(value: Node.NodeJS.ArrayBufferView) : BinaryLike =
                 nativeOnly
 
-            /// Unchecked, the value as <c>Case1</c> whatever case it holds
+            /// Unchecked, the value as <c>String</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase1: string = nativeOnly
+            member _.AsString: string = nativeOnly
 
-            /// Unchecked, the value as <c>Case2</c> whatever case it holds
+            /// Unchecked, the value as <c>ArrayBufferLike</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase2: obj = nativeOnly
+            member _.AsArrayBufferLike: ArrayBufferLike = nativeOnly
 
-            /// Unchecked, the value as <c>Case3</c> whatever case it holds
+            /// Unchecked, the value as <c>ArrayBufferView</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase3: Node.NodeJS.ArrayBufferView = nativeOnly
+            member _.AsArrayBufferView: Node.NodeJS.ArrayBufferView = nativeOnly
 
         [<RequireQualifiedAccess>]
         [<Erase>]
@@ -61769,7 +61794,7 @@ KeyObject.from($0)""")>]
                     CipherAEADMethods
 
             abstract member setAAD:
-                buffer: obj * ?options: Node.crypto.CipherAEADMethods.setAAD.options ->
+                buffer: ArrayBufferLike * ?options: Node.crypto.CipherAEADMethods.setAAD.options ->
                     CipherAEADMethods
 
             abstract member setAAD:
@@ -61787,7 +61812,7 @@ KeyObject.from($0)""")>]
                 buffer: string * options: Node.crypto.CipherCCM.setAAD.options -> CipherCCM
 
             abstract member setAAD:
-                buffer: obj * options: Node.crypto.CipherCCM.setAAD.options -> CipherCCM
+                buffer: ArrayBufferLike * options: Node.crypto.CipherCCM.setAAD.options -> CipherCCM
 
             abstract member setAAD:
                 buffer: Node.NodeJS.ArrayBufferView * options: Node.crypto.CipherCCM.setAAD.options ->
@@ -62042,7 +62067,7 @@ KeyObject.from($0)""")>]
                     DecipherAEADMethods
 
             abstract member setAAD:
-                buffer: obj * ?options: Node.crypto.DecipherAEADMethods.setAAD.options ->
+                buffer: ArrayBufferLike * ?options: Node.crypto.DecipherAEADMethods.setAAD.options ->
                     DecipherAEADMethods
 
             abstract member setAAD:
@@ -62054,7 +62079,7 @@ KeyObject.from($0)""")>]
                 buffer: string * ?encoding: Node.BufferEncoding -> DecipherAEADMethods
 
             abstract member setAuthTag:
-                buffer: obj * ?encoding: Node.BufferEncoding -> DecipherAEADMethods
+                buffer: ArrayBufferLike * ?encoding: Node.BufferEncoding -> DecipherAEADMethods
 
             abstract member setAuthTag:
                 buffer: Node.NodeJS.ArrayBufferView * ?encoding: Node.BufferEncoding ->
@@ -62070,7 +62095,8 @@ KeyObject.from($0)""")>]
                 buffer: string * options: Node.crypto.DecipherCCM.setAAD.options -> DecipherCCM
 
             abstract member setAAD:
-                buffer: obj * options: Node.crypto.DecipherCCM.setAAD.options -> DecipherCCM
+                buffer: ArrayBufferLike * options: Node.crypto.DecipherCCM.setAAD.options ->
+                    DecipherCCM
 
             abstract member setAAD:
                 buffer: Node.NodeJS.ArrayBufferView *
@@ -62120,7 +62146,7 @@ KeyObject.from($0)""")>]
             [<ParamObject; Emit("$0")>]
             static member Create
                 (
-                    key: obj,
+                    key: ArrayBufferLike,
                     ?format: Node.crypto.PrivateKeyInput.format,
                     ?``type``: Node.crypto.PrivateKeyExportType,
                     ?passphrase: Node.crypto.BinaryLike,
@@ -62166,7 +62192,7 @@ KeyObject.from($0)""")>]
             [<ParamObject; Emit("$0")>]
             static member Create
                 (
-                    key: obj,
+                    key: ArrayBufferLike,
                     ?format: Node.crypto.PublicKeyInput.format,
                     ?``type``: Node.crypto.PublicKeyExportType,
                     ?encoding: Node.BufferEncoding
@@ -62190,7 +62216,7 @@ KeyObject.from($0)""")>]
         [<AllowNullLiteral>]
         [<Interface>]
         type RawPrivateKeyInput =
-            abstract member key: U2<obj, Node.NodeJS.ArrayBufferView> with get, set
+            abstract member key: U2<ArrayBufferLike, Node.NodeJS.ArrayBufferView> with get, set
             abstract member format: Node.crypto.RawPrivateKeyInput.format with get, set
             abstract member asymmetricKeyType: Node.crypto.AsymmetricKeyType with get, set
             abstract member namedCurve: string option with get, set
@@ -62198,7 +62224,7 @@ KeyObject.from($0)""")>]
             [<ParamObject; Emit("$0")>]
             static member Create
                 (
-                    key: obj,
+                    key: ArrayBufferLike,
                     format: Node.crypto.RawPrivateKeyInput.format,
                     asymmetricKeyType: Node.crypto.AsymmetricKeyType,
                     ?namedCurve: string
@@ -62222,7 +62248,7 @@ KeyObject.from($0)""")>]
         [<AllowNullLiteral>]
         [<Interface>]
         type RawPublicKeyInput =
-            abstract member key: U2<obj, Node.NodeJS.ArrayBufferView> with get, set
+            abstract member key: U2<ArrayBufferLike, Node.NodeJS.ArrayBufferView> with get, set
             abstract member format: string with get, set
             abstract member asymmetricKeyType: Node.crypto.AsymmetricKeyType with get, set
             abstract member namedCurve: string option with get, set
@@ -62230,7 +62256,7 @@ KeyObject.from($0)""")>]
             [<ParamObject; Emit("$0")>]
             static member Create
                 (
-                    key: obj,
+                    key: ArrayBufferLike,
                     format: string,
                     asymmetricKeyType: Node.crypto.AsymmetricKeyType,
                     ?namedCurve: string
@@ -62324,7 +62350,7 @@ KeyObject.from($0)""")>]
             [<ParamObject; Emit("$0")>]
             static member Create
                 (
-                    key: obj,
+                    key: ArrayBufferLike,
                     ?format: Node.crypto.SignPrivateKeyInput.format,
                     ?``type``: Node.crypto.PrivateKeyExportType,
                     ?passphrase: Node.crypto.BinaryLike,
@@ -62364,7 +62390,7 @@ KeyObject.from($0)""")>]
             [<ParamObject; Emit("$0")>]
             static member Create
                 (
-                    key: obj,
+                    key: ArrayBufferLike,
                     format: Node.crypto.SignRawPrivateKeyInput.format,
                     asymmetricKeyType: Node.crypto.AsymmetricKeyType,
                     ?namedCurve: string,
@@ -62457,7 +62483,7 @@ KeyObject.from($0)""")>]
             [<ParamObject; Emit("$0")>]
             static member Create
                 (
-                    key: obj,
+                    key: ArrayBufferLike,
                     ?format: Node.crypto.VerifyPublicKeyInput.format,
                     ?``type``: Node.crypto.PublicKeyExportType,
                     ?encoding: Node.BufferEncoding,
@@ -62495,7 +62521,7 @@ KeyObject.from($0)""")>]
             [<ParamObject; Emit("$0")>]
             static member Create
                 (
-                    key: obj,
+                    key: ArrayBufferLike,
                     format: string,
                     asymmetricKeyType: Node.crypto.AsymmetricKeyType,
                     ?namedCurve: string,
@@ -62686,7 +62712,7 @@ KeyObject.from($0)""")>]
             /// The <c>Sign</c> object can not be again used after <c>sign.sign()</c> method has been
             /// called. Multiple calls to <c>sign.sign()</c> will result in an error being thrown.
             /// </summary>
-            abstract member sign: privateKey: obj -> Node.NonSharedBuffer
+            abstract member sign: privateKey: ArrayBufferLike -> Node.NonSharedBuffer
             /// <summary>
             /// Calculates the signature on all the data passed through using either <c>sign.update()</c> or <c>sign.write()</c>.
             ///
@@ -62799,6 +62825,7 @@ KeyObject.from($0)""")>]
             /// called. Multiple calls to <c>sign.sign()</c> will result in an error being thrown.
             /// </summary>
             abstract member sign: privateKey: string * outputFormat: Node.BufferEncoding -> string
+
             /// <summary>
             /// Calculates the signature on all the data passed through using either <c>sign.update()</c> or <c>sign.write()</c>.
             ///
@@ -62813,7 +62840,8 @@ KeyObject.from($0)""")>]
             /// The <c>Sign</c> object can not be again used after <c>sign.sign()</c> method has been
             /// called. Multiple calls to <c>sign.sign()</c> will result in an error being thrown.
             /// </summary>
-            abstract member sign: privateKey: obj * outputFormat: Node.BufferEncoding -> string
+            abstract member sign:
+                privateKey: ArrayBufferLike * outputFormat: Node.BufferEncoding -> string
 
             /// <summary>
             /// Calculates the signature on all the data passed through using either <c>sign.update()</c> or <c>sign.write()</c>.
@@ -63019,7 +63047,7 @@ KeyObject.from($0)""")>]
             /// be passed instead of a public key.
             /// </summary>
             abstract member verify:
-                key: obj *
+                key: ArrayBufferLike *
                 signature: Node.crypto.BinaryLike *
                 ?signatureEncoding: Node.BufferEncoding ->
                     bool
@@ -63287,7 +63315,8 @@ KeyObject.from($0)""")>]
             /// The <c>encoding</c> of the return value.
             /// </param>
             abstract member computeSecret:
-                otherPublicKey: obj * ?inputEncoding: Node.BufferEncoding -> Node.NonSharedBuffer
+                otherPublicKey: ArrayBufferLike * ?inputEncoding: Node.BufferEncoding ->
+                    Node.NonSharedBuffer
 
             /// <summary>
             /// Computes the shared secret using <c>otherPublicKey</c> as the other
@@ -63336,7 +63365,7 @@ KeyObject.from($0)""")>]
             /// If <c>outputEncoding</c> is given a string is returned; otherwise, a <c>Buffer</c> is returned.
             /// </summary>
             abstract member computeSecret:
-                otherPublicKey: obj *
+                otherPublicKey: ArrayBufferLike *
                 inputEncoding: Node.BufferEncoding option *
                 outputEncoding: Node.BufferEncoding ->
                     string
@@ -63426,6 +63455,7 @@ KeyObject.from($0)""")>]
             /// The <c>encoding</c> of the <c>publicKey</c> string.
             /// </param>
             abstract member setPublicKey: publicKey: string * ?encoding: Node.BufferEncoding -> unit
+
             /// <summary>
             /// Sets the Diffie-Hellman public key. If the <c>encoding</c> argument is provided, <c>publicKey</c> is expected
             /// to be a string. If no <c>encoding</c> is provided, <c>publicKey</c> is expected
@@ -63434,7 +63464,8 @@ KeyObject.from($0)""")>]
             /// <param name="encoding">
             /// The <c>encoding</c> of the <c>publicKey</c> string.
             /// </param>
-            abstract member setPublicKey: publicKey: obj * ?encoding: Node.BufferEncoding -> unit
+            abstract member setPublicKey:
+                publicKey: ArrayBufferLike * ?encoding: Node.BufferEncoding -> unit
 
             /// <summary>
             /// Sets the Diffie-Hellman public key. If the <c>encoding</c> argument is provided, <c>publicKey</c> is expected
@@ -63472,7 +63503,8 @@ KeyObject.from($0)""")>]
             /// <param name="encoding">
             /// The <c>encoding</c> of the <c>privateKey</c> string.
             /// </param>
-            abstract member setPrivateKey: privateKey: obj * ?encoding: Node.BufferEncoding -> unit
+            abstract member setPrivateKey:
+                privateKey: ArrayBufferLike * ?encoding: Node.BufferEncoding -> unit
 
             /// <summary>
             /// Sets the Diffie-Hellman private key. If the <c>encoding</c> argument is provided,<c>privateKey</c> is expected
@@ -63595,7 +63627,8 @@ KeyObject.from($0)""")>]
             /// The <c>encoding</c> of the return value.
             /// </param>
             abstract member computeSecret:
-                otherPublicKey: obj * ?inputEncoding: Node.BufferEncoding -> Node.NonSharedBuffer
+                otherPublicKey: ArrayBufferLike * ?inputEncoding: Node.BufferEncoding ->
+                    Node.NonSharedBuffer
 
             /// <summary>
             /// Computes the shared secret using <c>otherPublicKey</c> as the other
@@ -63644,7 +63677,7 @@ KeyObject.from($0)""")>]
             /// If <c>outputEncoding</c> is given a string is returned; otherwise, a <c>Buffer</c> is returned.
             /// </summary>
             abstract member computeSecret:
-                otherPublicKey: obj *
+                otherPublicKey: ArrayBufferLike *
                 inputEncoding: Node.BufferEncoding option *
                 outputEncoding: Node.BufferEncoding ->
                     string
@@ -63800,7 +63833,7 @@ KeyObject.from($0)""")>]
             [<ParamObject; Emit("$0")>]
             static member Create
                 (
-                    key: obj,
+                    key: ArrayBufferLike,
                     ?format: Node.crypto.PublicDecryptPrivateKeyInput.format,
                     ?``type``: Node.crypto.PrivateKeyExportType,
                     ?passphrase: Node.crypto.BinaryLike,
@@ -63847,7 +63880,7 @@ KeyObject.from($0)""")>]
             [<ParamObject; Emit("$0")>]
             static member Create
                 (
-                    key: obj,
+                    key: ArrayBufferLike,
                     ?format: Node.crypto.PublicDecryptPublicKeyInput.format,
                     ?``type``: Node.crypto.PublicKeyExportType,
                     ?encoding: Node.BufferEncoding,
@@ -63945,7 +63978,7 @@ KeyObject.from($0)""")>]
             [<ParamObject; Emit("$0")>]
             static member Create
                 (
-                    key: obj,
+                    key: ArrayBufferLike,
                     ?format: Node.crypto.PublicEncryptPrivateKeyInput.format,
                     ?``type``: Node.crypto.PrivateKeyExportType,
                     ?passphrase: Node.crypto.BinaryLike,
@@ -63998,7 +64031,7 @@ KeyObject.from($0)""")>]
             [<ParamObject; Emit("$0")>]
             static member Create
                 (
-                    key: obj,
+                    key: ArrayBufferLike,
                     ?format: Node.crypto.PublicEncryptPublicKeyInput.format,
                     ?``type``: Node.crypto.PublicKeyExportType,
                     ?encoding: Node.BufferEncoding,
@@ -64148,8 +64181,7 @@ KeyObject.from($0)""")>]
             /// <param name="outputEncoding">
             /// The <c>encoding</c> of the return value.
             /// </param>
-            [<Emit("""import { ECDH } from "node:crypto";
-ECDH.convertKey($0, $1, $2, $3, $4)""")>]
+            [<Emit("import { ECDH } from \"node:crypto\";\nECDH.convertKey($0, $1, $2, $3, $4)")>]
             static member inline convertKey
                 (
                     key: string,
@@ -64206,11 +64238,10 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// <param name="outputEncoding">
             /// The <c>encoding</c> of the return value.
             /// </param>
-            [<Emit("""import { ECDH } from "node:crypto";
-ECDH.convertKey($0, $1, $2, $3, $4)""")>]
+            [<Emit("import { ECDH } from \"node:crypto\";\nECDH.convertKey($0, $1, $2, $3, $4)")>]
             static member inline convertKey
                 (
-                    key: obj,
+                    key: ArrayBufferLike,
                     curve: string,
                     ?inputEncoding: Node.BufferEncoding,
                     ?outputEncoding: obj,
@@ -64264,8 +64295,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// <param name="outputEncoding">
             /// The <c>encoding</c> of the return value.
             /// </param>
-            [<Emit("""import { ECDH } from "node:crypto";
-ECDH.convertKey($0, $1, $2, $3, $4)""")>]
+            [<Emit("import { ECDH } from \"node:crypto\";\nECDH.convertKey($0, $1, $2, $3, $4)")>]
             static member inline convertKey
                 (
                     key: Node.NodeJS.ArrayBufferView,
@@ -64316,8 +64346,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// console.log(uncompressedKey === ecdh.getPublicKey('hex'));
             /// </code>
             /// </summary>
-            [<Emit("""import { ECDH } from "node:crypto";
-ECDH.convertKey($0, $1, $2, $3, $4)""")>]
+            [<Emit("import { ECDH } from \"node:crypto\";\nECDH.convertKey($0, $1, $2, $3, $4)")>]
             static member inline convertKey
                 (
                     key: string,
@@ -64368,11 +64397,10 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// console.log(uncompressedKey === ecdh.getPublicKey('hex'));
             /// </code>
             /// </summary>
-            [<Emit("""import { ECDH } from "node:crypto";
-ECDH.convertKey($0, $1, $2, $3, $4)""")>]
+            [<Emit("import { ECDH } from \"node:crypto\";\nECDH.convertKey($0, $1, $2, $3, $4)")>]
             static member inline convertKey
                 (
-                    key: obj,
+                    key: ArrayBufferLike,
                     curve: string,
                     inputEncoding: Node.BufferEncoding option,
                     outputEncoding: Node.BufferEncoding,
@@ -64420,8 +64448,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// console.log(uncompressedKey === ecdh.getPublicKey('hex'));
             /// </code>
             /// </summary>
-            [<Emit("""import { ECDH } from "node:crypto";
-ECDH.convertKey($0, $1, $2, $3, $4)""")>]
+            [<Emit("import { ECDH } from \"node:crypto\";\nECDH.convertKey($0, $1, $2, $3, $4)")>]
             static member inline convertKey
                 (
                     key: Node.NodeJS.ArrayBufferView,
@@ -64508,7 +64535,8 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// The <c>encoding</c> of the return value.
             /// </param>
             abstract member computeSecret:
-                otherPublicKey: obj * ?inputEncoding: Node.BufferEncoding -> Node.NonSharedBuffer
+                otherPublicKey: ArrayBufferLike * ?inputEncoding: Node.BufferEncoding ->
+                    Node.NonSharedBuffer
 
             /// <summary>
             /// Computes the shared secret using <c>otherPublicKey</c> as the other
@@ -64569,7 +64597,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// be sure to handle this exception accordingly.
             /// </summary>
             abstract member computeSecret:
-                otherPublicKey: obj *
+                otherPublicKey: ArrayBufferLike *
                 inputEncoding: Node.BufferEncoding option *
                 outputEncoding: Node.BufferEncoding ->
                     string
@@ -64665,7 +64693,8 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// <param name="encoding">
             /// The <c>encoding</c> of the <c>privateKey</c> string.
             /// </param>
-            abstract member setPrivateKey: privateKey: obj * ?encoding: Node.BufferEncoding -> unit
+            abstract member setPrivateKey:
+                privateKey: ArrayBufferLike * ?encoding: Node.BufferEncoding -> unit
 
             /// <summary>
             /// Sets the EC Diffie-Hellman private key.
@@ -65497,15 +65526,15 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
         [<RequireQualifiedAccess>]
         [<Erase>]
         type LargeNumberLike =
-            | Case1 of obj
-            | Case2 of Node.NodeJS.ArrayBufferView
-            | Case3 of bigint
+            | ArrayBufferLike of ArrayBufferLike
+            | ArrayBufferView of Node.NodeJS.ArrayBufferView
+            | BigInt of bigint
 
             [<Emit("$0")>]
-            static member op_Implicit(value: obj) : LargeNumberLike = nativeOnly
+            static member op_Implicit(value: ArrayBufferLike) : LargeNumberLike = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: obj) : LargeNumberLike = nativeOnly
+            static member op_ErasedCast(value: ArrayBufferLike) : LargeNumberLike = nativeOnly
 
             [<Emit("$0")>]
             static member op_Implicit(value: Node.NodeJS.ArrayBufferView) : LargeNumberLike =
@@ -65521,17 +65550,17 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             [<Emit("$0")>]
             static member op_ErasedCast(value: bigint) : LargeNumberLike = nativeOnly
 
-            /// Unchecked, the value as <c>Case1</c> whatever case it holds
+            /// Unchecked, the value as <c>ArrayBufferLike</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase1: obj = nativeOnly
+            member _.AsArrayBufferLike: ArrayBufferLike = nativeOnly
 
-            /// Unchecked, the value as <c>Case2</c> whatever case it holds
+            /// Unchecked, the value as <c>ArrayBufferView</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase2: Node.NodeJS.ArrayBufferView = nativeOnly
+            member _.AsArrayBufferView: Node.NodeJS.ArrayBufferView = nativeOnly
 
-            /// Unchecked, the value as <c>Case3</c> whatever case it holds
+            /// Unchecked, the value as <c>BigInt</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase3: bigint = nativeOnly
+            member _.AsBigInt: bigint = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -65642,7 +65671,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             static member Create
                 (
                     message: string,
-                    nonce: obj,
+                    nonce: ArrayBufferLike,
                     parallelism: float,
                     tagLength: float,
                     memory: float,
@@ -65673,7 +65702,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             [<ParamObject; Emit("$0")>]
             static member Create
                 (
-                    message: obj,
+                    message: ArrayBufferLike,
                     nonce: string,
                     parallelism: float,
                     tagLength: float,
@@ -65689,8 +65718,8 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             [<ParamObject; Emit("$0")>]
             static member Create
                 (
-                    message: obj,
-                    nonce: obj,
+                    message: ArrayBufferLike,
+                    nonce: ArrayBufferLike,
                     parallelism: float,
                     tagLength: float,
                     memory: float,
@@ -65705,7 +65734,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             [<ParamObject; Emit("$0")>]
             static member Create
                 (
-                    message: obj,
+                    message: ArrayBufferLike,
                     nonce: Node.NodeJS.ArrayBufferView,
                     parallelism: float,
                     tagLength: float,
@@ -65738,7 +65767,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             static member Create
                 (
                     message: Node.NodeJS.ArrayBufferView,
-                    nonce: obj,
+                    nonce: ArrayBufferLike,
                     parallelism: float,
                     tagLength: float,
                     memory: float,
@@ -65875,21 +65904,24 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                         name: string,
                         iv: Node.NodeJS.NonSharedArrayBufferView,
                         tagLength: float,
-                        additionalData: obj
+                        additionalData: JS.ArrayBuffer
                     )
                     : AeadParams
                     =
                     nativeOnly
 
                 [<ParamObject; Emit("$0")>]
-                static member Create(name: string, iv: obj, tagLength: float) : AeadParams =
+                static member Create
+                    (name: string, iv: JS.ArrayBuffer, tagLength: float)
+                    : AeadParams
+                    =
                     nativeOnly
 
                 [<ParamObject; Emit("$0")>]
                 static member Create
                     (
                         name: string,
-                        iv: obj,
+                        iv: JS.ArrayBuffer,
                         tagLength: float,
                         additionalData: Node.NodeJS.NonSharedArrayBufferView
                     )
@@ -65899,7 +65931,12 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
                 [<ParamObject; Emit("$0")>]
                 static member Create
-                    (name: string, iv: obj, tagLength: float, additionalData: obj)
+                    (
+                        name: string,
+                        iv: JS.ArrayBuffer,
+                        tagLength: float,
+                        additionalData: JS.ArrayBuffer
+                    )
                     : AeadParams
                     =
                     nativeOnly
@@ -65918,7 +65955,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                     nativeOnly
 
                 [<ParamObject; Emit("$0")>]
-                static member Create(name: string, iv: obj) : AesCbcParams = nativeOnly
+                static member Create(name: string, iv: JS.ArrayBuffer) : AesCbcParams = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -65935,7 +65972,10 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                     nativeOnly
 
                 [<ParamObject; Emit("$0")>]
-                static member Create(name: string, counter: obj, length: float) : AesCtrParams =
+                static member Create
+                    (name: string, counter: JS.ArrayBuffer, length: float)
+                    : AesCtrParams
+                    =
                     nativeOnly
 
             [<AllowNullLiteral>]
@@ -66038,7 +66078,8 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                     nativeOnly
 
                 [<ParamObject; Emit("$0")>]
-                static member Create(name: string, context: obj) : ContextParams = nativeOnly
+                static member Create(name: string, context: JS.ArrayBuffer) : ContextParams =
+                    nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -66131,7 +66172,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                         name: string,
                         hash: Node.crypto.webcrypto_.HashAlgorithmIdentifier,
                         info: Node.NodeJS.NonSharedArrayBufferView,
-                        salt: obj
+                        salt: JS.ArrayBuffer
                     )
                     : HkdfParams
                     =
@@ -66142,7 +66183,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                     (
                         name: string,
                         hash: Node.crypto.webcrypto_.HashAlgorithmIdentifier,
-                        info: obj,
+                        info: JS.ArrayBuffer,
                         salt: Node.NodeJS.NonSharedArrayBufferView
                     )
                     : HkdfParams
@@ -66154,8 +66195,8 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                     (
                         name: string,
                         hash: Node.crypto.webcrypto_.HashAlgorithmIdentifier,
-                        info: obj,
-                        salt: obj
+                        info: JS.ArrayBuffer,
+                        salt: JS.ArrayBuffer
                     )
                     : HkdfParams
                     =
@@ -66235,7 +66276,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
                 [<ParamObject; Emit("$0")>]
                 static member Create
-                    (name: string, outputLength: float, customization: obj)
+                    (name: string, outputLength: float, customization: JS.ArrayBuffer)
                     : KangarooTwelveParams
                     =
                     nativeOnly
@@ -66346,7 +66387,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
                 [<ParamObject; Emit("$0")>]
                 static member Create
-                    (name: string, outputLength: float, customization: obj)
+                    (name: string, outputLength: float, customization: JS.ArrayBuffer)
                     : KmacParams
                     =
                     nativeOnly
@@ -66377,7 +66418,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                         name: string,
                         hash: Node.crypto.webcrypto_.HashAlgorithmIdentifier,
                         iterations: float,
-                        salt: obj
+                        salt: JS.ArrayBuffer
                     )
                     : Pbkdf2Params
                     =
@@ -66485,7 +66526,8 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                     nativeOnly
 
                 [<ParamObject; Emit("$0")>]
-                static member Create(name: string, label: obj) : RsaOaepParams = nativeOnly
+                static member Create(name: string, label: JS.ArrayBuffer) : RsaOaepParams =
+                    nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -66567,22 +66609,25 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             [<AllowNullLiteral>]
             [<Interface>]
             type EncapsulatedBits =
-                abstract member sharedKey: obj with get, set
-                abstract member ciphertext: obj with get, set
+                abstract member sharedKey: JS.ArrayBuffer with get, set
+                abstract member ciphertext: JS.ArrayBuffer with get, set
 
                 [<ParamObject; Emit("$0")>]
-                static member Create(sharedKey: obj, ciphertext: obj) : EncapsulatedBits =
+                static member Create
+                    (sharedKey: JS.ArrayBuffer, ciphertext: JS.ArrayBuffer)
+                    : EncapsulatedBits
+                    =
                     nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
             type EncapsulatedKey =
                 abstract member sharedKey: Node.crypto.webcrypto_.CryptoKey with get, set
-                abstract member ciphertext: obj with get, set
+                abstract member ciphertext: JS.ArrayBuffer with get, set
 
                 [<ParamObject; Emit("$0")>]
                 static member Create
-                    (sharedKey: Node.crypto.webcrypto_.CryptoKey, ciphertext: obj)
+                    (sharedKey: Node.crypto.webcrypto_.CryptoKey, ciphertext: JS.ArrayBuffer)
                     : EncapsulatedKey
                     =
                     nativeOnly
@@ -66594,25 +66639,25 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                     decapsulationAlgorithm: Node.crypto.webcrypto_.Algorithm *
                     decapsulationKey: Node.crypto.webcrypto_.CryptoKey *
                     ciphertext: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member decapsulateBits:
                     decapsulationAlgorithm: Node.crypto.webcrypto_.Algorithm *
                     decapsulationKey: Node.crypto.webcrypto_.CryptoKey *
-                    ciphertext: obj ->
-                        JS.Promise<obj>
+                    ciphertext: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member decapsulateBits:
                     decapsulationAlgorithm: string *
                     decapsulationKey: Node.crypto.webcrypto_.CryptoKey *
                     ciphertext: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member decapsulateBits:
                     decapsulationAlgorithm: string *
                     decapsulationKey: Node.crypto.webcrypto_.CryptoKey *
-                    ciphertext: obj ->
-                        JS.Promise<obj>
+                    ciphertext: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member decapsulateKey:
                     decapsulationAlgorithm: Node.crypto.webcrypto_.Algorithm *
@@ -66632,7 +66677,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                 abstract member decapsulateKey:
                     decapsulationAlgorithm: Node.crypto.webcrypto_.Algorithm *
                     decapsulationKey: Node.crypto.webcrypto_.CryptoKey *
-                    ciphertext: obj *
+                    ciphertext: JS.ArrayBuffer *
                     sharedKeyAlgorithm:
                         U4<
                             Node.crypto.webcrypto_.AlgorithmIdentifier,
@@ -66662,7 +66707,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                 abstract member decapsulateKey:
                     decapsulationAlgorithm: string *
                     decapsulationKey: Node.crypto.webcrypto_.CryptoKey *
-                    ciphertext: obj *
+                    ciphertext: JS.ArrayBuffer *
                     sharedKeyAlgorithm:
                         U4<
                             Node.crypto.webcrypto_.AlgorithmIdentifier,
@@ -66678,105 +66723,105 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                     algorithm: Node.crypto.webcrypto_.Algorithm *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member decrypt:
                     algorithm: Node.crypto.webcrypto_.Algorithm *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    data: obj ->
-                        JS.Promise<obj>
+                    data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member decrypt:
                     algorithm: string *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member decrypt:
-                    algorithm: string * key: Node.crypto.webcrypto_.CryptoKey * data: obj ->
-                        JS.Promise<obj>
+                    algorithm: string * key: Node.crypto.webcrypto_.CryptoKey * data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member decrypt:
                     algorithm: Node.crypto.webcrypto_.RsaOaepParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member decrypt:
                     algorithm: Node.crypto.webcrypto_.RsaOaepParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    data: obj ->
-                        JS.Promise<obj>
+                    data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member decrypt:
                     algorithm: Node.crypto.webcrypto_.AesCtrParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member decrypt:
                     algorithm: Node.crypto.webcrypto_.AesCtrParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    data: obj ->
-                        JS.Promise<obj>
+                    data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member decrypt:
                     algorithm: Node.crypto.webcrypto_.AesCbcParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member decrypt:
                     algorithm: Node.crypto.webcrypto_.AesCbcParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    data: obj ->
-                        JS.Promise<obj>
+                    data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member decrypt:
                     algorithm: Node.crypto.webcrypto_.AeadParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member decrypt:
                     algorithm: Node.crypto.webcrypto_.AeadParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    data: obj ->
-                        JS.Promise<obj>
+                    data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member deriveBits:
                     algorithm: Node.crypto.webcrypto_.Algorithm *
                     baseKey: Node.crypto.webcrypto_.CryptoKey *
                     ?length: float ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member deriveBits:
                     algorithm: string * baseKey: Node.crypto.webcrypto_.CryptoKey * ?length: float ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member deriveBits:
                     algorithm: Node.crypto.webcrypto_.EcdhKeyDeriveParams *
                     baseKey: Node.crypto.webcrypto_.CryptoKey *
                     ?length: float ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member deriveBits:
                     algorithm: Node.crypto.webcrypto_.HkdfParams *
                     baseKey: Node.crypto.webcrypto_.CryptoKey *
                     ?length: float ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member deriveBits:
                     algorithm: Node.crypto.webcrypto_.Pbkdf2Params *
                     baseKey: Node.crypto.webcrypto_.CryptoKey *
                     ?length: float ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member deriveBits:
                     algorithm: Node.crypto.webcrypto_.Argon2Params *
                     baseKey: Node.crypto.webcrypto_.CryptoKey *
                     ?length: float ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member deriveKey:
                     algorithm: Node.crypto.webcrypto_.Algorithm *
@@ -66865,42 +66910,45 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                 abstract member digest:
                     algorithm: Node.crypto.webcrypto_.Algorithm *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member digest:
-                    algorithm: Node.crypto.webcrypto_.Algorithm * data: obj -> JS.Promise<obj>
+                    algorithm: Node.crypto.webcrypto_.Algorithm * data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member digest:
                     algorithm: string * data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
-                abstract member digest: algorithm: string * data: obj -> JS.Promise<obj>
+                abstract member digest:
+                    algorithm: string * data: JS.ArrayBuffer -> JS.Promise<JS.ArrayBuffer>
 
                 abstract member digest:
                     algorithm: Node.crypto.webcrypto_.CShakeParams *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member digest:
-                    algorithm: Node.crypto.webcrypto_.CShakeParams * data: obj -> JS.Promise<obj>
+                    algorithm: Node.crypto.webcrypto_.CShakeParams * data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member digest:
                     algorithm: Node.crypto.webcrypto_.TurboShakeParams *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member digest:
-                    algorithm: Node.crypto.webcrypto_.TurboShakeParams * data: obj ->
-                        JS.Promise<obj>
+                    algorithm: Node.crypto.webcrypto_.TurboShakeParams * data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member digest:
                     algorithm: Node.crypto.webcrypto_.KangarooTwelveParams *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member digest:
-                    algorithm: Node.crypto.webcrypto_.KangarooTwelveParams * data: obj ->
-                        JS.Promise<obj>
+                    algorithm: Node.crypto.webcrypto_.KangarooTwelveParams * data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member encapsulateBits:
                     encapsulationAlgorithm: Node.crypto.webcrypto_.Algorithm *
@@ -66996,71 +67044,71 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                     algorithm: Node.crypto.webcrypto_.Algorithm *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member encrypt:
                     algorithm: Node.crypto.webcrypto_.Algorithm *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    data: obj ->
-                        JS.Promise<obj>
+                    data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member encrypt:
                     algorithm: string *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member encrypt:
-                    algorithm: string * key: Node.crypto.webcrypto_.CryptoKey * data: obj ->
-                        JS.Promise<obj>
+                    algorithm: string * key: Node.crypto.webcrypto_.CryptoKey * data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member encrypt:
                     algorithm: Node.crypto.webcrypto_.RsaOaepParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member encrypt:
                     algorithm: Node.crypto.webcrypto_.RsaOaepParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    data: obj ->
-                        JS.Promise<obj>
+                    data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member encrypt:
                     algorithm: Node.crypto.webcrypto_.AesCtrParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member encrypt:
                     algorithm: Node.crypto.webcrypto_.AesCtrParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    data: obj ->
-                        JS.Promise<obj>
+                    data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member encrypt:
                     algorithm: Node.crypto.webcrypto_.AesCbcParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member encrypt:
                     algorithm: Node.crypto.webcrypto_.AesCbcParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    data: obj ->
-                        JS.Promise<obj>
+                    data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member encrypt:
                     algorithm: Node.crypto.webcrypto_.AeadParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member encrypt:
                     algorithm: Node.crypto.webcrypto_.AeadParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    data: obj ->
-                        JS.Promise<obj>
+                    data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 [<Emit("$0.exportKey('jwk',$1...)")>]
                 abstract member exportKey_jwk:
@@ -67070,11 +67118,11 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                 abstract member exportKey:
                     format: Node.crypto.webcrypto_.SubtleCrypto.exportKey.format *
                     key: Node.crypto.webcrypto_.CryptoKey ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member exportKey:
                     format: Node.crypto.webcrypto_.KeyFormat * key: Node.crypto.webcrypto_.CryptoKey ->
-                        JS.Promise<U2<obj, Node.crypto.webcrypto_.JsonWebKey>>
+                        JS.Promise<U2<JS.ArrayBuffer, Node.crypto.webcrypto_.JsonWebKey>>
 
                 abstract member generateKey:
                     algorithm: Node.crypto.webcrypto_.RsaHashedKeyGenParams *
@@ -67253,7 +67301,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
                 abstract member importKey:
                     format: Node.crypto.webcrypto_.SubtleCrypto.importKey.format *
-                    keyData: obj *
+                    keyData: JS.ArrayBuffer *
                     algorithm: Node.crypto.webcrypto_.Algorithm *
                     extractable: bool *
                     keyUsages: ResizeArray<Node.crypto.webcrypto_.KeyUsage> ->
@@ -67261,7 +67309,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
                 abstract member importKey:
                     format: Node.crypto.webcrypto_.SubtleCrypto.importKey.format *
-                    keyData: obj *
+                    keyData: JS.ArrayBuffer *
                     algorithm: string *
                     extractable: bool *
                     keyUsages: ResizeArray<Node.crypto.webcrypto_.KeyUsage> ->
@@ -67269,7 +67317,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
                 abstract member importKey:
                     format: Node.crypto.webcrypto_.SubtleCrypto.importKey.format *
-                    keyData: obj *
+                    keyData: JS.ArrayBuffer *
                     algorithm: Node.crypto.webcrypto_.RsaHashedImportParams *
                     extractable: bool *
                     keyUsages: ResizeArray<Node.crypto.webcrypto_.KeyUsage> ->
@@ -67277,7 +67325,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
                 abstract member importKey:
                     format: Node.crypto.webcrypto_.SubtleCrypto.importKey.format *
-                    keyData: obj *
+                    keyData: JS.ArrayBuffer *
                     algorithm: Node.crypto.webcrypto_.EcKeyImportParams *
                     extractable: bool *
                     keyUsages: ResizeArray<Node.crypto.webcrypto_.KeyUsage> ->
@@ -67285,7 +67333,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
                 abstract member importKey:
                     format: Node.crypto.webcrypto_.SubtleCrypto.importKey.format *
-                    keyData: obj *
+                    keyData: JS.ArrayBuffer *
                     algorithm: Node.crypto.webcrypto_.HmacImportParams *
                     extractable: bool *
                     keyUsages: ResizeArray<Node.crypto.webcrypto_.KeyUsage> ->
@@ -67293,7 +67341,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
                 abstract member importKey:
                     format: Node.crypto.webcrypto_.SubtleCrypto.importKey.format *
-                    keyData: obj *
+                    keyData: JS.ArrayBuffer *
                     algorithm: Node.crypto.webcrypto_.AesKeyAlgorithm *
                     extractable: bool *
                     keyUsages: ResizeArray<Node.crypto.webcrypto_.KeyUsage> ->
@@ -67301,7 +67349,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
                 abstract member importKey:
                     format: Node.crypto.webcrypto_.SubtleCrypto.importKey.format *
-                    keyData: obj *
+                    keyData: JS.ArrayBuffer *
                     algorithm: Node.crypto.webcrypto_.KmacImportParams *
                     extractable: bool *
                     keyUsages: ResizeArray<Node.crypto.webcrypto_.KeyUsage> ->
@@ -67311,71 +67359,71 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                     algorithm: Node.crypto.webcrypto_.Algorithm *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member sign:
                     algorithm: Node.crypto.webcrypto_.Algorithm *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    data: obj ->
-                        JS.Promise<obj>
+                    data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member sign:
                     algorithm: string *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member sign:
-                    algorithm: string * key: Node.crypto.webcrypto_.CryptoKey * data: obj ->
-                        JS.Promise<obj>
+                    algorithm: string * key: Node.crypto.webcrypto_.CryptoKey * data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member sign:
                     algorithm: Node.crypto.webcrypto_.RsaPssParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member sign:
                     algorithm: Node.crypto.webcrypto_.RsaPssParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    data: obj ->
-                        JS.Promise<obj>
+                    data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member sign:
                     algorithm: Node.crypto.webcrypto_.EcdsaParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member sign:
                     algorithm: Node.crypto.webcrypto_.EcdsaParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    data: obj ->
-                        JS.Promise<obj>
+                    data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member sign:
                     algorithm: Node.crypto.webcrypto_.ContextParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member sign:
                     algorithm: Node.crypto.webcrypto_.ContextParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    data: obj ->
-                        JS.Promise<obj>
+                    data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member sign:
                     algorithm: Node.crypto.webcrypto_.KmacParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     data: Node.NodeJS.NonSharedArrayBufferView ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member sign:
                     algorithm: Node.crypto.webcrypto_.KmacParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    data: obj ->
-                        JS.Promise<obj>
+                    data: JS.ArrayBuffer ->
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member unwrapKey:
                     format: Node.crypto.webcrypto_.KeyFormat *
@@ -67487,7 +67535,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
                 abstract member unwrapKey:
                     format: Node.crypto.webcrypto_.KeyFormat *
-                    wrappedKey: obj *
+                    wrappedKey: JS.ArrayBuffer *
                     unwrappingKey: Node.crypto.webcrypto_.CryptoKey *
                     unwrapAlgorithm: Node.crypto.webcrypto_.Algorithm *
                     unwrappedKeyAlgorithm:
@@ -67505,7 +67553,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
                 abstract member unwrapKey:
                     format: Node.crypto.webcrypto_.KeyFormat *
-                    wrappedKey: obj *
+                    wrappedKey: JS.ArrayBuffer *
                     unwrappingKey: Node.crypto.webcrypto_.CryptoKey *
                     unwrapAlgorithm: string *
                     unwrappedKeyAlgorithm:
@@ -67523,7 +67571,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
                 abstract member unwrapKey:
                     format: Node.crypto.webcrypto_.KeyFormat *
-                    wrappedKey: obj *
+                    wrappedKey: JS.ArrayBuffer *
                     unwrappingKey: Node.crypto.webcrypto_.CryptoKey *
                     unwrapAlgorithm: Node.crypto.webcrypto_.RsaOaepParams *
                     unwrappedKeyAlgorithm:
@@ -67541,7 +67589,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
                 abstract member unwrapKey:
                     format: Node.crypto.webcrypto_.KeyFormat *
-                    wrappedKey: obj *
+                    wrappedKey: JS.ArrayBuffer *
                     unwrappingKey: Node.crypto.webcrypto_.CryptoKey *
                     unwrapAlgorithm: Node.crypto.webcrypto_.AesCtrParams *
                     unwrappedKeyAlgorithm:
@@ -67559,7 +67607,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
                 abstract member unwrapKey:
                     format: Node.crypto.webcrypto_.KeyFormat *
-                    wrappedKey: obj *
+                    wrappedKey: JS.ArrayBuffer *
                     unwrappingKey: Node.crypto.webcrypto_.CryptoKey *
                     unwrapAlgorithm: Node.crypto.webcrypto_.AesCbcParams *
                     unwrappedKeyAlgorithm:
@@ -67577,7 +67625,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
                 abstract member unwrapKey:
                     format: Node.crypto.webcrypto_.KeyFormat *
-                    wrappedKey: obj *
+                    wrappedKey: JS.ArrayBuffer *
                     unwrappingKey: Node.crypto.webcrypto_.CryptoKey *
                     unwrapAlgorithm: Node.crypto.webcrypto_.AeadParams *
                     unwrappedKeyAlgorithm:
@@ -67603,7 +67651,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                 abstract member verify:
                     algorithm: Node.crypto.webcrypto_.Algorithm *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    signature: obj *
+                    signature: JS.ArrayBuffer *
                     data: Node.NodeJS.BufferSource ->
                         JS.Promise<bool>
 
@@ -67617,7 +67665,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                 abstract member verify:
                     algorithm: string *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    signature: obj *
+                    signature: JS.ArrayBuffer *
                     data: Node.NodeJS.BufferSource ->
                         JS.Promise<bool>
 
@@ -67631,7 +67679,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                 abstract member verify:
                     algorithm: Node.crypto.webcrypto_.RsaPssParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    signature: obj *
+                    signature: JS.ArrayBuffer *
                     data: Node.NodeJS.BufferSource ->
                         JS.Promise<bool>
 
@@ -67645,7 +67693,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                 abstract member verify:
                     algorithm: Node.crypto.webcrypto_.EcdsaParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    signature: obj *
+                    signature: JS.ArrayBuffer *
                     data: Node.NodeJS.BufferSource ->
                         JS.Promise<bool>
 
@@ -67659,7 +67707,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                 abstract member verify:
                     algorithm: Node.crypto.webcrypto_.ContextParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    signature: obj *
+                    signature: JS.ArrayBuffer *
                     data: Node.NodeJS.BufferSource ->
                         JS.Promise<bool>
 
@@ -67673,7 +67721,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                 abstract member verify:
                     algorithm: Node.crypto.webcrypto_.KmacParams *
                     key: Node.crypto.webcrypto_.CryptoKey *
-                    signature: obj *
+                    signature: JS.ArrayBuffer *
                     data: Node.NodeJS.BufferSource ->
                         JS.Promise<bool>
 
@@ -67682,42 +67730,42 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                     key: Node.crypto.webcrypto_.CryptoKey *
                     wrappingKey: Node.crypto.webcrypto_.CryptoKey *
                     wrapAlgorithm: Node.crypto.webcrypto_.Algorithm ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member wrapKey:
                     format: Node.crypto.webcrypto_.KeyFormat *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     wrappingKey: Node.crypto.webcrypto_.CryptoKey *
                     wrapAlgorithm: string ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member wrapKey:
                     format: Node.crypto.webcrypto_.KeyFormat *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     wrappingKey: Node.crypto.webcrypto_.CryptoKey *
                     wrapAlgorithm: Node.crypto.webcrypto_.RsaOaepParams ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member wrapKey:
                     format: Node.crypto.webcrypto_.KeyFormat *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     wrappingKey: Node.crypto.webcrypto_.CryptoKey *
                     wrapAlgorithm: Node.crypto.webcrypto_.AesCtrParams ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member wrapKey:
                     format: Node.crypto.webcrypto_.KeyFormat *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     wrappingKey: Node.crypto.webcrypto_.CryptoKey *
                     wrapAlgorithm: Node.crypto.webcrypto_.AesCbcParams ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
                 abstract member wrapKey:
                     format: Node.crypto.webcrypto_.KeyFormat *
                     key: Node.crypto.webcrypto_.CryptoKey *
                     wrappingKey: Node.crypto.webcrypto_.CryptoKey *
                     wrapAlgorithm: Node.crypto.webcrypto_.AeadParams ->
-                        JS.Promise<obj>
+                        JS.Promise<JS.ArrayBuffer>
 
             module SubtleCrypto =
 
@@ -67975,7 +68023,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             [<ParamObject; Emit("$0")>]
             static member Create
                 (
-                    key: obj,
+                    key: ArrayBufferLike,
                     ?passphrase: string,
                     ?oaepHash: string,
                     ?oaepLabel: Node.NodeJS.TypedArray,
@@ -68022,7 +68070,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             static member Create(key: string, ?padding: float) : RsaPublicKey = nativeOnly
 
             [<ParamObject; Emit("$0")>]
-            static member Create(key: obj, ?padding: float) : RsaPublicKey = nativeOnly
+            static member Create(key: ArrayBufferLike, ?padding: float) : RsaPublicKey = nativeOnly
 
             [<ParamObject; Emit("$0")>]
             static member Create(key: Node.NodeJS.ArrayBufferView, ?padding: float) : RsaPublicKey =
@@ -68565,7 +68613,9 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
                 type callback =
                     delegate of
-                        err: Exception option * buf: U2<obj, Node.NodeJS.ArrayBufferView> -> unit
+                        err: Exception option *
+                        buf: U2<ArrayBufferLike, Node.NodeJS.ArrayBufferView> ->
+                            unit
 
             module scrypt__ =
 
@@ -68673,15 +68723,17 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
             module hkdf__ =
 
-                type callback = delegate of err: Exception option * derivedKey: obj -> unit
+                type callback =
+                    delegate of err: Exception option * derivedKey: JS.ArrayBuffer -> unit
 
             module generatePrime__ =
 
-                type callback = delegate of err: Exception option * prime: obj -> unit
+                type callback = delegate of err: Exception option * prime: JS.ArrayBuffer -> unit
 
                 type callback_1 = delegate of err: Exception option * prime: bigint -> unit
 
-                type callback_2 = delegate of err: Exception option * prime: U2<obj, bigint> -> unit
+                type callback_2 =
+                    delegate of err: Exception option * prime: U2<JS.ArrayBuffer, bigint> -> unit
 
             module checkPrime__ =
 
@@ -71351,9 +71403,9 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// Collection of channels to trace with
             /// </returns>
             [<Import("tracingChannel", "node:diagnostics_channel")>]
-            static member tracingChannel<'StoreType>
+            static member tracingChannel<'ContextType, 'StoreType>
                 (nameOrChannels: string)
-                : Node.diagnostics_channel.TracingChannel<obj, 'StoreType>
+                : Node.diagnostics_channel.TracingChannel<'ContextType, 'StoreType>
                 =
                 nativeOnly
 
@@ -71384,9 +71436,10 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// Collection of channels to trace with
             /// </returns>
             [<Import("tracingChannel", "node:diagnostics_channel")>]
-            static member tracingChannel<'StoreType>
-                (nameOrChannels: Node.diagnostics_channel.TracingChannelCollection<obj, 'StoreType>)
-                : Node.diagnostics_channel.TracingChannel<obj, 'StoreType>
+            static member tracingChannel<'ContextType, 'StoreType>
+                (nameOrChannels:
+                    Node.diagnostics_channel.TracingChannelCollection<'ContextType, 'StoreType>)
+                : Node.diagnostics_channel.TracingChannel<'ContextType, 'StoreType>
                 =
                 nativeOnly
 
@@ -71451,9 +71504,9 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// object containing all the [BoundedChannel Channels](https://nodejs.org/docs/latest-v26.x/api/diagnostics_channel.html#boundedchannel-channels)
             /// </param>
             [<Import("boundedChannel", "node:diagnostics_channel")>]
-            static member boundedChannel<'StoreType>
+            static member boundedChannel<'ContextType, 'StoreType>
                 (nameOrChannels: string)
-                : Node.diagnostics_channel.BoundedChannel<obj, 'StoreType>
+                : Node.diagnostics_channel.BoundedChannel<'ContextType, 'StoreType>
                 =
                 nativeOnly
 
@@ -71485,9 +71538,10 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// object containing all the [BoundedChannel Channels](https://nodejs.org/docs/latest-v26.x/api/diagnostics_channel.html#boundedchannel-channels)
             /// </param>
             [<Import("boundedChannel", "node:diagnostics_channel")>]
-            static member boundedChannel<'StoreType>
-                (nameOrChannels: Node.diagnostics_channel.BoundedChannelCollection<obj, 'StoreType>)
-                : Node.diagnostics_channel.BoundedChannel<obj, 'StoreType>
+            static member boundedChannel<'ContextType, 'StoreType>
+                (nameOrChannels:
+                    Node.diagnostics_channel.BoundedChannelCollection<'ContextType, 'StoreType>)
+                : Node.diagnostics_channel.BoundedChannel<'ContextType, 'StoreType>
                 =
                 nativeOnly
 
@@ -71722,11 +71776,11 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// <param name="args">
             /// Optional arguments to pass to the function.
             /// </param>
-            abstract member runStores<'ThisArg, 'Args, 'Result> :
+            abstract member runStores<'ThisArg, 'Result> :
                 context: 'ContextType *
                 fn: System.Delegate *
                 thisArg: 'ThisArg *
-                [<ParamArray>] args: 'Args[] ->
+                [<ParamArray>] args: obj[] ->
                     'Result
 
             /// <summary>
@@ -72153,11 +72207,11 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// <returns>
             /// The return value of the given function
             /// </returns>
-            abstract member traceSync<'ThisArg, 'Args, 'Result> :
+            abstract member traceSync<'ThisArg, 'Result> :
                 fn: System.Delegate *
                 context: 'ContextType *
                 thisArg: 'ThisArg *
-                [<ParamArray>] args: 'Args[] ->
+                [<ParamArray>] args: obj[] ->
                     'Result
 
             /// <summary>
@@ -72373,11 +72427,11 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// If the return value is not a Promise or thenable, it is returned as-is and
             /// a warning is emitted.
             /// </returns>
-            abstract member tracePromise<'ThisArg, 'Args, 'Result> :
+            abstract member tracePromise<'ThisArg, 'Result> :
                 fn: System.Delegate *
                 context: 'ContextType *
                 thisArg: 'ThisArg *
-                [<ParamArray>] args: 'Args[] ->
+                [<ParamArray>] args: obj[] ->
                     'Result
 
             /// <summary>
@@ -72665,12 +72719,12 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// <returns>
             /// The return value of the given function
             /// </returns>
-            abstract member traceCallback<'ThisArg, 'Args, 'Result> :
+            abstract member traceCallback<'ThisArg, 'Result> :
                 fn: System.Delegate *
                 position: float *
                 context: 'ContextType *
                 thisArg: 'ThisArg *
-                [<ParamArray>] args: 'Args[] ->
+                [<ParamArray>] args: obj[] ->
                     'Result
 
             /// <summary>
@@ -73142,11 +73196,11 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// <returns>
             /// The return value of the given function
             /// </returns>
-            abstract member run<'ThisArg, 'Args, 'Result> :
+            abstract member run<'ThisArg, 'Result> :
                 fn: System.Delegate *
                 context: 'ContextType *
                 thisArg: 'ThisArg *
-                [<ParamArray>] args: 'Args[] ->
+                [<ParamArray>] args: obj[] ->
                     'Result
 
             /// <summary>
@@ -73357,8 +73411,6 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
         [<Interface>]
         type BoundedChannelScope = interface end
 
-        type TracingChannelSubscribers = TracingChannelSubscribers<obj>
-
         type TracingChannelCollection<'ContextType> =
             TracingChannelCollection<'ContextType, 'ContextType>
 
@@ -73367,8 +73419,6 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
         type TracingChannel<'ContextType> = TracingChannel<'ContextType, 'ContextType>
 
         type TracingChannel = TracingChannel<obj, obj>
-
-        type BoundedChannelSubscribers = BoundedChannelSubscribers<obj>
 
         type BoundedChannelCollection<'ContextType> =
             BoundedChannelCollection<'ContextType, 'ContextType>
@@ -74878,11 +74928,11 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             abstract member certUsage: float with get, set
             abstract member selector: float with get, set
             abstract member ``match``: float with get, set
-            abstract member data: obj with get, set
+            abstract member data: JS.ArrayBuffer with get, set
 
             [<ParamObject; Emit("$0")>]
             static member Create
-                (certUsage: float, selector: float, ``match``: float, data: obj)
+                (certUsage: float, selector: float, ``match``: float, data: JS.ArrayBuffer)
                 : TlsaRecord
                 =
                 nativeOnly
@@ -74895,7 +74945,13 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
 
             [<ParamObject; Emit("$0")>]
             static member Create
-                (certUsage: float, selector: float, ``match``: float, data: obj, ``type``: string)
+                (
+                    certUsage: float,
+                    selector: float,
+                    ``match``: float,
+                    data: JS.ArrayBuffer,
+                    ``type``: string
+                )
                 : AnyTlsaRecord
                 =
                 nativeOnly
@@ -74969,7 +75025,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                 expire: float *
                 minttl: float
             | SRV of priority: float * weight: float * port: float * name: string
-            | TLSA of certUsage: float * selector: float * ``match``: float * data: obj
+            | TLSA of certUsage: float * selector: float * ``match``: float * data: JS.ArrayBuffer
             | TXT of entries: ResizeArray<string>
 
             [<Emit("$0")>]
@@ -80189,7 +80245,10 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// When <c>false</c>, creates a zero-copy view. **Default:** <c>true</c>.
             /// </param>
             [<Import("toArrayBuffer", "node:ffi")>]
-            static member toArrayBuffer(pointer: bigint, length: float, ?copy: bool) : obj =
+            static member toArrayBuffer
+                (pointer: bigint, length: float, ?copy: bool)
+                : JS.ArrayBuffer
+                =
                 nativeOnly
 
             /// <summary>
@@ -80239,7 +80298,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// </summary>
             [<Import("exportArrayBuffer", "node:ffi")>]
             static member exportArrayBuffer
-                (arrayBuffer: obj, pointer: bigint, length: float)
+                (arrayBuffer: JS.ArrayBuffer, pointer: bigint, length: float)
                 : unit
                 =
                 nativeOnly
@@ -80267,7 +80326,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// Using stale pointers can cause memory corruption or process crashes.
             /// </summary>
             [<Import("getRawPointer", "node:ffi")>]
-            static member getRawPointer(source: obj) : bigint = nativeOnly
+            static member getRawPointer(source: JS.ArrayBuffer) : bigint = nativeOnly
 
             /// <summary>
             /// Returns the raw memory address of JavaScript-managed byte storage.
@@ -80338,8 +80397,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                 =
                 nativeOnly
 
-        type CallbackFunction<'R, 'P> =
-            delegate of [<ParamArray>] args: Node.ffi.CallbackFunction.args[] -> obj
+        type CallbackFunction<'R, 'P> = delegate of [<ParamArray>] args: obj[] -> obj
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -80347,8 +80405,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             abstract member pointer: bigint with get
 
             [<Emit("$0($1...)")>]
-            abstract member Invoke:
-                [<ParamArray>] args: Node.ffi.WrappedFunction.Invoke.args[] -> obj
+            abstract member Invoke: [<ParamArray>] args: obj[] -> obj
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -80729,7 +80786,9 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
         type ArgumentTypeMap =
             abstract member number: float with get, set
             abstract member bigint: bigint with get, set
-            abstract member pointer: U4<bigint, string, obj, Node.NodeJS.ArrayBufferView> option with get, set
+
+            abstract member pointer:
+                U4<bigint, string, JS.ArrayBuffer, Node.NodeJS.ArrayBufferView> option with get, set
 
             [<ParamObject; Emit("$0")>]
             static member Create(number: float, bigint: bigint) : ArgumentTypeMap = nativeOnly
@@ -80743,7 +80802,10 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
                 nativeOnly
 
             [<ParamObject; Emit("$0")>]
-            static member Create(number: float, bigint: bigint, pointer: obj) : ArgumentTypeMap =
+            static member Create
+                (number: float, bigint: bigint, pointer: JS.ArrayBuffer)
+                : ArgumentTypeMap
+                =
                 nativeOnly
 
             [<ParamObject; Emit("$0")>]
@@ -89755,7 +89817,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             [<Import("readFileSync", "node:fs")>]
             static member readFileSync<'T>
                 (path: string, options: Node.fs.ReadFileSyncOptionsWithBuffer<'T>)
-                : Node.Buffer<obj>
+                : Node.Buffer<ArrayBufferLike>
                 =
                 nativeOnly
 
@@ -89793,7 +89855,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             [<Import("readFileSync", "node:fs")>]
             static member readFileSync<'T>
                 (path: Node.Buffer, options: Node.fs.ReadFileSyncOptionsWithBuffer<'T>)
-                : Node.Buffer<obj>
+                : Node.Buffer<ArrayBufferLike>
                 =
                 nativeOnly
 
@@ -89831,7 +89893,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             [<Import("readFileSync", "node:fs")>]
             static member readFileSync<'T>
                 (path: Node.url.URL, options: Node.fs.ReadFileSyncOptionsWithBuffer<'T>)
-                : Node.Buffer<obj>
+                : Node.Buffer<ArrayBufferLike>
                 =
                 nativeOnly
 
@@ -89869,7 +89931,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             [<Import("readFileSync", "node:fs")>]
             static member readFileSync<'T>
                 (path: float, options: Node.fs.ReadFileSyncOptionsWithBuffer<'T>)
-                : Node.Buffer<obj>
+                : Node.Buffer<ArrayBufferLike>
                 =
                 nativeOnly
 
@@ -99439,7 +99501,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.fs.ReadStreamEventMap.Key<'E> * [<ParamArray>] args: 'E[] -> bool
+                eventName: Node.fs.ReadStreamEventMap.Key<'E> * [<ParamArray>] args: obj[] -> bool
 
             /// <summary>
             /// Synchronously calls each of the listeners registered for the event named
@@ -101482,8 +101544,7 @@ ECDH.convertKey($0, $1, $2, $3, $4)""")>]
             /// <param name="options">
             /// Options provided to <c>new stream.Readable([options])</c>. By default, <c>Readable.from()</c> will set <c>options.objectMode</c> to <c>true</c>, unless this is explicitly opted out by setting <c>options.objectMode</c> to <c>false</c>.
             /// </param>
-            [<Emit("""import { ReadStream } from "node:fs";
-ReadStream.from($0, $1)""")>]
+            [<Emit("import { ReadStream } from \"node:fs\";\nReadStream.from($0, $1)")>]
             static member inline from
                 (iterable: Iterable<obj>, ?options: Node.stream.Stream_.ReadableOptions)
                 : Node.stream.Stream_.Readable
@@ -101499,8 +101560,7 @@ ReadStream.from($0, $1)""")>]
             /// <param name="options">
             /// Options provided to <c>new stream.Readable([options])</c>. By default, <c>Readable.from()</c> will set <c>options.objectMode</c> to <c>true</c>, unless this is explicitly opted out by setting <c>options.objectMode</c> to <c>false</c>.
             /// </param>
-            [<Emit("""import { ReadStream } from "node:fs";
-ReadStream.from($0, $1)""")>]
+            [<Emit("import { ReadStream } from \"node:fs\";\nReadStream.from($0, $1)")>]
             static member inline from
                 (iterable: obj, ?options: Node.stream.Stream_.ReadableOptions)
                 : Node.stream.Stream_.Readable
@@ -101510,8 +101570,7 @@ ReadStream.from($0, $1)""")>]
             /// <summary>
             /// A utility method for creating a <c>Readable</c> from a web <c>ReadableStream</c>.
             /// </summary>
-            [<Emit("""import { ReadStream } from "node:fs";
-ReadStream.fromWeb($0, $1)""")>]
+            [<Emit("import { ReadStream } from \"node:fs\";\nReadStream.fromWeb($0, $1)")>]
             static member inline fromWeb
                 (
                     readableStream: Node.stream.web.ReadableStream,
@@ -101524,8 +101583,7 @@ ReadStream.fromWeb($0, $1)""")>]
             /// <summary>
             /// A utility method for creating a web <c>ReadableStream</c> from a <c>Readable</c>.
             /// </summary>
-            [<Emit("""import { ReadStream } from "node:fs";
-ReadStream.toWeb($0, $1)""")>]
+            [<Emit("import { ReadStream } from \"node:fs\";\nReadStream.toWeb($0, $1)")>]
             static member inline toWeb
                 (
                     streamReadable: Node.NodeJS.ReadableStream,
@@ -101538,15 +101596,13 @@ ReadStream.toWeb($0, $1)""")>]
             /// <summary>
             /// Returns whether the stream has been read from or cancelled.
             /// </summary>
-            [<Emit("""import { ReadStream } from "node:fs";
-ReadStream.isDisturbed($0)""")>]
+            [<Emit("import { ReadStream } from \"node:fs\";\nReadStream.isDisturbed($0)")>]
             static member inline isDisturbed(stream: Node.NodeJS.ReadableStream) : bool = nativeOnly
 
             /// <summary>
             /// Returns whether the stream has been read from or cancelled.
             /// </summary>
-            [<Emit("""import { ReadStream } from "node:fs";
-ReadStream.isDisturbed($0)""")>]
+            [<Emit("import { ReadStream } from \"node:fs\";\nReadStream.isDisturbed($0)")>]
             static member inline isDisturbed(stream: Node.stream.web.ReadableStream) : bool =
                 nativeOnly
 
@@ -102748,7 +102804,7 @@ ReadStream.isDisturbed($0)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.fs.WriteStreamEventMap.Key<'E> * [<ParamArray>] args: 'E[] -> bool
+                eventName: Node.fs.WriteStreamEventMap.Key<'E> * [<ParamArray>] args: obj[] -> bool
 
             /// <summary>
             /// Synchronously calls each of the listeners registered for the event named
@@ -104788,8 +104844,7 @@ ReadStream.isDisturbed($0)""")>]
             /// <summary>
             /// A utility method for creating a <c>Writable</c> from a web <c>WritableStream</c>.
             /// </summary>
-            [<Emit("""import { WriteStream } from "node:fs";
-WriteStream.fromWeb($0, $1)""")>]
+            [<Emit("import { WriteStream } from \"node:fs\";\nWriteStream.fromWeb($0, $1)")>]
             static member inline fromWeb
                 (
                     writableStream: Node.stream.web.WritableStream,
@@ -104802,8 +104857,7 @@ WriteStream.fromWeb($0, $1)""")>]
             /// <summary>
             /// A utility method for creating a web <c>WritableStream</c> from a <c>Writable</c>.
             /// </summary>
-            [<Emit("""import { WriteStream } from "node:fs";
-WriteStream.toWeb($0)""")>]
+            [<Emit("import { WriteStream } from \"node:fs\";\nWriteStream.toWeb($0)")>]
             static member inline toWeb
                 (streamWritable: Node.NodeJS.WritableStream)
                 : Node.stream.web.WritableStream
@@ -116237,7 +116291,7 @@ WriteStream.toWeb($0)""")>]
                 [<Import("readFile", "node:fs/promises")>]
                 static member readFile<'T>
                     (path: string, options: Node.fs.ReadFileOptionsWithBuffer<'T>)
-                    : JS.Promise<Node.Buffer<obj>>
+                    : JS.Promise<Node.Buffer<ArrayBufferLike>>
                     =
                     nativeOnly
 
@@ -116303,7 +116357,7 @@ WriteStream.toWeb($0)""")>]
                 [<Import("readFile", "node:fs/promises")>]
                 static member readFile<'T>
                     (path: Node.Buffer, options: Node.fs.ReadFileOptionsWithBuffer<'T>)
-                    : JS.Promise<Node.Buffer<obj>>
+                    : JS.Promise<Node.Buffer<ArrayBufferLike>>
                     =
                     nativeOnly
 
@@ -116369,7 +116423,7 @@ WriteStream.toWeb($0)""")>]
                 [<Import("readFile", "node:fs/promises")>]
                 static member readFile<'T>
                     (path: Node.url.URL, options: Node.fs.ReadFileOptionsWithBuffer<'T>)
-                    : JS.Promise<Node.Buffer<obj>>
+                    : JS.Promise<Node.Buffer<ArrayBufferLike>>
                     =
                     nativeOnly
 
@@ -116438,7 +116492,7 @@ WriteStream.toWeb($0)""")>]
                         path: Node.fs.promises.FileHandle,
                         options: Node.fs.ReadFileOptionsWithBuffer<'T>
                     )
-                    : JS.Promise<Node.Buffer<obj>>
+                    : JS.Promise<Node.Buffer<ArrayBufferLike>>
                     =
                     nativeOnly
 
@@ -117927,7 +117981,7 @@ WriteStream.toWeb($0)""")>]
                 /// </returns>
                 abstract member readFile<'T> :
                     options: Node.fs.promises.FileHandle.readFile.options<'T> ->
-                        JS.Promise<Node.Buffer<obj>>
+                        JS.Promise<Node.Buffer<ArrayBufferLike>>
 
                 /// <summary>
                 /// Asynchronously reads the entire contents of a file.
@@ -120406,7 +120460,8 @@ WriteStream.toWeb($0)""")>]
 
                 type callback =
                     delegate of
-                        err: Node.NodeJS.ErrnoException option * data: Node.Buffer<obj> -> unit
+                        err: Node.NodeJS.ErrnoException option * data: Node.Buffer<ArrayBufferLike> ->
+                            unit
 
                 type callback_1 =
                     delegate of
@@ -122608,7 +122663,7 @@ WriteStream.toWeb($0)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.http.ServerEventMap.Key<'E> * [<ParamArray>] args: 'E[] -> bool
+                eventName: Node.http.ServerEventMap.Key<'E> * [<ParamArray>] args: obj[] -> bool
 
             /// <summary>
             /// Synchronously calls each of the listeners registered for the event named
@@ -124847,6 +124902,7 @@ WriteStream.toWeb($0)""")>]
             /// Header value
             /// </param>
             abstract member setHeaders: headers: Node.Headers -> OutgoingMessage<'Request>
+
             /// <summary>
             /// Sets multiple header values for implicit headers. headers must be an instance of
             /// <c>Headers</c> or <c>Map</c>, if a header already exists in the to-be-sent headers, its
@@ -124884,7 +124940,10 @@ WriteStream.toWeb($0)""")>]
             /// <param name="value">
             /// Header value
             /// </param>
-            abstract member setHeaders: headers: obj -> OutgoingMessage<'Request>
+            abstract member setHeaders:
+                headers: JS.Map<string, U3<float, string, ResizeArray<string>>> ->
+                    OutgoingMessage<'Request>
+
             /// <summary>
             /// Append a single header value to the header object.
             ///
@@ -125131,7 +125190,7 @@ WriteStream.toWeb($0)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.http.OutgoingMessageEventMap.Key<'E> * [<ParamArray>] args: 'E[] ->
+                eventName: Node.http.OutgoingMessageEventMap.Key<'E> * [<ParamArray>] args: obj[] ->
                     bool
 
             /// <summary>
@@ -127188,8 +127247,7 @@ WriteStream.toWeb($0)""")>]
             /// <summary>
             /// A utility method for creating a <c>Writable</c> from a web <c>WritableStream</c>.
             /// </summary>
-            [<Emit("""import { OutgoingMessage } from "node:http";
-OutgoingMessage.fromWeb($0, $1)""")>]
+            [<Emit("import { OutgoingMessage } from \"node:http\";\nOutgoingMessage.fromWeb($0, $1)")>]
             static member inline fromWeb
                 (
                     writableStream: Node.stream.web.WritableStream,
@@ -127202,8 +127260,7 @@ OutgoingMessage.fromWeb($0, $1)""")>]
             /// <summary>
             /// A utility method for creating a web <c>WritableStream</c> from a <c>Writable</c>.
             /// </summary>
-            [<Emit("""import { OutgoingMessage } from "node:http";
-OutgoingMessage.toWeb($0)""")>]
+            [<Emit("import { OutgoingMessage } from \"node:http\";\nOutgoingMessage.toWeb($0)")>]
             static member inline toWeb
                 (streamWritable: Node.NodeJS.WritableStream)
                 : Node.stream.web.WritableStream
@@ -128348,7 +128405,7 @@ OutgoingMessage.toWeb($0)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.http.ClientRequestEventMap.Key<'E> * [<ParamArray>] args: 'E[] ->
+                eventName: Node.http.ClientRequestEventMap.Key<'E> * [<ParamArray>] args: obj[] ->
                     bool
 
             /// <summary>
@@ -130488,6 +130545,7 @@ OutgoingMessage.toWeb($0)""")>]
             /// Header value
             /// </param>
             abstract member setHeaders: headers: Node.Headers -> ClientRequest
+
             /// <summary>
             /// Sets multiple header values for implicit headers. headers must be an instance of
             /// <c>Headers</c> or <c>Map</c>, if a header already exists in the to-be-sent headers, its
@@ -130525,7 +130583,9 @@ OutgoingMessage.toWeb($0)""")>]
             /// <param name="value">
             /// Header value
             /// </param>
-            abstract member setHeaders: headers: obj -> ClientRequest
+            abstract member setHeaders:
+                headers: JS.Map<string, U3<float, string, ResizeArray<string>>> -> ClientRequest
+
             /// <summary>
             /// Append a single header value to the header object.
             ///
@@ -130676,8 +130736,7 @@ OutgoingMessage.toWeb($0)""")>]
             /// <summary>
             /// A utility method for creating a <c>Writable</c> from a web <c>WritableStream</c>.
             /// </summary>
-            [<Emit("""import { ClientRequest } from "node:http";
-ClientRequest.fromWeb($0, $1)""")>]
+            [<Emit("import { ClientRequest } from \"node:http\";\nClientRequest.fromWeb($0, $1)")>]
             static member inline fromWeb
                 (
                     writableStream: Node.stream.web.WritableStream,
@@ -130690,8 +130749,7 @@ ClientRequest.fromWeb($0, $1)""")>]
             /// <summary>
             /// A utility method for creating a web <c>WritableStream</c> from a <c>Writable</c>.
             /// </summary>
-            [<Emit("""import { ClientRequest } from "node:http";
-ClientRequest.toWeb($0)""")>]
+            [<Emit("import { ClientRequest } from \"node:http\";\nClientRequest.toWeb($0)")>]
             static member inline toWeb
                 (streamWritable: Node.NodeJS.WritableStream)
                 : Node.stream.web.WritableStream
@@ -131459,7 +131517,7 @@ ClientRequest.toWeb($0)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.http.IncomingMessageEventMap.Key<'E> * [<ParamArray>] args: 'E[] ->
+                eventName: Node.http.IncomingMessageEventMap.Key<'E> * [<ParamArray>] args: obj[] ->
                     bool
 
             /// <summary>
@@ -133507,8 +133565,7 @@ ClientRequest.toWeb($0)""")>]
             /// <param name="options">
             /// Options provided to <c>new stream.Readable([options])</c>. By default, <c>Readable.from()</c> will set <c>options.objectMode</c> to <c>true</c>, unless this is explicitly opted out by setting <c>options.objectMode</c> to <c>false</c>.
             /// </param>
-            [<Emit("""import { IncomingMessage } from "node:http";
-IncomingMessage.from($0, $1)""")>]
+            [<Emit("import { IncomingMessage } from \"node:http\";\nIncomingMessage.from($0, $1)")>]
             static member inline from
                 (iterable: Iterable<obj>, ?options: Node.stream.Stream_.ReadableOptions)
                 : Node.stream.Stream_.Readable
@@ -133524,8 +133581,7 @@ IncomingMessage.from($0, $1)""")>]
             /// <param name="options">
             /// Options provided to <c>new stream.Readable([options])</c>. By default, <c>Readable.from()</c> will set <c>options.objectMode</c> to <c>true</c>, unless this is explicitly opted out by setting <c>options.objectMode</c> to <c>false</c>.
             /// </param>
-            [<Emit("""import { IncomingMessage } from "node:http";
-IncomingMessage.from($0, $1)""")>]
+            [<Emit("import { IncomingMessage } from \"node:http\";\nIncomingMessage.from($0, $1)")>]
             static member inline from
                 (iterable: obj, ?options: Node.stream.Stream_.ReadableOptions)
                 : Node.stream.Stream_.Readable
@@ -133535,8 +133591,7 @@ IncomingMessage.from($0, $1)""")>]
             /// <summary>
             /// A utility method for creating a <c>Readable</c> from a web <c>ReadableStream</c>.
             /// </summary>
-            [<Emit("""import { IncomingMessage } from "node:http";
-IncomingMessage.fromWeb($0, $1)""")>]
+            [<Emit("import { IncomingMessage } from \"node:http\";\nIncomingMessage.fromWeb($0, $1)")>]
             static member inline fromWeb
                 (
                     readableStream: Node.stream.web.ReadableStream,
@@ -133549,8 +133604,7 @@ IncomingMessage.fromWeb($0, $1)""")>]
             /// <summary>
             /// A utility method for creating a web <c>ReadableStream</c> from a <c>Readable</c>.
             /// </summary>
-            [<Emit("""import { IncomingMessage } from "node:http";
-IncomingMessage.toWeb($0, $1)""")>]
+            [<Emit("import { IncomingMessage } from \"node:http\";\nIncomingMessage.toWeb($0, $1)")>]
             static member inline toWeb
                 (
                     streamReadable: Node.NodeJS.ReadableStream,
@@ -133563,15 +133617,13 @@ IncomingMessage.toWeb($0, $1)""")>]
             /// <summary>
             /// Returns whether the stream has been read from or cancelled.
             /// </summary>
-            [<Emit("""import { IncomingMessage } from "node:http";
-IncomingMessage.isDisturbed($0)""")>]
+            [<Emit("import { IncomingMessage } from \"node:http\";\nIncomingMessage.isDisturbed($0)")>]
             static member inline isDisturbed(stream: Node.NodeJS.ReadableStream) : bool = nativeOnly
 
             /// <summary>
             /// Returns whether the stream has been read from or cancelled.
             /// </summary>
-            [<Emit("""import { IncomingMessage } from "node:http";
-IncomingMessage.isDisturbed($0)""")>]
+            [<Emit("import { IncomingMessage } from \"node:http\";\nIncomingMessage.isDisturbed($0)")>]
             static member inline isDisturbed(stream: Node.stream.web.ReadableStream) : bool =
                 nativeOnly
 
@@ -135819,7 +135871,7 @@ IncomingMessage.isDisturbed($0)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.http2.Http2StreamEventMap.Key<'E> * [<ParamArray>] args: 'E[] ->
+                eventName: Node.http2.Http2StreamEventMap.Key<'E> * [<ParamArray>] args: obj[] ->
                     bool
 
             /// <summary>
@@ -137877,8 +137929,7 @@ IncomingMessage.isDisturbed($0)""")>]
             ///   <c>Duplex</c> will write to the <c>writable</c> and read from the <c>readable</c>.
             /// - <c>Promise</c> converts into readable <c>Duplex</c>. Value <c>null</c> is ignored.
             /// </summary>
-            [<Emit("""import { Http2Stream } from "node:http2";
-Http2Stream.from($0)""")>]
+            [<Emit("import { Http2Stream } from \"node:http2\";\nHttp2Stream.from($0)")>]
             static member inline from
                 (src: Node.http2.Http2Stream.from__.src)
                 : Node.stream.Stream_.Duplex
@@ -137888,8 +137939,7 @@ Http2Stream.from($0)""")>]
             /// <summary>
             /// A utility method for creating a web <c>ReadableStream</c> and <c>WritableStream</c> from a <c>Duplex</c>.
             /// </summary>
-            [<Emit("""import { Http2Stream } from "node:http2";
-Http2Stream.toWeb($0, $1)""")>]
+            [<Emit("import { Http2Stream } from \"node:http2\";\nHttp2Stream.toWeb($0, $1)")>]
             static member inline toWeb
                 (
                     streamDuplex: Node.NodeJS.ReadWriteStream,
@@ -137902,8 +137952,7 @@ Http2Stream.toWeb($0, $1)""")>]
             /// <summary>
             /// A utility method for creating a <c>Duplex</c> from a web <c>ReadableStream</c> and <c>WritableStream</c>.
             /// </summary>
-            [<Emit("""import { Http2Stream } from "node:http2";
-Http2Stream.fromWeb($0, $1)""")>]
+            [<Emit("import { Http2Stream } from \"node:http2\";\nHttp2Stream.fromWeb($0, $1)")>]
             static member inline fromWeb
                 (
                     duplexStream: Node.stream.web.ReadableWritablePair,
@@ -137926,15 +137975,13 @@ Http2Stream.fromWeb($0, $1)""")>]
             /// <summary>
             /// Returns whether the stream has been read from or cancelled.
             /// </summary>
-            [<Emit("""import { Http2Stream } from "node:http2";
-Http2Stream.isDisturbed($0)""")>]
+            [<Emit("import { Http2Stream } from \"node:http2\";\nHttp2Stream.isDisturbed($0)")>]
             static member inline isDisturbed(stream: Node.NodeJS.ReadableStream) : bool = nativeOnly
 
             /// <summary>
             /// Returns whether the stream has been read from or cancelled.
             /// </summary>
-            [<Emit("""import { Http2Stream } from "node:http2";
-Http2Stream.isDisturbed($0)""")>]
+            [<Emit("import { Http2Stream } from \"node:http2\";\nHttp2Stream.isDisturbed($0)")>]
             static member inline isDisturbed(stream: Node.stream.web.ReadableStream) : bool =
                 nativeOnly
 
@@ -139523,7 +139570,7 @@ Http2Stream.isDisturbed($0)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.http2.ClientHttp2StreamEventMap.Key<'E> * [<ParamArray>] args: 'E[] ->
+                eventName: Node.http2.ClientHttp2StreamEventMap.Key<'E> * [<ParamArray>] args: obj[] ->
                     bool
 
             /// <summary>
@@ -141701,8 +141748,7 @@ Http2Stream.isDisturbed($0)""")>]
             ///   <c>Duplex</c> will write to the <c>writable</c> and read from the <c>readable</c>.
             /// - <c>Promise</c> converts into readable <c>Duplex</c>. Value <c>null</c> is ignored.
             /// </summary>
-            [<Emit("""import { ClientHttp2Stream } from "node:http2";
-ClientHttp2Stream.from($0)""")>]
+            [<Emit("import { ClientHttp2Stream } from \"node:http2\";\nClientHttp2Stream.from($0)")>]
             static member inline from
                 (src: Node.http2.ClientHttp2Stream.from__.src)
                 : Node.stream.Stream_.Duplex
@@ -141712,8 +141758,7 @@ ClientHttp2Stream.from($0)""")>]
             /// <summary>
             /// A utility method for creating a web <c>ReadableStream</c> and <c>WritableStream</c> from a <c>Duplex</c>.
             /// </summary>
-            [<Emit("""import { ClientHttp2Stream } from "node:http2";
-ClientHttp2Stream.toWeb($0, $1)""")>]
+            [<Emit("import { ClientHttp2Stream } from \"node:http2\";\nClientHttp2Stream.toWeb($0, $1)")>]
             static member inline toWeb
                 (
                     streamDuplex: Node.NodeJS.ReadWriteStream,
@@ -141726,8 +141771,7 @@ ClientHttp2Stream.toWeb($0, $1)""")>]
             /// <summary>
             /// A utility method for creating a <c>Duplex</c> from a web <c>ReadableStream</c> and <c>WritableStream</c>.
             /// </summary>
-            [<Emit("""import { ClientHttp2Stream } from "node:http2";
-ClientHttp2Stream.fromWeb($0, $1)""")>]
+            [<Emit("import { ClientHttp2Stream } from \"node:http2\";\nClientHttp2Stream.fromWeb($0, $1)")>]
             static member inline fromWeb
                 (
                     duplexStream: Node.stream.web.ReadableWritablePair,
@@ -141750,15 +141794,13 @@ ClientHttp2Stream.fromWeb($0, $1)""")>]
             /// <summary>
             /// Returns whether the stream has been read from or cancelled.
             /// </summary>
-            [<Emit("""import { ClientHttp2Stream } from "node:http2";
-ClientHttp2Stream.isDisturbed($0)""")>]
+            [<Emit("import { ClientHttp2Stream } from \"node:http2\";\nClientHttp2Stream.isDisturbed($0)")>]
             static member inline isDisturbed(stream: Node.NodeJS.ReadableStream) : bool = nativeOnly
 
             /// <summary>
             /// Returns whether the stream has been read from or cancelled.
             /// </summary>
-            [<Emit("""import { ClientHttp2Stream } from "node:http2";
-ClientHttp2Stream.isDisturbed($0)""")>]
+            [<Emit("import { ClientHttp2Stream } from \"node:http2\";\nClientHttp2Stream.isDisturbed($0)")>]
             static member inline isDisturbed(stream: Node.stream.web.ReadableStream) : bool =
                 nativeOnly
 
@@ -143895,7 +143937,7 @@ ClientHttp2Stream.isDisturbed($0)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.http2.ClientHttp2StreamEventMap.Key<'E> * [<ParamArray>] args: 'E[] ->
+                eventName: Node.http2.ClientHttp2StreamEventMap.Key<'E> * [<ParamArray>] args: obj[] ->
                     bool
 
             /// <summary>
@@ -146409,7 +146451,8 @@ ClientHttp2Stream.isDisturbed($0)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.http2.ServerHttp2SessionEventMap.Key<'E> * [<ParamArray>] args: 'E[] ->
+                eventName: Node.http2.ServerHttp2SessionEventMap.Key<'E> *
+                [<ParamArray>] args: obj[] ->
                     bool
 
             /// <summary>
@@ -149486,7 +149529,7 @@ ClientHttp2Stream.isDisturbed($0)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.http2.Http2ServerEventMap.Key<'E> * [<ParamArray>] args: 'E[] ->
+                eventName: Node.http2.Http2ServerEventMap.Key<'E> * [<ParamArray>] args: obj[] ->
                     bool
 
             /// <summary>
@@ -152042,7 +152085,7 @@ ClientHttp2Stream.isDisturbed($0)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.http2.Http2SecureServerEventMap.Key<'E> * [<ParamArray>] args: 'E[] ->
+                eventName: Node.http2.Http2SecureServerEventMap.Key<'E> * [<ParamArray>] args: obj[] ->
                     bool
 
             /// <summary>
@@ -154629,7 +154672,8 @@ ClientHttp2Stream.isDisturbed($0)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.http2.Http2ServerRequestEventMap.Key<'E> * [<ParamArray>] args: 'E[] ->
+                eventName: Node.http2.Http2ServerRequestEventMap.Key<'E> *
+                [<ParamArray>] args: obj[] ->
                     bool
 
             /// <summary>
@@ -156685,8 +156729,7 @@ ClientHttp2Stream.isDisturbed($0)""")>]
             /// <param name="options">
             /// Options provided to <c>new stream.Readable([options])</c>. By default, <c>Readable.from()</c> will set <c>options.objectMode</c> to <c>true</c>, unless this is explicitly opted out by setting <c>options.objectMode</c> to <c>false</c>.
             /// </param>
-            [<Emit("""import { Http2ServerRequest } from "node:http2";
-Http2ServerRequest.from($0, $1)""")>]
+            [<Emit("import { Http2ServerRequest } from \"node:http2\";\nHttp2ServerRequest.from($0, $1)")>]
             static member inline from
                 (iterable: Iterable<obj>, ?options: Node.stream.Stream_.ReadableOptions)
                 : Node.stream.Stream_.Readable
@@ -156702,8 +156745,7 @@ Http2ServerRequest.from($0, $1)""")>]
             /// <param name="options">
             /// Options provided to <c>new stream.Readable([options])</c>. By default, <c>Readable.from()</c> will set <c>options.objectMode</c> to <c>true</c>, unless this is explicitly opted out by setting <c>options.objectMode</c> to <c>false</c>.
             /// </param>
-            [<Emit("""import { Http2ServerRequest } from "node:http2";
-Http2ServerRequest.from($0, $1)""")>]
+            [<Emit("import { Http2ServerRequest } from \"node:http2\";\nHttp2ServerRequest.from($0, $1)")>]
             static member inline from
                 (iterable: obj, ?options: Node.stream.Stream_.ReadableOptions)
                 : Node.stream.Stream_.Readable
@@ -156713,8 +156755,7 @@ Http2ServerRequest.from($0, $1)""")>]
             /// <summary>
             /// A utility method for creating a <c>Readable</c> from a web <c>ReadableStream</c>.
             /// </summary>
-            [<Emit("""import { Http2ServerRequest } from "node:http2";
-Http2ServerRequest.fromWeb($0, $1)""")>]
+            [<Emit("import { Http2ServerRequest } from \"node:http2\";\nHttp2ServerRequest.fromWeb($0, $1)")>]
             static member inline fromWeb
                 (
                     readableStream: Node.stream.web.ReadableStream,
@@ -156727,8 +156768,7 @@ Http2ServerRequest.fromWeb($0, $1)""")>]
             /// <summary>
             /// A utility method for creating a web <c>ReadableStream</c> from a <c>Readable</c>.
             /// </summary>
-            [<Emit("""import { Http2ServerRequest } from "node:http2";
-Http2ServerRequest.toWeb($0, $1)""")>]
+            [<Emit("import { Http2ServerRequest } from \"node:http2\";\nHttp2ServerRequest.toWeb($0, $1)")>]
             static member inline toWeb
                 (
                     streamReadable: Node.NodeJS.ReadableStream,
@@ -156741,15 +156781,13 @@ Http2ServerRequest.toWeb($0, $1)""")>]
             /// <summary>
             /// Returns whether the stream has been read from or cancelled.
             /// </summary>
-            [<Emit("""import { Http2ServerRequest } from "node:http2";
-Http2ServerRequest.isDisturbed($0)""")>]
+            [<Emit("import { Http2ServerRequest } from \"node:http2\";\nHttp2ServerRequest.isDisturbed($0)")>]
             static member inline isDisturbed(stream: Node.NodeJS.ReadableStream) : bool = nativeOnly
 
             /// <summary>
             /// Returns whether the stream has been read from or cancelled.
             /// </summary>
-            [<Emit("""import { Http2ServerRequest } from "node:http2";
-Http2ServerRequest.isDisturbed($0)""")>]
+            [<Emit("import { Http2ServerRequest } from \"node:http2\";\nHttp2ServerRequest.isDisturbed($0)")>]
             static member inline isDisturbed(stream: Node.stream.web.ReadableStream) : bool =
                 nativeOnly
 
@@ -161962,7 +162000,7 @@ Http2ServerRequest.isDisturbed($0)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.https.ServerEventMap.Key<'E> * [<ParamArray>] args: 'E[] -> bool
+                eventName: Node.https.ServerEventMap.Key<'E> * [<ParamArray>] args: obj[] -> bool
 
             /// <summary>
             /// Synchronously calls each of the listeners registered for the event named
@@ -190164,9 +190202,9 @@ Http2ServerRequest.isDisturbed($0)""")>]
             [<RequireQualifiedAccess>]
             [<Erase>]
             type ModuleSource =
-                | Case1 of string
-                | Case2 of obj
-                | Case3 of Node.NodeJS.TypedArray
+                | String of string
+                | ArrayBuffer of JS.ArrayBuffer
+                | TypedArray of Node.NodeJS.TypedArray
 
                 [<Emit("$0")>]
                 static member op_Implicit(value: string) : ModuleSource = nativeOnly
@@ -190175,10 +190213,10 @@ Http2ServerRequest.isDisturbed($0)""")>]
                 static member op_ErasedCast(value: string) : ModuleSource = nativeOnly
 
                 [<Emit("$0")>]
-                static member op_Implicit(value: obj) : ModuleSource = nativeOnly
+                static member op_Implicit(value: JS.ArrayBuffer) : ModuleSource = nativeOnly
 
                 [<Emit("$0")>]
-                static member op_ErasedCast(value: obj) : ModuleSource = nativeOnly
+                static member op_ErasedCast(value: JS.ArrayBuffer) : ModuleSource = nativeOnly
 
                 [<Emit("$0")>]
                 static member op_Implicit(value: Node.NodeJS.TypedArray) : ModuleSource = nativeOnly
@@ -190187,17 +190225,17 @@ Http2ServerRequest.isDisturbed($0)""")>]
                 static member op_ErasedCast(value: Node.NodeJS.TypedArray) : ModuleSource =
                     nativeOnly
 
-                /// Unchecked, the value as <c>Case1</c> whatever case it holds
+                /// Unchecked, the value as <c>String</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase1: string = nativeOnly
+                member _.AsString: string = nativeOnly
 
-                /// Unchecked, the value as <c>Case2</c> whatever case it holds
+                /// Unchecked, the value as <c>ArrayBuffer</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase2: obj = nativeOnly
+                member _.AsArrayBuffer: JS.ArrayBuffer = nativeOnly
 
-                /// Unchecked, the value as <c>Case3</c> whatever case it holds
+                /// Unchecked, the value as <c>TypedArray</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase3: Node.NodeJS.TypedArray = nativeOnly
+                member _.AsTypedArray: Node.NodeJS.TypedArray = nativeOnly
 
             type InitializeHook<'Data> = 'Data -> U2<unit, JS.Promise<unit>>
 
@@ -191926,7 +191964,7 @@ Http2ServerRequest.isDisturbed($0)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.net.SocketEventMap.Key<'E> * [<ParamArray>] args: 'E[] -> bool
+                eventName: Node.net.SocketEventMap.Key<'E> * [<ParamArray>] args: obj[] -> bool
 
             /// <summary>
             /// Synchronously calls each of the listeners registered for the event named
@@ -193958,8 +193996,7 @@ Http2ServerRequest.isDisturbed($0)""")>]
             ///   <c>Duplex</c> will write to the <c>writable</c> and read from the <c>readable</c>.
             /// - <c>Promise</c> converts into readable <c>Duplex</c>. Value <c>null</c> is ignored.
             /// </summary>
-            [<Emit("""import { Socket } from "node:net";
-Socket.from($0)""")>]
+            [<Emit("import { Socket } from \"node:net\";\nSocket.from($0)")>]
             static member inline from
                 (src: Node.net.Socket.from__.src)
                 : Node.stream.Stream_.Duplex
@@ -193969,8 +194006,7 @@ Socket.from($0)""")>]
             /// <summary>
             /// A utility method for creating a web <c>ReadableStream</c> and <c>WritableStream</c> from a <c>Duplex</c>.
             /// </summary>
-            [<Emit("""import { Socket } from "node:net";
-Socket.toWeb($0, $1)""")>]
+            [<Emit("import { Socket } from \"node:net\";\nSocket.toWeb($0, $1)")>]
             static member inline toWeb
                 (
                     streamDuplex: Node.NodeJS.ReadWriteStream,
@@ -193983,8 +194019,7 @@ Socket.toWeb($0, $1)""")>]
             /// <summary>
             /// A utility method for creating a <c>Duplex</c> from a web <c>ReadableStream</c> and <c>WritableStream</c>.
             /// </summary>
-            [<Emit("""import { Socket } from "node:net";
-Socket.fromWeb($0, $1)""")>]
+            [<Emit("import { Socket } from \"node:net\";\nSocket.fromWeb($0, $1)")>]
             static member inline fromWeb
                 (
                     duplexStream: Node.stream.web.ReadableWritablePair,
@@ -194007,15 +194042,13 @@ Socket.fromWeb($0, $1)""")>]
             /// <summary>
             /// Returns whether the stream has been read from or cancelled.
             /// </summary>
-            [<Emit("""import { Socket } from "node:net";
-Socket.isDisturbed($0)""")>]
+            [<Emit("import { Socket } from \"node:net\";\nSocket.isDisturbed($0)")>]
             static member inline isDisturbed(stream: Node.NodeJS.ReadableStream) : bool = nativeOnly
 
             /// <summary>
             /// Returns whether the stream has been read from or cancelled.
             /// </summary>
-            [<Emit("""import { Socket } from "node:net";
-Socket.isDisturbed($0)""")>]
+            [<Emit("import { Socket } from \"node:net\";\nSocket.isDisturbed($0)")>]
             static member inline isDisturbed(stream: Node.stream.web.ReadableStream) : bool =
                 nativeOnly
 
@@ -195708,8 +195741,7 @@ Socket.isDisturbed($0)""")>]
             /// <param name="value">
             /// Any JS value
             /// </param>
-            [<Emit("""import { BlockList } from "node:net";
-BlockList.isBlockList($0)""")>]
+            [<Emit("import { BlockList } from \"node:net\";\nBlockList.isBlockList($0)")>]
             static member inline isBlockList(value: obj) : bool = nativeOnly
 
             /// <summary>
@@ -195885,8 +195917,7 @@ BlockList.isBlockList($0)""")>]
             /// Returns a <c>SocketAddress</c> if parsing was successful.
             /// Otherwise returns <c>undefined</c>.
             /// </returns>
-            [<Emit("""import { SocketAddress } from "node:net";
-SocketAddress.parse($0)""")>]
+            [<Emit("import { SocketAddress } from \"node:net\";\nSocketAddress.parse($0)")>]
             static member inline parse(input: string) : Node.net.SocketAddress option = nativeOnly
 
         module LookupFunction =
@@ -198731,11 +198762,11 @@ SocketAddress.parse($0)""")>]
             /// <summary>
             /// Returns a <c>Map</c> object detailing the accumulated percentile distribution.
             /// </summary>
-            abstract member percentiles: obj with get
+            abstract member percentiles: JS.Map<float, float> with get
             /// <summary>
             /// Returns a <c>Map</c> object detailing the accumulated percentile distribution.
             /// </summary>
-            abstract member percentilesBigInt: obj with get
+            abstract member percentilesBigInt: JS.Map<bigint, bigint> with get
             /// <summary>
             /// Resets the collected histogram data.
             /// </summary>
@@ -199557,9 +199588,9 @@ SocketAddress.parse($0)""")>]
             /// </summary>
             abstract member certs:
                 U3<
-                    obj,
+                    JS.ArrayBuffer,
                     Node.NodeJS.ArrayBufferView,
-                    ResizeArray<U2<obj, Node.NodeJS.ArrayBufferView>>
+                    ResizeArray<U2<JS.ArrayBuffer, Node.NodeJS.ArrayBufferView>>
                  > with get, set
 
             /// <summary>
@@ -199580,7 +199611,7 @@ SocketAddress.parse($0)""")>]
             static member Create
                 (
                     keys: Node.crypto.KeyObject,
-                    certs: obj,
+                    certs: JS.ArrayBuffer,
                     ?verifyPrivateKey: bool,
                     ?port: float,
                     ?authoritative: bool
@@ -199606,7 +199637,7 @@ SocketAddress.parse($0)""")>]
             static member Create
                 (
                     keys: Node.crypto.KeyObject,
-                    certs: ResizeArray<U2<obj, Node.NodeJS.ArrayBufferView>>,
+                    certs: ResizeArray<U2<JS.ArrayBuffer, Node.NodeJS.ArrayBufferView>>,
                     ?verifyPrivateKey: bool,
                     ?port: float,
                     ?authoritative: bool
@@ -199619,7 +199650,7 @@ SocketAddress.parse($0)""")>]
             static member Create
                 (
                     keys: ResizeArray<Node.crypto.KeyObject>,
-                    certs: obj,
+                    certs: JS.ArrayBuffer,
                     ?verifyPrivateKey: bool,
                     ?port: float,
                     ?authoritative: bool
@@ -199645,7 +199676,7 @@ SocketAddress.parse($0)""")>]
             static member Create
                 (
                     keys: ResizeArray<Node.crypto.KeyObject>,
-                    certs: ResizeArray<U2<obj, Node.NodeJS.ArrayBufferView>>,
+                    certs: ResizeArray<U2<JS.ArrayBuffer, Node.NodeJS.ArrayBufferView>>,
                     ?verifyPrivateKey: bool,
                     ?port: float,
                     ?authoritative: bool
@@ -199758,9 +199789,9 @@ SocketAddress.parse($0)""")>]
             /// </summary>
             abstract member ca:
                 U3<
-                    obj,
+                    JS.ArrayBuffer,
                     Node.NodeJS.ArrayBufferView,
-                    ResizeArray<U2<obj, Node.NodeJS.ArrayBufferView>>
+                    ResizeArray<U2<JS.ArrayBuffer, Node.NodeJS.ArrayBufferView>>
                  > option with get, set
 
             /// <summary>
@@ -199800,9 +199831,9 @@ SocketAddress.parse($0)""")>]
             /// </summary>
             abstract member certs:
                 U3<
-                    obj,
+                    JS.ArrayBuffer,
                     Node.NodeJS.ArrayBufferView,
-                    ResizeArray<U2<obj, Node.NodeJS.ArrayBufferView>>
+                    ResizeArray<U2<JS.ArrayBuffer, Node.NodeJS.ArrayBufferView>>
                  > option with get, set
 
             /// <summary>
@@ -199816,9 +199847,9 @@ SocketAddress.parse($0)""")>]
             /// </summary>
             abstract member crl:
                 U3<
-                    obj,
+                    JS.ArrayBuffer,
                     Node.NodeJS.ArrayBufferView,
-                    ResizeArray<U2<obj, Node.NodeJS.ArrayBufferView>>
+                    ResizeArray<U2<JS.ArrayBuffer, Node.NodeJS.ArrayBufferView>>
                  > option with get, set
 
             /// <summary>
@@ -200065,24 +200096,24 @@ SocketAddress.parse($0)""")>]
                     ?application: Node.quic.ApplicationOptions,
                     ?ca:
                         U3<
-                            obj,
+                            JS.ArrayBuffer,
                             Node.NodeJS.ArrayBufferView,
-                            ResizeArray<U2<obj, Node.NodeJS.ArrayBufferView>>
+                            ResizeArray<U2<JS.ArrayBuffer, Node.NodeJS.ArrayBufferView>>
                          >,
                     ?certificateCompression: ResizeArray<Node.tls.CertificateCompressionAlgorithm>,
                     ?cc: Node.quic.SessionOptions.cc,
                     ?certs:
                         U3<
-                            obj,
+                            JS.ArrayBuffer,
                             Node.NodeJS.ArrayBufferView,
-                            ResizeArray<U2<obj, Node.NodeJS.ArrayBufferView>>
+                            ResizeArray<U2<JS.ArrayBuffer, Node.NodeJS.ArrayBufferView>>
                          >,
                     ?ciphers: string,
                     ?crl:
                         U3<
-                            obj,
+                            JS.ArrayBuffer,
                             Node.NodeJS.ArrayBufferView,
-                            ResizeArray<U2<obj, Node.NodeJS.ArrayBufferView>>
+                            ResizeArray<U2<JS.ArrayBuffer, Node.NodeJS.ArrayBufferView>>
                          >,
                     ?enableEarlyData: bool,
                     ?groups: string,
@@ -201338,12 +201369,13 @@ SocketAddress.parse($0)""")>]
         [<Erase>]
         type StreamBody =
             | Case1 of string
-            | Case2 of obj
+            | Case2 of ArrayBufferLike
             | Case3 of Node.NodeJS.ArrayBufferView
             | Case4 of Node.Blob
             | Case5 of Node.fs.promises.FileHandle
             | Case6 of Iterable<U2<string, JS.Uint8Array>>
-            | Case7 of JS.Promise<Node.quic.StreamBody>
+            | Case7 of obj
+            | Case8 of JS.Promise<Node.quic.StreamBody>
 
             [<Emit("$0")>]
             static member op_Implicit(value: string) : StreamBody = nativeOnly
@@ -201352,10 +201384,10 @@ SocketAddress.parse($0)""")>]
             static member op_ErasedCast(value: string) : StreamBody = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: obj) : StreamBody = nativeOnly
+            static member op_Implicit(value: ArrayBufferLike) : StreamBody = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: obj) : StreamBody = nativeOnly
+            static member op_ErasedCast(value: ArrayBufferLike) : StreamBody = nativeOnly
 
             [<Emit("$0")>]
             static member op_Implicit(value: Node.NodeJS.ArrayBufferView) : StreamBody = nativeOnly
@@ -201386,6 +201418,12 @@ SocketAddress.parse($0)""")>]
                 nativeOnly
 
             [<Emit("$0")>]
+            static member op_Implicit(value: obj) : StreamBody = nativeOnly
+
+            [<Emit("$0")>]
+            static member op_ErasedCast(value: obj) : StreamBody = nativeOnly
+
+            [<Emit("$0")>]
             static member op_Implicit(value: JS.Promise<Node.quic.StreamBody>) : StreamBody =
                 nativeOnly
 
@@ -201399,7 +201437,7 @@ SocketAddress.parse($0)""")>]
 
             /// Unchecked, the value as <c>Case2</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase2: obj = nativeOnly
+            member _.AsCase2: ArrayBufferLike = nativeOnly
 
             /// Unchecked, the value as <c>Case3</c> whatever case it holds
             [<Emit("$0")>]
@@ -201419,7 +201457,11 @@ SocketAddress.parse($0)""")>]
 
             /// Unchecked, the value as <c>Case7</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase7: JS.Promise<Node.quic.StreamBody> = nativeOnly
+            member _.AsCase7: obj = nativeOnly
+
+            /// Unchecked, the value as <c>Case8</c> whatever case it holds
+            [<Emit("$0")>]
+            member _.AsCase8: JS.Promise<Node.quic.StreamBody> = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -201797,7 +201839,7 @@ SocketAddress.parse($0)""")>]
             /// Throws <c>ERR_INVALID_STATE</c> if the outbound is already configured or if
             /// the writer has been accessed.
             /// </summary>
-            abstract member setBody: body: obj option -> unit
+            abstract member setBody: body: ArrayBufferLike option -> unit
             /// <summary>
             /// Sets the outbound body source for the stream. Can only be called once.
             /// Mutually exclusive with <c>stream.writer</c>.
@@ -201914,6 +201956,35 @@ SocketAddress.parse($0)""")>]
             /// the writer has been accessed.
             /// </summary>
             abstract member setBody: body: Iterable<U2<string, JS.Uint8Array>> option -> unit
+            /// <summary>
+            /// Sets the outbound body source for the stream. Can only be called once.
+            /// Mutually exclusive with <c>stream.writer</c>.
+            ///
+            /// The following body source types are supported:
+            ///
+            /// * <c>null</c> — The writable side is closed immediately (FIN sent with no data).
+            /// * <c>string</c> — UTF-8 encoded and sent as a single chunk.
+            /// * <c>ArrayBuffer</c>, <c>SharedArrayBuffer</c>, <c>ArrayBufferView</c> — Sent as a single
+            ///   chunk. The bytes are copied into an internal buffer, so the caller's
+            ///   source buffer is unchanged and may be reused or mutated immediately
+            ///   after the call returns. Callers wanting to ensure their source cannot
+            ///   be mutated after handing it off can call
+            ///   <c>ArrayBuffer.prototype.transfer()</c> themselves before passing the buffer.
+            /// * <c>Blob</c> — Sent from the Blob's underlying data queue.
+            /// * {FileHandle} — The file contents are read asynchronously via an
+            ///   fd-backed data source. The <c>FileHandle</c> must be opened for reading
+            ///   (e.g. via [<c>fs.promises.open(path, 'r')</c>][]). Once passed as a body, the
+            ///   <c>FileHandle</c> is locked and cannot be used as a body for another stream.
+            ///   The <c>FileHandle</c> is automatically closed when the stream finishes.
+            /// * <c>AsyncIterable</c>, <c>Iterable</c> — Each yielded chunk (string or
+            ///   <c>Uint8Array</c>) is written incrementally in streaming mode.
+            /// * <c>Promise</c> — Awaited; the resolved value is used as the body (subject
+            ///   to the same type rules).
+            ///
+            /// Throws <c>ERR_INVALID_STATE</c> if the outbound is already configured or if
+            /// the writer has been accessed.
+            /// </summary>
+            abstract member setBody: body: obj option -> unit
             /// <summary>
             /// Sets the outbound body source for the stream. Can only be called once.
             /// Mutually exclusive with <c>stream.writer</c>.
@@ -203894,7 +203965,7 @@ SocketAddress.parse($0)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.repl.REPLServerEventMap.Key<'E> * [<ParamArray>] args: 'E[] -> bool
+                eventName: Node.repl.REPLServerEventMap.Key<'E> * [<ParamArray>] args: obj[] -> bool
 
             /// <summary>
             /// Synchronously calls each of the listeners registered for the event named
@@ -205933,9 +206004,10 @@ SocketAddress.parse($0)""")>]
         /// Indicates a recoverable error that a <c>REPLServer</c> can use to support multi-line input.
         /// </summary>
         [<AllowNullLiteral>]
-        [<Interface>]
+        [<AbstractClass>]
         [<Import("Recoverable", "node:repl")>]
         type Recoverable =
+            inherit Exception
             abstract member err: Exception with get, set
 
         module ReplOptions =
@@ -205995,7 +206067,7 @@ SocketAddress.parse($0)""")>]
             /// An error is thrown when no matching asset can be found.
             /// </summary>
             [<Import("getAsset", "node:sea")>]
-            static member getAsset(key: Node.sea.AssetKey) : obj = nativeOnly
+            static member getAsset(key: Node.sea.AssetKey) : JS.ArrayBuffer = nativeOnly
 
             [<Import("getAsset", "node:sea")>]
             static member getAsset(key: Node.sea.AssetKey, encoding: string) : string = nativeOnly
@@ -206024,7 +206096,7 @@ SocketAddress.parse($0)""")>]
             /// writes to the returned array buffer is likely to result in a crash.
             /// </summary>
             [<Import("getRawAsset", "node:sea")>]
-            static member getRawAsset(key: Node.sea.AssetKey) : obj = nativeOnly
+            static member getRawAsset(key: Node.sea.AssetKey) : JS.ArrayBuffer = nativeOnly
 
             /// <summary>
             /// This method can be used to retrieve an array of all the keys of assets
@@ -207154,7 +207226,8 @@ SocketAddress.parse($0)""")>]
             /// An array of objects representing the rows returned by the query.
             /// </returns>
             abstract member all:
-                stringElements: obj * [<ParamArray>] boundParameters: Node.sqlite.SQLInputValue[] ->
+                stringElements: TemplateStringsArray *
+                [<ParamArray>] boundParameters: Node.sqlite.SQLInputValue[] ->
                     ResizeArray<Node.sqlite.SQLTagStore.all.Item>
 
             /// <summary>
@@ -207175,7 +207248,8 @@ SocketAddress.parse($0)""")>]
             /// the query, or <c>undefined</c> if no rows are returned.
             /// </returns>
             abstract member get:
-                stringElements: obj * [<ParamArray>] boundParameters: Node.sqlite.SQLInputValue[] ->
+                stringElements: TemplateStringsArray *
+                [<ParamArray>] boundParameters: Node.sqlite.SQLInputValue[] ->
                     Node.sqlite.SQLTagStore.get option
 
             /// <summary>
@@ -207195,7 +207269,8 @@ SocketAddress.parse($0)""")>]
             /// An iterator that yields objects representing the rows returned by the query.
             /// </returns>
             abstract member iterate:
-                stringElements: obj * [<ParamArray>] boundParameters: Node.sqlite.SQLInputValue[] ->
+                stringElements: TemplateStringsArray *
+                [<ParamArray>] boundParameters: Node.sqlite.SQLInputValue[] ->
                     Node.NodeJS.Iterator<Node.sqlite.SQLTagStore.iterate>
 
             /// <summary>
@@ -207215,7 +207290,8 @@ SocketAddress.parse($0)""")>]
             /// An object containing information about the execution, including <c>changes</c> and <c>lastInsertRowid</c>.
             /// </returns>
             abstract member run:
-                stringElements: obj * [<ParamArray>] boundParameters: Node.sqlite.SQLInputValue[] ->
+                stringElements: TemplateStringsArray *
+                [<ParamArray>] boundParameters: Node.sqlite.SQLInputValue[] ->
                     Node.sqlite.StatementResultingChanges
 
             /// <summary>
@@ -210690,8 +210766,7 @@ SocketAddress.parse($0)""")>]
                 /// <param name="options">
                 /// Options provided to <c>new stream.Readable([options])</c>. By default, <c>Readable.from()</c> will set <c>options.objectMode</c> to <c>true</c>, unless this is explicitly opted out by setting <c>options.objectMode</c> to <c>false</c>.
                 /// </param>
-                [<Emit("""import { Readable } from "node:stream";
-Readable.from($0, $1)""")>]
+                [<Emit("import { Readable } from \"node:stream\";\nReadable.from($0, $1)")>]
                 static member inline from
                     (iterable: Iterable<obj>, ?options: Node.stream.Stream_.ReadableOptions)
                     : Node.stream.Stream_.Readable
@@ -210707,8 +210782,7 @@ Readable.from($0, $1)""")>]
                 /// <param name="options">
                 /// Options provided to <c>new stream.Readable([options])</c>. By default, <c>Readable.from()</c> will set <c>options.objectMode</c> to <c>true</c>, unless this is explicitly opted out by setting <c>options.objectMode</c> to <c>false</c>.
                 /// </param>
-                [<Emit("""import { Readable } from "node:stream";
-Readable.from($0, $1)""")>]
+                [<Emit("import { Readable } from \"node:stream\";\nReadable.from($0, $1)")>]
                 static member inline from
                     (iterable: obj, ?options: Node.stream.Stream_.ReadableOptions)
                     : Node.stream.Stream_.Readable
@@ -210718,8 +210792,7 @@ Readable.from($0, $1)""")>]
                 /// <summary>
                 /// A utility method for creating a <c>Readable</c> from a web <c>ReadableStream</c>.
                 /// </summary>
-                [<Emit("""import { Readable } from "node:stream";
-Readable.fromWeb($0, $1)""")>]
+                [<Emit("import { Readable } from \"node:stream\";\nReadable.fromWeb($0, $1)")>]
                 static member inline fromWeb
                     (
                         readableStream: Node.stream.web.ReadableStream,
@@ -210732,8 +210805,7 @@ Readable.fromWeb($0, $1)""")>]
                 /// <summary>
                 /// A utility method for creating a web <c>ReadableStream</c> from a <c>Readable</c>.
                 /// </summary>
-                [<Emit("""import { Readable } from "node:stream";
-Readable.toWeb($0, $1)""")>]
+                [<Emit("import { Readable } from \"node:stream\";\nReadable.toWeb($0, $1)")>]
                 static member inline toWeb
                     (
                         streamReadable: Node.NodeJS.ReadableStream,
@@ -210746,16 +210818,14 @@ Readable.toWeb($0, $1)""")>]
                 /// <summary>
                 /// Returns whether the stream has been read from or cancelled.
                 /// </summary>
-                [<Emit("""import { Readable } from "node:stream";
-Readable.isDisturbed($0)""")>]
+                [<Emit("import { Readable } from \"node:stream\";\nReadable.isDisturbed($0)")>]
                 static member inline isDisturbed(stream: Node.NodeJS.ReadableStream) : bool =
                     nativeOnly
 
                 /// <summary>
                 /// Returns whether the stream has been read from or cancelled.
                 /// </summary>
-                [<Emit("""import { Readable } from "node:stream";
-Readable.isDisturbed($0)""")>]
+                [<Emit("import { Readable } from \"node:stream\";\nReadable.isDisturbed($0)")>]
                 static member inline isDisturbed(stream: Node.stream.web.ReadableStream) : bool =
                     nativeOnly
 
@@ -211579,7 +211649,7 @@ Readable.isDisturbed($0)""")>]
                 /// </summary>
                 abstract member emit<'E> :
                     eventName: Node.stream.Stream_.ReadableEventMap.Key<'E> *
-                    [<ParamArray>] args: 'E[] ->
+                    [<ParamArray>] args: obj[] ->
                         bool
 
                 /// <summary>
@@ -213723,8 +213793,7 @@ Readable.isDisturbed($0)""")>]
                 /// <summary>
                 /// A utility method for creating a <c>Writable</c> from a web <c>WritableStream</c>.
                 /// </summary>
-                [<Emit("""import { Writable } from "node:stream";
-Writable.fromWeb($0, $1)""")>]
+                [<Emit("import { Writable } from \"node:stream\";\nWritable.fromWeb($0, $1)")>]
                 static member inline fromWeb
                     (
                         writableStream: Node.stream.web.WritableStream,
@@ -213737,8 +213806,7 @@ Writable.fromWeb($0, $1)""")>]
                 /// <summary>
                 /// A utility method for creating a web <c>WritableStream</c> from a <c>Writable</c>.
                 /// </summary>
-                [<Emit("""import { Writable } from "node:stream";
-Writable.toWeb($0)""")>]
+                [<Emit("import { Writable } from \"node:stream\";\nWritable.toWeb($0)")>]
                 static member inline toWeb
                     (streamWritable: Node.NodeJS.WritableStream)
                     : Node.stream.web.WritableStream
@@ -214206,7 +214274,7 @@ Writable.toWeb($0)""")>]
                 /// </summary>
                 abstract member emit<'E> :
                     eventName: Node.stream.Stream_.WritableEventMap.Key<'E> *
-                    [<ParamArray>] args: 'E[] ->
+                    [<ParamArray>] args: obj[] ->
                         bool
 
                 /// <summary>
@@ -216415,8 +216483,7 @@ Writable.toWeb($0)""")>]
                 ///   <c>Duplex</c> will write to the <c>writable</c> and read from the <c>readable</c>.
                 /// - <c>Promise</c> converts into readable <c>Duplex</c>. Value <c>null</c> is ignored.
                 /// </summary>
-                [<Emit("""import { Duplex } from "node:stream";
-Duplex.from($0)""")>]
+                [<Emit("import { Duplex } from \"node:stream\";\nDuplex.from($0)")>]
                 static member inline from
                     (src: Node.stream.Stream_.Duplex.from__.src)
                     : Node.stream.Stream_.Duplex
@@ -216426,8 +216493,7 @@ Duplex.from($0)""")>]
                 /// <summary>
                 /// A utility method for creating a web <c>ReadableStream</c> and <c>WritableStream</c> from a <c>Duplex</c>.
                 /// </summary>
-                [<Emit("""import { Duplex } from "node:stream";
-Duplex.toWeb($0, $1)""")>]
+                [<Emit("import { Duplex } from \"node:stream\";\nDuplex.toWeb($0, $1)")>]
                 static member inline toWeb
                     (
                         streamDuplex: Node.NodeJS.ReadWriteStream,
@@ -216440,8 +216506,7 @@ Duplex.toWeb($0, $1)""")>]
                 /// <summary>
                 /// A utility method for creating a <c>Duplex</c> from a web <c>ReadableStream</c> and <c>WritableStream</c>.
                 /// </summary>
-                [<Emit("""import { Duplex } from "node:stream";
-Duplex.fromWeb($0, $1)""")>]
+                [<Emit("import { Duplex } from \"node:stream\";\nDuplex.fromWeb($0, $1)")>]
                 static member inline fromWeb
                     (
                         duplexStream: Node.stream.web.ReadableWritablePair,
@@ -216555,7 +216620,7 @@ Duplex.fromWeb($0, $1)""")>]
                 /// </summary>
                 abstract member emit<'E> :
                     eventName: Node.stream.Stream_.DuplexEventMap.Key<'E> *
-                    [<ParamArray>] args: 'E[] ->
+                    [<ParamArray>] args: obj[] ->
                         bool
 
                 /// <summary>
@@ -219888,7 +219953,7 @@ Duplex.fromWeb($0, $1)""")>]
                 [<Import("arrayBuffer", "node:stream/consumers")>]
                 static member arrayBuffer
                     (stream: Node.stream.web.ReadableStream)
-                    : JS.Promise<obj>
+                    : JS.Promise<JS.ArrayBuffer>
                     =
                     nativeOnly
 
@@ -219911,7 +219976,10 @@ Duplex.fromWeb($0, $1)""")>]
                 /// Fulfills with an <c>ArrayBuffer</c> containing the full contents of the stream.
                 /// </returns>
                 [<Import("arrayBuffer", "node:stream/consumers")>]
-                static member arrayBuffer(stream: Node.NodeJS.ReadableStream) : JS.Promise<obj> =
+                static member arrayBuffer
+                    (stream: Node.NodeJS.ReadableStream)
+                    : JS.Promise<JS.ArrayBuffer>
+                    =
                     nativeOnly
 
                 /// <summary>
@@ -219933,7 +220001,7 @@ Duplex.fromWeb($0, $1)""")>]
                 /// Fulfills with an <c>ArrayBuffer</c> containing the full contents of the stream.
                 /// </returns>
                 [<Import("arrayBuffer", "node:stream/consumers")>]
-                static member arrayBuffer(stream: obj) : JS.Promise<obj> = nativeOnly
+                static member arrayBuffer(stream: obj) : JS.Promise<JS.ArrayBuffer> = nativeOnly
 
                 /// <summary>
                 /// <c></c><c>js
@@ -220314,7 +220382,15 @@ Duplex.fromWeb($0, $1)""")>]
                 static member from(input: string) : Node.stream.iter.ByteReadableStream = nativeOnly
 
                 [<Import("from", "node:stream/iter")>]
-                static member from(input: obj) : Node.stream.iter.ByteReadableStream = nativeOnly
+                static member from(input: ArrayBufferLike) : Node.stream.iter.ByteReadableStream =
+                    nativeOnly
+
+                [<Import("from", "node:stream/iter")>]
+                static member from
+                    (input: JS.ArrayBufferView)
+                    : Node.stream.iter.ByteReadableStream
+                    =
+                    nativeOnly
 
                 [<Import("from", "node:stream/iter")>]
                 static member from
@@ -220322,6 +220398,9 @@ Duplex.fromWeb($0, $1)""")>]
                     : Node.stream.iter.ByteReadableStream
                     =
                     nativeOnly
+
+                [<Import("from", "node:stream/iter")>]
+                static member from(input: obj) : Node.stream.iter.ByteReadableStream = nativeOnly
 
                 [<Import("from", "node:stream/iter")>]
                 static member from
@@ -220342,7 +220421,17 @@ Duplex.fromWeb($0, $1)""")>]
                     nativeOnly
 
                 [<Import("fromSync", "node:stream/iter")>]
-                static member fromSync(input: obj) : Node.stream.iter.SyncByteReadableStream =
+                static member fromSync
+                    (input: ArrayBufferLike)
+                    : Node.stream.iter.SyncByteReadableStream
+                    =
+                    nativeOnly
+
+                [<Import("fromSync", "node:stream/iter")>]
+                static member fromSync
+                    (input: JS.ArrayBufferView)
+                    : Node.stream.iter.SyncByteReadableStream
+                    =
                     nativeOnly
 
                 [<Import("fromSync", "node:stream/iter")>]
@@ -220368,7 +220457,20 @@ Duplex.fromWeb($0, $1)""")>]
 
                 [<Import("pull", "node:stream/iter")>]
                 static member pull
-                    (source: obj, [<ParamArray>] transforms: Node.stream.iter.Transform[])
+                    (
+                        source: ArrayBufferLike,
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[]
+                    )
+                    : Node.stream.iter.ByteReadableStream
+                    =
+                    nativeOnly
+
+                [<Import("pull", "node:stream/iter")>]
+                static member pull
+                    (
+                        source: JS.ArrayBufferView,
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[]
+                    )
                     : Node.stream.iter.ByteReadableStream
                     =
                     nativeOnly
@@ -220379,6 +220481,13 @@ Duplex.fromWeb($0, $1)""")>]
                         source: Iterable<Node.stream.iter.SyncSource>,
                         [<ParamArray>] transforms: Node.stream.iter.Transform[]
                     )
+                    : Node.stream.iter.ByteReadableStream
+                    =
+                    nativeOnly
+
+                [<Import("pull", "node:stream/iter")>]
+                static member pull
+                    (source: obj, [<ParamArray>] transforms: Node.stream.iter.Transform[])
                     : Node.stream.iter.ByteReadableStream
                     =
                     nativeOnly
@@ -220417,7 +220526,18 @@ Duplex.fromWeb($0, $1)""")>]
                 [<Import("pull", "node:stream/iter")>]
                 static member pull
                     (
-                        source: obj,
+                        source: ArrayBufferLike,
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[],
+                        options: Node.stream.iter.PullOptions
+                    )
+                    : Node.stream.iter.ByteReadableStream
+                    =
+                    nativeOnly
+
+                [<Import("pull", "node:stream/iter")>]
+                static member pull
+                    (
+                        source: JS.ArrayBufferView,
                         [<ParamArray>] transforms: Node.stream.iter.Transform[],
                         options: Node.stream.iter.PullOptions
                     )
@@ -220429,6 +220549,17 @@ Duplex.fromWeb($0, $1)""")>]
                 static member pull
                     (
                         source: Iterable<Node.stream.iter.SyncSource>,
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[],
+                        options: Node.stream.iter.PullOptions
+                    )
+                    : Node.stream.iter.ByteReadableStream
+                    =
+                    nativeOnly
+
+                [<Import("pull", "node:stream/iter")>]
+                static member pull
+                    (
+                        source: obj,
                         [<ParamArray>] transforms: Node.stream.iter.Transform[],
                         options: Node.stream.iter.PullOptions
                     )
@@ -220467,7 +220598,20 @@ Duplex.fromWeb($0, $1)""")>]
 
                 [<Import("pullSync", "node:stream/iter")>]
                 static member pullSync
-                    (source: obj, [<ParamArray>] transforms: Node.stream.iter.SyncTransform[])
+                    (
+                        source: ArrayBufferLike,
+                        [<ParamArray>] transforms: Node.stream.iter.SyncTransform[]
+                    )
+                    : Node.stream.iter.SyncByteReadableStream
+                    =
+                    nativeOnly
+
+                [<Import("pullSync", "node:stream/iter")>]
+                static member pullSync
+                    (
+                        source: JS.ArrayBufferView,
+                        [<ParamArray>] transforms: Node.stream.iter.SyncTransform[]
+                    )
                     : Node.stream.iter.SyncByteReadableStream
                     =
                     nativeOnly
@@ -220506,7 +220650,18 @@ Duplex.fromWeb($0, $1)""")>]
                 [<Import("pipeTo", "node:stream/iter")>]
                 static member pipeTo
                     (
-                        source: obj,
+                        source: ArrayBufferLike,
+                        writer: Node.stream.iter.PartialWriter,
+                        ?options: Node.stream.iter.PipeToOptions
+                    )
+                    : JS.Promise<float>
+                    =
+                    nativeOnly
+
+                [<Import("pipeTo", "node:stream/iter")>]
+                static member pipeTo
+                    (
+                        source: JS.ArrayBufferView,
                         writer: Node.stream.iter.PartialWriter,
                         ?options: Node.stream.iter.PipeToOptions
                     )
@@ -220518,6 +220673,17 @@ Duplex.fromWeb($0, $1)""")>]
                 static member pipeTo
                     (
                         source: Iterable<Node.stream.iter.SyncSource>,
+                        writer: Node.stream.iter.PartialWriter,
+                        ?options: Node.stream.iter.PipeToOptions
+                    )
+                    : JS.Promise<float>
+                    =
+                    nativeOnly
+
+                [<Import("pipeTo", "node:stream/iter")>]
+                static member pipeTo
+                    (
+                        source: obj,
                         writer: Node.stream.iter.PartialWriter,
                         ?options: Node.stream.iter.PipeToOptions
                     )
@@ -220561,7 +220727,18 @@ Duplex.fromWeb($0, $1)""")>]
                 [<Import("pipeTo", "node:stream/iter")>]
                 static member pipeTo
                     (
-                        source: obj,
+                        source: ArrayBufferLike,
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[],
+                        writer: Node.stream.iter.PartialWriter
+                    )
+                    : JS.Promise<float>
+                    =
+                    nativeOnly
+
+                [<Import("pipeTo", "node:stream/iter")>]
+                static member pipeTo
+                    (
+                        source: JS.ArrayBufferView,
                         [<ParamArray>] transforms: Node.stream.iter.Transform[],
                         writer: Node.stream.iter.PartialWriter
                     )
@@ -220573,6 +220750,17 @@ Duplex.fromWeb($0, $1)""")>]
                 static member pipeTo
                     (
                         source: Iterable<Node.stream.iter.SyncSource>,
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[],
+                        writer: Node.stream.iter.PartialWriter
+                    )
+                    : JS.Promise<float>
+                    =
+                    nativeOnly
+
+                [<Import("pipeTo", "node:stream/iter")>]
+                static member pipeTo
+                    (
+                        source: obj,
                         [<ParamArray>] transforms: Node.stream.iter.Transform[],
                         writer: Node.stream.iter.PartialWriter
                     )
@@ -220617,7 +220805,19 @@ Duplex.fromWeb($0, $1)""")>]
                 [<Import("pipeTo", "node:stream/iter")>]
                 static member pipeTo
                     (
-                        source: obj,
+                        source: ArrayBufferLike,
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[],
+                        writer: Node.stream.iter.PartialWriter,
+                        options: Node.stream.iter.PipeToOptions
+                    )
+                    : JS.Promise<float>
+                    =
+                    nativeOnly
+
+                [<Import("pipeTo", "node:stream/iter")>]
+                static member pipeTo
+                    (
+                        source: JS.ArrayBufferView,
                         [<ParamArray>] transforms: Node.stream.iter.Transform[],
                         writer: Node.stream.iter.PartialWriter,
                         options: Node.stream.iter.PipeToOptions
@@ -220630,6 +220830,18 @@ Duplex.fromWeb($0, $1)""")>]
                 static member pipeTo
                     (
                         source: Iterable<Node.stream.iter.SyncSource>,
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[],
+                        writer: Node.stream.iter.PartialWriter,
+                        options: Node.stream.iter.PipeToOptions
+                    )
+                    : JS.Promise<float>
+                    =
+                    nativeOnly
+
+                [<Import("pipeTo", "node:stream/iter")>]
+                static member pipeTo
+                    (
+                        source: obj,
                         [<ParamArray>] transforms: Node.stream.iter.Transform[],
                         writer: Node.stream.iter.PartialWriter,
                         options: Node.stream.iter.PipeToOptions
@@ -220676,7 +220888,18 @@ Duplex.fromWeb($0, $1)""")>]
                 [<Import("pipeToSync", "node:stream/iter")>]
                 static member pipeToSync
                     (
-                        source: obj,
+                        source: ArrayBufferLike,
+                        writer: Node.stream.iter.PartialSyncWriter,
+                        ?options: Node.stream.iter.PipeToSyncOptions
+                    )
+                    : float
+                    =
+                    nativeOnly
+
+                [<Import("pipeToSync", "node:stream/iter")>]
+                static member pipeToSync
+                    (
+                        source: JS.ArrayBufferView,
                         writer: Node.stream.iter.PartialSyncWriter,
                         ?options: Node.stream.iter.PipeToSyncOptions
                     )
@@ -220720,7 +220943,18 @@ Duplex.fromWeb($0, $1)""")>]
                 [<Import("pipeToSync", "node:stream/iter")>]
                 static member pipeToSync
                     (
-                        source: obj,
+                        source: ArrayBufferLike,
+                        [<ParamArray>] transforms: Node.stream.iter.SyncTransform[],
+                        writer: Node.stream.iter.PartialSyncWriter
+                    )
+                    : float
+                    =
+                    nativeOnly
+
+                [<Import("pipeToSync", "node:stream/iter")>]
+                static member pipeToSync
+                    (
+                        source: JS.ArrayBufferView,
                         [<ParamArray>] transforms: Node.stream.iter.SyncTransform[],
                         writer: Node.stream.iter.PartialSyncWriter
                     )
@@ -220765,7 +220999,19 @@ Duplex.fromWeb($0, $1)""")>]
                 [<Import("pipeToSync", "node:stream/iter")>]
                 static member pipeToSync
                     (
-                        source: obj,
+                        source: ArrayBufferLike,
+                        [<ParamArray>] transforms: Node.stream.iter.SyncTransform[],
+                        writer: Node.stream.iter.PartialSyncWriter,
+                        options: Node.stream.iter.PipeToSyncOptions
+                    )
+                    : float
+                    =
+                    nativeOnly
+
+                [<Import("pipeToSync", "node:stream/iter")>]
+                static member pipeToSync
+                    (
+                        source: JS.ArrayBufferView,
                         [<ParamArray>] transforms: Node.stream.iter.SyncTransform[],
                         writer: Node.stream.iter.PartialSyncWriter,
                         options: Node.stream.iter.PipeToSyncOptions
@@ -220807,7 +221053,14 @@ Duplex.fromWeb($0, $1)""")>]
 
                 [<Import("bytes", "node:stream/iter")>]
                 static member bytes
-                    (source: obj, ?options: Node.stream.iter.ConsumeOptions)
+                    (source: ArrayBufferLike, ?options: Node.stream.iter.ConsumeOptions)
+                    : JS.Promise<JS.Uint8Array>
+                    =
+                    nativeOnly
+
+                [<Import("bytes", "node:stream/iter")>]
+                static member bytes
+                    (source: JS.ArrayBufferView, ?options: Node.stream.iter.ConsumeOptions)
                     : JS.Promise<JS.Uint8Array>
                     =
                     nativeOnly
@@ -220818,6 +221071,13 @@ Duplex.fromWeb($0, $1)""")>]
                         source: Iterable<Node.stream.iter.SyncSource>,
                         ?options: Node.stream.iter.ConsumeOptions
                     )
+                    : JS.Promise<JS.Uint8Array>
+                    =
+                    nativeOnly
+
+                [<Import("bytes", "node:stream/iter")>]
+                static member bytes
+                    (source: obj, ?options: Node.stream.iter.ConsumeOptions)
                     : JS.Promise<JS.Uint8Array>
                     =
                     nativeOnly
@@ -220848,7 +221108,14 @@ Duplex.fromWeb($0, $1)""")>]
 
                 [<Import("bytesSync", "node:stream/iter")>]
                 static member bytesSync
-                    (source: obj, ?options: Node.stream.iter.ConsumeSyncOptions)
+                    (source: ArrayBufferLike, ?options: Node.stream.iter.ConsumeSyncOptions)
+                    : JS.Uint8Array
+                    =
+                    nativeOnly
+
+                [<Import("bytesSync", "node:stream/iter")>]
+                static member bytesSync
+                    (source: JS.ArrayBufferView, ?options: Node.stream.iter.ConsumeSyncOptions)
                     : JS.Uint8Array
                     =
                     nativeOnly
@@ -220882,7 +221149,14 @@ Duplex.fromWeb($0, $1)""")>]
 
                 [<Import("text", "node:stream/iter")>]
                 static member text
-                    (source: obj, ?options: Node.stream.iter.TextConsumeOptions)
+                    (source: ArrayBufferLike, ?options: Node.stream.iter.TextConsumeOptions)
+                    : JS.Promise<string>
+                    =
+                    nativeOnly
+
+                [<Import("text", "node:stream/iter")>]
+                static member text
+                    (source: JS.ArrayBufferView, ?options: Node.stream.iter.TextConsumeOptions)
                     : JS.Promise<string>
                     =
                     nativeOnly
@@ -220893,6 +221167,13 @@ Duplex.fromWeb($0, $1)""")>]
                         source: Iterable<Node.stream.iter.SyncSource>,
                         ?options: Node.stream.iter.TextConsumeOptions
                     )
+                    : JS.Promise<string>
+                    =
+                    nativeOnly
+
+                [<Import("text", "node:stream/iter")>]
+                static member text
+                    (source: obj, ?options: Node.stream.iter.TextConsumeOptions)
                     : JS.Promise<string>
                     =
                     nativeOnly
@@ -220926,7 +221207,14 @@ Duplex.fromWeb($0, $1)""")>]
 
                 [<Import("textSync", "node:stream/iter")>]
                 static member textSync
-                    (source: obj, ?options: Node.stream.iter.TextConsumeSyncOptions)
+                    (source: ArrayBufferLike, ?options: Node.stream.iter.TextConsumeSyncOptions)
+                    : string
+                    =
+                    nativeOnly
+
+                [<Import("textSync", "node:stream/iter")>]
+                static member textSync
+                    (source: JS.ArrayBufferView, ?options: Node.stream.iter.TextConsumeSyncOptions)
                     : string
                     =
                     nativeOnly
@@ -220954,14 +221242,21 @@ Duplex.fromWeb($0, $1)""")>]
                 [<Import("arrayBuffer", "node:stream/iter")>]
                 static member arrayBuffer
                     (source: string, ?options: Node.stream.iter.ConsumeOptions)
-                    : JS.Promise<obj>
+                    : JS.Promise<JS.ArrayBuffer>
                     =
                     nativeOnly
 
                 [<Import("arrayBuffer", "node:stream/iter")>]
                 static member arrayBuffer
-                    (source: obj, ?options: Node.stream.iter.ConsumeOptions)
-                    : JS.Promise<obj>
+                    (source: ArrayBufferLike, ?options: Node.stream.iter.ConsumeOptions)
+                    : JS.Promise<JS.ArrayBuffer>
+                    =
+                    nativeOnly
+
+                [<Import("arrayBuffer", "node:stream/iter")>]
+                static member arrayBuffer
+                    (source: JS.ArrayBufferView, ?options: Node.stream.iter.ConsumeOptions)
+                    : JS.Promise<JS.ArrayBuffer>
                     =
                     nativeOnly
 
@@ -220971,14 +221266,21 @@ Duplex.fromWeb($0, $1)""")>]
                         source: Iterable<Node.stream.iter.SyncSource>,
                         ?options: Node.stream.iter.ConsumeOptions
                     )
-                    : JS.Promise<obj>
+                    : JS.Promise<JS.ArrayBuffer>
+                    =
+                    nativeOnly
+
+                [<Import("arrayBuffer", "node:stream/iter")>]
+                static member arrayBuffer
+                    (source: obj, ?options: Node.stream.iter.ConsumeOptions)
+                    : JS.Promise<JS.ArrayBuffer>
                     =
                     nativeOnly
 
                 [<Import("arrayBuffer", "node:stream/iter")>]
                 static member arrayBuffer
                     (source: Node.stream.iter.Streamable, ?options: Node.stream.iter.ConsumeOptions)
-                    : JS.Promise<obj>
+                    : JS.Promise<JS.ArrayBuffer>
                     =
                     nativeOnly
 
@@ -220988,21 +221290,28 @@ Duplex.fromWeb($0, $1)""")>]
                         source: Node.stream.iter.AsyncStreamable,
                         ?options: Node.stream.iter.ConsumeOptions
                     )
-                    : JS.Promise<obj>
+                    : JS.Promise<JS.ArrayBuffer>
                     =
                     nativeOnly
 
                 [<Import("arrayBufferSync", "node:stream/iter")>]
                 static member arrayBufferSync
                     (source: string, ?options: Node.stream.iter.ConsumeSyncOptions)
-                    : obj
+                    : JS.ArrayBuffer
                     =
                     nativeOnly
 
                 [<Import("arrayBufferSync", "node:stream/iter")>]
                 static member arrayBufferSync
-                    (source: obj, ?options: Node.stream.iter.ConsumeSyncOptions)
-                    : obj
+                    (source: ArrayBufferLike, ?options: Node.stream.iter.ConsumeSyncOptions)
+                    : JS.ArrayBuffer
+                    =
+                    nativeOnly
+
+                [<Import("arrayBufferSync", "node:stream/iter")>]
+                static member arrayBufferSync
+                    (source: JS.ArrayBufferView, ?options: Node.stream.iter.ConsumeSyncOptions)
+                    : JS.ArrayBuffer
                     =
                     nativeOnly
 
@@ -221012,7 +221321,7 @@ Duplex.fromWeb($0, $1)""")>]
                         source: Iterable<Node.stream.iter.SyncSource>,
                         ?options: Node.stream.iter.ConsumeSyncOptions
                     )
-                    : obj
+                    : JS.ArrayBuffer
                     =
                     nativeOnly
 
@@ -221022,7 +221331,7 @@ Duplex.fromWeb($0, $1)""")>]
                         source: Node.stream.iter.Streamable,
                         ?options: Node.stream.iter.ConsumeSyncOptions
                     )
-                    : obj
+                    : JS.ArrayBuffer
                     =
                     nativeOnly
 
@@ -221035,7 +221344,14 @@ Duplex.fromWeb($0, $1)""")>]
 
                 [<Import("array", "node:stream/iter")>]
                 static member array
-                    (source: obj, ?options: Node.stream.iter.ConsumeOptions)
+                    (source: ArrayBufferLike, ?options: Node.stream.iter.ConsumeOptions)
+                    : JS.Promise<ResizeArray<JS.Uint8Array>>
+                    =
+                    nativeOnly
+
+                [<Import("array", "node:stream/iter")>]
+                static member array
+                    (source: JS.ArrayBufferView, ?options: Node.stream.iter.ConsumeOptions)
                     : JS.Promise<ResizeArray<JS.Uint8Array>>
                     =
                     nativeOnly
@@ -221046,6 +221362,13 @@ Duplex.fromWeb($0, $1)""")>]
                         source: Iterable<Node.stream.iter.SyncSource>,
                         ?options: Node.stream.iter.ConsumeOptions
                     )
+                    : JS.Promise<ResizeArray<JS.Uint8Array>>
+                    =
+                    nativeOnly
+
+                [<Import("array", "node:stream/iter")>]
+                static member array
+                    (source: obj, ?options: Node.stream.iter.ConsumeOptions)
                     : JS.Promise<ResizeArray<JS.Uint8Array>>
                     =
                     nativeOnly
@@ -221076,7 +221399,14 @@ Duplex.fromWeb($0, $1)""")>]
 
                 [<Import("arraySync", "node:stream/iter")>]
                 static member arraySync
-                    (source: obj, ?options: Node.stream.iter.ConsumeSyncOptions)
+                    (source: ArrayBufferLike, ?options: Node.stream.iter.ConsumeSyncOptions)
+                    : ResizeArray<JS.Uint8Array>
+                    =
+                    nativeOnly
+
+                [<Import("arraySync", "node:stream/iter")>]
+                static member arraySync
+                    (source: JS.ArrayBufferView, ?options: Node.stream.iter.ConsumeSyncOptions)
                     : ResizeArray<JS.Uint8Array>
                     =
                     nativeOnly
@@ -221151,7 +221481,14 @@ Duplex.fromWeb($0, $1)""")>]
 
                 [<Import("share", "node:stream/iter")>]
                 static member share
-                    (source: obj, ?options: Node.stream.iter.ShareOptions)
+                    (source: ArrayBufferLike, ?options: Node.stream.iter.ShareOptions)
+                    : Node.stream.iter.Share
+                    =
+                    nativeOnly
+
+                [<Import("share", "node:stream/iter")>]
+                static member share
+                    (source: JS.ArrayBufferView, ?options: Node.stream.iter.ShareOptions)
                     : Node.stream.iter.Share
                     =
                     nativeOnly
@@ -221162,6 +221499,13 @@ Duplex.fromWeb($0, $1)""")>]
                         source: Iterable<Node.stream.iter.SyncSource>,
                         ?options: Node.stream.iter.ShareOptions
                     )
+                    : Node.stream.iter.Share
+                    =
+                    nativeOnly
+
+                [<Import("share", "node:stream/iter")>]
+                static member share
+                    (source: obj, ?options: Node.stream.iter.ShareOptions)
                     : Node.stream.iter.Share
                     =
                     nativeOnly
@@ -221192,7 +221536,14 @@ Duplex.fromWeb($0, $1)""")>]
 
                 [<Import("shareSync", "node:stream/iter")>]
                 static member shareSync
-                    (source: obj, ?options: Node.stream.iter.ShareSyncOptions)
+                    (source: ArrayBufferLike, ?options: Node.stream.iter.ShareSyncOptions)
+                    : Node.stream.iter.SyncShare
+                    =
+                    nativeOnly
+
+                [<Import("shareSync", "node:stream/iter")>]
+                static member shareSync
+                    (source: JS.ArrayBufferView, ?options: Node.stream.iter.ShareSyncOptions)
                     : Node.stream.iter.SyncShare
                     =
                     nativeOnly
@@ -221363,7 +221714,34 @@ Duplex.fromWeb($0, $1)""")>]
                 /// </param>
                 [<Import("toReadable", "node:stream/iter")>]
                 static member toReadable
-                    (source: obj, ?options: Node.stream.iter.ToReadableOptions)
+                    (source: ArrayBufferLike, ?options: Node.stream.iter.ToReadableOptions)
+                    : Node.stream.Stream_.Readable
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Creates a byte-mode <c>stream.Readable</c> from an <c>AsyncIterable<Uint8Array[]></c>
+                /// (the native batch format used by the stream/iter API). Each <c>Uint8Array</c> in a
+                /// yielded batch is pushed as a separate chunk into the Readable.
+                ///
+                /// <code lang="js">
+                /// import { createWriteStream } from 'node:fs';
+                /// import { from, pull, toReadable } from 'node:stream/iter';
+                /// import { compressGzip } from 'node:zlib/iter';
+                ///
+                /// const source = pull(from('hello world'), compressGzip());
+                /// const readable = toReadable(source);
+                ///
+                /// readable.pipe(createWriteStream('output.gz'));
+                /// </code>
+                /// </summary>
+                /// <param name="source">
+                /// An <c>AsyncIterable<Uint8Array[]></c> source, such as
+                /// the return value of <c>pull()</c> or <c>from()</c>.
+                /// </param>
+                [<Import("toReadable", "node:stream/iter")>]
+                static member toReadable
+                    (source: JS.ArrayBufferView, ?options: Node.stream.iter.ToReadableOptions)
                     : Node.stream.Stream_.Readable
                     =
                     nativeOnly
@@ -221394,6 +221772,33 @@ Duplex.fromWeb($0, $1)""")>]
                         source: Iterable<Node.stream.iter.SyncSource>,
                         ?options: Node.stream.iter.ToReadableOptions
                     )
+                    : Node.stream.Stream_.Readable
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Creates a byte-mode <c>stream.Readable</c> from an <c>AsyncIterable<Uint8Array[]></c>
+                /// (the native batch format used by the stream/iter API). Each <c>Uint8Array</c> in a
+                /// yielded batch is pushed as a separate chunk into the Readable.
+                ///
+                /// <code lang="js">
+                /// import { createWriteStream } from 'node:fs';
+                /// import { from, pull, toReadable } from 'node:stream/iter';
+                /// import { compressGzip } from 'node:zlib/iter';
+                ///
+                /// const source = pull(from('hello world'), compressGzip());
+                /// const readable = toReadable(source);
+                ///
+                /// readable.pipe(createWriteStream('output.gz'));
+                /// </code>
+                /// </summary>
+                /// <param name="source">
+                /// An <c>AsyncIterable<Uint8Array[]></c> source, such as
+                /// the return value of <c>pull()</c> or <c>from()</c>.
+                /// </param>
+                [<Import("toReadable", "node:stream/iter")>]
+                static member toReadable
+                    (source: obj, ?options: Node.stream.iter.ToReadableOptions)
                     : Node.stream.Stream_.Readable
                     =
                     nativeOnly
@@ -221503,7 +221908,32 @@ Duplex.fromWeb($0, $1)""")>]
                 /// </param>
                 [<Import("toReadableSync", "node:stream/iter")>]
                 static member toReadableSync
-                    (source: obj, ?options: Node.stream.iter.ToReadableSyncOptions)
+                    (source: ArrayBufferLike, ?options: Node.stream.iter.ToReadableSyncOptions)
+                    : Node.stream.Stream_.Readable
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Creates a byte-mode <c>stream.Readable</c> from a synchronous
+                /// <c>Iterable<Uint8Array[]></c>. The <c>_read()</c> method pulls from the iterator
+                /// synchronously, so data is available immediately via <c>readable.read()</c>.
+                ///
+                /// <code lang="js">
+                /// import { fromSync, toReadableSync } from 'node:stream/iter';
+                ///
+                /// const source = fromSync('hello world');
+                /// const readable = toReadableSync(source);
+                ///
+                /// console.log(readable.read().toString()); // 'hello world'
+                /// </code>
+                /// </summary>
+                /// <param name="source">
+                /// An <c>Iterable<Uint8Array[]></c> source, such as the
+                /// return value of <c>pullSync()</c> or <c>fromSync()</c>.
+                /// </param>
+                [<Import("toReadableSync", "node:stream/iter")>]
+                static member toReadableSync
+                    (source: JS.ArrayBufferView, ?options: Node.stream.iter.ToReadableSyncOptions)
                     : Node.stream.Stream_.Readable
                     =
                     nativeOnly
@@ -221615,10 +222045,12 @@ Duplex.fromWeb($0, $1)""")>]
             [<Erase>]
             type Source =
                 | Case1 of string
-                | Case2 of obj
-                | Case3 of Iterable<Node.stream.iter.SyncSource>
-                | Case4 of Node.stream.iter.Streamable
-                | Case5 of Node.stream.iter.AsyncStreamable
+                | Case2 of ArrayBufferLike
+                | Case3 of JS.ArrayBufferView
+                | Case4 of Iterable<Node.stream.iter.SyncSource>
+                | Case5 of obj
+                | Case6 of Node.stream.iter.Streamable
+                | Case7 of Node.stream.iter.AsyncStreamable
 
                 [<Emit("$0")>]
                 static member op_Implicit(value: string) : Source = nativeOnly
@@ -221627,10 +222059,16 @@ Duplex.fromWeb($0, $1)""")>]
                 static member op_ErasedCast(value: string) : Source = nativeOnly
 
                 [<Emit("$0")>]
-                static member op_Implicit(value: obj) : Source = nativeOnly
+                static member op_Implicit(value: ArrayBufferLike) : Source = nativeOnly
 
                 [<Emit("$0")>]
-                static member op_ErasedCast(value: obj) : Source = nativeOnly
+                static member op_ErasedCast(value: ArrayBufferLike) : Source = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_Implicit(value: JS.ArrayBufferView) : Source = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_ErasedCast(value: JS.ArrayBufferView) : Source = nativeOnly
 
                 [<Emit("$0")>]
                 static member op_Implicit(value: Iterable<Node.stream.iter.SyncSource>) : Source =
@@ -221639,6 +222077,12 @@ Duplex.fromWeb($0, $1)""")>]
                 [<Emit("$0")>]
                 static member op_ErasedCast(value: Iterable<Node.stream.iter.SyncSource>) : Source =
                     nativeOnly
+
+                [<Emit("$0")>]
+                static member op_Implicit(value: obj) : Source = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_ErasedCast(value: obj) : Source = nativeOnly
 
                 [<Emit("$0")>]
                 static member op_Implicit(value: Node.stream.iter.Streamable) : Source = nativeOnly
@@ -221661,27 +222105,36 @@ Duplex.fromWeb($0, $1)""")>]
 
                 /// Unchecked, the value as <c>Case2</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase2: obj = nativeOnly
+                member _.AsCase2: ArrayBufferLike = nativeOnly
 
                 /// Unchecked, the value as <c>Case3</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase3: Iterable<Node.stream.iter.SyncSource> = nativeOnly
+                member _.AsCase3: JS.ArrayBufferView = nativeOnly
 
                 /// Unchecked, the value as <c>Case4</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase4: Node.stream.iter.Streamable = nativeOnly
+                member _.AsCase4: Iterable<Node.stream.iter.SyncSource> = nativeOnly
 
                 /// Unchecked, the value as <c>Case5</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase5: Node.stream.iter.AsyncStreamable = nativeOnly
+                member _.AsCase5: obj = nativeOnly
+
+                /// Unchecked, the value as <c>Case6</c> whatever case it holds
+                [<Emit("$0")>]
+                member _.AsCase6: Node.stream.iter.Streamable = nativeOnly
+
+                /// Unchecked, the value as <c>Case7</c> whatever case it holds
+                [<Emit("$0")>]
+                member _.AsCase7: Node.stream.iter.AsyncStreamable = nativeOnly
 
             [<RequireQualifiedAccess>]
             [<Erase>]
             type SyncSource =
-                | Case1 of string
-                | Case2 of obj
-                | Case3 of Iterable<Node.stream.iter.SyncSource>
-                | Case4 of Node.stream.iter.Streamable
+                | String of string
+                | ArrayBufferLike of ArrayBufferLike
+                | ArrayBufferView of JS.ArrayBufferView
+                | Iterable of Iterable<Node.stream.iter.SyncSource>
+                | Streamable of Node.stream.iter.Streamable
 
                 [<Emit("$0")>]
                 static member op_Implicit(value: string) : SyncSource = nativeOnly
@@ -221690,10 +222143,16 @@ Duplex.fromWeb($0, $1)""")>]
                 static member op_ErasedCast(value: string) : SyncSource = nativeOnly
 
                 [<Emit("$0")>]
-                static member op_Implicit(value: obj) : SyncSource = nativeOnly
+                static member op_Implicit(value: ArrayBufferLike) : SyncSource = nativeOnly
 
                 [<Emit("$0")>]
-                static member op_ErasedCast(value: obj) : SyncSource = nativeOnly
+                static member op_ErasedCast(value: ArrayBufferLike) : SyncSource = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_Implicit(value: JS.ArrayBufferView) : SyncSource = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_ErasedCast(value: JS.ArrayBufferView) : SyncSource = nativeOnly
 
                 [<Emit("$0")>]
                 static member op_Implicit
@@ -221717,21 +222176,25 @@ Duplex.fromWeb($0, $1)""")>]
                 static member op_ErasedCast(value: Node.stream.iter.Streamable) : SyncSource =
                     nativeOnly
 
-                /// Unchecked, the value as <c>Case1</c> whatever case it holds
+                /// Unchecked, the value as <c>String</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase1: string = nativeOnly
+                member _.AsString: string = nativeOnly
 
-                /// Unchecked, the value as <c>Case2</c> whatever case it holds
+                /// Unchecked, the value as <c>ArrayBufferLike</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase2: obj = nativeOnly
+                member _.AsArrayBufferLike: ArrayBufferLike = nativeOnly
 
-                /// Unchecked, the value as <c>Case3</c> whatever case it holds
+                /// Unchecked, the value as <c>ArrayBufferView</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase3: Iterable<Node.stream.iter.SyncSource> = nativeOnly
+                member _.AsArrayBufferView: JS.ArrayBufferView = nativeOnly
 
-                /// Unchecked, the value as <c>Case4</c> whatever case it holds
+                /// Unchecked, the value as <c>Iterable</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase4: Node.stream.iter.Streamable = nativeOnly
+                member _.AsIterable: Iterable<Node.stream.iter.SyncSource> = nativeOnly
+
+                /// Unchecked, the value as <c>Streamable</c> whatever case it holds
+                [<Emit("$0")>]
+                member _.AsStreamable: Node.stream.iter.Streamable = nativeOnly
 
             [<RequireQualifiedAccess>]
             [<Erase>]
@@ -221817,8 +222280,10 @@ Duplex.fromWeb($0, $1)""")>]
             [<Erase>]
             type TransformResult =
                 | Case1 of string
-                | Case2 of obj
-                | Case3 of Iterable<Node.stream.iter.SyncTransformResult>
+                | Case2 of ArrayBufferLike
+                | Case3 of JS.ArrayBufferView
+                | Case4 of Iterable<Node.stream.iter.SyncTransformResult>
+                | Case5 of obj
 
                 [<Emit("$0")>]
                 static member op_Implicit(value: string) : TransformResult = nativeOnly
@@ -221827,10 +222292,17 @@ Duplex.fromWeb($0, $1)""")>]
                 static member op_ErasedCast(value: string) : TransformResult = nativeOnly
 
                 [<Emit("$0")>]
-                static member op_Implicit(value: obj) : TransformResult = nativeOnly
+                static member op_Implicit(value: ArrayBufferLike) : TransformResult = nativeOnly
 
                 [<Emit("$0")>]
-                static member op_ErasedCast(value: obj) : TransformResult = nativeOnly
+                static member op_ErasedCast(value: ArrayBufferLike) : TransformResult = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_Implicit(value: JS.ArrayBufferView) : TransformResult = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_ErasedCast(value: JS.ArrayBufferView) : TransformResult =
+                    nativeOnly
 
                 [<Emit("$0")>]
                 static member op_Implicit
@@ -221846,24 +222318,39 @@ Duplex.fromWeb($0, $1)""")>]
                     =
                     nativeOnly
 
+                [<Emit("$0")>]
+                static member op_Implicit(value: obj) : TransformResult = nativeOnly
+
+                [<Emit("$0")>]
+                static member op_ErasedCast(value: obj) : TransformResult = nativeOnly
+
                 /// Unchecked, the value as <c>Case1</c> whatever case it holds
                 [<Emit("$0")>]
                 member _.AsCase1: string = nativeOnly
 
                 /// Unchecked, the value as <c>Case2</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase2: obj = nativeOnly
+                member _.AsCase2: ArrayBufferLike = nativeOnly
 
                 /// Unchecked, the value as <c>Case3</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase3: Iterable<Node.stream.iter.SyncTransformResult> = nativeOnly
+                member _.AsCase3: JS.ArrayBufferView = nativeOnly
+
+                /// Unchecked, the value as <c>Case4</c> whatever case it holds
+                [<Emit("$0")>]
+                member _.AsCase4: Iterable<Node.stream.iter.SyncTransformResult> = nativeOnly
+
+                /// Unchecked, the value as <c>Case5</c> whatever case it holds
+                [<Emit("$0")>]
+                member _.AsCase5: obj = nativeOnly
 
             [<RequireQualifiedAccess>]
             [<Erase>]
             type SyncTransformResult =
-                | Case1 of string
-                | Case2 of obj
-                | Case3 of Iterable<Node.stream.iter.SyncTransformResult>
+                | String of string
+                | ArrayBufferLike of ArrayBufferLike
+                | ArrayBufferView of JS.ArrayBufferView
+                | Iterable of Iterable<Node.stream.iter.SyncTransformResult>
 
                 [<Emit("$0")>]
                 static member op_Implicit(value: string) : SyncTransformResult = nativeOnly
@@ -221872,10 +222359,19 @@ Duplex.fromWeb($0, $1)""")>]
                 static member op_ErasedCast(value: string) : SyncTransformResult = nativeOnly
 
                 [<Emit("$0")>]
-                static member op_Implicit(value: obj) : SyncTransformResult = nativeOnly
+                static member op_Implicit(value: ArrayBufferLike) : SyncTransformResult = nativeOnly
 
                 [<Emit("$0")>]
-                static member op_ErasedCast(value: obj) : SyncTransformResult = nativeOnly
+                static member op_ErasedCast(value: ArrayBufferLike) : SyncTransformResult =
+                    nativeOnly
+
+                [<Emit("$0")>]
+                static member op_Implicit(value: JS.ArrayBufferView) : SyncTransformResult =
+                    nativeOnly
+
+                [<Emit("$0")>]
+                static member op_ErasedCast(value: JS.ArrayBufferView) : SyncTransformResult =
+                    nativeOnly
 
                 [<Emit("$0")>]
                 static member op_Implicit
@@ -221891,17 +222387,21 @@ Duplex.fromWeb($0, $1)""")>]
                     =
                     nativeOnly
 
-                /// Unchecked, the value as <c>Case1</c> whatever case it holds
+                /// Unchecked, the value as <c>String</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase1: string = nativeOnly
+                member _.AsString: string = nativeOnly
 
-                /// Unchecked, the value as <c>Case2</c> whatever case it holds
+                /// Unchecked, the value as <c>ArrayBufferLike</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase2: obj = nativeOnly
+                member _.AsArrayBufferLike: ArrayBufferLike = nativeOnly
 
-                /// Unchecked, the value as <c>Case3</c> whatever case it holds
+                /// Unchecked, the value as <c>ArrayBufferView</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase3: Iterable<Node.stream.iter.SyncTransformResult> = nativeOnly
+                member _.AsArrayBufferView: JS.ArrayBufferView = nativeOnly
+
+                /// Unchecked, the value as <c>Iterable</c> whatever case it holds
+                [<Emit("$0")>]
+                member _.AsIterable: Iterable<Node.stream.iter.SyncTransformResult> = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -222462,13 +222962,23 @@ Duplex.fromWeb($0, $1)""")>]
 
                     [<Emit("$0.array($1...)")>]
                     abstract member array:
-                        source: obj * ?options: Node.stream.iter.ConsumeOptions ->
+                        source: ArrayBufferLike * ?options: Node.stream.iter.ConsumeOptions ->
+                            JS.Promise<ResizeArray<JS.Uint8Array>>
+
+                    [<Emit("$0.array($1...)")>]
+                    abstract member array:
+                        source: JS.ArrayBufferView * ?options: Node.stream.iter.ConsumeOptions ->
                             JS.Promise<ResizeArray<JS.Uint8Array>>
 
                     [<Emit("$0.array($1...)")>]
                     abstract member array:
                         source: Iterable<Node.stream.iter.SyncSource> *
                         ?options: Node.stream.iter.ConsumeOptions ->
+                            JS.Promise<ResizeArray<JS.Uint8Array>>
+
+                    [<Emit("$0.array($1...)")>]
+                    abstract member array:
+                        source: obj * ?options: Node.stream.iter.ConsumeOptions ->
                             JS.Promise<ResizeArray<JS.Uint8Array>>
 
                     [<Emit("$0.array($1...)")>]
@@ -222486,49 +222996,67 @@ Duplex.fromWeb($0, $1)""")>]
                     [<Emit("$0.arrayBuffer($1...)")>]
                     abstract member arrayBuffer:
                         source: string * ?options: Node.stream.iter.ConsumeOptions ->
-                            JS.Promise<obj>
+                            JS.Promise<JS.ArrayBuffer>
 
                     [<Emit("$0.arrayBuffer($1...)")>]
                     abstract member arrayBuffer:
-                        source: obj * ?options: Node.stream.iter.ConsumeOptions -> JS.Promise<obj>
+                        source: ArrayBufferLike * ?options: Node.stream.iter.ConsumeOptions ->
+                            JS.Promise<JS.ArrayBuffer>
+
+                    [<Emit("$0.arrayBuffer($1...)")>]
+                    abstract member arrayBuffer:
+                        source: JS.ArrayBufferView * ?options: Node.stream.iter.ConsumeOptions ->
+                            JS.Promise<JS.ArrayBuffer>
 
                     [<Emit("$0.arrayBuffer($1...)")>]
                     abstract member arrayBuffer:
                         source: Iterable<Node.stream.iter.SyncSource> *
                         ?options: Node.stream.iter.ConsumeOptions ->
-                            JS.Promise<obj>
+                            JS.Promise<JS.ArrayBuffer>
+
+                    [<Emit("$0.arrayBuffer($1...)")>]
+                    abstract member arrayBuffer:
+                        source: obj * ?options: Node.stream.iter.ConsumeOptions ->
+                            JS.Promise<JS.ArrayBuffer>
 
                     [<Emit("$0.arrayBuffer($1...)")>]
                     abstract member arrayBuffer:
                         source: Node.stream.iter.Streamable *
                         ?options: Node.stream.iter.ConsumeOptions ->
-                            JS.Promise<obj>
+                            JS.Promise<JS.ArrayBuffer>
 
                     [<Emit("$0.arrayBuffer($1...)")>]
                     abstract member arrayBuffer:
                         source: Node.stream.iter.AsyncStreamable *
                         ?options: Node.stream.iter.ConsumeOptions ->
-                            JS.Promise<obj>
+                            JS.Promise<JS.ArrayBuffer>
 
                     [<Emit("$0.arrayBufferSync($1...)")>]
                     abstract member arrayBufferSync:
-                        source: string * ?options: Node.stream.iter.ConsumeSyncOptions -> obj
+                        source: string * ?options: Node.stream.iter.ConsumeSyncOptions ->
+                            JS.ArrayBuffer
 
                     [<Emit("$0.arrayBufferSync($1...)")>]
                     abstract member arrayBufferSync:
-                        source: obj * ?options: Node.stream.iter.ConsumeSyncOptions -> obj
+                        source: ArrayBufferLike * ?options: Node.stream.iter.ConsumeSyncOptions ->
+                            JS.ArrayBuffer
+
+                    [<Emit("$0.arrayBufferSync($1...)")>]
+                    abstract member arrayBufferSync:
+                        source: JS.ArrayBufferView * ?options: Node.stream.iter.ConsumeSyncOptions ->
+                            JS.ArrayBuffer
 
                     [<Emit("$0.arrayBufferSync($1...)")>]
                     abstract member arrayBufferSync:
                         source: Iterable<Node.stream.iter.SyncSource> *
                         ?options: Node.stream.iter.ConsumeSyncOptions ->
-                            obj
+                            JS.ArrayBuffer
 
                     [<Emit("$0.arrayBufferSync($1...)")>]
                     abstract member arrayBufferSync:
                         source: Node.stream.iter.Streamable *
                         ?options: Node.stream.iter.ConsumeSyncOptions ->
-                            obj
+                            JS.ArrayBuffer
 
                     [<Emit("$0.arraySync($1...)")>]
                     abstract member arraySync:
@@ -222537,7 +223065,12 @@ Duplex.fromWeb($0, $1)""")>]
 
                     [<Emit("$0.arraySync($1...)")>]
                     abstract member arraySync:
-                        source: obj * ?options: Node.stream.iter.ConsumeSyncOptions ->
+                        source: ArrayBufferLike * ?options: Node.stream.iter.ConsumeSyncOptions ->
+                            ResizeArray<JS.Uint8Array>
+
+                    [<Emit("$0.arraySync($1...)")>]
+                    abstract member arraySync:
+                        source: JS.ArrayBufferView * ?options: Node.stream.iter.ConsumeSyncOptions ->
                             ResizeArray<JS.Uint8Array>
 
                     [<Emit("$0.arraySync($1...)")>]
@@ -222567,13 +223100,23 @@ Duplex.fromWeb($0, $1)""")>]
 
                     [<Emit("$0.bytes($1...)")>]
                     abstract member bytes:
-                        source: obj * ?options: Node.stream.iter.ConsumeOptions ->
+                        source: ArrayBufferLike * ?options: Node.stream.iter.ConsumeOptions ->
+                            JS.Promise<JS.Uint8Array>
+
+                    [<Emit("$0.bytes($1...)")>]
+                    abstract member bytes:
+                        source: JS.ArrayBufferView * ?options: Node.stream.iter.ConsumeOptions ->
                             JS.Promise<JS.Uint8Array>
 
                     [<Emit("$0.bytes($1...)")>]
                     abstract member bytes:
                         source: Iterable<Node.stream.iter.SyncSource> *
                         ?options: Node.stream.iter.ConsumeOptions ->
+                            JS.Promise<JS.Uint8Array>
+
+                    [<Emit("$0.bytes($1...)")>]
+                    abstract member bytes:
+                        source: obj * ?options: Node.stream.iter.ConsumeOptions ->
                             JS.Promise<JS.Uint8Array>
 
                     [<Emit("$0.bytes($1...)")>]
@@ -222595,7 +223138,13 @@ Duplex.fromWeb($0, $1)""")>]
 
                     [<Emit("$0.bytesSync($1...)")>]
                     abstract member bytesSync:
-                        source: obj * ?options: Node.stream.iter.ConsumeSyncOptions -> JS.Uint8Array
+                        source: ArrayBufferLike * ?options: Node.stream.iter.ConsumeSyncOptions ->
+                            JS.Uint8Array
+
+                    [<Emit("$0.bytesSync($1...)")>]
+                    abstract member bytesSync:
+                        source: JS.ArrayBufferView * ?options: Node.stream.iter.ConsumeSyncOptions ->
+                            JS.Uint8Array
 
                     [<Emit("$0.bytesSync($1...)")>]
                     abstract member bytesSync:
@@ -222621,12 +223170,20 @@ Duplex.fromWeb($0, $1)""")>]
                     abstract member from: input: string -> Node.stream.iter.ByteReadableStream
 
                     [<Emit("$0.from($1...)")>]
-                    abstract member from: input: obj -> Node.stream.iter.ByteReadableStream
+                    abstract member from:
+                        input: ArrayBufferLike -> Node.stream.iter.ByteReadableStream
+
+                    [<Emit("$0.from($1...)")>]
+                    abstract member from:
+                        input: JS.ArrayBufferView -> Node.stream.iter.ByteReadableStream
 
                     [<Emit("$0.from($1...)")>]
                     abstract member from:
                         input: Iterable<Node.stream.iter.SyncSource> ->
                             Node.stream.iter.ByteReadableStream
+
+                    [<Emit("$0.from($1...)")>]
+                    abstract member from: input: obj -> Node.stream.iter.ByteReadableStream
 
                     [<Emit("$0.from($1...)")>]
                     abstract member from:
@@ -222642,7 +223199,12 @@ Duplex.fromWeb($0, $1)""")>]
                         input: string -> Node.stream.iter.SyncByteReadableStream
 
                     [<Emit("$0.fromSync($1...)")>]
-                    abstract member fromSync: input: obj -> Node.stream.iter.SyncByteReadableStream
+                    abstract member fromSync:
+                        input: ArrayBufferLike -> Node.stream.iter.SyncByteReadableStream
+
+                    [<Emit("$0.fromSync($1...)")>]
+                    abstract member fromSync:
+                        input: JS.ArrayBufferView -> Node.stream.iter.SyncByteReadableStream
 
                     [<Emit("$0.fromSync($1...)")>]
                     abstract member fromSync:
@@ -222671,7 +223233,14 @@ Duplex.fromWeb($0, $1)""")>]
 
                     [<Emit("$0.pipeTo($1...)")>]
                     abstract member pipeTo:
-                        source: obj *
+                        source: ArrayBufferLike *
+                        writer: Node.stream.iter.PartialWriter *
+                        ?options: Node.stream.iter.PipeToOptions ->
+                            JS.Promise<float>
+
+                    [<Emit("$0.pipeTo($1...)")>]
+                    abstract member pipeTo:
+                        source: JS.ArrayBufferView *
                         writer: Node.stream.iter.PartialWriter *
                         ?options: Node.stream.iter.PipeToOptions ->
                             JS.Promise<float>
@@ -222679,6 +223248,13 @@ Duplex.fromWeb($0, $1)""")>]
                     [<Emit("$0.pipeTo($1...)")>]
                     abstract member pipeTo:
                         source: Iterable<Node.stream.iter.SyncSource> *
+                        writer: Node.stream.iter.PartialWriter *
+                        ?options: Node.stream.iter.PipeToOptions ->
+                            JS.Promise<float>
+
+                    [<Emit("$0.pipeTo($1...)")>]
+                    abstract member pipeTo:
+                        source: obj *
                         writer: Node.stream.iter.PartialWriter *
                         ?options: Node.stream.iter.PipeToOptions ->
                             JS.Promise<float>
@@ -222706,7 +223282,14 @@ Duplex.fromWeb($0, $1)""")>]
 
                     [<Emit("$0.pipeToSync($1...)")>]
                     abstract member pipeToSync:
-                        source: obj *
+                        source: ArrayBufferLike *
+                        writer: Node.stream.iter.PartialSyncWriter *
+                        ?options: Node.stream.iter.PipeToSyncOptions ->
+                            float
+
+                    [<Emit("$0.pipeToSync($1...)")>]
+                    abstract member pipeToSync:
+                        source: JS.ArrayBufferView *
                         writer: Node.stream.iter.PartialSyncWriter *
                         ?options: Node.stream.iter.PipeToSyncOptions ->
                             float
@@ -222732,13 +223315,25 @@ Duplex.fromWeb($0, $1)""")>]
 
                     [<Emit("$0.pull($1...)")>]
                     abstract member pull:
-                        source: obj * [<ParamArray>] transforms: Node.stream.iter.Transform[] ->
+                        source: ArrayBufferLike *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] ->
+                            Node.stream.iter.ByteReadableStream
+
+                    [<Emit("$0.pull($1...)")>]
+                    abstract member pull:
+                        source: JS.ArrayBufferView *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] ->
                             Node.stream.iter.ByteReadableStream
 
                     [<Emit("$0.pull($1...)")>]
                     abstract member pull:
                         source: Iterable<Node.stream.iter.SyncSource> *
                         [<ParamArray>] transforms: Node.stream.iter.Transform[] ->
+                            Node.stream.iter.ByteReadableStream
+
+                    [<Emit("$0.pull($1...)")>]
+                    abstract member pull:
+                        source: obj * [<ParamArray>] transforms: Node.stream.iter.Transform[] ->
                             Node.stream.iter.ByteReadableStream
 
                     [<Emit("$0.pull($1...)")>]
@@ -222760,7 +223355,14 @@ Duplex.fromWeb($0, $1)""")>]
 
                     [<Emit("$0.pullSync($1...)")>]
                     abstract member pullSync:
-                        source: obj * [<ParamArray>] transforms: Node.stream.iter.SyncTransform[] ->
+                        source: ArrayBufferLike *
+                        [<ParamArray>] transforms: Node.stream.iter.SyncTransform[] ->
+                            Node.stream.iter.SyncByteReadableStream
+
+                    [<Emit("$0.pullSync($1...)")>]
+                    abstract member pullSync:
+                        source: JS.ArrayBufferView *
+                        [<ParamArray>] transforms: Node.stream.iter.SyncTransform[] ->
                             Node.stream.iter.SyncByteReadableStream
 
                     [<Emit("$0.pullSync($1...)")>]
@@ -222787,13 +223389,23 @@ Duplex.fromWeb($0, $1)""")>]
 
                     [<Emit("$0.share($1...)")>]
                     abstract member share:
-                        source: obj * ?options: Node.stream.iter.ShareOptions ->
+                        source: ArrayBufferLike * ?options: Node.stream.iter.ShareOptions ->
+                            Node.stream.iter.Share
+
+                    [<Emit("$0.share($1...)")>]
+                    abstract member share:
+                        source: JS.ArrayBufferView * ?options: Node.stream.iter.ShareOptions ->
                             Node.stream.iter.Share
 
                     [<Emit("$0.share($1...)")>]
                     abstract member share:
                         source: Iterable<Node.stream.iter.SyncSource> *
                         ?options: Node.stream.iter.ShareOptions ->
+                            Node.stream.iter.Share
+
+                    [<Emit("$0.share($1...)")>]
+                    abstract member share:
+                        source: obj * ?options: Node.stream.iter.ShareOptions ->
                             Node.stream.iter.Share
 
                     [<Emit("$0.share($1...)")>]
@@ -222818,7 +223430,12 @@ Duplex.fromWeb($0, $1)""")>]
 
                     [<Emit("$0.shareSync($1...)")>]
                     abstract member shareSync:
-                        source: obj * ?options: Node.stream.iter.ShareSyncOptions ->
+                        source: ArrayBufferLike * ?options: Node.stream.iter.ShareSyncOptions ->
+                            Node.stream.iter.SyncShare
+
+                    [<Emit("$0.shareSync($1...)")>]
+                    abstract member shareSync:
+                        source: JS.ArrayBufferView * ?options: Node.stream.iter.ShareSyncOptions ->
                             Node.stream.iter.SyncShare
 
                     [<Emit("$0.shareSync($1...)")>]
@@ -222853,13 +223470,23 @@ Duplex.fromWeb($0, $1)""")>]
 
                     [<Emit("$0.text($1...)")>]
                     abstract member text:
-                        source: obj * ?options: Node.stream.iter.TextConsumeOptions ->
+                        source: ArrayBufferLike * ?options: Node.stream.iter.TextConsumeOptions ->
+                            JS.Promise<string>
+
+                    [<Emit("$0.text($1...)")>]
+                    abstract member text:
+                        source: JS.ArrayBufferView * ?options: Node.stream.iter.TextConsumeOptions ->
                             JS.Promise<string>
 
                     [<Emit("$0.text($1...)")>]
                     abstract member text:
                         source: Iterable<Node.stream.iter.SyncSource> *
                         ?options: Node.stream.iter.TextConsumeOptions ->
+                            JS.Promise<string>
+
+                    [<Emit("$0.text($1...)")>]
+                    abstract member text:
+                        source: obj * ?options: Node.stream.iter.TextConsumeOptions ->
                             JS.Promise<string>
 
                     [<Emit("$0.text($1...)")>]
@@ -222880,7 +223507,14 @@ Duplex.fromWeb($0, $1)""")>]
 
                     [<Emit("$0.textSync($1...)")>]
                     abstract member textSync:
-                        source: obj * ?options: Node.stream.iter.TextConsumeSyncOptions -> string
+                        source: ArrayBufferLike * ?options: Node.stream.iter.TextConsumeSyncOptions ->
+                            string
+
+                    [<Emit("$0.textSync($1...)")>]
+                    abstract member textSync:
+                        source: JS.ArrayBufferView *
+                        ?options: Node.stream.iter.TextConsumeSyncOptions ->
+                            string
 
                     [<Emit("$0.textSync($1...)")>]
                     abstract member textSync:
@@ -223955,10 +224589,10 @@ Duplex.fromWeb($0, $1)""")>]
                     =
                     nativeOnly
 
-            type TransformerCancelCallback = obj -> U2<unit, obj>
+            type TransformerCancelCallback = obj -> U2<unit, PromiseLike<unit>>
 
             type TransformerFlushCallback<'O> =
-                Node.stream.web.TransformStreamDefaultController<'O> -> U2<unit, obj>
+                Node.stream.web.TransformStreamDefaultController<'O> -> U2<unit, PromiseLike<unit>>
 
             type TransformerStartCallback<'O> =
                 Node.stream.web.TransformStreamDefaultController<'O> -> unit
@@ -223966,7 +224600,7 @@ Duplex.fromWeb($0, $1)""")>]
             type TransformerTransformCallback<'I, 'O> =
                 delegate of
                     chunk: 'I * controller: Node.stream.web.TransformStreamDefaultController<'O> ->
-                        U2<unit, obj>
+                        U2<unit, PromiseLike<unit>>
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -223975,7 +224609,7 @@ Duplex.fromWeb($0, $1)""")>]
                 abstract member cancel: Node.stream.web.UnderlyingSourceCancelCallback option with get, set
 
                 abstract member pull:
-                    (Node.stream.web.ReadableByteStreamController -> U2<unit, obj>) option with get, set
+                    (Node.stream.web.ReadableByteStreamController -> U2<unit, PromiseLike<unit>>) option with get, set
 
                 abstract member start: (Node.stream.web.ReadableByteStreamController -> unit) option with get, set
                 abstract member ``type``: string with get, set
@@ -223986,7 +224620,9 @@ Duplex.fromWeb($0, $1)""")>]
                         ``type``: string,
                         ?autoAllocateChunkSize: float,
                         ?cancel: Node.stream.web.UnderlyingSourceCancelCallback,
-                        ?pull: (Node.stream.web.ReadableByteStreamController -> U2<unit, obj>),
+                        ?pull:
+                            (Node.stream.web.ReadableByteStreamController
+                                    -> U2<unit, PromiseLike<unit>>),
                         ?start: (Node.stream.web.ReadableByteStreamController -> unit)
                     )
                     : UnderlyingByteSource
@@ -223999,7 +224635,8 @@ Duplex.fromWeb($0, $1)""")>]
                 abstract member cancel: Node.stream.web.UnderlyingSourceCancelCallback option with get, set
 
                 abstract member pull:
-                    (Node.stream.web.ReadableStreamDefaultController<'R> -> U2<unit, obj>) option with get, set
+                    (Node.stream.web.ReadableStreamDefaultController<'R>
+                            -> U2<unit, PromiseLike<unit>>) option with get, set
 
                 abstract member start:
                     (Node.stream.web.ReadableStreamDefaultController<'R> -> unit) option with get, set
@@ -224011,7 +224648,8 @@ Duplex.fromWeb($0, $1)""")>]
                     (
                         ?cancel: Node.stream.web.UnderlyingSourceCancelCallback,
                         ?pull:
-                            (Node.stream.web.ReadableStreamDefaultController<'R> -> U2<unit, obj>),
+                            (Node.stream.web.ReadableStreamDefaultController<'R>
+                                    -> U2<unit, PromiseLike<unit>>),
                         ?start: (Node.stream.web.ReadableStreamDefaultController<'R> -> unit),
                         ?``type``: obj
                     )
@@ -224041,9 +224679,9 @@ Duplex.fromWeb($0, $1)""")>]
                     =
                     nativeOnly
 
-            type UnderlyingSinkAbortCallback = obj option -> U2<unit, obj>
+            type UnderlyingSinkAbortCallback = obj option -> U2<unit, PromiseLike<unit>>
 
-            type UnderlyingSinkCloseCallback = unit -> U2<unit, obj>
+            type UnderlyingSinkCloseCallback = unit -> U2<unit, PromiseLike<unit>>
 
             type UnderlyingSinkStartCallback =
                 Node.stream.web.WritableStreamDefaultController -> unit
@@ -224051,7 +224689,7 @@ Duplex.fromWeb($0, $1)""")>]
             type UnderlyingSinkWriteCallback<'W> =
                 delegate of
                     chunk: 'W * controller: Node.stream.web.WritableStreamDefaultController ->
-                        U2<unit, obj>
+                        U2<unit, PromiseLike<unit>>
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -224075,10 +224713,10 @@ Duplex.fromWeb($0, $1)""")>]
                     =
                     nativeOnly
 
-            type UnderlyingSourceCancelCallback = obj option -> U2<unit, obj>
+            type UnderlyingSourceCancelCallback = obj option -> U2<unit, PromiseLike<unit>>
 
             type UnderlyingSourcePullCallback<'R> =
-                Node.stream.web.ReadableStreamController<'R> -> U2<unit, obj>
+                Node.stream.web.ReadableStreamController<'R> -> U2<unit, PromiseLike<unit>>
 
             type UnderlyingSourceStartCallback<'R> =
                 Node.stream.web.ReadableStreamController<'R> -> unit
@@ -226359,7 +226997,7 @@ Duplex.fromWeb($0, $1)""")>]
                 /// </summary>
                 abstract member emit<'E> :
                     eventName: Node.test.test_.TestsStreamEventMap.Key<'E> *
-                    [<ParamArray>] args: 'E[] ->
+                    [<ParamArray>] args: obj[] ->
                         bool
 
                 /// <summary>
@@ -228420,8 +229058,7 @@ Duplex.fromWeb($0, $1)""")>]
                 /// <param name="options">
                 /// Options provided to <c>new stream.Readable([options])</c>. By default, <c>Readable.from()</c> will set <c>options.objectMode</c> to <c>true</c>, unless this is explicitly opted out by setting <c>options.objectMode</c> to <c>false</c>.
                 /// </param>
-                [<Emit("""import { TestsStream } from "node:test";
-TestsStream.from($0, $1)""")>]
+                [<Emit("import { TestsStream } from \"node:test\";\nTestsStream.from($0, $1)")>]
                 static member inline from
                     (iterable: Iterable<obj>, ?options: Node.stream.Stream_.ReadableOptions)
                     : Node.stream.Stream_.Readable
@@ -228437,8 +229074,7 @@ TestsStream.from($0, $1)""")>]
                 /// <param name="options">
                 /// Options provided to <c>new stream.Readable([options])</c>. By default, <c>Readable.from()</c> will set <c>options.objectMode</c> to <c>true</c>, unless this is explicitly opted out by setting <c>options.objectMode</c> to <c>false</c>.
                 /// </param>
-                [<Emit("""import { TestsStream } from "node:test";
-TestsStream.from($0, $1)""")>]
+                [<Emit("import { TestsStream } from \"node:test\";\nTestsStream.from($0, $1)")>]
                 static member inline from
                     (iterable: obj, ?options: Node.stream.Stream_.ReadableOptions)
                     : Node.stream.Stream_.Readable
@@ -228448,8 +229084,7 @@ TestsStream.from($0, $1)""")>]
                 /// <summary>
                 /// A utility method for creating a <c>Readable</c> from a web <c>ReadableStream</c>.
                 /// </summary>
-                [<Emit("""import { TestsStream } from "node:test";
-TestsStream.fromWeb($0, $1)""")>]
+                [<Emit("import { TestsStream } from \"node:test\";\nTestsStream.fromWeb($0, $1)")>]
                 static member inline fromWeb
                     (
                         readableStream: Node.stream.web.ReadableStream,
@@ -228462,8 +229097,7 @@ TestsStream.fromWeb($0, $1)""")>]
                 /// <summary>
                 /// A utility method for creating a web <c>ReadableStream</c> from a <c>Readable</c>.
                 /// </summary>
-                [<Emit("""import { TestsStream } from "node:test";
-TestsStream.toWeb($0, $1)""")>]
+                [<Emit("import { TestsStream } from \"node:test\";\nTestsStream.toWeb($0, $1)")>]
                 static member inline toWeb
                     (
                         streamReadable: Node.NodeJS.ReadableStream,
@@ -228476,16 +229110,14 @@ TestsStream.toWeb($0, $1)""")>]
                 /// <summary>
                 /// Returns whether the stream has been read from or cancelled.
                 /// </summary>
-                [<Emit("""import { TestsStream } from "node:test";
-TestsStream.isDisturbed($0)""")>]
+                [<Emit("import { TestsStream } from \"node:test\";\nTestsStream.isDisturbed($0)")>]
                 static member inline isDisturbed(stream: Node.NodeJS.ReadableStream) : bool =
                     nativeOnly
 
                 /// <summary>
                 /// Returns whether the stream has been read from or cancelled.
                 /// </summary>
-                [<Emit("""import { TestsStream } from "node:test";
-TestsStream.isDisturbed($0)""")>]
+                [<Emit("import { TestsStream } from \"node:test\";\nTestsStream.isDisturbed($0)")>]
                 static member inline isDisturbed(stream: Node.stream.web.ReadableStream) : bool =
                     nativeOnly
 
@@ -230665,7 +231297,7 @@ TestsStream.isDisturbed($0)""")>]
                 /// </returns>
                 abstract member waitFor<'T> :
                     condition: (unit -> 'T) * ?options: Node.test.test_.TestContextWaitForOptions ->
-                        JS.Promise<obj>
+                        JS.Promise<'T>
 
                 /// <summary>
                 /// Each test provides its own MockTracker instance.
@@ -237282,7 +237914,7 @@ TestsStream.isDisturbed($0)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.tls.TLSSocketEventMap.Key<'E> * [<ParamArray>] args: 'E[] -> bool
+                eventName: Node.tls.TLSSocketEventMap.Key<'E> * [<ParamArray>] args: obj[] -> bool
 
             /// <summary>
             /// Synchronously calls each of the listeners registered for the event named
@@ -239869,8 +240501,7 @@ TestsStream.isDisturbed($0)""")>]
             ///   <c>Duplex</c> will write to the <c>writable</c> and read from the <c>readable</c>.
             /// - <c>Promise</c> converts into readable <c>Duplex</c>. Value <c>null</c> is ignored.
             /// </summary>
-            [<Emit("""import { TLSSocket } from "node:tls";
-TLSSocket.from($0)""")>]
+            [<Emit("import { TLSSocket } from \"node:tls\";\nTLSSocket.from($0)")>]
             static member inline from
                 (src: Node.tls.TLSSocket.from__.src)
                 : Node.stream.Stream_.Duplex
@@ -239880,8 +240511,7 @@ TLSSocket.from($0)""")>]
             /// <summary>
             /// A utility method for creating a web <c>ReadableStream</c> and <c>WritableStream</c> from a <c>Duplex</c>.
             /// </summary>
-            [<Emit("""import { TLSSocket } from "node:tls";
-TLSSocket.toWeb($0, $1)""")>]
+            [<Emit("import { TLSSocket } from \"node:tls\";\nTLSSocket.toWeb($0, $1)")>]
             static member inline toWeb
                 (
                     streamDuplex: Node.NodeJS.ReadWriteStream,
@@ -239894,8 +240524,7 @@ TLSSocket.toWeb($0, $1)""")>]
             /// <summary>
             /// A utility method for creating a <c>Duplex</c> from a web <c>ReadableStream</c> and <c>WritableStream</c>.
             /// </summary>
-            [<Emit("""import { TLSSocket } from "node:tls";
-TLSSocket.fromWeb($0, $1)""")>]
+            [<Emit("import { TLSSocket } from \"node:tls\";\nTLSSocket.fromWeb($0, $1)")>]
             static member inline fromWeb
                 (
                     duplexStream: Node.stream.web.ReadableWritablePair,
@@ -239918,15 +240547,13 @@ TLSSocket.fromWeb($0, $1)""")>]
             /// <summary>
             /// Returns whether the stream has been read from or cancelled.
             /// </summary>
-            [<Emit("""import { TLSSocket } from "node:tls";
-TLSSocket.isDisturbed($0)""")>]
+            [<Emit("import { TLSSocket } from \"node:tls\";\nTLSSocket.isDisturbed($0)")>]
             static member inline isDisturbed(stream: Node.NodeJS.ReadableStream) : bool = nativeOnly
 
             /// <summary>
             /// Returns whether the stream has been read from or cancelled.
             /// </summary>
-            [<Emit("""import { TLSSocket } from "node:tls";
-TLSSocket.isDisturbed($0)""")>]
+            [<Emit("import { TLSSocket } from \"node:tls\";\nTLSSocket.isDisturbed($0)")>]
             static member inline isDisturbed(stream: Node.stream.web.ReadableStream) : bool =
                 nativeOnly
 
@@ -241301,7 +241928,7 @@ TLSSocket.isDisturbed($0)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.tls.ServerEventMap.Key<'E> * [<ParamArray>] args: 'E[] -> bool
+                eventName: Node.tls.ServerEventMap.Key<'E> * [<ParamArray>] args: obj[] -> bool
 
             /// <summary>
             /// Synchronously calls each of the listeners registered for the event named
@@ -244565,7 +245192,7 @@ TLSSocket.isDisturbed($0)""")>]
             /// </c><c></c>
             /// </summary>
             abstract member emit<'E> :
-                eventName: Node.tty.WriteStreamEventMap.Key<'E> * [<ParamArray>] args: 'E[] -> bool
+                eventName: Node.tty.WriteStreamEventMap.Key<'E> * [<ParamArray>] args: obj[] -> bool
 
             /// <summary>
             /// Synchronously calls each of the listeners registered for the event named
@@ -247169,8 +247796,7 @@ TLSSocket.isDisturbed($0)""")>]
             ///   <c>Duplex</c> will write to the <c>writable</c> and read from the <c>readable</c>.
             /// - <c>Promise</c> converts into readable <c>Duplex</c>. Value <c>null</c> is ignored.
             /// </summary>
-            [<Emit("""import { WriteStream } from "node:tty";
-WriteStream.from($0)""")>]
+            [<Emit("import { WriteStream } from \"node:tty\";\nWriteStream.from($0)")>]
             static member inline from
                 (src: Node.tty.WriteStream.from__.src)
                 : Node.stream.Stream_.Duplex
@@ -247180,8 +247806,7 @@ WriteStream.from($0)""")>]
             /// <summary>
             /// A utility method for creating a web <c>ReadableStream</c> and <c>WritableStream</c> from a <c>Duplex</c>.
             /// </summary>
-            [<Emit("""import { WriteStream } from "node:tty";
-WriteStream.toWeb($0, $1)""")>]
+            [<Emit("import { WriteStream } from \"node:tty\";\nWriteStream.toWeb($0, $1)")>]
             static member inline toWeb
                 (
                     streamDuplex: Node.NodeJS.ReadWriteStream,
@@ -247194,8 +247819,7 @@ WriteStream.toWeb($0, $1)""")>]
             /// <summary>
             /// A utility method for creating a <c>Duplex</c> from a web <c>ReadableStream</c> and <c>WritableStream</c>.
             /// </summary>
-            [<Emit("""import { WriteStream } from "node:tty";
-WriteStream.fromWeb($0, $1)""")>]
+            [<Emit("import { WriteStream } from \"node:tty\";\nWriteStream.fromWeb($0, $1)")>]
             static member inline fromWeb
                 (
                     duplexStream: Node.stream.web.ReadableWritablePair,
@@ -247218,15 +247842,13 @@ WriteStream.fromWeb($0, $1)""")>]
             /// <summary>
             /// Returns whether the stream has been read from or cancelled.
             /// </summary>
-            [<Emit("""import { WriteStream } from "node:tty";
-WriteStream.isDisturbed($0)""")>]
+            [<Emit("import { WriteStream } from \"node:tty\";\nWriteStream.isDisturbed($0)")>]
             static member inline isDisturbed(stream: Node.NodeJS.ReadableStream) : bool = nativeOnly
 
             /// <summary>
             /// Returns whether the stream has been read from or cancelled.
             /// </summary>
-            [<Emit("""import { WriteStream } from "node:tty";
-WriteStream.isDisturbed($0)""")>]
+            [<Emit("import { WriteStream } from \"node:tty\";\nWriteStream.isDisturbed($0)")>]
             static member inline isDisturbed(stream: Node.stream.web.ReadableStream) : bool =
                 nativeOnly
 
@@ -249851,7 +250473,7 @@ WriteStream.isDisturbed($0)""")>]
             /// </code>
             /// </summary>
             [<Import("getSystemErrorMap", "node:util")>]
-            static member getSystemErrorMap() : obj = nativeOnly
+            static member getSystemErrorMap() : JS.Map<float, string * string> = nativeOnly
 
             /// <summary>
             /// Returns the string message for a numeric error code that comes from a Node.js
@@ -252523,7 +253145,8 @@ WriteStream.isDisturbed($0)""")>]
             abstract member decode:
                 input: Node.NodeJS.ArrayBufferView * ?options: Node.util.TextDecodeOptions -> string
 
-            abstract member decode: input: obj * ?options: Node.util.TextDecodeOptions -> string
+            abstract member decode:
+                input: ArrayBufferLike * ?options: Node.util.TextDecodeOptions -> string
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -254489,7 +255112,7 @@ WriteStream.isDisturbed($0)""")>]
             /// <param name="arrayBuffer">
             /// An <c>ArrayBuffer</c> instance.
             /// </param>
-            abstract member transferArrayBuffer: id: float * arrayBuffer: obj -> unit
+            abstract member transferArrayBuffer: id: float * arrayBuffer: JS.ArrayBuffer -> unit
             /// <summary>
             /// Write a raw 32-bit unsigned integer.
             /// For use inside of a custom <c>serializer._writeHostObject()</c>.
@@ -254547,7 +255170,7 @@ WriteStream.isDisturbed($0)""")>]
             /// <param name="arrayBuffer">
             /// An <c>ArrayBuffer</c> instance.
             /// </param>
-            abstract member transferArrayBuffer: id: float * arrayBuffer: obj -> unit
+            abstract member transferArrayBuffer: id: float * arrayBuffer: JS.ArrayBuffer -> unit
             /// <summary>
             /// Reads the underlying wire format version. Likely mostly to be useful to
             /// legacy code reading old wire format versions. May not be called before <c>.readHeader()</c>.
@@ -256794,7 +257417,7 @@ WriteStream.isDisturbed($0)""")>]
             /// </param>
             abstract member readFileSync<'T> :
                 path: string * options: Node.fs.ReadFileSyncOptionsWithBuffer<'T> ->
-                    Node.Buffer<obj>
+                    Node.Buffer<ArrayBufferLike>
 
             /// <summary>
             /// Returns the contents of the <c>path</c>.
@@ -256829,7 +257452,7 @@ WriteStream.isDisturbed($0)""")>]
             /// </param>
             abstract member readFileSync<'T> :
                 path: Node.Buffer * options: Node.fs.ReadFileSyncOptionsWithBuffer<'T> ->
-                    Node.Buffer<obj>
+                    Node.Buffer<ArrayBufferLike>
 
             /// <summary>
             /// Returns the contents of the <c>path</c>.
@@ -256864,7 +257487,7 @@ WriteStream.isDisturbed($0)""")>]
             /// </param>
             abstract member readFileSync<'T> :
                 path: Node.url.URL * options: Node.fs.ReadFileSyncOptionsWithBuffer<'T> ->
-                    Node.Buffer<obj>
+                    Node.Buffer<ArrayBufferLike>
 
             /// <summary>
             /// Returns the contents of the <c>path</c>.
@@ -256898,7 +257521,8 @@ WriteStream.isDisturbed($0)""")>]
             /// filename or file descriptor
             /// </param>
             abstract member readFileSync<'T> :
-                path: float * options: Node.fs.ReadFileSyncOptionsWithBuffer<'T> -> Node.Buffer<obj>
+                path: float * options: Node.fs.ReadFileSyncOptionsWithBuffer<'T> ->
+                    Node.Buffer<ArrayBufferLike>
 
             abstract member readFileSync:
                 path: string * ?options: Node.fs.ReadFileSyncOptionsWithBufferEncoding ->
@@ -264949,7 +265573,7 @@ WriteStream.isDisturbed($0)""")>]
                 /// </returns>
                 abstract member readFile<'T> :
                     path: string * options: Node.fs.ReadFileOptionsWithBuffer<'T> ->
-                        JS.Promise<Node.Buffer<obj>>
+                        JS.Promise<Node.Buffer<ArrayBufferLike>>
 
                 /// <summary>
                 /// Asynchronously reads the entire contents of a file.
@@ -265012,7 +265636,7 @@ WriteStream.isDisturbed($0)""")>]
                 /// </returns>
                 abstract member readFile<'T> :
                     path: Node.Buffer * options: Node.fs.ReadFileOptionsWithBuffer<'T> ->
-                        JS.Promise<Node.Buffer<obj>>
+                        JS.Promise<Node.Buffer<ArrayBufferLike>>
 
                 /// <summary>
                 /// Asynchronously reads the entire contents of a file.
@@ -265075,7 +265699,7 @@ WriteStream.isDisturbed($0)""")>]
                 /// </returns>
                 abstract member readFile<'T> :
                     path: Node.url.URL * options: Node.fs.ReadFileOptionsWithBuffer<'T> ->
-                        JS.Promise<Node.Buffer<obj>>
+                        JS.Promise<Node.Buffer<ArrayBufferLike>>
 
                 /// <summary>
                 /// Asynchronously reads the entire contents of a file.
@@ -265139,7 +265763,7 @@ WriteStream.isDisturbed($0)""")>]
                 abstract member readFile<'T> :
                     path: Node.fs.promises.FileHandle *
                     options: Node.fs.ReadFileOptionsWithBuffer<'T> ->
-                        JS.Promise<Node.Buffer<obj>>
+                        JS.Promise<Node.Buffer<ArrayBufferLike>>
 
                 abstract member readFile:
                     path: string * ?options: Node.fs.ReadFileOptionsWithBufferEncoding ->
@@ -270147,7 +270771,8 @@ WriteStream.isDisturbed($0)""")>]
 
                 type callback =
                     delegate of
-                        err: Node.NodeJS.ErrnoException option * data: Node.Buffer<obj> -> unit
+                        err: Node.NodeJS.ErrnoException option * data: Node.Buffer<ArrayBufferLike> ->
+                            unit
 
                 type callback_1 =
                     delegate of
@@ -270225,7 +270850,7 @@ WriteStream.isDisturbed($0)""")>]
                     delegate of
                         path: U2<Node.fs.PathLike, Node.fs.promises.FileHandle> *
                         options: Node.fs.ReadFileOptionsWithBuffer<'T> ->
-                            JS.Promise<Node.Buffer<obj>>
+                            JS.Promise<Node.Buffer<ArrayBufferLike>>
 
                 type readFile_1 =
                     delegate of
@@ -275062,21 +275687,21 @@ WriteStream.isDisturbed($0)""")>]
         [<RequireQualifiedAccess>]
         [<Erase>]
         type Transferable =
-            | Case1 of obj
-            | Case2 of Node.worker_threads.MessagePort
-            | Case3 of Node.AbortSignal
-            | Case4 of Node.fs.promises.FileHandle
-            | Case5 of Node.stream.web.ReadableStream
-            | Case6 of Node.stream.web.WritableStream
-            | Case7 of Node.stream.web.TransformStream
-            | Case8 of Node.net.Server
-            | Case9 of Node.net.Socket
+            | ArrayBuffer of JS.ArrayBuffer
+            | MessagePort of Node.worker_threads.MessagePort
+            | AbortSignal of Node.AbortSignal
+            | FileHandle of Node.fs.promises.FileHandle
+            | ReadableStream of Node.stream.web.ReadableStream
+            | WritableStream of Node.stream.web.WritableStream
+            | TransformStream of Node.stream.web.TransformStream
+            | Server of Node.net.Server
+            | Socket of Node.net.Socket
 
             [<Emit("$0")>]
-            static member op_Implicit(value: obj) : Transferable = nativeOnly
+            static member op_Implicit(value: JS.ArrayBuffer) : Transferable = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: obj) : Transferable = nativeOnly
+            static member op_ErasedCast(value: JS.ArrayBuffer) : Transferable = nativeOnly
 
             [<Emit("$0")>]
             static member op_Implicit(value: Node.worker_threads.MessagePort) : Transferable =
@@ -275136,41 +275761,41 @@ WriteStream.isDisturbed($0)""")>]
             [<Emit("$0")>]
             static member op_ErasedCast(value: Node.net.Socket) : Transferable = nativeOnly
 
-            /// Unchecked, the value as <c>Case1</c> whatever case it holds
+            /// Unchecked, the value as <c>ArrayBuffer</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase1: obj = nativeOnly
+            member _.AsArrayBuffer: JS.ArrayBuffer = nativeOnly
 
-            /// Unchecked, the value as <c>Case2</c> whatever case it holds
+            /// Unchecked, the value as <c>MessagePort</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase2: Node.worker_threads.MessagePort = nativeOnly
+            member _.AsMessagePort: Node.worker_threads.MessagePort = nativeOnly
 
-            /// Unchecked, the value as <c>Case3</c> whatever case it holds
+            /// Unchecked, the value as <c>AbortSignal</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase3: Node.AbortSignal = nativeOnly
+            member _.AsAbortSignal: Node.AbortSignal = nativeOnly
 
-            /// Unchecked, the value as <c>Case4</c> whatever case it holds
+            /// Unchecked, the value as <c>FileHandle</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase4: Node.fs.promises.FileHandle = nativeOnly
+            member _.AsFileHandle: Node.fs.promises.FileHandle = nativeOnly
 
-            /// Unchecked, the value as <c>Case5</c> whatever case it holds
+            /// Unchecked, the value as <c>ReadableStream</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase5: Node.stream.web.ReadableStream = nativeOnly
+            member _.AsReadableStream: Node.stream.web.ReadableStream = nativeOnly
 
-            /// Unchecked, the value as <c>Case6</c> whatever case it holds
+            /// Unchecked, the value as <c>WritableStream</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase6: Node.stream.web.WritableStream = nativeOnly
+            member _.AsWritableStream: Node.stream.web.WritableStream = nativeOnly
 
-            /// Unchecked, the value as <c>Case7</c> whatever case it holds
+            /// Unchecked, the value as <c>TransformStream</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase7: Node.stream.web.TransformStream = nativeOnly
+            member _.AsTransformStream: Node.stream.web.TransformStream = nativeOnly
 
-            /// Unchecked, the value as <c>Case8</c> whatever case it holds
+            /// Unchecked, the value as <c>Server</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase8: Node.net.Server = nativeOnly
+            member _.AsServer: Node.net.Server = nativeOnly
 
-            /// Unchecked, the value as <c>Case9</c> whatever case it holds
+            /// Unchecked, the value as <c>Socket</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase9: Node.net.Socket = nativeOnly
+            member _.AsSocket: Node.net.Socket = nativeOnly
 
         type LockGrantedCallback<'T> = Node.worker_threads.Lock option -> 'T
 
@@ -275470,13 +276095,13 @@ WriteStream.isDisturbed($0)""")>]
 
             abstract member request<'T> :
                 name: string * callback: Node.worker_threads.LockGrantedCallback<'T> ->
-                    JS.Promise<obj>
+                    JS.Promise<'T>
 
             abstract member request<'T> :
                 name: string *
                 options: Node.worker_threads.LockOptions *
                 callback: Node.worker_threads.LockGrantedCallback<'T> ->
-                    JS.Promise<obj>
+                    JS.Promise<'T>
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -276400,7 +277025,11 @@ WriteStream.isDisturbed($0)""")>]
 
             [<Import("brotliCompress", "node:zlib")>]
             static member brotliCompress
-                (buf: obj, options: Node.zlib.BrotliOptions, callback: Node.zlib.CompressCallback)
+                (
+                    buf: JS.ArrayBuffer,
+                    options: Node.zlib.BrotliOptions,
+                    callback: Node.zlib.CompressCallback
+                )
                 : unit
                 =
                 nativeOnly
@@ -276421,7 +277050,10 @@ WriteStream.isDisturbed($0)""")>]
                 nativeOnly
 
             [<Import("brotliCompress", "node:zlib")>]
-            static member brotliCompress(buf: obj, callback: Node.zlib.CompressCallback) : unit =
+            static member brotliCompress
+                (buf: JS.ArrayBuffer, callback: Node.zlib.CompressCallback)
+                : unit
+                =
                 nativeOnly
 
             [<Import("brotliCompress", "node:zlib")>]
@@ -276446,7 +277078,7 @@ WriteStream.isDisturbed($0)""")>]
             /// </summary>
             [<Import("brotliCompressSync", "node:zlib")>]
             static member brotliCompressSync
-                (buf: obj, ?options: Node.zlib.BrotliOptions)
+                (buf: JS.ArrayBuffer, ?options: Node.zlib.BrotliOptions)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -276470,7 +277102,11 @@ WriteStream.isDisturbed($0)""")>]
 
             [<Import("brotliDecompress", "node:zlib")>]
             static member brotliDecompress
-                (buf: obj, options: Node.zlib.BrotliOptions, callback: Node.zlib.CompressCallback)
+                (
+                    buf: JS.ArrayBuffer,
+                    options: Node.zlib.BrotliOptions,
+                    callback: Node.zlib.CompressCallback
+                )
                 : unit
                 =
                 nativeOnly
@@ -276494,7 +277130,10 @@ WriteStream.isDisturbed($0)""")>]
                 nativeOnly
 
             [<Import("brotliDecompress", "node:zlib")>]
-            static member brotliDecompress(buf: obj, callback: Node.zlib.CompressCallback) : unit =
+            static member brotliDecompress
+                (buf: JS.ArrayBuffer, callback: Node.zlib.CompressCallback)
+                : unit
+                =
                 nativeOnly
 
             [<Import("brotliDecompress", "node:zlib")>]
@@ -276519,7 +277158,7 @@ WriteStream.isDisturbed($0)""")>]
             /// </summary>
             [<Import("brotliDecompressSync", "node:zlib")>]
             static member brotliDecompressSync
-                (buf: obj, ?options: Node.zlib.BrotliOptions)
+                (buf: JS.ArrayBuffer, ?options: Node.zlib.BrotliOptions)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -276539,7 +277178,10 @@ WriteStream.isDisturbed($0)""")>]
                 nativeOnly
 
             [<Import("deflate", "node:zlib")>]
-            static member deflate(buf: obj, callback: Node.zlib.CompressCallback) : unit =
+            static member deflate
+                (buf: JS.ArrayBuffer, callback: Node.zlib.CompressCallback)
+                : unit
+                =
                 nativeOnly
 
             [<Import("deflate", "node:zlib")>]
@@ -276558,7 +277200,11 @@ WriteStream.isDisturbed($0)""")>]
 
             [<Import("deflate", "node:zlib")>]
             static member deflate
-                (buf: obj, options: Node.zlib.ZlibOptions, callback: Node.zlib.CompressCallback)
+                (
+                    buf: JS.ArrayBuffer,
+                    options: Node.zlib.ZlibOptions,
+                    callback: Node.zlib.CompressCallback
+                )
                 : unit
                 =
                 nativeOnly
@@ -276589,7 +277235,7 @@ WriteStream.isDisturbed($0)""")>]
             /// </summary>
             [<Import("deflateSync", "node:zlib")>]
             static member deflateSync
-                (buf: obj, ?options: Node.zlib.ZlibOptions)
+                (buf: JS.ArrayBuffer, ?options: Node.zlib.ZlibOptions)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -276609,7 +277255,10 @@ WriteStream.isDisturbed($0)""")>]
                 nativeOnly
 
             [<Import("deflateRaw", "node:zlib")>]
-            static member deflateRaw(buf: obj, callback: Node.zlib.CompressCallback) : unit =
+            static member deflateRaw
+                (buf: JS.ArrayBuffer, callback: Node.zlib.CompressCallback)
+                : unit
+                =
                 nativeOnly
 
             [<Import("deflateRaw", "node:zlib")>]
@@ -276628,7 +277277,11 @@ WriteStream.isDisturbed($0)""")>]
 
             [<Import("deflateRaw", "node:zlib")>]
             static member deflateRaw
-                (buf: obj, options: Node.zlib.ZlibOptions, callback: Node.zlib.CompressCallback)
+                (
+                    buf: JS.ArrayBuffer,
+                    options: Node.zlib.ZlibOptions,
+                    callback: Node.zlib.CompressCallback
+                )
                 : unit
                 =
                 nativeOnly
@@ -276659,7 +277312,7 @@ WriteStream.isDisturbed($0)""")>]
             /// </summary>
             [<Import("deflateRawSync", "node:zlib")>]
             static member deflateRawSync
-                (buf: obj, ?options: Node.zlib.ZlibOptions)
+                (buf: JS.ArrayBuffer, ?options: Node.zlib.ZlibOptions)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -276695,7 +277348,8 @@ WriteStream.isDisturbed($0)""")>]
                 nativeOnly
 
             [<Import("gzip", "node:zlib")>]
-            static member gzip(buf: obj, callback: Node.zlib.CompressCallback) : unit = nativeOnly
+            static member gzip(buf: JS.ArrayBuffer, callback: Node.zlib.CompressCallback) : unit =
+                nativeOnly
 
             [<Import("gzip", "node:zlib")>]
             static member gzip
@@ -276713,7 +277367,11 @@ WriteStream.isDisturbed($0)""")>]
 
             [<Import("gzip", "node:zlib")>]
             static member gzip
-                (buf: obj, options: Node.zlib.ZlibOptions, callback: Node.zlib.CompressCallback)
+                (
+                    buf: JS.ArrayBuffer,
+                    options: Node.zlib.ZlibOptions,
+                    callback: Node.zlib.CompressCallback
+                )
                 : unit
                 =
                 nativeOnly
@@ -276744,7 +277402,7 @@ WriteStream.isDisturbed($0)""")>]
             /// </summary>
             [<Import("gzipSync", "node:zlib")>]
             static member gzipSync
-                (buf: obj, ?options: Node.zlib.ZlibOptions)
+                (buf: JS.ArrayBuffer, ?options: Node.zlib.ZlibOptions)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -276764,7 +277422,8 @@ WriteStream.isDisturbed($0)""")>]
                 nativeOnly
 
             [<Import("gunzip", "node:zlib")>]
-            static member gunzip(buf: obj, callback: Node.zlib.CompressCallback) : unit = nativeOnly
+            static member gunzip(buf: JS.ArrayBuffer, callback: Node.zlib.CompressCallback) : unit =
+                nativeOnly
 
             [<Import("gunzip", "node:zlib")>]
             static member gunzip
@@ -276782,7 +277441,11 @@ WriteStream.isDisturbed($0)""")>]
 
             [<Import("gunzip", "node:zlib")>]
             static member gunzip
-                (buf: obj, options: Node.zlib.ZlibOptions, callback: Node.zlib.CompressCallback)
+                (
+                    buf: JS.ArrayBuffer,
+                    options: Node.zlib.ZlibOptions,
+                    callback: Node.zlib.CompressCallback
+                )
                 : unit
                 =
                 nativeOnly
@@ -276813,7 +277476,7 @@ WriteStream.isDisturbed($0)""")>]
             /// </summary>
             [<Import("gunzipSync", "node:zlib")>]
             static member gunzipSync
-                (buf: obj, ?options: Node.zlib.ZlibOptions)
+                (buf: JS.ArrayBuffer, ?options: Node.zlib.ZlibOptions)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -276833,7 +277496,10 @@ WriteStream.isDisturbed($0)""")>]
                 nativeOnly
 
             [<Import("inflate", "node:zlib")>]
-            static member inflate(buf: obj, callback: Node.zlib.CompressCallback) : unit =
+            static member inflate
+                (buf: JS.ArrayBuffer, callback: Node.zlib.CompressCallback)
+                : unit
+                =
                 nativeOnly
 
             [<Import("inflate", "node:zlib")>]
@@ -276852,7 +277518,11 @@ WriteStream.isDisturbed($0)""")>]
 
             [<Import("inflate", "node:zlib")>]
             static member inflate
-                (buf: obj, options: Node.zlib.ZlibOptions, callback: Node.zlib.CompressCallback)
+                (
+                    buf: JS.ArrayBuffer,
+                    options: Node.zlib.ZlibOptions,
+                    callback: Node.zlib.CompressCallback
+                )
                 : unit
                 =
                 nativeOnly
@@ -276883,7 +277553,7 @@ WriteStream.isDisturbed($0)""")>]
             /// </summary>
             [<Import("inflateSync", "node:zlib")>]
             static member inflateSync
-                (buf: obj, ?options: Node.zlib.ZlibOptions)
+                (buf: JS.ArrayBuffer, ?options: Node.zlib.ZlibOptions)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -276903,7 +277573,10 @@ WriteStream.isDisturbed($0)""")>]
                 nativeOnly
 
             [<Import("inflateRaw", "node:zlib")>]
-            static member inflateRaw(buf: obj, callback: Node.zlib.CompressCallback) : unit =
+            static member inflateRaw
+                (buf: JS.ArrayBuffer, callback: Node.zlib.CompressCallback)
+                : unit
+                =
                 nativeOnly
 
             [<Import("inflateRaw", "node:zlib")>]
@@ -276922,7 +277595,11 @@ WriteStream.isDisturbed($0)""")>]
 
             [<Import("inflateRaw", "node:zlib")>]
             static member inflateRaw
-                (buf: obj, options: Node.zlib.ZlibOptions, callback: Node.zlib.CompressCallback)
+                (
+                    buf: JS.ArrayBuffer,
+                    options: Node.zlib.ZlibOptions,
+                    callback: Node.zlib.CompressCallback
+                )
                 : unit
                 =
                 nativeOnly
@@ -276953,7 +277630,7 @@ WriteStream.isDisturbed($0)""")>]
             /// </summary>
             [<Import("inflateRawSync", "node:zlib")>]
             static member inflateRawSync
-                (buf: obj, ?options: Node.zlib.ZlibOptions)
+                (buf: JS.ArrayBuffer, ?options: Node.zlib.ZlibOptions)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -276973,7 +277650,8 @@ WriteStream.isDisturbed($0)""")>]
                 nativeOnly
 
             [<Import("unzip", "node:zlib")>]
-            static member unzip(buf: obj, callback: Node.zlib.CompressCallback) : unit = nativeOnly
+            static member unzip(buf: JS.ArrayBuffer, callback: Node.zlib.CompressCallback) : unit =
+                nativeOnly
 
             [<Import("unzip", "node:zlib")>]
             static member unzip
@@ -276991,7 +277669,11 @@ WriteStream.isDisturbed($0)""")>]
 
             [<Import("unzip", "node:zlib")>]
             static member unzip
-                (buf: obj, options: Node.zlib.ZlibOptions, callback: Node.zlib.CompressCallback)
+                (
+                    buf: JS.ArrayBuffer,
+                    options: Node.zlib.ZlibOptions,
+                    callback: Node.zlib.CompressCallback
+                )
                 : unit
                 =
                 nativeOnly
@@ -277022,7 +277704,7 @@ WriteStream.isDisturbed($0)""")>]
             /// </summary>
             [<Import("unzipSync", "node:zlib")>]
             static member unzipSync
-                (buf: obj, ?options: Node.zlib.ZlibOptions)
+                (buf: JS.ArrayBuffer, ?options: Node.zlib.ZlibOptions)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -277123,7 +277805,10 @@ WriteStream.isDisturbed($0)""")>]
                 nativeOnly
 
             [<Import("zstdCompress", "node:zlib")>]
-            static member zstdCompress(buf: obj, callback: Node.zlib.CompressCallback) : unit =
+            static member zstdCompress
+                (buf: JS.ArrayBuffer, callback: Node.zlib.CompressCallback)
+                : unit
+                =
                 nativeOnly
 
             [<Import("zstdCompress", "node:zlib")>]
@@ -277142,7 +277827,11 @@ WriteStream.isDisturbed($0)""")>]
 
             [<Import("zstdCompress", "node:zlib")>]
             static member zstdCompress
-                (buf: obj, options: Node.zlib.ZstdOptions, callback: Node.zlib.CompressCallback)
+                (
+                    buf: JS.ArrayBuffer,
+                    options: Node.zlib.ZstdOptions,
+                    callback: Node.zlib.CompressCallback
+                )
                 : unit
                 =
                 nativeOnly
@@ -277173,7 +277862,7 @@ WriteStream.isDisturbed($0)""")>]
             /// </summary>
             [<Import("zstdCompressSync", "node:zlib")>]
             static member zstdCompressSync
-                (buf: obj, ?options: Node.zlib.ZstdOptions)
+                (buf: JS.ArrayBuffer, ?options: Node.zlib.ZstdOptions)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -277193,7 +277882,10 @@ WriteStream.isDisturbed($0)""")>]
                 nativeOnly
 
             [<Import("zstdDecompress", "node:zlib")>]
-            static member zstdDecompress(buf: obj, callback: Node.zlib.CompressCallback) : unit =
+            static member zstdDecompress
+                (buf: JS.ArrayBuffer, callback: Node.zlib.CompressCallback)
+                : unit
+                =
                 nativeOnly
 
             [<Import("zstdDecompress", "node:zlib")>]
@@ -277212,7 +277904,11 @@ WriteStream.isDisturbed($0)""")>]
 
             [<Import("zstdDecompress", "node:zlib")>]
             static member zstdDecompress
-                (buf: obj, options: Node.zlib.ZstdOptions, callback: Node.zlib.CompressCallback)
+                (
+                    buf: JS.ArrayBuffer,
+                    options: Node.zlib.ZstdOptions,
+                    callback: Node.zlib.CompressCallback
+                )
                 : unit
                 =
                 nativeOnly
@@ -277243,7 +277939,7 @@ WriteStream.isDisturbed($0)""")>]
             /// </summary>
             [<Import("zstdDecompressSync", "node:zlib")>]
             static member zstdDecompressSync
-                (buf: obj, ?options: Node.zlib.ZstdOptions)
+                (buf: JS.ArrayBuffer, ?options: Node.zlib.ZstdOptions)
                 : Node.NonSharedBuffer
                 =
                 nativeOnly
@@ -277300,7 +277996,7 @@ WriteStream.isDisturbed($0)""")>]
             /// A complete ZIP archive.
             /// </param>
             [<Import("ZipBuffer", "node:zlib"); EmitConstructor>]
-            static member ZipBuffer(buffer: obj) : ZipBuffer = nativeOnly
+            static member ZipBuffer(buffer: JS.ArrayBuffer) : ZipBuffer = nativeOnly
 
             /// <summary>
             /// Parses the archive's central directory. Throws an <c>ERR_ZIP_INVALID_ARCHIVE</c> or <c>ERR_ZIP_UNSUPPORTED_FEATURE</c>
@@ -277388,7 +278084,7 @@ WriteStream.isDisturbed($0)""")>]
             /// <summary>
             /// deflate/inflate only, empty dictionary by default
             /// </summary>
-            abstract member dictionary: U2<Node.NodeJS.ArrayBufferView, obj> option with get, set
+            abstract member dictionary: U2<Node.NodeJS.ArrayBufferView, JS.ArrayBuffer> option with get, set
             /// <summary>
             /// If <c>true</c>, returns an object with <c>buffer</c> and <c>engine</c>.
             /// </summary>
@@ -277445,7 +278141,7 @@ WriteStream.isDisturbed($0)""")>]
             [<ParamObject; Emit("$0")>]
             static member Create
                 (
-                    dictionary: obj,
+                    dictionary: JS.ArrayBuffer,
                     ?flush: float,
                     ?finishFlush: float,
                     ?chunkSize: float,
@@ -277643,14 +278339,14 @@ WriteStream.isDisturbed($0)""")>]
         [<RequireQualifiedAccess>]
         [<Erase>]
         type ZipInputType =
-            | Case1 of obj
-            | Case2 of Node.NodeJS.ArrayBufferView
+            | ArrayBuffer of JS.ArrayBuffer
+            | ArrayBufferView of Node.NodeJS.ArrayBufferView
 
             [<Emit("$0")>]
-            static member op_Implicit(value: obj) : ZipInputType = nativeOnly
+            static member op_Implicit(value: JS.ArrayBuffer) : ZipInputType = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: obj) : ZipInputType = nativeOnly
+            static member op_ErasedCast(value: JS.ArrayBuffer) : ZipInputType = nativeOnly
 
             [<Emit("$0")>]
             static member op_Implicit(value: Node.NodeJS.ArrayBufferView) : ZipInputType =
@@ -277660,13 +278356,13 @@ WriteStream.isDisturbed($0)""")>]
             static member op_ErasedCast(value: Node.NodeJS.ArrayBufferView) : ZipInputType =
                 nativeOnly
 
-            /// Unchecked, the value as <c>Case1</c> whatever case it holds
+            /// Unchecked, the value as <c>ArrayBuffer</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase1: obj = nativeOnly
+            member _.AsArrayBuffer: JS.ArrayBuffer = nativeOnly
 
-            /// Unchecked, the value as <c>Case2</c> whatever case it holds
+            /// Unchecked, the value as <c>ArrayBufferView</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase2: Node.NodeJS.ArrayBufferView = nativeOnly
+            member _.AsArrayBufferView: Node.NodeJS.ArrayBufferView = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -277817,7 +278513,7 @@ WriteStream.isDisturbed($0)""")>]
             /// <c>Promise</c> fulfilled with the created <c>ZipEntry</c>.
             /// </returns>
             abstract member add:
-                filename: string * data: obj * ?options: Node.zlib.ZipEntryCreateOptions ->
+                filename: string * data: JS.ArrayBuffer * ?options: Node.zlib.ZipEntryCreateOptions ->
                     JS.Promise<Node.zlib.ZipEntry>
 
             /// <summary>
@@ -277858,7 +278554,7 @@ WriteStream.isDisturbed($0)""")>]
             /// The created entry.
             /// </returns>
             abstract member addSync:
-                filename: string * data: obj * ?options: Node.zlib.ZipEntryCreateOptions ->
+                filename: string * data: JS.ArrayBuffer * ?options: Node.zlib.ZipEntryCreateOptions ->
                     Node.zlib.ZipEntry
 
             /// <summary>
@@ -278041,10 +278737,9 @@ WriteStream.isDisturbed($0)""")>]
             /// <param name="data">
             /// The entry's complete, uncompressed content. Must be empty when <c>filename</c> names a directory.
             /// </param>
-            [<Emit("""import { ZipEntry } from "node:zlib";
-ZipEntry.create($0, $1, $2)""")>]
+            [<Emit("import { ZipEntry } from \"node:zlib\";\nZipEntry.create($0, $1, $2)")>]
             static member inline create
-                (filename: string, data: obj, ?options: Node.zlib.ZipEntryCreateOptions)
+                (filename: string, data: JS.ArrayBuffer, ?options: Node.zlib.ZipEntryCreateOptions)
                 : JS.Promise<Node.zlib.ZipEntry>
                 =
                 nativeOnly
@@ -278068,8 +278763,7 @@ ZipEntry.create($0, $1, $2)""")>]
             /// <param name="data">
             /// The entry's complete, uncompressed content. Must be empty when <c>filename</c> names a directory.
             /// </param>
-            [<Emit("""import { ZipEntry } from "node:zlib";
-ZipEntry.create($0, $1, $2)""")>]
+            [<Emit("import { ZipEntry } from \"node:zlib\";\nZipEntry.create($0, $1, $2)")>]
             static member inline create
                 (
                     filename: string,
@@ -278106,8 +278800,7 @@ ZipEntry.create($0, $1, $2)""")>]
             /// <param name="source">
             /// Yields the entry's uncompressed content as <c>Uint8Array</c> chunks.
             /// </param>
-            [<Emit("""import { ZipEntry } from "node:zlib";
-ZipEntry.createStream($0, $1, $2)""")>]
+            [<Emit("import { ZipEntry } from \"node:zlib\";\nZipEntry.createStream($0, $1, $2)")>]
             static member inline createStream
                 (filename: string, source: obj, ?options: Node.zlib.ZipEntryCreateStreamOptions)
                 : Node.zlib.ZipEntry
@@ -278125,8 +278818,7 @@ ZipEntry.createStream($0, $1, $2)""")>]
             /// <param name="target">
             /// The symbolic link's target path.
             /// </param>
-            [<Emit("""import { ZipEntry } from "node:zlib";
-ZipEntry.createSymlink($0, $1, $2)""")>]
+            [<Emit("import { ZipEntry } from \"node:zlib\";\nZipEntry.createSymlink($0, $1, $2)")>]
             static member inline createSymlink
                 (filename: string, target: string, ?options: Node.zlib.ZipEntryCreateSymlinkOptions)
                 : Node.zlib.ZipEntry
@@ -278145,10 +278837,9 @@ ZipEntry.createSymlink($0, $1, $2)""")>]
             /// <param name="options">
             /// See <c>zlib.ZipEntry.create()</c>.
             /// </param>
-            [<Emit("""import { ZipEntry } from "node:zlib";
-ZipEntry.createSync($0, $1, $2)""")>]
+            [<Emit("import { ZipEntry } from \"node:zlib\";\nZipEntry.createSync($0, $1, $2)")>]
             static member inline createSync
-                (filename: string, data: obj, ?options: Node.zlib.ZipEntryCreateOptions)
+                (filename: string, data: JS.ArrayBuffer, ?options: Node.zlib.ZipEntryCreateOptions)
                 : Node.zlib.ZipEntry
                 =
                 nativeOnly
@@ -278165,8 +278856,7 @@ ZipEntry.createSync($0, $1, $2)""")>]
             /// <param name="options">
             /// See <c>zlib.ZipEntry.create()</c>.
             /// </param>
-            [<Emit("""import { ZipEntry } from "node:zlib";
-ZipEntry.createSync($0, $1, $2)""")>]
+            [<Emit("import { ZipEntry } from \"node:zlib\";\nZipEntry.createSync($0, $1, $2)")>]
             static member inline createSync
                 (
                     filename: string,
@@ -278188,9 +278878,11 @@ ZipEntry.createSync($0, $1, $2)""")>]
             /// <returns>
             /// <c>Iterator</c> of <c>ZipEntry</c>.
             /// </returns>
-            [<Emit("""import { ZipEntry } from "node:zlib";
-ZipEntry.read($0)""")>]
-            static member inline read(buffer: obj) : Node.NodeJS.Iterator<Node.zlib.ZipEntry> =
+            [<Emit("import { ZipEntry } from \"node:zlib\";\nZipEntry.read($0)")>]
+            static member inline read
+                (buffer: JS.ArrayBuffer)
+                : Node.NodeJS.Iterator<Node.zlib.ZipEntry>
+                =
                 nativeOnly
 
             /// <summary>
@@ -278204,8 +278896,7 @@ ZipEntry.read($0)""")>]
             /// <returns>
             /// <c>Iterator</c> of <c>ZipEntry</c>.
             /// </returns>
-            [<Emit("""import { ZipEntry } from "node:zlib";
-ZipEntry.read($0)""")>]
+            [<Emit("import { ZipEntry } from \"node:zlib\";\nZipEntry.read($0)")>]
             static member inline read
                 (buffer: Node.NodeJS.ArrayBufferView)
                 : Node.NodeJS.Iterator<Node.zlib.ZipEntry>
@@ -278390,8 +279081,7 @@ ZipEntry.read($0)""")>]
             /// Throws an <c>ERR_ZIP_ARCHIVE_TOO_LARGE</c> error if the archive's central directory is too large to buffer in
             /// memory.
             /// </summary>
-            [<Emit("""import { ZipFile } from "node:zlib";
-ZipFile.open($0, $1)""")>]
+            [<Emit("import { ZipFile } from \"node:zlib\";\nZipFile.open($0, $1)")>]
             static member inline ``open``
                 (filename: string, ?options: Node.zlib.ZipFileOpenOptions)
                 : JS.Promise<Node.zlib.ZipFile>
@@ -278401,8 +279091,7 @@ ZipFile.open($0, $1)""")>]
             /// <summary>
             /// The synchronous version of <c>zlib.ZipFile.open()</c>.
             /// </summary>
-            [<Emit("""import { ZipFile } from "node:zlib";
-ZipFile.openSync($0, $1)""")>]
+            [<Emit("import { ZipFile } from \"node:zlib\";\nZipFile.openSync($0, $1)")>]
             static member inline openSync
                 (filename: string, ?options: Node.zlib.ZipFileOpenOptions)
                 : Node.zlib.ZipFile
@@ -278425,7 +279114,7 @@ ZipFile.openSync($0, $1)""")>]
             /// <c>Promise</c> fulfilled with the created <c>ZipEntry</c>.
             /// </returns>
             abstract member add:
-                filename: string * data: obj * ?options: Node.zlib.ZipEntryCreateOptions ->
+                filename: string * data: JS.ArrayBuffer * ?options: Node.zlib.ZipEntryCreateOptions ->
                     JS.Promise<Node.zlib.ZipEntry>
 
             /// <summary>
@@ -278488,7 +279177,7 @@ ZipFile.openSync($0, $1)""")>]
             /// The created entry.
             /// </returns>
             abstract member addSync:
-                filename: string * data: obj * ?options: Node.zlib.ZipEntryCreateOptions ->
+                filename: string * data: JS.ArrayBuffer * ?options: Node.zlib.ZipEntryCreateOptions ->
                     Node.zlib.ZipEntry
 
             /// <summary>
@@ -278677,9 +279366,9 @@ ZipFile.openSync($0, $1)""")>]
         [<RequireQualifiedAccess>]
         [<Erase>]
         type InputType =
-            | Case1 of string
-            | Case2 of obj
-            | Case3 of Node.NodeJS.ArrayBufferView
+            | String of string
+            | ArrayBuffer of JS.ArrayBuffer
+            | ArrayBufferView of Node.NodeJS.ArrayBufferView
 
             [<Emit("$0")>]
             static member op_Implicit(value: string) : InputType = nativeOnly
@@ -278688,10 +279377,10 @@ ZipFile.openSync($0, $1)""")>]
             static member op_ErasedCast(value: string) : InputType = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: obj) : InputType = nativeOnly
+            static member op_Implicit(value: JS.ArrayBuffer) : InputType = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: obj) : InputType = nativeOnly
+            static member op_ErasedCast(value: JS.ArrayBuffer) : InputType = nativeOnly
 
             [<Emit("$0")>]
             static member op_Implicit(value: Node.NodeJS.ArrayBufferView) : InputType = nativeOnly
@@ -278699,17 +279388,17 @@ ZipFile.openSync($0, $1)""")>]
             [<Emit("$0")>]
             static member op_ErasedCast(value: Node.NodeJS.ArrayBufferView) : InputType = nativeOnly
 
-            /// Unchecked, the value as <c>Case1</c> whatever case it holds
+            /// Unchecked, the value as <c>String</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase1: string = nativeOnly
+            member _.AsString: string = nativeOnly
 
-            /// Unchecked, the value as <c>Case2</c> whatever case it holds
+            /// Unchecked, the value as <c>ArrayBuffer</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase2: obj = nativeOnly
+            member _.AsArrayBuffer: JS.ArrayBuffer = nativeOnly
 
-            /// Unchecked, the value as <c>Case3</c> whatever case it holds
+            /// Unchecked, the value as <c>ArrayBufferView</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase3: Node.NodeJS.ArrayBufferView = nativeOnly
+            member _.AsArrayBufferView: Node.NodeJS.ArrayBufferView = nativeOnly
 
         type CompressCallback =
             delegate of error: Exception option * result: Node.NonSharedBuffer -> unit
@@ -278726,7 +279415,7 @@ ZipFile.openSync($0, $1)""")>]
 
                 [<Emit("$0.__promisify__($1...)")>]
                 abstract member __promisify__:
-                    buffer: obj * ?options: Node.zlib.BrotliOptions ->
+                    buffer: JS.ArrayBuffer * ?options: Node.zlib.BrotliOptions ->
                         JS.Promise<Node.NonSharedBuffer>
 
                 [<Emit("$0.__promisify__($1...)")>]
@@ -278746,7 +279435,7 @@ ZipFile.openSync($0, $1)""")>]
 
                 [<Emit("$0.__promisify__($1...)")>]
                 abstract member __promisify__:
-                    buffer: obj * ?options: Node.zlib.BrotliOptions ->
+                    buffer: JS.ArrayBuffer * ?options: Node.zlib.BrotliOptions ->
                         JS.Promise<Node.NonSharedBuffer>
 
                 [<Emit("$0.__promisify__($1...)")>]
@@ -278766,7 +279455,7 @@ ZipFile.openSync($0, $1)""")>]
 
                 [<Emit("$0.__promisify__($1...)")>]
                 abstract member __promisify__:
-                    buffer: obj * ?options: Node.zlib.ZlibOptions ->
+                    buffer: JS.ArrayBuffer * ?options: Node.zlib.ZlibOptions ->
                         JS.Promise<Node.NonSharedBuffer>
 
                 [<Emit("$0.__promisify__($1...)")>]
@@ -278786,7 +279475,7 @@ ZipFile.openSync($0, $1)""")>]
 
                 [<Emit("$0.__promisify__($1...)")>]
                 abstract member __promisify__:
-                    buffer: obj * ?options: Node.zlib.ZlibOptions ->
+                    buffer: JS.ArrayBuffer * ?options: Node.zlib.ZlibOptions ->
                         JS.Promise<Node.NonSharedBuffer>
 
                 [<Emit("$0.__promisify__($1...)")>]
@@ -278806,7 +279495,7 @@ ZipFile.openSync($0, $1)""")>]
 
                 [<Emit("$0.__promisify__($1...)")>]
                 abstract member __promisify__:
-                    buffer: obj * ?options: Node.zlib.ZlibOptions ->
+                    buffer: JS.ArrayBuffer * ?options: Node.zlib.ZlibOptions ->
                         JS.Promise<Node.NonSharedBuffer>
 
                 [<Emit("$0.__promisify__($1...)")>]
@@ -278826,7 +279515,7 @@ ZipFile.openSync($0, $1)""")>]
 
                 [<Emit("$0.__promisify__($1...)")>]
                 abstract member __promisify__:
-                    buffer: obj * ?options: Node.zlib.ZlibOptions ->
+                    buffer: JS.ArrayBuffer * ?options: Node.zlib.ZlibOptions ->
                         JS.Promise<Node.NonSharedBuffer>
 
                 [<Emit("$0.__promisify__($1...)")>]
@@ -278846,7 +279535,7 @@ ZipFile.openSync($0, $1)""")>]
 
                 [<Emit("$0.__promisify__($1...)")>]
                 abstract member __promisify__:
-                    buffer: obj * ?options: Node.zlib.ZlibOptions ->
+                    buffer: JS.ArrayBuffer * ?options: Node.zlib.ZlibOptions ->
                         JS.Promise<Node.NonSharedBuffer>
 
                 [<Emit("$0.__promisify__($1...)")>]
@@ -278866,7 +279555,7 @@ ZipFile.openSync($0, $1)""")>]
 
                 [<Emit("$0.__promisify__($1...)")>]
                 abstract member __promisify__:
-                    buffer: obj * ?options: Node.zlib.ZlibOptions ->
+                    buffer: JS.ArrayBuffer * ?options: Node.zlib.ZlibOptions ->
                         JS.Promise<Node.NonSharedBuffer>
 
                 [<Emit("$0.__promisify__($1...)")>]
@@ -278886,7 +279575,7 @@ ZipFile.openSync($0, $1)""")>]
 
                 [<Emit("$0.__promisify__($1...)")>]
                 abstract member __promisify__:
-                    buffer: obj * ?options: Node.zlib.ZlibOptions ->
+                    buffer: JS.ArrayBuffer * ?options: Node.zlib.ZlibOptions ->
                         JS.Promise<Node.NonSharedBuffer>
 
                 [<Emit("$0.__promisify__($1...)")>]
@@ -278922,7 +279611,7 @@ ZipFile.openSync($0, $1)""")>]
 
                 [<Emit("$0.__promisify__($1...)")>]
                 abstract member __promisify__:
-                    buffer: obj * ?options: Node.zlib.ZstdOptions ->
+                    buffer: JS.ArrayBuffer * ?options: Node.zlib.ZstdOptions ->
                         JS.Promise<Node.NonSharedBuffer>
 
                 [<Emit("$0.__promisify__($1...)")>]
@@ -278942,7 +279631,7 @@ ZipFile.openSync($0, $1)""")>]
 
                 [<Emit("$0.__promisify__($1...)")>]
                 abstract member __promisify__:
-                    buffer: obj * ?options: Node.zlib.ZstdOptions ->
+                    buffer: JS.ArrayBuffer * ?options: Node.zlib.ZstdOptions ->
                         JS.Promise<Node.NonSharedBuffer>
 
                 [<Emit("$0.__promisify__($1...)")>]
@@ -281866,10 +282555,7 @@ module UndiciTypes =
                     =
                     nativeOnly
 
-            type Callback =
-                delegate of
-                    [<ParamArray>] args: UndiciTypes.connector.buildConnector_.CallbackArgs[] ->
-                        unit
+            type Callback = delegate of [<ParamArray>] args: obj[] -> unit
 
             [<RequireQualifiedAccess>]
             [<Erase>]
@@ -281960,12 +282646,17 @@ module UndiciTypes =
         type MIMEType =
             abstract member ``type``: string with get, set
             abstract member subtype: string with get, set
-            abstract member parameters: obj with get, set
+            abstract member parameters: JS.Map<string, string> with get, set
             abstract member essence: string with get, set
 
             [<ParamObject; Emit("$0")>]
             static member Create
-                (``type``: string, subtype: string, parameters: obj, essence: string)
+                (
+                    ``type``: string,
+                    subtype: string,
+                    parameters: JS.Map<string, string>,
+                    essence: string
+                )
                 : MIMEType
                 =
                 nativeOnly
@@ -284339,7 +285030,7 @@ module UndiciTypes =
             type BodyMixin =
                 abstract member body: obj option with get
                 abstract member bodyUsed: bool with get
-                abstract member arrayBuffer: unit -> JS.Promise<obj>
+                abstract member arrayBuffer: unit -> JS.Promise<JS.ArrayBuffer>
                 abstract member blob: unit -> JS.Promise<Node.buffer.Blob>
                 abstract member bytes: unit -> JS.Promise<JS.Uint8Array>
                 abstract member formData: unit -> JS.Promise<obj>
@@ -285564,7 +286255,8 @@ module UndiciTypes =
             member _.AsRequest: UndiciTypes.fetch.Request = nativeOnly
 
         type BodyInit =
-            U7<
+            U8<
+                JS.ArrayBuffer,
                 obj,
                 Node.buffer.Blob,
                 UndiciTypes.formdata.FormData,
@@ -285579,7 +286271,7 @@ module UndiciTypes =
         type BodyMixin =
             abstract member body: Node.stream.web.ReadableStream option with get
             abstract member bodyUsed: bool with get
-            abstract member arrayBuffer: (unit -> JS.Promise<obj>) with get
+            abstract member arrayBuffer: (unit -> JS.Promise<JS.ArrayBuffer>) with get
             abstract member blob: (unit -> JS.Promise<Node.buffer.Blob>) with get
             abstract member bytes: (unit -> JS.Promise<JS.Uint8Array>) with get
 
@@ -285606,8 +286298,8 @@ module UndiciTypes =
         [<AllowNullLiteral>]
         [<Interface>]
         type SpecIterator<'T, 'TReturn, 'TNext> =
-            abstract member next: [<ParamArray>] args: obj[] -> obj
-            abstract member next: [<ParamArray>] args: 'TNext[] -> obj
+            abstract member next: [<ParamArray>] args: obj[] -> IteratorResult<'T, 'TReturn>
+            abstract member next: [<ParamArray>] args: 'TNext[] -> IteratorResult<'T, 'TReturn>
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -286028,7 +286720,7 @@ module UndiciTypes =
             module flatMap =
 
                 type callbackfn<'U, 'T> =
-                    delegate of value: 'T * index: float -> U2<obj, Iterable<'U>>
+                    delegate of value: 'T * index: float -> U2<Iterator<'U>, Iterable<'U>>
 
             module reduce =
 
@@ -287449,10 +288141,17 @@ module UndiciTypes =
             /// request's headers
             /// </summary>
             abstract member headers: UndiciTypes.mock_call_history.MockCallHistoryLog.headers option with get, set
+
             /// <summary>
             /// returns an Map of property / value pair
             /// </summary>
-            abstract member toMap: unit -> obj
+            abstract member toMap:
+                unit ->
+                    JS.Map<
+                        UndiciTypes.mock_call_history.MockCallHistoryLog_.MockCallHistoryLogProperties,
+                        U2<string, UndiciTypes.mock_call_history.MockCallHistoryLog.toMap.U2.Case2> option
+                     >
+
             /// <summary>
             /// returns a string computed with all key value pair
             /// </summary>
@@ -287737,6 +288436,16 @@ module UndiciTypes =
             type headers =
                 [<EmitIndexer>]
                 abstract member Item: key: string -> U2<string, ResizeArray<string>> with get, set
+
+            module toMap =
+
+                module U2 =
+
+                    [<AllowNullLiteral>]
+                    [<Interface>]
+                    type Case2 =
+                        [<EmitIndexer>]
+                        abstract member Item: key: string -> U2<string, ResizeArray<string>> with get, set
 
     module mock_client =
 
@@ -288246,7 +288955,7 @@ module UndiciTypes =
                         UndiciTypes.fetch.BodyInit,
                         U5<
                             string,
-                            Node.Buffer<obj>,
+                            Node.Buffer<ArrayBufferLike>,
                             JS.Uint8Array,
                             Node.stream.Stream_.Readable,
                             UndiciTypes.formdata.FormData
@@ -288280,7 +288989,7 @@ module UndiciTypes =
                         body:
                             U5<
                                 string,
-                                Node.Buffer<obj>,
+                                Node.Buffer<ArrayBufferLike>,
                                 JS.Uint8Array,
                                 Node.stream.Stream_.Readable,
                                 UndiciTypes.formdata.FormData
@@ -288325,7 +289034,7 @@ module UndiciTypes =
                         body:
                             U5<
                                 string,
-                                Node.Buffer<obj>,
+                                Node.Buffer<ArrayBufferLike>,
                                 JS.Uint8Array,
                                 Node.stream.Stream_.Readable,
                                 UndiciTypes.formdata.FormData
@@ -288373,7 +289082,7 @@ module UndiciTypes =
                         body:
                             U5<
                                 string,
-                                Node.Buffer<obj>,
+                                Node.Buffer<ArrayBufferLike>,
                                 JS.Uint8Array,
                                 Node.stream.Stream_.Readable,
                                 UndiciTypes.formdata.FormData
@@ -289048,7 +289757,7 @@ module UndiciTypes =
             /// Consumes and returns the body as an ArrayBuffer
             /// https://fetch.spec.whatwg.org/#dom-body-arraybuffer
             /// </summary>
-            abstract member arrayBuffer: unit -> JS.Promise<obj>
+            abstract member arrayBuffer: unit -> JS.Promise<JS.ArrayBuffer>
             /// <summary>
             /// Not implemented
             ///
@@ -290289,8 +290998,9 @@ module UndiciTypes =
             abstract member url: string with get
             abstract member close: ?code: float * ?reason: string -> unit
             abstract member send: data: string -> unit
-            abstract member send: data: obj -> unit
+            abstract member send: data: ArrayBufferLike -> unit
             abstract member send: data: Node.buffer.Blob -> unit
+            abstract member send: data: JS.ArrayBufferView -> unit
             abstract member CLOSED: float with get
             abstract member CLOSING: float with get
             abstract member CONNECTING: float with get
