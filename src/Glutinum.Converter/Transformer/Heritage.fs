@@ -418,6 +418,122 @@ let withoutRedeclaredBases
     let members, kept = resolve Set.empty members heritageClauses
     kept, members
 
+let private keyOf (typeReference: GlueTypeReference) =
+    if typeReference.FullName <> "" then
+        typeReference.FullName
+    else
+        typeReference.Name
+
+let rec private instantiations
+    (typeMemory: GlueType list)
+    (visited: Set<string>)
+    (heritageClause: GlueType)
+    : (string * GlueType list) list
+    =
+    match heritageClause with
+    | GlueType.TypeReference typeReference when not (visited.Contains(keyOf typeReference)) ->
+        let key = keyOf typeReference
+
+        match tryFindBase typeMemory typeReference with
+        | Some declaration ->
+            let substitutions =
+                GlueSubstitution.ofTypeArguments
+                    declaration.TypeParameters
+                    typeReference.TypeArguments
+
+            let arguments =
+                declaration.TypeParameters
+                |> List.map (fun typeParameter -> comparable substitutions.[typeParameter.Name])
+
+            let below =
+                declaration.HeritageClauses
+                |> List.collect (
+                    GlueSubstitution.substitute substitutions
+                    >> instantiations typeMemory (visited.Add key)
+                )
+
+            (key, arguments) :: below
+        | None -> [ key, typeReference.TypeArguments |> List.map comparable ]
+    | _ -> []
+
+let rec private mentionsTypeParameter (glueType: GlueType) =
+    match glueType with
+    | GlueType.TypeParameter _ -> true
+    | GlueType.TypeReference typeReference ->
+        typeReference.TypeArguments |> List.exists mentionsTypeParameter
+    | GlueType.Array elementType
+    | GlueType.ReadOnly elementType
+    | GlueType.OptionalType elementType -> mentionsTypeParameter elementType
+    | GlueType.Union(GlueTypeUnion cases) -> cases |> List.exists mentionsTypeParameter
+    | GlueType.TupleType elements -> elements |> List.exists mentionsTypeParameter
+    | _ -> false
+
+/// F# rejects an interface reached with two instantiations that may unify (FS3360)
+let withoutConflictingInstantiations
+    (typeMemory: GlueType list)
+    (thisType: GlueThisType)
+    (members: GlueMember list)
+    (heritageClauses: GlueType list)
+    : GlueType list * GlueMember list
+    =
+    let conflicts
+        (inherited: (string * GlueType list) list)
+        (candidate: (string * GlueType list) list)
+        =
+        candidate
+        |> List.exists (fun (key, arguments) ->
+            inherited
+            |> List.exists (fun (inheritedKey, inheritedArguments) ->
+                inheritedKey = key
+                && inheritedArguments <> arguments
+                && List.exists mentionsTypeParameter (inheritedArguments @ arguments)
+            )
+        )
+
+    let rec resolve (members, kept, inherited) (heritageClauses: GlueType list) =
+        ((members, kept, inherited), heritageClauses)
+        ||> List.fold (fun (members, kept, inherited) heritageClause ->
+            let candidate = instantiations typeMemory Set.empty heritageClause
+
+            if not (conflicts inherited candidate) then
+                members, kept @ [ heritageClause ], inherited @ candidate
+            else
+                match heritageClause with
+                | GlueType.TypeReference typeReference when
+                    not (inherited |> List.exists (fun (key, _) -> key = keyOf typeReference))
+                    ->
+                    match tryFindBase typeMemory typeReference with
+                    | Some baseDeclaration ->
+                        let substitutions =
+                            GlueSubstitution.ofTypeArguments
+                                baseDeclaration.TypeParameters
+                                typeReference.TypeArguments
+
+                        let names = members |> List.choose memberName |> Set.ofList
+
+                        let copied =
+                            baseDeclaration.Members
+                            |> List.map (
+                                GlueSubstitution.substituteMember (
+                                    substitutions |> Map.add "this" (GlueType.ThisType thisType)
+                                )
+                            )
+                            |> List.filter (fun baseMember ->
+                                match memberName baseMember with
+                                | Some name -> not (names.Contains name)
+                                | None -> not (members |> List.exists (isSameKind baseMember))
+                            )
+
+                        baseDeclaration.HeritageClauses
+                        |> List.map (GlueSubstitution.substitute substitutions)
+                        |> resolve (members @ copied, kept, inherited)
+                    | None -> members, kept, inherited
+                | _ -> members, kept, inherited
+        )
+
+    let members, kept, _ = resolve (members, [], []) heritageClauses
+    kept, members
+
 let rec private mentionsThis (glueType: GlueType) =
     match glueType with
     | GlueType.ThisType _ -> true

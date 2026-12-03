@@ -2719,6 +2719,13 @@ let private transformInterface (context: TransformContext) (info: GlueInterface)
         let heritageClauses, members =
             withoutRedeclaredBases context.TypeMemory thisType info.Members info.HeritageClauses
 
+        let heritageClauses, members =
+            Heritage.withoutConflictingInstantiations
+                context.TypeMemory
+                thisType
+                members
+                heritageClauses
+
         let members =
             members
             @ Heritage.thisMembersOfBases context.TypeMemory thisType members heritageClauses
@@ -4748,6 +4755,13 @@ let private transformClassDeclaration
                 thisType
                 classDeclaration.Members
                 classDeclaration.HeritageClauses
+
+        let heritageClauses, members =
+            Heritage.withoutConflictingInstantiations
+                context.TypeMemory
+                thisType
+                members
+                heritageClauses
 
         { classDeclaration with
             HeritageClauses = heritageClauses
