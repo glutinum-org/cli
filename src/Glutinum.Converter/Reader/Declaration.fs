@@ -116,9 +116,17 @@ let readDeclaration (reader: ITypeScriptReader) (declaration: Ts.Declaration) : 
         let name = unbox<Ts.Identifier> propertyDeclaration.name
 
         ({
-            Name = identifierText name
+            Name = memberNameText reader.checker name
             Documentation = reader.ReadDocumentationFromNode name
-            Type = reader.ReadTypeNode propertyDeclaration.``type``
+            Type =
+                match propertyDeclaration.``type``, propertyDeclaration.initializer with
+                | None, Some _ ->
+                    reader.checker.getTypeAtLocation propertyDeclaration
+                    |> reader.checker.getBaseTypeOfLiteralType
+                    |> fun typ ->
+                        reader.checker.typeToTypeNode (typ, None, Some typeNodeBuilderFlags)
+                    |> reader.ReadTypeNode
+                | typeNode, _ -> reader.ReadTypeNode typeNode
             IsOptional = propertyDeclaration.questionToken.IsSome
             IsStatic =
                 ModifierUtil.HasModifier(propertyDeclaration.modifiers, Ts.SyntaxKind.StaticKeyword)
