@@ -494,6 +494,33 @@ let private referenceToExposed
     : FSharpTypeReference)
     |> FSharpType.TypeReference
 
+// `Decibels | number` with `type Decibels = number` is one F# type
+let private withoutAliasesOfSamePrimitive (context: TransformContext) (cases: GlueType list) =
+    let rec primitiveOfAlias (depth: int) (glueType: GlueType) =
+        match glueType with
+        | GlueType.Primitive _ -> Some glueType
+        | GlueType.TypeReference reference when
+            depth < 5 && reference.TypeArguments.IsEmpty && reference.FullName <> ""
+            ->
+            context.TypeMemory
+            |> List.tryPick (
+                function
+                | GlueType.TypeAliasDeclaration {
+                                                    FullName = fullName
+                                                    TypeParameters = []
+                                                    Type = aliased
+                                                } when fullName = reference.FullName ->
+                    primitiveOfAlias (depth + 1) aliased
+                | _ -> None
+            )
+        | _ -> None
+
+    if cases.Length > 1 then
+        cases
+        |> List.distinctBy (fun case -> primitiveOfAlias 0 case |> Option.defaultValue case)
+    else
+        cases
+
 let private transformUnionType (context: TransformContext) (cases: GlueType list) : FSharpType =
     let optionalTypes, others =
         cases
@@ -515,6 +542,8 @@ let private transformUnionType (context: TransformContext) (cases: GlueType list
             others |> List.map arrayAsInput
         else
             others
+
+    let others = withoutAliasesOfSamePrimitive context others
 
     if isOptional && others.Length = 1 then
         FSharpType.Option(transformType context others.Head)
@@ -3267,6 +3296,8 @@ let private tryOptimizeUnionType
 
     let flattenedCases, otherCases = flattenCases cases |> List.partition isLiteral
 
+    let otherCases = withoutAliasesOfSamePrimitive context otherCases
+
     // A union made only of string, boolean and integer literals
     // (with at least one string) can be represented as a Fable StringEnum.
     // Boolean and integer cases are emitted using [<CompiledValue(...)>] so that Fable
@@ -3844,7 +3875,7 @@ let private aliasOfUnion (scope: AliasScope) (cases: GlueType list) (unionType: 
         let casesContext = context.PushScope "Cases"
 
         let caseTypes =
-            others
+            withoutAliasesOfSamePrimitive context others
             |> List.mapi (fun index caseType ->
                 transformType (casesContext.PushScope $"Case%i{index + 1}") caseType
             )
