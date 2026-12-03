@@ -508,7 +508,25 @@ let distinctBySignature (aliases: Aliases) (members: FSharpMember list) : FSharp
         )
         |> set
 
+    let instanceNames =
+        members
+        |> List.choose (
+            function
+            | FSharpMember.Method info when not info.IsStatic -> Some info.Name
+            | FSharpMember.Property info when not info.IsStatic -> Some info.Name
+            | _ -> None
+        )
+        |> set
+
     members
+    |> List.map (
+        function
+        | FSharpMember.StaticMember info when instanceNames.Contains info.Name ->
+            FSharpMember.StaticMember { info with Name = info.Name + "_" }
+        | FSharpMember.Property info when info.IsStatic && instanceNames.Contains info.Name ->
+            FSharpMember.Property { info with Name = info.Name + "_" }
+        | fsharpMember -> fsharpMember
+    )
     // `export declare const TimeSeriesScale` next to the class `TimeSeriesScale`
     |> List.filter (
         function

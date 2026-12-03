@@ -47,7 +47,7 @@ type Map =
     abstract member zoom: float with get, set
 ```
 
-The static members of a class are `static member inline` on the interface, emitted as JavaScript.
+The static members of a class are `static member inline` on the interface, emitted as JavaScript. A static member with the same name as an instance member gets the suffix `_`, such as `Pair.id_`.
 
 ## Optional members and parameters
 
