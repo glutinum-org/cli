@@ -3839,7 +3839,7 @@ let private aliasInterfaceOf
     : FSharpType
     =
     {
-        XmlDoc = []
+        XmlDoc = scope.XmlDoc.XmlDoc
         Attributes = [ FSharpAttribute.AllowNullLiteral; FSharpAttribute.Interface ]
         Name = scope.Name
         OriginalName = scope.Declaration.Name

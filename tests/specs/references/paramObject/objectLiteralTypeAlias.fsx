@@ -12,6 +12,9 @@ type Exports =
     [<Import("describe", "REPLACE_ME_WITH_MODULE_NAME")>]
     static member describe () : ReturnedParams = nativeOnly
 
+/// <summary>
+/// Options controlling the stagger.
+/// </summary>
 [<AllowNullLiteral>]
 [<Interface>]
 type StaggerParams =
