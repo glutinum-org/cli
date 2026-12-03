@@ -275,18 +275,28 @@ let tryExpandAnonymousObjectApplication
             | None -> false
 
         // `type Reader<T> = { tag: T }` is generated as the interface `Reader<'T>`, a reference keeps it
-        let isObjectLiteralAlias =
-            symbolAtLocation reader.checker !!typeReferenceNode.typeName
-            |> Option.bind (resolveAlias reader.checker)
-            |> Option.bind (fun symbol -> symbol.declarations)
-            |> Option.map (
-                Seq.exists (fun declaration ->
-                    declaration.kind = Ts.SyntaxKind.TypeAliasDeclaration
-                    && (declaration :?> Ts.TypeAliasDeclaration).``type``.kind =
-                        Ts.SyntaxKind.TypeLiteral
-                )
-            )
-            |> Option.defaultValue false
+        let rec isObjectLiteralAlias (depth: int) (typeName: Ts.EntityName) =
+            depth < 8
+            && symbolAtLocation reader.checker !!typeName
+               |> Option.bind (resolveAlias reader.checker)
+               |> Option.bind (fun symbol -> symbol.declarations)
+               |> Option.map (
+                   Seq.exists (fun declaration ->
+                       declaration.kind = Ts.SyntaxKind.TypeAliasDeclaration
+                       && (let body = (declaration :?> Ts.TypeAliasDeclaration).``type``
+
+                           match body.kind with
+                           | Ts.SyntaxKind.TypeLiteral -> true
+                           | Ts.SyntaxKind.TypeReference ->
+                               isObjectLiteralAlias
+                                   (depth + 1)
+                                   (body :?> Ts.TypeReferenceNode).typeName
+                           | _ -> false)
+                   )
+               )
+               |> Option.defaultValue false
+
+        let isObjectLiteralAlias = isObjectLiteralAlias 0 typeReferenceNode.typeName
 
         let isParameterFreeMappedAlias =
             symbolAtLocation reader.checker !!typeReferenceNode.typeName

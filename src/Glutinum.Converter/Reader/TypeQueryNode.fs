@@ -311,4 +311,12 @@ let readTypeQueryNode (reader: ITypeScriptReader) (typeQueryNode: Ts.TypeQueryNo
 
             | _ -> GlueType.Primitive GluePrimitive.Any
 
+    | HasTypeFlags Ts.TypeFlags.StringLiteral
+    | HasTypeFlags Ts.TypeFlags.NumberLiteral ->
+        match typ with
+        | Type.StringLiteral.String value -> GlueType.Literal(GlueLiteral.String value)
+        | Type.NumberLiteral.Int value -> GlueType.Literal(GlueLiteral.Int value)
+        | Type.NumberLiteral.Float value -> GlueType.Literal(GlueLiteral.Float value)
+        | _ -> primitiveOfFlags typ
+
     | _ -> primitiveOfFlags typ

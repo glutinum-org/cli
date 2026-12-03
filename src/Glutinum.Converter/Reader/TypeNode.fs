@@ -10,6 +10,74 @@ open Glutinum.Converter.Reader.IntersectionTypeNode
 open Glutinum.Converter.Reader.ExpressionWithTypeArguments
 open Glutinum.Converter.Reader.ConditionalTypeNode
 
+/// `TemplateResult<1>` where `T extends ResultType` is `TemplateResult<ResultType>`
+let private widenLiteralArguments
+    (reader: ITypeScriptReader)
+    (symbolOpt: Ts.Symbol option)
+    (typeReferenceNode: Ts.TypeReferenceNode)
+    (typeArguments: GlueType list)
+    =
+    let isLiteral (node: Ts.TypeNode) =
+        node.pos >= 0
+        && (let typ = reader.checker.getTypeFromTypeNode node
+
+            let isLiteralType (typ: Ts.Type) =
+                match typ.flags with
+                | HasTypeFlags Ts.TypeFlags.StringLiteral
+                | HasTypeFlags Ts.TypeFlags.NumberLiteral -> true
+                | _ -> false
+
+            match typ.flags with
+            | HasTypeFlags Ts.TypeFlags.Union ->
+                (typ :?> Ts.UnionType).types |> Seq.forall isLiteralType
+            | _ -> isLiteralType typ)
+
+    let declaredTypeParameters =
+        symbolOpt
+        |> Option.map (fun symbol ->
+            resolveAlias reader.checker symbol |> Option.defaultValue symbol
+        )
+        |> Option.bind (fun symbol -> symbol.declarations)
+        |> Option.bind (fun declarations ->
+            declarations
+            |> Seq.tryPick (fun declaration ->
+                let typeParameters: Ts.NodeArray<Ts.TypeParameterDeclaration> option =
+                    declaration?typeParameters
+
+                typeParameters
+            )
+        )
+
+    match typeReferenceNode.typeArguments, declaredTypeParameters with
+    | Some nodes, Some typeParameters when nodes.Count = typeArguments.Length ->
+        typeArguments
+        |> List.mapi (fun index typeArgument ->
+            let isNamedConstraint (constraint_: Ts.TypeNode) =
+                constraint_.kind = Ts.SyntaxKind.TypeReference
+                && (constraint_ :?> Ts.TypeReferenceNode).typeArguments.IsNone
+                && (
+                    match
+                        symbolAtLocation
+                            reader.checker
+                            !!(constraint_ :?> Ts.TypeReferenceNode).typeName
+                    with
+                    | Some symbol ->
+                        match symbol.flags with
+                        | HasSymbolFlags Ts.SymbolFlags.TypeParameter -> false
+                        | _ -> true
+                    | None -> false
+                )
+
+            if index < typeParameters.Count && isLiteral nodes.[index] then
+                match typeParameters.[index].``constraint`` with
+                | Some constraint_ when isNamedConstraint constraint_ ->
+                    reader.ReadTypeNode constraint_
+                | _ -> typeArgument
+            else
+                typeArgument
+        )
+    | _ -> typeArguments
+
 let private readTypeReference (reader: ITypeScriptReader) (typeNode: Ts.TypeNode) : GlueType =
     let checker = reader.checker
 
@@ -154,6 +222,7 @@ let private readTypeReference (reader: ITypeScriptReader) (typeNode: Ts.TypeNode
                             // `interface MessageEvent` of a package: the arguments of the
                             // declaration read are kept
                             readTypeArguments reader typeReferenceNode
+                            |> widenLiteralArguments reader symbolOpt typeReferenceNode
                             |> truncateToDeclaredArity reader symbolOpt
                         // `Uint8Array` from `lib.es2015` is mapped like the `lib.es5` types
                         IsStandardLibrary =
