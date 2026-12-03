@@ -511,6 +511,12 @@ let private withoutSubsumedOverloads
     )
     |> List.map fst
 
+let private withUnderscoreSuffix (name: string) =
+    if name.StartsWith "``" && name.EndsWith "``" then
+        name.Substring(0, name.Length - 2) + "_``"
+    else
+        name + "_"
+
 let distinctBySignature (aliases: Aliases) (members: FSharpMember list) : FSharpMember list =
     let members = withoutSubsumedOverloads aliases members |> withParameterlessOverloads
 
@@ -537,9 +543,15 @@ let distinctBySignature (aliases: Aliases) (members: FSharpMember list) : FSharp
     |> List.map (
         function
         | FSharpMember.StaticMember info when instanceNames.Contains info.Name ->
-            FSharpMember.StaticMember { info with Name = info.Name + "_" }
+            FSharpMember.StaticMember
+                { info with
+                    Name = withUnderscoreSuffix info.Name
+                }
         | FSharpMember.Property info when info.IsStatic && instanceNames.Contains info.Name ->
-            FSharpMember.Property { info with Name = info.Name + "_" }
+            FSharpMember.Property
+                { info with
+                    Name = withUnderscoreSuffix info.Name
+                }
         | fsharpMember -> fsharpMember
     )
     // `export declare const TimeSeriesScale` next to the class `TimeSeriesScale`
