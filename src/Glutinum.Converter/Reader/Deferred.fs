@@ -603,7 +603,12 @@ let readTypeUsingFlags (reader: ITypeScriptReader) (typ: Ts.Type) =
             | Ts.SyntaxKind.ModuleDeclaration -> GlueType.Discard
             // A reference keeps the module path of the declaration, its inlined declaration would not
             | Ts.SyntaxKind.InterfaceDeclaration
-            | Ts.SyntaxKind.TypeAliasDeclaration ->
+            | Ts.SyntaxKind.TypeAliasDeclaration
+            // An instance of `Record<K, T>`, its declaration is the generic mapped type
+            | Ts.SyntaxKind.MappedType
+            | Ts.SyntaxKind.TypeLiteral
+            | Ts.SyntaxKind.FunctionType
+            | Ts.SyntaxKind.ConstructorType ->
                 let flags = typeNodeBuilderFlags
 
                 match reader.checker.typeToTypeNode (typ, None, Some flags) with

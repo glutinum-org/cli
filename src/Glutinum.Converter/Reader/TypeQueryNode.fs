@@ -300,6 +300,18 @@ let readTypeQueryNode (reader: ITypeScriptReader) (typeQueryNode: Ts.TypeQueryNo
                 // `typeof Promise` is the `PromiseConstructor` interface of the library, it has no binding
                 | _ when isFromEs5Lib (Some symbol) || isFromEsLib (Some symbol) ->
                     GlueType.Primitive GluePrimitive.Any
+                // `typeof fn` where `const fn: (x: number) => void`: the symbol is the anonymous type
+                | Ts.SyntaxKind.FunctionType
+                | Ts.SyntaxKind.ConstructorType
+                | Ts.SyntaxKind.TypeLiteral
+                | Ts.SyntaxKind.MappedType ->
+                    if reader.InProgress.TypeQueryDeclarations.Contains declaration then
+                        GlueType.Primitive GluePrimitive.Any
+                    else
+                        withInProgress
+                            reader.InProgress.TypeQueryDeclarations
+                            declaration
+                            (fun () -> reader.ReadTypeNode(declaration :?> Ts.TypeNode))
                 | _ ->
                     if reader.InProgress.TypeQueryDeclarations.Contains declaration then
                         GlueType.Primitive GluePrimitive.Any

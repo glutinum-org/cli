@@ -82,6 +82,12 @@ let readIndexedAccessType
     // `T[keyof Def & StatusCode]`, the keys can't be known
     | Ts.SyntaxKind.IntersectionType -> withIndexType GlueType.Discard
 
+    // `Results<T>[Context["type"]]`, known once the type parameters are
+    | Ts.SyntaxKind.IndexedAccessType
+    | Ts.SyntaxKind.ConditionalType
+    | Ts.SyntaxKind.UnionType ->
+        tryResolved () |> Option.defaultWith (fun () -> withIndexType GlueType.Discard)
+
     | unsupported ->
         let warning =
             Report.readerError (
