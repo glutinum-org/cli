@@ -385,49 +385,21 @@ let private withParameterlessOverloads (members: FSharpMember list) : FSharpMemb
 
 /// `log(value, ?prefix)` takes every call `log(value, ?prefix, ?time)` takes, F# can't choose
 /// between them when the trailing parameters are left out
-type private Signature =
-    (string * bool * bool) * FSharpTypeParameter list * (FSharpType * bool) list * FSharpType
-
 let private withoutSubsumedOverloads
     (aliases: Aliases)
     (members: FSharpMember list)
     : FSharpMember list
     =
-    let signatureOf (fsharpMember: FSharpMember) =
-        match fsharpMember with
-        | FSharpMember.Method info ->
-            Some(
-                (info.Name, true, info.IsStatic),
-                info.TypeParameters,
-                parametersSignature aliases info.Parameters,
-                info.Type
-            )
-        | FSharpMember.StaticMember info ->
-            Some(
-                (info.Name, false, true),
-                info.TypeParameters,
-                parametersSignature aliases info.Parameters,
-                info.Type
-            )
-        | FSharpMember.Property _ -> None
+    let ids =
+        System.Collections.Generic.Dictionary<FSharpType, int>(HashIdentity.Structural)
 
-    let subsumes (longer: Signature option) (shorter: Signature option) =
-        match longer, shorter with
-        | Some(longKey, longTypeParameters, longParameters, longType),
-          Some(shortKey, shortTypeParameters, shortParameters, shortType) ->
-            longKey = shortKey
-            && longTypeParameters = shortTypeParameters
-            && longType = shortType
-            && longParameters.Length > shortParameters.Length
-            // A call the shorter accepts is a call the longer accepts
-            && List.forall2
-                (fun (longType, longIsOptional) (shortType, shortIsOptional) ->
-                    longType = shortType && (not shortIsOptional || longIsOptional)
-                )
-                (longParameters |> List.take shortParameters.Length)
-                shortParameters
-            && longParameters |> List.skip shortParameters.Length |> List.forall snd
-        | _ -> false
+    let idOf (typ: FSharpType) =
+        match ids.TryGetValue typ with
+        | true, id -> id
+        | false, _ ->
+            let id = ids.Count
+            ids.[typ] <- id
+            id
 
     // `Create(value: U2<float, string>)` of ES5 and `Create(value: U3<float, string, Date>)` of
     // ES2015: a string converts to both, F# can't rank them (FS0041)
@@ -449,50 +421,93 @@ let private withoutSubsumedOverloads
             unionInfo.Cases
             |> List.choose (
                 function
-                | FSharpUnionCase.Typed typ -> Some typ
+                | FSharpUnionCase.Typed typ -> Some(idOf typ)
                 | _ -> None
             )
             |> set
-        | typ -> Set.singleton typ
+        | typ -> Set.singleton (idOf typ)
 
-    let widens (wider: Signature option) (narrower: Signature option) =
-        match wider, narrower with
-        | Some(wideKey, wideTypeParameters, wideParameters, wideType),
-          Some(narrowKey, narrowTypeParameters, narrowParameters, narrowType) ->
-            wideKey = narrowKey
-            && wideTypeParameters = narrowTypeParameters
-            && wideType = narrowType
-            && wideParameters.Length = narrowParameters.Length
-            && wideParameters <> narrowParameters
-            && List.forall2
-                (fun (wideType, wideIsOptional) (narrowType, narrowIsOptional) ->
-                    Set.isSubset (caseTypes narrowType) (caseTypes wideType)
-                    && (not narrowIsOptional || wideIsOptional)
-                )
-                wideParameters
-                narrowParameters
-        | _ -> false
+    let signatureOf (fsharpMember: FSharpMember) =
+        let make key typeParameters parameters returnType =
+            let parameters: (FSharpType * bool) list = parametersSignature aliases parameters
+
+            Some(
+                (key, typeParameters, returnType),
+                parameters
+                |> List.map (fun (typ, isOptional) -> idOf typ, isOptional)
+                |> Array.ofList,
+                parameters |> List.map (fst >> caseTypes) |> Array.ofList
+            )
+
+        match fsharpMember with
+        | FSharpMember.Method info ->
+            make (info.Name, true, info.IsStatic) info.TypeParameters info.Parameters info.Type
+        | FSharpMember.StaticMember info ->
+            make (info.Name, false, true) info.TypeParameters info.Parameters info.Type
+        | FSharpMember.Property _ -> None
+
+    let subsumes (longer: (int * bool)[]) (shorter: (int * bool)[]) =
+        longer.Length > shorter.Length
+        // A call the shorter accepts is a call the longer accepts
+        && Seq.forall
+            (fun index ->
+                let longType, longIsOptional = longer.[index]
+                let shortType, shortIsOptional = shorter.[index]
+                longType = shortType && (not shortIsOptional || longIsOptional)
+            )
+            (seq { 0 .. shorter.Length - 1 })
+        && Seq.forall
+            (fun index -> snd longer.[index])
+            (seq { shorter.Length .. longer.Length - 1 })
+
+    let widens
+        (wideParameters: (int * bool)[], wideCases: Set<int>[])
+        (narrowParameters: (int * bool)[], narrowCases: Set<int>[])
+        =
+        wideParameters.Length = narrowParameters.Length
+        && wideParameters <> narrowParameters
+        && Seq.forall
+            (fun index ->
+                Set.isSubset narrowCases.[index] wideCases.[index]
+                && (not (snd narrowParameters.[index]) || snd wideParameters.[index])
+            )
+            (seq { 0 .. wideParameters.Length - 1 })
 
     let signatures = members |> List.map signatureOf
 
+    // Both relations need the same name, type parameters and return type
     let peersByKey =
-        signatures
-        |> List.choose id
-        |> List.groupBy (fun (key, _, _, _) -> key)
-        |> List.map (fun (key, peers) -> key, peers |> List.map Some)
-        |> Map.ofList
+        let peers =
+            System.Collections.Generic.Dictionary<_, ResizeArray<_>>(HashIdentity.Structural)
+
+        for signature in signatures do
+            match signature with
+            | Some(groupKey, parameters, cases) ->
+                match peers.TryGetValue groupKey with
+                | true, group -> group.Add((parameters, cases))
+                | false, _ -> peers.[groupKey] <- ResizeArray [ parameters, cases ]
+            | None -> ()
+
+        peers
 
     List.zip members signatures
     |> List.filter (fun (_, candidate) ->
         match candidate with
         | None -> true
-        | Some(key, _, _, _) ->
-            let peers = peersByKey.[key]
+        | Some(groupKey, parameters, cases) ->
+            let peers = peersByKey.[groupKey]
 
-            match peers |> List.filter (fun other -> subsumes other candidate) with
+            let subsumers =
+                peers
+                |> Seq.filter (fun (other, _) -> subsumes other parameters)
+                |> Seq.truncate 2
+                |> Seq.length
+
             // Two overloads accepting the same call are ambiguous, the shorter one resolves it
-            | [ _ ] -> false
-            | _ -> not (peers |> List.exists (fun other -> widens other candidate))
+            if subsumers = 1 then
+                false
+            else
+                not (peers |> Seq.exists (fun other -> widens other (parameters, cases)))
     )
     |> List.map fst
 
