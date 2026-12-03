@@ -1,5 +1,5 @@
 ---
-last_commit_released: 83e5c35dd47aae5100e668824a58a7af9e1de1b0
+last_commit_released: 559c3cbe98aa5fd79a154633a5f00ed415cc2fc4
 name: Glutinum.Converter.CLI
 exclude:
   - src/Glutinum.Types/
@@ -17,6 +17,42 @@ updaters:
 All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## 1.0.0-beta.15 - 2026-12-03
+
+### 🚀 Features
+
+* A `const` of function type is a method like a function declaration ([1dd706b](https://github.com/glutinum-org/cli/commit/1dd706b3f1392a1f8ec2ffe9fbb2304026e4601b))
+* `typeof SomeClass` is a `Constructor` interface of the class ([da70b4c](https://github.com/glutinum-org/cli/commit/da70b4cc4e3ec16cc4da88c4cea21da280b39e22))
+
+### 🐞 Bug Fixes
+
+* A function alias returning its own type parameter is obj ([95ed255](https://github.com/glutinum-org/cli/commit/95ed255783c1f461e43f7f958c74727b4962cb76))
+* Unexported declarations of a package get no import ([63e765c](https://github.com/glutinum-org/cli/commit/63e765c5603d04ef78b628df69922cf5f648e051))
+* Recursive function and array aliases keep their type ([15a8432](https://github.com/glutinum-org/cli/commit/15a8432519e509e3cb37f5b5b5c6f6f82962bea7))
+* A union of tagged interfaces is a tagged union ([7e38974](https://github.com/glutinum-org/cli/commit/7e3897486bb54bef5cc9c862f546cd593bca46d2))
+* Crashes and compile errors found converting new libraries ([f3f106d](https://github.com/glutinum-org/cli/commit/f3f106d57a84dde2f2af9333f38ae00244d75cbd))
+* Constructs found by updating the Node and Web declarations ([9d62980](https://github.com/glutinum-org/cli/commit/9d6298077a3d4cf7bea8d7f45bc86e23378a610c))
+* Create for methods and dictionaries, this in inherited methods ([183e5e4](https://github.com/glutinum-org/cli/commit/183e5e435266d09be64f90b68fb63e81fe5f8eda))
+* The `Emit` of a static member is on one line ([cd46fe1](https://github.com/glutinum-org/cli/commit/cd46fe1e9d325f4242dafca16c936241b79b3694))
+* A static member named like an instance member gets the suffix `_` ([9fcada2](https://github.com/glutinum-org/cli/commit/9fcada224dfd9c43447a386957e8ac7bd7f82137))
+* Default re-exports, `Error` subclasses and lib types in packages ([e077845](https://github.com/glutinum-org/cli/commit/e07784580e8612c610009ac30809e2a6dfa9c1de))
+* Union cases that alias the same primitive are one case ([6b2892b](https://github.com/glutinum-org/cli/commit/6b2892b8a59c4d6c98e4293f12d33c160839b88e))
+* A generic call signature is a generic `Invoke` ([7313089](https://github.com/glutinum-org/cli/commit/731308929a2a3717b874a848ba5329c9505c8e01))
+* An indexed access over all keys is a named union ([9ceafa1](https://github.com/glutinum-org/cli/commit/9ceafa1f0259da9da7fd240ef29776a5406d7e4d))
+* A computed member name is the value of its constant ([aadcdd9](https://github.com/glutinum-org/cli/commit/aadcdd90790d53de6665891ff6edba4544d587c2))
+* A class property without a type is typed by its initializer ([ebd8d4b](https://github.com/glutinum-org/cli/commit/ebd8d4b8e46201353ef380217f5ef72fcbe4dced))
+* `T extends object` keeps `T`, an uninferable type parameter its default ([630ee79](https://github.com/glutinum-org/cli/commit/630ee7944c5f7d2e82ea5158ba38415e37559766))
+* A literal type argument is read as its named constraint ([36a3a5b](https://github.com/glutinum-org/cli/commit/36a3a5b606665c9816d15a7716511c84d5604a22))
+* `Awaited` unwraps the promise ([8ad6106](https://github.com/glutinum-org/cli/commit/8ad6106efd5f65da7bef58d176d99df677c7caf4))
+* A rest parameter of tuple type takes `obj []` ([09c1b9d](https://github.com/glutinum-org/cli/commit/09c1b9d240894b5dabad4b3bd6eb5c31ea4741d1))
+* Read checker types that were unsupported node kinds ([c6d3ea9](https://github.com/glutinum-org/cli/commit/c6d3ea991e612c737652cfcae4b0c627701c4b4a))
+* Re-export a type whose type parameters have constraints ([7828607](https://github.com/glutinum-org/cli/commit/7828607763c62290a7195fb08c5fee91f0cbcce6))
+* The doc of an alias that becomes an interface is kept ([3b5bb6e](https://github.com/glutinum-org/cli/commit/3b5bb6ee73d89c3cf4ef34ca27d3464e6c830c77))
+* A bundler suffix `$1` is `_1` ([77d8925](https://github.com/glutinum-org/cli/commit/77d8925ab57bc84321d8c64a0ac5424b298a913d))
+* Cap the `Create` overloads of an interface with many properties ([4d5282e](https://github.com/glutinum-org/cli/commit/4d5282e408b5a26243bdff73c1432d02ea29b0b7))
+
+<strong><small>[View changes on Github](https://github.com/glutinum-org/cli/compare/83e5c35dd47aae5100e668824a58a7af9e1de1b0..559c3cbe98aa5fd79a154633a5f00ed415cc2fc4)</small></strong>
 
 ## 1.0.0-beta.14 - 2026-10-13
 
