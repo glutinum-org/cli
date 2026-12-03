@@ -597,6 +597,34 @@ let readThisParameterType (reader: ITypeScriptReader) (typeReferenceNode: Ts.Typ
         |> GlueUtilityType.ThisParameterType
         |> GlueType.UtilityType
 
+let tryReadInstanceType (reader: ITypeScriptReader) (typeReferenceNode: Ts.TypeReferenceNode) =
+    let argument =
+        reader.checker.getTypeFromTypeNode typeReferenceNode.typeArguments.Value.[0]
+
+    let typeQueryConstraint () =
+        argument.getSymbol ()
+        |> Option.bind (fun symbol -> symbol.declarations)
+        |> Option.bind Seq.tryHead
+        |> Option.bind (fun declaration ->
+            (declaration :?> Ts.TypeParameterDeclaration).``constraint``
+        )
+        |> Option.filter (fun constraintNode -> constraintNode.kind = Ts.SyntaxKind.TypeQuery)
+
+    if typeReferenceNode.pos < 0 then
+        None
+    else
+        match argument.flags with
+        | HasTypeFlags Ts.TypeFlags.TypeParameter ->
+            typeQueryConstraint () |> Option.map reader.ReadTypeNode
+        | _ ->
+            argument.getConstructSignatures ()
+            |> Seq.tryHead
+            |> Option.map (fun signature -> signature.getReturnType ())
+            |> Option.bind (fun instance ->
+                reader.checker.typeToTypeNode (instance, None, Some typeNodeBuilderFlags)
+            )
+            |> Option.map reader.ReadTypeNode
+
 let readOmitOrPick
     (reader: ITypeScriptReader)
     (typeReferenceNode: Ts.TypeReferenceNode)
