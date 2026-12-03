@@ -51,7 +51,11 @@ let private replaceEmpty (text: string) : string =
 
 let private replacePlus (text: string) : string = text.Replace("+", "_PLUS_")
 
-let private replaceDollar (text: string) : string = text.Replace("$", "_DOLLAR_")
+// A bundler renames the second `ContinueAction` of a `.d.ts` bundle `ContinueAction$1`
+let private replaceDollar (text: string) : string =
+    System.Text.RegularExpressions.Regex
+        .Replace(text, @"(?<=\w)\$(\d+)$", "_$1")
+        .Replace("$", "_DOLLAR_")
 
 let private replaceForwardSlash (text: string) : string = text.Replace("/", "_SLASH_")
 

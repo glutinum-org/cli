@@ -6,7 +6,7 @@ open System
 
 [<AllowNullLiteral>]
 [<Interface>]
-type SelectorEngine_DOLLAR_1 =
+type SelectorEngine_1 =
     interface end
 
 (***)
