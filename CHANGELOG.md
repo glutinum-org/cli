@@ -1,5 +1,5 @@
 ---
-last_commit_released: 559c3cbe98aa5fd79a154633a5f00ed415cc2fc4
+last_commit_released: 0105c32ffacd385ec60ab750e6eab562ca85912a
 name: Glutinum.Converter.CLI
 exclude:
   - src/Glutinum.Types/
@@ -17,6 +17,18 @@ updaters:
 All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## 1.0.0-beta.16 - 2026-12-03
+
+### 🐞 Bug Fixes
+
+* No warning for the keys of the lib Omit ([d9fa47c](https://github.com/glutinum-org/cli/commit/d9fa47cb34493f378701ccba50b5e729686d308b))
+* Read InstanceType of a constrained type parameter ([e388477](https://github.com/glutinum-org/cli/commit/e388477a9418bd8ae676b49d9af5f03bce3979d4))
+* Avoid inheriting an interface with two instantiations ([1d585b1](https://github.com/glutinum-org/cli/commit/1d585b168c31f86a3d141090c135974200e4e1ae))
+* Put the static suffix inside escaped names ([7d0a849](https://github.com/glutinum-org/cli/commit/7d0a849ed178fe87c9aea03f0f60e863a445cba4))
+* Type parameters of a global interface declared in several files ([2f7f45e](https://github.com/glutinum-org/cli/commit/2f7f45e88b91341cf1b3330aadd8268cabe58e52))
+
+<strong><small>[View changes on Github](https://github.com/glutinum-org/cli/compare/559c3cbe98aa5fd79a154633a5f00ed415cc2fc4..0105c32ffacd385ec60ab750e6eab562ca85912a)</small></strong>
 
 ## 1.0.0-beta.15 - 2026-12-03
 
