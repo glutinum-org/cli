@@ -16510,9 +16510,13 @@ module Node =
 
     type Headers = Glutinum.Web.Headers
 
-    type MessageEvent = Glutinum.Web.MessageEvent
+    type MessageEvent<'T> = Glutinum.Web.MessageEvent<'T>
 
-    type MessageEventInit = Glutinum.Web.MessageEventInit
+    type MessageEvent = MessageEvent<obj>
+
+    type MessageEventInit<'T> = Glutinum.Web.MessageEventInit<'T>
+
+    type MessageEventInit = MessageEventInit<obj>
 
     type Request = Glutinum.Web.Request
 
@@ -122409,7 +122413,10 @@ module Node =
                 =
                 nativeOnly
 
-        type RequestListener<'Request, 'Response> = delegate of request: obj * response: obj -> unit
+        type RequestListener<'Request, 'Response> =
+            delegate of
+                request: Node.http.IncomingMessage * response: Node.http.RequestListener.response ->
+                    unit
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -134695,6 +134702,14 @@ module Node =
                 | strict
                 | relaxed
                 | insecure
+
+        module RequestListener =
+
+            [<AllowNullLiteral>]
+            [<Interface>]
+            type response =
+                inherit Node.http.ServerResponse<obj>
+                abstract member req: Node.http.IncomingMessage with get, set
 
         module OutgoingMessage =
 
@@ -160524,7 +160539,11 @@ module Node =
                         response: Node.http2.Http2ServerResponse ->
                             unit
 
-                type onRequestHandler_1 = delegate of request: obj * response: obj -> unit
+                type onRequestHandler_1 =
+                    delegate of
+                        request: Node.http2.Http2ServerRequest *
+                        response: Node.http2.Http2ServerResponse<obj> ->
+                            unit
 
             module createSecureServer__ =
 
@@ -160534,7 +160553,11 @@ module Node =
                         response: Node.http2.Http2ServerResponse ->
                             unit
 
-                type onRequestHandler_1 = delegate of request: obj * response: obj -> unit
+                type onRequestHandler_1 =
+                    delegate of
+                        request: Node.http2.Http2ServerRequest *
+                        response: Node.http2.Http2ServerResponse<obj> ->
+                            unit
 
             module connect__ =
 
