@@ -90,6 +90,8 @@ A named union, `type PathLike = string | Buffer | URL`, is an erased union of it
 
 An interface that describes a plain object gets a static `Create` member. Each property is a named argument. An optional property is an optional argument.
 
+A property with a union type gives one `Create` overload per case. An interface with N properties gets at most `--max-overloads` multiplied by 16, divided by N, overloads. When the cases need more overloads than that, there is one `Create` that keeps the union types.
+
 ```fsharp
 Leaflet.CircleMarkerOptions.Create(radius = 12.0)
 ```

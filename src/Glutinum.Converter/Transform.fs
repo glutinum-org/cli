@@ -2286,7 +2286,10 @@ let private paramObjectParameterSets
         else
             parameters
 
-    tryParameterCombinations context.State.MaxOverloads expandable
+    let maxOverloads =
+        min context.State.MaxOverloads (context.State.MaxOverloads * 16 / max 1 parameters.Length)
+
+    tryParameterCombinations maxOverloads expandable
     |> Option.defaultValue [ parameters ]
 
 /// `[<ParamObject; Emit("$0")>] static member Create(...)` builds the object type as a literal,
@@ -2467,8 +2470,6 @@ let private transformParamObjectClass
     }
     : FSharpClass)
 
-/// `(ev: Event) => any`: the result of a callback is ignored by its caller, a lambda returns `unit`
-// The caller of a callback returning `any` or `unknown` ignores the value
 // `readonly string[]` given to a function accepts any array, a `ResizeArray` is the F# one
 let rec private arrayAsInput (glueType: GlueType) =
     match glueType with
@@ -2483,6 +2484,7 @@ let rec private arrayAsInput (glueType: GlueType) =
     | GlueType.OptionalType glueType -> GlueType.OptionalType(arrayAsInput glueType)
     | glueType -> glueType
 
+/// `(ev: Event) => any`: the result of a callback is ignored by its caller, a lambda returns `unit`
 let private transformCallbackReturnType (context: TransformContext) (returnType: GlueType) =
     match returnType with
     | GlueType.Primitive GluePrimitive.Any
