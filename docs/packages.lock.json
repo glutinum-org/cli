@@ -19,9 +19,9 @@
       },
       "Nacara.Core": {
         "type": "Direct",
-        "requested": "[2.0.0-beta.6, )",
-        "resolved": "2.0.0-beta.6",
-        "contentHash": "IvAtbADun05y/u7sX3U6to/+tyXUq0VC7y31eWtNKa96nPI1XZRqUeR/T2RpNr2OvASd0gznVJfcldWcZrKVMA==",
+        "requested": "[2.0.0-beta.7, )",
+        "resolved": "2.0.0-beta.7",
+        "contentHash": "XMpBy00Wf/v04M6KBlEK4JGtghayj4/GuyiwwRZVQHsU7yTRZcjq/aqK31gx1+Ego8vIl9cJGq/oHf29Q8mKAg==",
         "dependencies": {
           "FSharp.Core": "10.1.300",
           "Feliz.ViewEngine": "1.0.3",
@@ -63,44 +63,44 @@
       },
       "Nacara.Plugin.FSharpApi": {
         "type": "Direct",
-        "requested": "[1.0.0-beta.5, )",
-        "resolved": "1.0.0-beta.5",
-        "contentHash": "ljaeNaKcGGbCF1zM1X1GZmf81BDHPp6oURgajUD1EuHuIYV4COYCf4hinTC5am+Kw2PCfQxxHviuCvRttGRHSQ==",
+        "requested": "[1.0.0-beta.6, )",
+        "resolved": "1.0.0-beta.6",
+        "contentHash": "h1w/bkr5CCsr8a7QzMaamOJpBagCNgHd7khHLCczSNldXb+AB3QUmLNH2BWCOiZUSDkIB4wSh7+iuJDPBqnaOA==",
         "dependencies": {
           "FSharp.Compiler.Service": "43.12.400",
           "FSharp.Core": "10.1.400",
-          "Nacara.Core": "2.0.0-beta.6"
+          "Nacara.Core": "2.0.0-beta.7"
         }
       },
       "Nacara.Plugin.Highlight.TreeSitter": {
         "type": "Direct",
-        "requested": "[1.0.0-beta.2, )",
-        "resolved": "1.0.0-beta.2",
-        "contentHash": "fCqJdjxlCuBTQrhZN1Y/VTO8+k2vXnB0S6CYpAz4bCYs0FJFfle7UUcxbXA2LU/nQKS/O/aLxt7RY4vTtAPPLA==",
+        "requested": "[1.0.0-beta.3, )",
+        "resolved": "1.0.0-beta.3",
+        "contentHash": "Uy5qoH7aQLQ7BVpOX/gBodg9Y5zHlbO5b8xWM2wfo9GXhDjXamycyQjIKkE5qxc2/ZA4hnAvMiQ7Iz4W/gFq3w==",
         "dependencies": {
           "FSharp.Core": "10.1.300",
-          "Nacara.Core": "2.0.0-beta.5"
+          "Nacara.Core": "2.0.0-beta.6"
         }
       },
       "Nacara.Plugin.Markdown": {
         "type": "Direct",
-        "requested": "[1.0.0-beta.2, )",
-        "resolved": "1.0.0-beta.2",
-        "contentHash": "TkGArjH5hRQabgUUEgl9iOJLRzxwLoYrSGzfbHGT5A9QHmlp76yZSua53pPm0NzHVmO1kecTITZ3UuLf5CIFGg==",
+        "requested": "[1.0.0-beta.3, )",
+        "resolved": "1.0.0-beta.3",
+        "contentHash": "xkNhuOhUp+JMRiyo/AO43qLmUYvKxORVqXqd8i0dMOGNLwGNzohvyjd/6eTo1rcWjaHtRZ3IhgOw7esnYhytkA==",
         "dependencies": {
           "FSharp.Core": "10.1.300",
           "Markdig": "1.3.2",
-          "Nacara.Core": "2.0.0-beta.6"
+          "Nacara.Core": "2.0.0-beta.7"
         }
       },
       "Nacara.Plugin.Search": {
         "type": "Direct",
-        "requested": "[1.0.0-beta.1, )",
-        "resolved": "1.0.0-beta.1",
-        "contentHash": "ZC8zPVWjr7L9cCXtlIMq/jgZVOFKZBHfcx+jEt8sHK5jNncA4X7icu6/Mgu/y6fF5ncgCmdyf5Oq12Sukss6sg==",
+        "requested": "[1.0.0-beta.3, )",
+        "resolved": "1.0.0-beta.3",
+        "contentHash": "Y1nHDHjlDJfWfCJQ+kR6zkpaKxazM2gsap/H5Qaxf5u5x+fTnVacOCfh/VFIsr26/tbAM+e1RpjM8OMXZ/rHfw==",
         "dependencies": {
           "FSharp.Core": "10.1.300",
-          "Nacara.Core": "2.0.0-beta.1"
+          "Nacara.Core": "2.0.0-beta.7"
         }
       },
       "Nacara.Plugin.Sitemap": {
@@ -115,12 +115,14 @@
       },
       "Nacara.Theme.Default": {
         "type": "Direct",
-        "requested": "[1.0.0-beta.14, )",
-        "resolved": "1.0.0-beta.14",
-        "contentHash": "sSKpbRlHr9TdabdwFra1BryfxifVIdYy/vqO/GWP1tA12IMNrmeD4OKIECydiSKwd8MMgnfdbrcbGkP1CxDHbw==",
+        "requested": "[1.0.0-beta.15, )",
+        "resolved": "1.0.0-beta.15",
+        "contentHash": "sRCbs0FVUTJNBFKdy7ZwlzS7IfzmKcLg+ll9rQl85UWQtGYEE29z4tpD9ESZCpPMFfGvwnA4PxtWk8XsrwARww==",
         "dependencies": {
           "FSharp.Core": "10.1.300",
-          "Nacara.Core": "2.0.0-beta.6"
+          "Nacara.Core": "2.0.0-beta.7",
+          "Nacara.Theme.Core": "1.0.0-beta.1",
+          "Nacara.Theme.Docs": "1.0.0-beta.1"
         }
       },
       "Feliz.ViewEngine": {
@@ -148,6 +150,25 @@
         "type": "Transitive",
         "resolved": "10.0.11",
         "contentHash": "2i6rtW/B5rCnWCnhdmWWEmaM9O0HD0zsPY9eRqa++y4tclI3Uw8zvGbBvhY/LjAdtf8gUHhUPcAWj3DRlWMXmQ=="
+      },
+      "Nacara.Theme.Core": {
+        "type": "Transitive",
+        "resolved": "1.0.0-beta.1",
+        "contentHash": "tWvgrkAw0MvAB4bPxQPfRenmH4C7XkDL7vG4HPSejrMumyJ9mWU+wmFYpoRZM89d5/iCGWZtkU8XVk/do8COog==",
+        "dependencies": {
+          "FSharp.Core": "10.1.300",
+          "Nacara.Core": "2.0.0-beta.7"
+        }
+      },
+      "Nacara.Theme.Docs": {
+        "type": "Transitive",
+        "resolved": "1.0.0-beta.1",
+        "contentHash": "XR0kQAhO2tAoJJh7ikSp0eO2grti5ph7kHnskzKBBMcZoKR5kDmZRfYJ4lcUFqkJKz3ZLgEYZbYh/Lnc4llP/g==",
+        "dependencies": {
+          "FSharp.Core": "10.1.300",
+          "Nacara.Core": "2.0.0-beta.7",
+          "Nacara.Theme.Core": "1.0.0-beta.1"
+        }
       },
       "NUglify": {
         "type": "Transitive",
