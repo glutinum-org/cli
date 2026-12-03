@@ -24,7 +24,7 @@ let readDeclaration (reader: ITypeScriptReader) (declaration: Ts.Declaration) : 
                 | null -> "computed"
                 | escapedText -> escapedText
             else
-                name?getText ()
+                memberNameText reader.checker !!name
 
         ({
             Name = getName propertySignature.name
@@ -54,7 +54,7 @@ let readDeclaration (reader: ITypeScriptReader) (declaration: Ts.Declaration) : 
         let name = unbox<Ts.Identifier> methodDeclaration.name
 
         {
-            Name = identifierText name
+            Name = memberNameText reader.checker name
             Documentation = reader.ReadDocumentationFromNode name
             TypeParameters = readMemberTypeParameters reader methodDeclaration.typeParameters
             Parameters = reader.ReadParameters methodDeclaration.parameters
@@ -92,7 +92,7 @@ let readDeclaration (reader: ITypeScriptReader) (declaration: Ts.Declaration) : 
 
         ({
             Documentation = reader.ReadDocumentationFromNode name
-            Name = identifierText name
+            Name = memberNameText reader.checker name
             TypeParameters = readMemberTypeParameters reader methodSignature.typeParameters
             Parameters = reader.ReadParameters methodSignature.parameters
             Type = reader.ReadTypeNode methodSignature.``type``
@@ -133,7 +133,7 @@ let readDeclaration (reader: ITypeScriptReader) (declaration: Ts.Declaration) : 
         let name = unbox<Ts.Identifier> getAccessorDeclaration.name
 
         ({
-            Name = identifierText name
+            Name = memberNameText reader.checker name
             Documentation = reader.ReadDocumentationFromNode name
             Type = reader.ReadTypeNode getAccessorDeclaration.``type``
             IsStatic =
@@ -151,7 +151,7 @@ let readDeclaration (reader: ITypeScriptReader) (declaration: Ts.Declaration) : 
         let name = unbox<Ts.Identifier> setAccessorDeclaration.name
 
         ({
-            Name = identifierText name
+            Name = memberNameText reader.checker name
             Documentation = reader.ReadDocumentationFromNode name
             ArgumentType = reader.ReadTypeNode setAccessorDeclaration.parameters.[0].``type``
             IsStatic =
@@ -233,7 +233,7 @@ let readDeclaration (reader: ITypeScriptReader) (declaration: Ts.Declaration) : 
             not (isNull parent) && (int parent.flags &&& int Ts.NodeFlags.Const) <> 0
 
         ({
-            Name = identifierText name
+            Name = memberNameText reader.checker name
             Documentation = reader.ReadDocumentationFromNode name
             Type =
                 match variableDeclaration.``type`` with

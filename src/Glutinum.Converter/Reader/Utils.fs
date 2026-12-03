@@ -124,10 +124,36 @@ let moduleExportNameText (name: Ts.ModuleExportName) : string = (unbox<Ts.Identi
 
 /// Nodes synthesized by <c>typeToTypeNode</c> have no source text
 let identifierText (node: Ts.Node) : string =
-    if isNull node?text then
-        node.getText ()
-    else
+    let literalExpression () =
+        if node.kind = Ts.SyntaxKind.ComputedPropertyName then
+            let expression = (node :?> Ts.ComputedPropertyName).expression
+
+            match expression.kind with
+            | Ts.SyntaxKind.StringLiteral
+            | Ts.SyntaxKind.NoSubstitutionTemplateLiteral
+            | Ts.SyntaxKind.NumericLiteral -> Some(string expression?text)
+            | _ -> None
+        else
+            None
+
+    if not (isNull node?text) then
         node?text
+    else
+        match literalExpression () with
+        | Some text -> text
+        | None -> node.getText ()
+
+/// `[Events.MEDIA_ATTACHING]` with `MEDIA_ATTACHING = "hlsMediaAttaching"` is the member `hlsMediaAttaching`
+let memberNameText (checker: Ts.TypeChecker) (node: Ts.Node) : string =
+    if node.kind = Ts.SyntaxKind.ComputedPropertyName && node.pos >= 0 then
+        let typ = checker.getTypeAtLocation (node :?> Ts.ComputedPropertyName).expression
+
+        match typ.flags with
+        | HasTypeFlags Ts.TypeFlags.StringLiteral
+        | HasTypeFlags Ts.TypeFlags.NumberLiteral -> string (typ :?> Ts.LiteralType).value
+        | _ -> identifierText node
+    else
+        identifierText node
 
 /// The last name of `ns.Foo`, `Foo` for an identifier
 let entityNameText (node: Ts.Node) : string =
