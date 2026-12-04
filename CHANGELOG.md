@@ -1,5 +1,5 @@
 ---
-last_commit_released: 0105c32ffacd385ec60ab750e6eab562ca85912a
+last_commit_released: 695e2062b08988a7ae43013aea3e34fb863dd56f
 name: Glutinum.Converter.CLI
 exclude:
   - src/Glutinum.Types/
@@ -17,6 +17,26 @@ updaters:
 All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## 1.0.0-beta.17 - 2026-12-04
+
+### 🚀 Features
+
+* Overloads that differ by their return type ([0af4fa7](https://github.com/glutinum-org/cli/commit/0af4fa7a421b6fc48495d3d9da368655efaad7a0))
+* Name the types of a member or parameter in PascalCase ([8eeed4c](https://github.com/glutinum-org/cli/commit/8eeed4c6dc5fa3abae02945f6d7aa50e13d1f390))
+
+### 🐞 Bug Fixes
+
+* Read radix and separated numeric literals without TryParse ([ac7483f](https://github.com/glutinum-org/cli/commit/ac7483f53ac0817e4aee73a976352598926b8c62))
+* Generate a string enum alias as a static member ([c638c0e](https://github.com/glutinum-org/cli/commit/c638c0e912c8ae4289f87355a93e8af850f784ab))
+* Show the AutoOpen and CompiledValue attributes in the AST viewer ([4ab7767](https://github.com/glutinum-org/cli/commit/4ab776764e02471cf149c6baf65b0644f13be67a))
+* Keep the type arguments and namespaces of a union alias reference ([7ca949b](https://github.com/glutinum-org/cli/commit/7ca949ba3172ab2ded1551e58cd39a1967f80dc7))
+* Read NonNullable as its argument without null ([47e43ac](https://github.com/glutinum-org/cli/commit/47e43acf3ebe1158197675ff92fdacc097a4f184))
+* Merge the members of one enum in a union ([8af1f35](https://github.com/glutinum-org/cli/commit/8af1f355834dc0bb4a3a56630fcbd33bcbdf6e68))
+* Rename erased union cases that shadow an enum ([abcf8af](https://github.com/glutinum-org/cli/commit/abcf8af56036a2e8278c943898a64ddb2d3ba8f1))
+* Import the values of a types-only subpath from its runtime entry ([48bb27e](https://github.com/glutinum-org/cli/commit/48bb27ef0ac21fa38d48936569dd97991ba3d959))
+
+<strong><small>[View changes on Github](https://github.com/glutinum-org/cli/compare/0105c32ffacd385ec60ab750e6eab562ca85912a..695e2062b08988a7ae43013aea3e34fb863dd56f)</small></strong>
 
 ## 1.0.0-beta.16 - 2026-12-03
 
