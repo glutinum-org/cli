@@ -1,5 +1,5 @@
 ---
-last_commit_released: 559c3cbe98aa5fd79a154633a5f00ed415cc2fc4
+last_commit_released: 695e2062b08988a7ae43013aea3e34fb863dd56f
 name: Glutinum.Web
 ---
 
@@ -12,6 +12,19 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 This changelog is generated using [EasyBuild.ShipIt](https://github.com/easybuild-org/EasyBuild.ShipIt).
 
 ⚠ Only edit the front matter metadata at the top of this file. All other changes will be overwritten when a new release is created.
+
+## 1.0.0-beta.13 - 2026-12-04
+
+### 🚀 Features
+
+* Overloads that differ by their return type ([0af4fa7](https://github.com/glutinum-org/cli/commit/0af4fa7a421b6fc48495d3d9da368655efaad7a0))
+* Name the types of a member or parameter in PascalCase ([8eeed4c](https://github.com/glutinum-org/cli/commit/8eeed4c6dc5fa3abae02945f6d7aa50e13d1f390))
+
+### 🐞 Bug Fixes
+
+* Rename erased union cases that shadow an enum ([abcf8af](https://github.com/glutinum-org/cli/commit/abcf8af56036a2e8278c943898a64ddb2d3ba8f1))
+
+<strong><small>[View changes on Github](https://github.com/glutinum-org/cli/compare/559c3cbe98aa5fd79a154633a5f00ed415cc2fc4..695e2062b08988a7ae43013aea3e34fb863dd56f)</small></strong>
 
 ## 1.0.0-beta.12 - 2026-12-03
 
