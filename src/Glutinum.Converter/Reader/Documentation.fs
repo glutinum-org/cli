@@ -164,7 +164,7 @@ let private readDocumentation
 
 let readDocumentationForSignature (reader: ITypeScriptReader) (declaration: Ts.Declaration) =
 
-    match reader.checker.getSignatureFromDeclaration declaration with
+    match reader.checker.getSignatureFromDeclaration !!declaration with
     | Some signature ->
         readDocumentation
             reader
