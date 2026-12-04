@@ -26,7 +26,7 @@ module ts_ =
         [<Erase>]
         type Exports =
             [<Emit("$0.tryConvertScriptKindName($1...)")>]
-            abstract member tryConvertScriptKindName: scriptKindName: ScriptKindName -> ScriptKind
+            abstract member tryConvertScriptKindName: scriptKindName: ts_.server.protocol.ScriptKindName -> ScriptKind
             [<Emit("$0.tryConvertScriptKindName($1...)")>]
             abstract member tryConvertScriptKindName: scriptKindName: ScriptKind -> ScriptKind
             [<Emit("$0.convertScriptKindName($1...)")>]

@@ -48,7 +48,7 @@ type InvalidatedProject<'T> =
 [<AllowNullLiteral>]
 [<Interface>]
 type SolutionBuilder<'T> =
-    abstract member getNextInvalidatedProject: unit -> InvalidatedProject option
+    abstract member getNextInvalidatedProject: unit -> InvalidatedProject<'T> option
 
 (***)
 #r "nuget: Fable.Core"

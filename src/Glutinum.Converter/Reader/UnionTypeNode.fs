@@ -96,8 +96,22 @@ let rec private readUnionTypeCases
                                     obj.ReferenceEquals(inProgress, declaration)
                                 )
 
+                            // The alias declaration does not carry the type arguments of `Invalidated<T>`
+                            let isApplied =
+                                typeReferenceNode.typeArguments
+                                |> Option.exists (fun typeArguments -> typeArguments.Count > 0)
+
+                            // An inlined alias loses the namespaces of a qualified reference such as `protocol.ScriptKindName`
+                            let isElsewhere =
+                                typeReferenceNode.typeName?kind = Ts.SyntaxKind.QualifiedName
+                                || crossesNamespace
+                                    checker
+                                    reader.PackageContext
+                                    symbolOpt
+                                    (landingOf reader typeReferenceNode)
+
                             // `type Nested = ReadonlyArray<Nested | string>` would inline itself without end
-                            if isInAnotherModule || isBeingInlined then
+                            if isInAnotherModule || isBeingInlined || isApplied || isElsewhere then
                                 reader.ReadTypeNode typeReferenceNode |> List.singleton |> Some
                             else
                                 let aliasType =
