@@ -54,20 +54,6 @@ let (|HasObjectFlags|_|) (flag: Ts.ObjectFlags) (flags: Ts.ObjectFlags) =
     else
         None
 
-let private isNumericString (text: string) =
-    jsTypeof text = "string" && unbox text |> Constructors.Number.isNaN |> not
-
-let private tryReadNumericLiteral (text: string) =
-    if isNumericString text then
-        match System.Int32.TryParse text with
-        | (true, i) -> GlueLiteral.Int i |> Some
-        | _ ->
-            match System.Double.TryParse text with
-            | (true, f) -> GlueLiteral.Float f |> Some
-            | _ -> None
-    else
-        None
-
 /// <summary>
 /// Determine if a numeric literal source text denotes a float (i.e. has a
 /// decimal point or a decimal exponent), as opposed to an integer.
@@ -82,6 +68,25 @@ let private isWrittenAsFloat (text: string) =
         false
     else
         text.Contains "." || lower.Contains "e"
+
+// `Number` of JavaScript reads `0x10`, `0b101` and `0o17`, `Int32.TryParse` of Fable 6 does not
+let private tryReadNumericLiteral (text: string) =
+    if jsTypeof text <> "string" || text.Trim() = "" then
+        None
+    else
+        let value: float = emitJsExpr (text.Replace("_", "")) "Number($0)"
+
+        if Constructors.Number.isNaN value then
+            None
+        elif
+            Constructors.Number.isSafeInteger value
+            && value >= float System.Int32.MinValue
+            && value <= float System.Int32.MaxValue
+            && not (isWrittenAsFloat text)
+        then
+            GlueLiteral.Int(int value) |> Some
+        else
+            GlueLiteral.Float value |> Some
 
 let tryReadLiteral (checker: Ts.TypeChecker) (expression: Ts.Node) =
     match expression.kind with
