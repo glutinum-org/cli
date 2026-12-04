@@ -49,6 +49,7 @@ const fixtures = [
     "globalSelfExtension",
     "hiddenModuleHeritage",
     "umdGlobalOfDependency",
+    "typesOnlySubpath",
 ]
 
 const footer = `

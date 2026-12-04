@@ -55,6 +55,11 @@ let private toPackageInfo (description: PackageDescription) : Reader.Types.Packa
             description.subpathEntries
             |> Array.toList
             |> List.map (fun entry -> String.normalizePath entry.file, entry.subpath)
+        TypesOnlyEntries =
+            description.subpathEntries
+            |> Array.filter (fun entry -> not entry.hasRuntime)
+            |> Array.map (fun entry -> String.normalizePath entry.file, None)
+            |> Map.ofArray
         ReExportedSymbols = Map.empty
         ReExportedFiles = Map.empty
         ReExportedNames = Map.empty
@@ -63,6 +68,48 @@ let private toPackageInfo (description: PackageDescription) : Reader.Types.Packa
         HoistableDeclarations = Set.empty
         AmbientModuleFiles = Map.empty
     }
+
+let private typesOnlyEntryRuntimes
+    (program: Ts.Program)
+    (checker: Ts.TypeChecker)
+    (package: Reader.Types.PackageInfo)
+    : Map<string, string option>
+    =
+    let declaringFiles (entryFile: string) =
+        program.getSourceFile entryFile
+        |> Option.bind (fun sourceFile -> checker.getSymbolAtLocation (unbox<Ts.Node> sourceFile))
+        |> Option.map (fun moduleSymbol ->
+            checker.getExportsOfModule moduleSymbol
+            |> Seq.collect (fun exported ->
+                let exported = resolveAlias checker exported |> Option.defaultValue exported
+
+                exported.declarations
+                |> Option.map Seq.toList
+                |> Option.defaultValue []
+                |> List.map (fun declaration ->
+                    (unbox<Ts.Node> declaration).getSourceFile().fileName |> String.normalizePath
+                )
+            )
+            |> Set.ofSeq
+        )
+        |> Option.defaultValue Set.empty
+
+    let runtimeEntries =
+        (package.EntryFile, "")
+        :: (package.SubpathEntries
+            |> List.filter (fun (file, _) -> not (package.TypesOnlyEntries.ContainsKey file)))
+        |> List.map (fun (file, subpath) -> subpath, lazy (declaringFiles file))
+
+    package.TypesOnlyEntries
+    |> Map.map (fun file _ ->
+        runtimeEntries
+        |> List.tryPick (fun (subpath, files) ->
+            if files.Value.Contains file then
+                Some subpath
+            else
+                None
+        )
+    )
 
 /// The names a public entry of the package exports, with the subpath to import each from
 let private reExportedNames
@@ -578,6 +625,7 @@ let generateWith (options: GenerateOptions) (host: Host) (inputs: string list) :
             DefaultExportNames = defaultExportNames
             AmbientModuleFiles = ambientModuleFiles
             ReExportedFiles = reExportedFiles
+            TypesOnlyEntries = typesOnlyEntryRuntimes program checker package
         }
 
     let packageContext: Reader.Types.PackageContext =

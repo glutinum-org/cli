@@ -1,0 +1,8 @@
+{
+    "name": "types-only-subpath",
+    "exports": {
+        ".": { "types": "./index.d.ts", "default": "./index.js" },
+        "./test": { "types": "./test.d.ts", "default": "./test.js" },
+        "./types/test": { "types": "./types/test.d.ts" }
+    }
+}

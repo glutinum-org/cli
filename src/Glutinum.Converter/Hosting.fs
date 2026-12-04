@@ -78,6 +78,7 @@ type ResolvedInput =
 type SubpathEntry =
     abstract member subpath: string
     abstract member file: string
+    abstract member hasRuntime: bool
 
 [<AllowNullLiteral>]
 type PackageDescription =
@@ -353,6 +354,19 @@ module Resolve =
         else
             false
 
+    // An `@types` package declares only `types` conditions, its runtime is another package
+    let private subpathHasRuntime (exportsField: obj) (subpath: string) : bool =
+        if
+            isNullish exportsField
+            || jsTypeof exportsField <> "object"
+            || not (exportsRuntimeFile exportsField)
+        then
+            true
+        else
+            match tryProp exportsField subpath with
+            | Some node -> exportsRuntimeFile node
+            | None -> true
+
     let private hasRuntime (host: Host) (packageDir: string) (pkg: obj) : bool =
         // `csstype` declares `"main": ""`
         let declared (field: obj) =
@@ -602,6 +616,9 @@ module Resolve =
                                 { new SubpathEntry with
                                     member _.subpath = Regex.Replace(entry.subpath, @"^\./", "")
                                     member _.file = entry.file
+
+                                    member _.hasRuntime =
+                                        subpathHasRuntime (prop pkg "exports") entry.subpath
                                 }
                             )
                             |> Seq.toArray

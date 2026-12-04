@@ -20,6 +20,8 @@ type PackageInfo =
         EntryFile: string
         /// Other declaration entry points, with the subpath to import them from
         SubpathEntries: (string * string) list
+        /// Subpath entries with only a `types` condition, with the runtime subpath re-exporting them
+        TypesOnlyEntries: Map<string, string option>
         /// A declaration a public entry re-exports, keyed by the file declaring it and the name
         /// it is exported under, with the subpath to import it from
         ReExportedSymbols: Map<string * string, string>
@@ -285,9 +287,14 @@ type PackageContext =
             if fileName = package.EntryFile then
                 package.RuntimeName
             else
-                match package.SubpathEntries |> List.tryFind (fun (file, _) -> file = fileName) with
-                | Some(_, subpath) -> package.RuntimeName + "/" + subpath
-                | None ->
+                match
+                    package.TypesOnlyEntries.TryFind fileName |> Option.flatten,
+                    package.SubpathEntries |> List.tryFind (fun (file, _) -> file = fileName)
+                with
+                | Some "", _ -> package.RuntimeName
+                | Some runtimeSubpath, _ -> package.RuntimeName + "/" + runtimeSubpath
+                | None, Some(_, subpath) -> package.RuntimeName + "/" + subpath
+                | None, None ->
 
                     match package.ReExportedFiles.TryFind fileName with
                     | Some "" -> package.RuntimeName
@@ -320,7 +327,10 @@ type PackageContext =
             let fileName = String.normalizePath fileName
 
             fileName = package.EntryFile
-            || package.SubpathEntries |> List.exists (fun (file, _) -> file = fileName)
+            || package.SubpathEntries
+               |> List.exists (fun (file, _) ->
+                   file = fileName && package.TypesOnlyEntries.TryFind file <> Some None
+               )
             || (if name = "default" then
                     package.DefaultExportNames.ContainsKey fileName
                 else
