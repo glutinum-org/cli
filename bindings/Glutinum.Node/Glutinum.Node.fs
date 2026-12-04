@@ -46100,8 +46100,8 @@ module Node =
         [<RequireQualifiedAccess>]
         [<Erase>]
         type StdioOptions =
-            | IOType of Node.child_process.IOType
-            | Case2Array of ResizeArray<Node.child_process.StdioOptions.Cases.Case2>
+            | Case1 of Node.child_process.IOType
+            | Case2 of ResizeArray<Node.child_process.StdioOptions.Cases.Case2>
 
             [<Emit("$0")>]
             static member op_Implicit(value: Node.child_process.IOType) : StdioOptions = nativeOnly
@@ -46124,14 +46124,13 @@ module Node =
                 =
                 nativeOnly
 
-            /// Unchecked, the value as <c>IOType</c> whatever case it holds
+            /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsIOType: Node.child_process.IOType = nativeOnly
+            member _.AsCase1: Node.child_process.IOType = nativeOnly
 
-            /// Unchecked, the value as <c>Case2Array</c> whatever case it holds
+            /// Unchecked, the value as <c>Case2</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase2Array: ResizeArray<Node.child_process.StdioOptions.Cases.Case2> =
-                nativeOnly
+            member _.AsCase2: ResizeArray<Node.child_process.StdioOptions.Cases.Case2> = nativeOnly
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]

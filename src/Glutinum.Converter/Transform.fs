@@ -5407,6 +5407,57 @@ type TransformOptions =
         MaxOverloads: int
     }
 
+// A case named `SyntaxKind` makes `Ts.SyntaxKind.Unknown` an invalid pattern (FS1127), qualified access or not
+let rec private withoutShadowingCases (types: FSharpType list) : FSharpType list =
+    let matchable =
+        types
+        |> List.choose (
+            function
+            | FSharpType.Enum enumInfo -> Some enumInfo.Name
+            | FSharpType.Union unionInfo when
+                unionInfo.Attributes
+                |> List.exists (
+                    function
+                    | FSharpAttribute.StringEnum _ -> true
+                    | _ -> false
+                )
+                ->
+                Some unionInfo.Name
+            | _ -> None
+        )
+        |> set
+
+    types
+    |> List.map (
+        function
+        | FSharpType.Union unionInfo when
+            unionInfo.Attributes |> List.contains FSharpAttribute.Erase
+            && unionInfo.Cases
+               |> List.exists (
+                   function
+                   | FSharpUnionCase.Field(name, _) -> matchable.Contains name
+                   | _ -> false
+               )
+            ->
+            { unionInfo with
+                Cases =
+                    unionInfo.Cases
+                    |> List.mapi (fun index case ->
+                        match case with
+                        | FSharpUnionCase.Field(_, caseType) ->
+                            FSharpUnionCase.Field($"Case%i{index + 1}", caseType)
+                        | case -> case
+                    )
+            }
+            |> FSharpType.Union
+        | FSharpType.Module moduleInfo ->
+            { moduleInfo with
+                Types = withoutShadowingCases moduleInfo.Types
+            }
+            |> FSharpType.Module
+        | typ -> typ
+    )
+
 let applyWithOptions
     (options: TransformOptions)
     (typeMemory: GlueType list)
@@ -5429,6 +5480,7 @@ let applyWithOptions
             |> FreeTypeParameters.apply
             |> DelegateExtensions.apply
             |> Merge.disambiguateOverloads aliases
+            |> withoutShadowingCases
         Warnings = reporter.Warnings
         Errors = reporter.Errors
         IncludeRegExpAlias = reporter.HasRegEpx

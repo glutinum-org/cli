@@ -104267,7 +104267,7 @@ module Web =
         abstract member UNIFORM_BLOCK_ACTIVE_UNIFORM_INDICES: int with get
         abstract member UNIFORM_BLOCK_REFERENCED_BY_VERTEX_SHADER: int with get
         abstract member UNIFORM_BLOCK_REFERENCED_BY_FRAGMENT_SHADER: int with get
-        abstract member INVALID_INDEX: int with get
+        abstract member INVALID_INDEX: float with get
         abstract member MAX_VERTEX_OUTPUT_COMPONENTS: int with get
         abstract member MAX_FRAGMENT_INPUT_COMPONENTS: int with get
         abstract member MAX_SERVER_WAIT_TIMEOUT: int with get
@@ -116193,8 +116193,8 @@ module Web =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type LineAndPositionSetting =
-        | Number of float
-        | AutoKeyword of Web.AutoKeyword
+        | Case1 of float
+        | Case2 of Web.AutoKeyword
 
         [<Emit("$0")>]
         static member op_Implicit(value: float) : LineAndPositionSetting = nativeOnly
@@ -116208,13 +116208,13 @@ module Web =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Web.AutoKeyword) : LineAndPositionSetting = nativeOnly
 
-        /// Unchecked, the value as <c>Number</c> whatever case it holds
+        /// Unchecked, the value as <c>Case1</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsNumber: float = nativeOnly
+        member _.AsCase1: float = nativeOnly
 
-        /// Unchecked, the value as <c>AutoKeyword</c> whatever case it holds
+        /// Unchecked, the value as <c>Case2</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsAutoKeyword: Web.AutoKeyword = nativeOnly
+        member _.AsCase2: Web.AutoKeyword = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -120121,7 +120121,7 @@ module Web =
                 abstract member FILTER_ACCEPT: int with get
                 abstract member FILTER_REJECT: int with get
                 abstract member FILTER_SKIP: int with get
-                abstract member SHOW_ALL: int with get
+                abstract member SHOW_ALL: float with get
                 abstract member SHOW_ELEMENT: int with get
                 abstract member SHOW_ATTRIBUTE: int with get
                 abstract member SHOW_TEXT: int with get
@@ -120141,7 +120141,7 @@ module Web =
                         FILTER_ACCEPT: int,
                         FILTER_REJECT: int,
                         FILTER_SKIP: int,
-                        SHOW_ALL: int,
+                        SHOW_ALL: float,
                         SHOW_ELEMENT: int,
                         SHOW_ATTRIBUTE: int,
                         SHOW_TEXT: int,
@@ -128554,7 +128554,7 @@ module Web =
                 abstract member UNIFORM_BLOCK_ACTIVE_UNIFORM_INDICES: int with get
                 abstract member UNIFORM_BLOCK_REFERENCED_BY_VERTEX_SHADER: int with get
                 abstract member UNIFORM_BLOCK_REFERENCED_BY_FRAGMENT_SHADER: int with get
-                abstract member INVALID_INDEX: int with get
+                abstract member INVALID_INDEX: float with get
                 abstract member MAX_VERTEX_OUTPUT_COMPONENTS: int with get
                 abstract member MAX_FRAGMENT_INPUT_COMPONENTS: int with get
                 abstract member MAX_SERVER_WAIT_TIMEOUT: int with get
