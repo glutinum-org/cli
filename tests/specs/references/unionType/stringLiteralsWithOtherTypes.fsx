@@ -8,7 +8,7 @@ open System
 [<Erase>]
 type Exports =
     [<Import("scale", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member scale (value: Exports.scale__.value) : unit = nativeOnly
+    static member scale (value: Exports.Scale.Value) : unit = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -102,9 +102,9 @@ type WithBooleanLiteralAndUndefined =
 [<AllowNullLiteral>]
 [<Interface>]
 type Props =
-    abstract member colorScale: Props.colorScale option with get, set
+    abstract member colorScale: Props.ColorScale option with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (?colorScale: Props.colorScale) : Props = nativeOnly
+    static member Create (?colorScale: Props.ColorScale) : Props = nativeOnly
 
 module WithTypeLiteral =
 
@@ -121,16 +121,16 @@ module Props =
 
     [<RequireQualifiedAccess>]
     [<Erase(CaseRules.None)>]
-    type colorScale =
+    type ColorScale =
         | grayscale
         | blue
         | Case1 of ResizeArray<string>
 
         [<Emit("$0")>]
-        static member op_Implicit(value: ResizeArray<string>) : colorScale = nativeOnly
+        static member op_Implicit(value: ResizeArray<string>) : ColorScale = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: ResizeArray<string>) : colorScale = nativeOnly
+        static member op_ErasedCast(value: ResizeArray<string>) : ColorScale = nativeOnly
 
         /// Unchecked, the value as <c>Case1</c> whatever case it holds
         [<Emit("$0")>]
@@ -138,20 +138,20 @@ module Props =
 
 module Exports =
 
-    module scale__ =
+    module Scale =
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type value =
+        type Value =
             | grayscale
             | blue
             | Case1 of float
 
             [<Emit("$0")>]
-            static member op_Implicit(value: float) : value = nativeOnly
+            static member op_Implicit(value: float) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: float) : value = nativeOnly
+            static member op_ErasedCast(value: float) : Value = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]

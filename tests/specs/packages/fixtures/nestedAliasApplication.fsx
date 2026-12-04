@@ -19,9 +19,9 @@ module NestedAliasApplication =
     [<Interface>]
     type Room<'P> =
         abstract member id: string with get
-        abstract member events: Room.events<'P> with get
+        abstract member events: Room.Events<'P> with get
         [<ParamObject; Emit("$0")>]
-        static member Create (id: string, events: Room.events<'P>) : Room<'P> = nativeOnly
+        static member Create (id: string, events: Room.Events<'P>) : Room<'P> = nativeOnly
 
     type OpaqueRoom =
         NestedAliasApplication.Room<string>
@@ -30,11 +30,11 @@ module NestedAliasApplication =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type events<'P> =
+        type Events<'P> =
             abstract member presence: NestedAliasApplication.Observable<'P> with get
             abstract member connection: NestedAliasApplication.Observable<unit> with get
             [<ParamObject; Emit("$0")>]
-            static member Create (presence: NestedAliasApplication.Observable<'P>, connection: NestedAliasApplication.Observable<unit>) : events<'P> = nativeOnly
+            static member Create (presence: NestedAliasApplication.Observable<'P>, connection: NestedAliasApplication.Observable<unit>) : Events<'P> = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

@@ -7,7 +7,7 @@ open System
 [<AllowNullLiteral>]
 [<Interface>]
 type Page =
-    abstract member ``$``: selector: string * ?options: Page._DOLLAR_.options -> JS.Promise<string>
+    abstract member ``$``: selector: string * ?options: Page._DOLLAR_.Options -> JS.Promise<string>
 
 module Page =
 
@@ -15,10 +15,10 @@ module Page =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type options =
+        type Options =
             abstract member strict: bool option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (?strict: bool) : options = nativeOnly
+            static member Create (?strict: bool) : Options = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

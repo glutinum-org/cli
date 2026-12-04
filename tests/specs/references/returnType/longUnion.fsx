@@ -8,7 +8,7 @@ open System
 [<Erase>]
 type Exports =
     [<Import("lex", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member lex (src: string) : Exports.lex__ = nativeOnly
+    static member lex (src: string) : Exports.Lex = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -121,7 +121,7 @@ module Exports =
 
     [<RequireQualifiedAccess>]
     [<TypeScriptTaggedUnion("type", CaseRules.None)>]
-    type lex__ =
+    type Lex =
         | blockquote
         | codespan
         | def
@@ -131,46 +131,46 @@ module Exports =
         | strong
 
         [<Emit("$0")>]
-        static member op_Implicit(value: BlockquoteToken) : lex__ = nativeOnly
+        static member op_Implicit(value: BlockquoteToken) : Lex = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: BlockquoteToken) : lex__ = nativeOnly
+        static member op_ErasedCast(value: BlockquoteToken) : Lex = nativeOnly
 
         [<Emit("$0")>]
-        static member op_Implicit(value: CodespanToken) : lex__ = nativeOnly
+        static member op_Implicit(value: CodespanToken) : Lex = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: CodespanToken) : lex__ = nativeOnly
+        static member op_ErasedCast(value: CodespanToken) : Lex = nativeOnly
 
         [<Emit("$0")>]
-        static member op_Implicit(value: DefinitionToken) : lex__ = nativeOnly
+        static member op_Implicit(value: DefinitionToken) : Lex = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: DefinitionToken) : lex__ = nativeOnly
+        static member op_ErasedCast(value: DefinitionToken) : Lex = nativeOnly
 
         [<Emit("$0")>]
-        static member op_Implicit(value: EmphasisToken) : lex__ = nativeOnly
+        static member op_Implicit(value: EmphasisToken) : Lex = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: EmphasisToken) : lex__ = nativeOnly
+        static member op_ErasedCast(value: EmphasisToken) : Lex = nativeOnly
 
         [<Emit("$0")>]
-        static member op_Implicit(value: HeadingToken) : lex__ = nativeOnly
+        static member op_Implicit(value: HeadingToken) : Lex = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: HeadingToken) : lex__ = nativeOnly
+        static member op_ErasedCast(value: HeadingToken) : Lex = nativeOnly
 
         [<Emit("$0")>]
-        static member op_Implicit(value: ParagraphToken) : lex__ = nativeOnly
+        static member op_Implicit(value: ParagraphToken) : Lex = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: ParagraphToken) : lex__ = nativeOnly
+        static member op_ErasedCast(value: ParagraphToken) : Lex = nativeOnly
 
         [<Emit("$0")>]
-        static member op_Implicit(value: StrongToken) : lex__ = nativeOnly
+        static member op_Implicit(value: StrongToken) : Lex = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: StrongToken) : lex__ = nativeOnly
+        static member op_ErasedCast(value: StrongToken) : Lex = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

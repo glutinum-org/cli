@@ -186,11 +186,17 @@ A `number` is a `float`, also for a position or an index.
 
 ## Nested types
 
-A type declared inside another, such as the type of an option or an event map, lives in a module named after the parent, `Map.Options`, `Editor.on`.
+A type declared inside another, such as the type of an option or an event map, lives in a module named after the parent, `Map.Options`, `Editor.On`.
 
-A type written inline in a function signature lives in a module named after the function, with the suffix `__`. The suffix prevents a conflict with the member of the same name. The `options` parameter of `hoverTooltip` is `Exports.hoverTooltip__.options`.
+A type written inline in a signature is named after its member or parameter, in PascalCase. The `options` parameter of `hoverTooltip` is `Exports.HoverTooltip.Options`. The `button` option of `Locator.click` is `Locator.Click.Options.Button`:
 
-A function type in a named type lives in a module named after that type, `DOMEventHandlers.mousedown`.
+```fsharp
+Locator.Click.Options.Create(button = Locator.Click.Options.Button.right)
+```
+
+The module of a static member whose name starts with a capital letter has the suffix `__`.
+
+A function type in a named type lives in a module named after that type, `DOMEventHandlers.Mousedown`.
 
 ## Intersections
 

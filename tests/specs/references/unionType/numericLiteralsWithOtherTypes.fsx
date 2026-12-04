@@ -41,9 +41,9 @@ type WithTypeLiteralAndUndefined =
 [<AllowNullLiteral>]
 [<Interface>]
 type Props =
-    abstract member size: Props.size option with get, set
+    abstract member size: Props.Size option with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (?size: Props.size) : Props = nativeOnly
+    static member Create (?size: Props.Size) : Props = nativeOnly
 
 module WithTypeLiteralAndUndefined =
 
@@ -60,16 +60,16 @@ module Props =
 
     [<RequireQualifiedAccess>]
     [<Erase(CaseRules.None)>]
-    type size =
+    type Size =
         | [<CompiledValue(1)>] ``1``
         | [<CompiledValue(2)>] ``2``
         | Case1 of ResizeArray<float>
 
         [<Emit("$0")>]
-        static member op_Implicit(value: ResizeArray<float>) : size = nativeOnly
+        static member op_Implicit(value: ResizeArray<float>) : Size = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: ResizeArray<float>) : size = nativeOnly
+        static member op_ErasedCast(value: ResizeArray<float>) : Size = nativeOnly
 
         /// Unchecked, the value as <c>Case1</c> whatever case it holds
         [<Emit("$0")>]

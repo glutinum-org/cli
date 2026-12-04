@@ -48,7 +48,7 @@ module UnboundTypeParameter =
     [<AllowNullLiteral>]
     [<Interface>]
     type Client =
-        abstract member setDefaults<'TQueryFnData>: options: Client.setDefaults.options<'TQueryFnData> -> unit
+        abstract member setDefaults<'TQueryFnData>: options: Client.SetDefaults.Options<'TQueryFnData> -> unit
 
     type QueryFunctionContext<'TQueryKey> =
         QueryFunctionContext<'TQueryKey, obj>
@@ -85,11 +85,11 @@ module UnboundTypeParameter =
 
     module Client =
 
-        module setDefaults =
+        module SetDefaults =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options<'TQueryFnData> =
+            type Options<'TQueryFnData> =
                 abstract member persister: (UnboundTypeParameter.QueryFunction<'TQueryFnData, ReadonlyArray<obj>, obj> -> 'TQueryFnData) option with get, set
 
 (***)

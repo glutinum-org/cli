@@ -7,27 +7,27 @@ open System
 [<AllowNullLiteral>]
 [<Interface>]
 type Locale =
-    abstract member hello: config: Locale.hello.config -> string
+    abstract member hello: config: Locale.Hello.Config -> string
 
 module Locale =
 
-    module hello =
+    module Hello =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type config =
-            abstract member verbose: Locale.hello.config.verbose with get, set
+        type Config =
+            abstract member verbose: Locale.Hello.Config.Verbose with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (verbose: Locale.hello.config.verbose) : config = nativeOnly
+            static member Create (verbose: Locale.Hello.Config.Verbose) : Config = nativeOnly
 
-        module config =
+        module Config =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type verbose =
+            type Verbose =
                 abstract member verbose: bool with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (verbose: bool) : verbose = nativeOnly
+                static member Create (verbose: bool) : Verbose = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

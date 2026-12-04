@@ -14,15 +14,15 @@ type RowData =
 [<AllowNullLiteral>]
 [<Interface>]
 type AccessorKeyColumnDefBase =
-    abstract member accessorKey: AccessorKeyColumnDefBase.accessorKey with get, set
+    abstract member accessorKey: AccessorKeyColumnDefBase.AccessorKey with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (accessorKey: AccessorKeyColumnDefBase.accessorKey) : AccessorKeyColumnDefBase = nativeOnly
+    static member Create (accessorKey: AccessorKeyColumnDefBase.AccessorKey) : AccessorKeyColumnDefBase = nativeOnly
 
 module AccessorKeyColumnDefBase =
 
     [<RequireQualifiedAccess>]
     [<StringEnum(CaseRules.None)>]
-    type accessorKey =
+    type AccessorKey =
         | test
 
 (***)

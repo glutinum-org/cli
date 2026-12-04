@@ -8,7 +8,7 @@ open System
 [<Erase>]
 type Exports =
     [<Import("f", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member f (``params``: Exports.f__.``params``) : unit = nativeOnly
+    static member f (``params``: Exports.F.Params) : unit = nativeOnly
     [<ImportAll("REPLACE_ME_WITH_MODULE_NAME")>]
     static member inline mini
         with get () : mini_.Exports =
@@ -20,29 +20,29 @@ module mini_ =
     [<Erase>]
     type Exports =
         [<Emit("$0.f($1...)")>]
-        abstract member f<'T>: ``params``: mini_.Exports.f.``params``<'T> -> unit
+        abstract member f<'T>: ``params``: mini_.Exports.F.Params<'T> -> unit
 
     module Exports =
 
-        module f =
+        module F =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type ``params``<'T> =
+            type Params<'T> =
                 abstract member a: 'T with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (a: 'T) : ``params``<'T> = nativeOnly
+                static member Create (a: 'T) : Params<'T> = nativeOnly
 
 module Exports =
 
-    module f__ =
+    module F =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type ``params`` =
+        type Params =
             abstract member a: string with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (a: string) : ``params`` = nativeOnly
+            static member Create (a: string) : Params = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

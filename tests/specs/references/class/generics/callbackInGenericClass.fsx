@@ -14,13 +14,13 @@ type Exports =
 [<Interface>]
 [<Import("LinkedMap", "REPLACE_ME_WITH_MODULE_NAME")>]
 type LinkedMap<'K, 'V> =
-    abstract member forEach: callbackfn: LinkedMap.forEach.callbackfn<'K, 'V> * ?thisArg: obj -> unit
+    abstract member forEach: callbackfn: LinkedMap.ForEach.Callbackfn<'K, 'V> * ?thisArg: obj -> unit
 
 module LinkedMap =
 
-    module forEach =
+    module ForEach =
 
-        type callbackfn<'K, 'V> =
+        type Callbackfn<'K, 'V> =
             delegate of value: 'V * key: 'K * map: LinkedMap<'K, 'V> -> unit
 
 (***)

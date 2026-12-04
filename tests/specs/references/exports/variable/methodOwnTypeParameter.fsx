@@ -18,11 +18,11 @@ module ns_ =
     [<Erase>]
     type Exports =
         [<Emit("$0.helpers")>]
-        abstract member helpers: ns_.Exports.helpers.Type
+        abstract member helpers: ns_.Exports.Helpers.Type
 
     module Exports =
 
-        module helpers =
+        module Helpers =
 
             [<AllowNullLiteral>]
             [<Interface>]

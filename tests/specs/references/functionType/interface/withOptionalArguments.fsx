@@ -7,13 +7,13 @@ open System
 [<AllowNullLiteral>]
 [<Interface>]
 type MyObject =
-    abstract member random: MyObject.random with get, set
+    abstract member random: MyObject.Random with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (random: MyObject.random) : MyObject = nativeOnly
+    static member Create (random: MyObject.Random) : MyObject = nativeOnly
 
 module MyObject =
 
-    type random =
+    type Random =
         delegate of min: float * ?max: float -> float
 
 (***)

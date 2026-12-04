@@ -8,7 +8,7 @@ open System
 [<Erase>]
 type Exports =
     [<Import("send", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member send (payload: Exports.send__.payload) : unit = nativeOnly
+    static member send (payload: Exports.Send.Payload) : unit = nativeOnly
     [<Import("send", "REPLACE_ME_WITH_MODULE_NAME")>]
     static member send<'Payload> (payload: 'Payload) : unit = nativeOnly
     [<Import("Service", "REPLACE_ME_WITH_MODULE_NAME"); EmitConstructor>]
@@ -26,46 +26,46 @@ type Options =
 [<Import("Service", "REPLACE_ME_WITH_MODULE_NAME")>]
 type Service =
     abstract member create: unit -> JS.Promise<string>
-    abstract member create: bodyParams: Service.create.bodyParams * ?options: Options -> JS.Promise<string>
+    abstract member create: bodyParams: Service.Create.BodyParams * ?options: Options -> JS.Promise<string>
     abstract member create<'BodyParams>: bodyParams: 'BodyParams * ?options: Options -> JS.Promise<string>
     abstract member create: bodyParams: FormData * ?options: Options -> JS.Promise<string>
-    abstract member update: id: string * body: Service.update.body -> unit
+    abstract member update: id: string * body: Service.Update.Body -> unit
     abstract member update<'Body>: id: string * body: 'Body -> unit
     abstract member plain: options: Options -> unit
 
 module Service =
 
-    module create =
+    module Create =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type bodyParams =
+        type BodyParams =
             [<EmitIndexer>]
             abstract member Item: key: string -> obj with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * obj>) : bodyParams = nativeOnly
+            static member Create (entries: seq<string * obj>) : BodyParams = nativeOnly
 
-    module update =
+    module Update =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type body =
+        type Body =
             [<EmitIndexer>]
             abstract member Item: key: string -> obj with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * obj>) : body = nativeOnly
+            static member Create (entries: seq<string * obj>) : Body = nativeOnly
 
 module Exports =
 
-    module send__ =
+    module Send =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type payload =
+        type Payload =
             [<EmitIndexer>]
             abstract member Item: key: string -> obj with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * obj>) : payload = nativeOnly
+            static member Create (entries: seq<string * obj>) : Payload = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

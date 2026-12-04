@@ -8403,7 +8403,7 @@ module Web =
         abstract member numberOfInputs: float option with get, set
         abstract member numberOfOutputs: float option with get, set
         abstract member outputChannelCount: ResizeArray<float> option with get, set
-        abstract member parameterData: AudioWorkletNodeOptions.parameterData option with get, set
+        abstract member parameterData: AudioWorkletNodeOptions.ParameterData option with get, set
         abstract member processorOptions: obj option with get, set
 
         [<ParamObject; Emit("$0")>]
@@ -8415,7 +8415,7 @@ module Web =
                 ?numberOfInputs: float,
                 ?numberOfOutputs: float,
                 ?outputChannelCount: ResizeArray<float>,
-                ?parameterData: AudioWorkletNodeOptions.parameterData,
+                ?parameterData: AudioWorkletNodeOptions.ParameterData,
                 ?processorOptions: obj
             )
             : AudioWorkletNodeOptions
@@ -8586,13 +8586,13 @@ module Web =
     [<Interface>]
     type AuthenticationExtensionsPRFInputs =
         abstract member eval: Web.AuthenticationExtensionsPRFValues option with get, set
-        abstract member evalByCredential: AuthenticationExtensionsPRFInputs.evalByCredential option with get, set
+        abstract member evalByCredential: AuthenticationExtensionsPRFInputs.EvalByCredential option with get, set
 
         [<ParamObject; Emit("$0")>]
         static member Create
             (
                 ?eval: Web.AuthenticationExtensionsPRFValues,
-                ?evalByCredential: AuthenticationExtensionsPRFInputs.evalByCredential
+                ?evalByCredential: AuthenticationExtensionsPRFInputs.EvalByCredential
             )
             : AuthenticationExtensionsPRFInputs
             =
@@ -8604,13 +8604,13 @@ module Web =
         abstract member eval: Web.AuthenticationExtensionsPRFValuesJSON option with get, set
 
         abstract member evalByCredential:
-            AuthenticationExtensionsPRFInputsJSON.evalByCredential option with get, set
+            AuthenticationExtensionsPRFInputsJSON.EvalByCredential option with get, set
 
         [<ParamObject; Emit("$0")>]
         static member Create
             (
                 ?eval: Web.AuthenticationExtensionsPRFValuesJSON,
-                ?evalByCredential: AuthenticationExtensionsPRFInputsJSON.evalByCredential
+                ?evalByCredential: AuthenticationExtensionsPRFInputsJSON.EvalByCredential
             )
             : AuthenticationExtensionsPRFInputsJSON
             =
@@ -10713,7 +10713,7 @@ module Web =
         inherit Web.GPUObjectDescriptorBase
         abstract member defaultQueue: Web.GPUQueueDescriptor option with get, set
         abstract member requiredFeatures: ResizeArray<Web.GPUFeatureName> option with get, set
-        abstract member requiredLimits: GPUDeviceDescriptor.requiredLimits option with get, set
+        abstract member requiredLimits: GPUDeviceDescriptor.RequiredLimits option with get, set
 
         [<ParamObject; Emit("$0")>]
         static member Create
@@ -10721,7 +10721,7 @@ module Web =
                 ?label: string,
                 ?defaultQueue: Web.GPUQueueDescriptor,
                 ?requiredFeatures: ResizeArray<Web.GPUFeatureName>,
-                ?requiredLimits: GPUDeviceDescriptor.requiredLimits
+                ?requiredLimits: GPUDeviceDescriptor.RequiredLimits
             )
             : GPUDeviceDescriptor
             =
@@ -10781,7 +10781,7 @@ module Web =
             (
                 ``module``: Web.GPUShaderModule,
                 targets: ResizeArray<Web.GPUColorTargetState option>,
-                ?constants: GPUFragmentState.constants,
+                ?constants: GPUFragmentState.Constants,
                 ?entryPoint: string
             )
             : GPUFragmentState
@@ -10912,7 +10912,7 @@ module Web =
     [<AllowNullLiteral>]
     [<Interface>]
     type GPUProgrammableStage =
-        abstract member constants: GPUProgrammableStage.constants option with get, set
+        abstract member constants: GPUProgrammableStage.Constants option with get, set
         abstract member entryPoint: string option with get, set
         abstract member ``module``: Web.GPUShaderModule with get, set
 
@@ -10920,7 +10920,7 @@ module Web =
         static member Create
             (
                 ``module``: Web.GPUShaderModule,
-                ?constants: GPUProgrammableStage.constants,
+                ?constants: GPUProgrammableStage.Constants,
                 ?entryPoint: string
             )
             : GPUProgrammableStage
@@ -11517,7 +11517,7 @@ module Web =
         static member Create
             (
                 ``module``: Web.GPUShaderModule,
-                ?constants: GPUVertexState.constants,
+                ?constants: GPUVertexState.Constants,
                 ?entryPoint: string,
                 ?buffers: ResizeArray<Web.GPUVertexBufferLayout option>
             )
@@ -15055,7 +15055,7 @@ module Web =
         abstract member qpSum: float option with get, set
 
         abstract member qualityLimitationDurations:
-            RTCOutboundRtpStreamStats.qualityLimitationDurations option with get, set
+            RTCOutboundRtpStreamStats.QualityLimitationDurations option with get, set
 
         abstract member qualityLimitationReason: Web.RTCQualityLimitationReason option with get, set
         abstract member qualityLimitationResolutionChanges: float option with get, set
@@ -15096,7 +15096,7 @@ module Web =
                 ?nackCount: float,
                 ?pliCount: float,
                 ?qpSum: float,
-                ?qualityLimitationDurations: RTCOutboundRtpStreamStats.qualityLimitationDurations,
+                ?qualityLimitationDurations: RTCOutboundRtpStreamStats.QualityLimitationDurations,
                 ?qualityLimitationReason: Web.RTCQualityLimitationReason,
                 ?qualityLimitationResolutionChanges: float,
                 ?remoteId: string,
@@ -15808,7 +15808,7 @@ module Web =
         [<ParamObject; Emit("$0")>]
         static member Create
             (
-                headers: RequestInit.headers,
+                headers: RequestInit.Headers,
                 ?body: Web.BodyInit,
                 ?cache: Web.RequestCache,
                 ?credentials: Web.RequestCredentials,
@@ -15877,7 +15877,7 @@ module Web =
 
         [<ParamObject; Emit("$0")>]
         static member Create
-            (headers: ResponseInit.headers, ?status: float, ?statusText: string)
+            (headers: ResponseInit.Headers, ?status: float, ?statusText: string)
             : ResponseInit
             =
             nativeOnly
@@ -16940,12 +16940,12 @@ module Web =
     [<AllowNullLiteral>]
     [<Interface>]
     type URLPatternComponentResult =
-        abstract member groups: URLPatternComponentResult.groups with get, set
+        abstract member groups: URLPatternComponentResult.Groups with get, set
         abstract member input: string with get, set
 
         [<ParamObject; Emit("$0")>]
         static member Create
-            (groups: URLPatternComponentResult.groups, input: string)
+            (groups: URLPatternComponentResult.Groups, input: string)
             : URLPatternComponentResult
             =
             nativeOnly
@@ -20749,7 +20749,7 @@ module Web =
         inherit ReadonlyMap<string, Web.AudioParam>
 
         abstract member forEach:
-            callbackfn: AudioParamMap.forEach.callbackfn * ?thisArg: obj -> unit
+            callbackfn: AudioParamMap.ForEach.Callbackfn * ?thisArg: obj -> unit
 
     /// <summary>
     /// The **<c>AudioProcessingEvent</c>** interface of the Web Audio API represents events that occur when a ScriptProcessorNode input buffer is ready to be processed.
@@ -23131,7 +23131,7 @@ module Web =
         abstract member length: float with get
 
         abstract member forEach:
-            callbackfn: CSSNumericArray.forEach.callbackfn * ?thisArg: obj -> unit
+            callbackfn: CSSNumericArray.ForEach.Callbackfn * ?thisArg: obj -> unit
 
         [<EmitIndexer>]
         abstract member Item: index: int -> Web.CSSNumericValue with get, set
@@ -27167,7 +27167,7 @@ module Web =
         abstract member toMatrix: unit -> Web.DOMMatrix
 
         abstract member forEach:
-            callbackfn: CSSTransformValue.forEach.callbackfn * ?thisArg: obj -> unit
+            callbackfn: CSSTransformValue.ForEach.Callbackfn * ?thisArg: obj -> unit
 
         [<EmitIndexer>]
         abstract member Item: index: int -> Web.CSSTransformComponent with get, set
@@ -27418,7 +27418,7 @@ module Web =
         abstract member length: float with get
 
         abstract member forEach:
-            callbackfn: CSSUnparsedValue.forEach.callbackfn * ?thisArg: obj -> unit
+            callbackfn: CSSUnparsedValue.ForEach.Callbackfn * ?thisArg: obj -> unit
 
         [<EmitIndexer>]
         abstract member Item: index: int -> Web.CSSUnparsedSegment with get, set
@@ -30077,7 +30077,7 @@ module Web =
     [<Global("CustomStateSet")>]
     type CustomStateSet =
         abstract member forEach:
-            callbackfn: CustomStateSet.forEach.callbackfn * ?thisArg: obj -> unit
+            callbackfn: CustomStateSet.ForEach.Callbackfn * ?thisArg: obj -> unit
 
     /// <summary>
     /// The **<c>DOMException</c>** interface represents an abnormal event (called an exception) that occurs as a result of calling a method or accessing a property of a web API. This is how error conditions are described in web APIs.
@@ -30969,7 +30969,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMTokenList/toggle)
         /// </summary>
         abstract member toggle: token: string * ?force: bool -> bool
-        abstract member forEach: callbackfn: DOMTokenList.forEach.callbackfn * ?thisArg: obj -> unit
+        abstract member forEach: callbackfn: DOMTokenList.ForEach.Callbackfn * ?thisArg: obj -> unit
 
         [<EmitIndexer>]
         abstract member Item: index: int -> string with get, set
@@ -30992,13 +30992,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransfer/dropEffect)
         /// </summary>
-        abstract member dropEffect: DataTransfer.dropEffect with get, set
+        abstract member dropEffect: DataTransfer.DropEffect with get, set
         /// <summary>
         /// The **<c>effectAllowed</c>** property of the DataTransfer interface specifies the effect that is allowed for a drag operation. The copy operation is used to indicate that the data being dragged will be copied from its present location to the drop location. The move operation is used to indicate that the data being dragged will be moved, and the link operation is used to indicate that some form of relationship or connection will be created between the source and drop locations.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/DataTransfer/effectAllowed)
         /// </summary>
-        abstract member effectAllowed: DataTransfer.effectAllowed with get, set
+        abstract member effectAllowed: DataTransfer.EffectAllowed with get, set
         /// <summary>
         /// The **<c>files</c>** read-only property of the DataTransfer interface is a list of the files in the drag operation. If the operation includes no files, the list is empty.
         ///
@@ -35088,7 +35088,7 @@ module Web =
     [<Global("EventCounts")>]
     type EventCounts =
         inherit ReadonlyMap<string, float>
-        abstract member forEach: callbackfn: EventCounts.forEach.callbackfn * ?thisArg: obj -> unit
+        abstract member forEach: callbackfn: EventCounts.ForEach.Callbackfn * ?thisArg: obj -> unit
 
     type EventListener = Web.Event -> unit
 
@@ -35675,7 +35675,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FileReader/readyState)
         /// </summary>
-        abstract member readyState: FileReader.readyState with get
+        abstract member readyState: FileReader.ReadyState with get
         /// <summary>
         /// The **<c>result</c>** read-only property of the FileReader interface returns the file's contents. This property is only valid after the read operation is complete, and the format of the data depends on which of the methods was used to initiate the read operation.
         ///
@@ -36408,7 +36408,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FontFaceSet/load)
         /// </summary>
         abstract member load: font: string * ?text: string -> JS.Promise<ResizeArray<Web.FontFace>>
-        abstract member forEach: callbackfn: FontFaceSet.forEach.callbackfn * ?thisArg: obj -> unit
+        abstract member forEach: callbackfn: FontFaceSet.ForEach.Callbackfn * ?thisArg: obj -> unit
 
         /// <summary>
         /// The **<c>addEventListener()</c>** method of the EventTarget interface sets up a function that will be called whenever the specified event is delivered to the target.
@@ -36652,7 +36652,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/FormData/set)
         /// </summary>
         abstract member set: name: string * blobValue: Web.Blob * ?filename: string -> unit
-        abstract member forEach: callbackfn: FormData.forEach.callbackfn * ?thisArg: obj -> unit
+        abstract member forEach: callbackfn: FormData.ForEach.Callbackfn * ?thisArg: obj -> unit
         /// <summary>
         /// Returns an array of key, value pairs for every entry in the list.
         /// </summary>
@@ -38284,7 +38284,7 @@ module Web =
         inherit ReadonlySet<string>
 
         abstract member forEach:
-            callbackfn: GPUSupportedFeatures.forEach.callbackfn * ?thisArg: obj -> unit
+            callbackfn: GPUSupportedFeatures.ForEach.Callbackfn * ?thisArg: obj -> unit
 
     /// <summary>
     /// The **<c>GPUSupportedLimits</c>** interface of the WebGPU API describes the limits supported by a GPUAdapter.
@@ -41768,7 +41768,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLButtonElement/type)
         /// </summary>
-        abstract member ``type``: HTMLButtonElement.``type`` with get, set
+        abstract member ``type``: HTMLButtonElement.Type with get, set
         /// <summary>
         /// The **<c>validationMessage</c>** read-only property of the HTMLButtonElement interface returns a string representing a localized message that describes the validation constraints that the <button> control does not satisfy (if any). This is the empty string if the control is not a candidate for constraint validation (the <button>'s type is button or reset), or it satisfies its constraints.
         ///
@@ -44195,7 +44195,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLElement/hidden)
         /// </summary>
-        abstract member hidden: HTMLElement.hidden with get, set
+        abstract member hidden: HTMLElement.Hidden with get, set
         /// <summary>
         /// The HTMLElement property **<c>inert</c>** reflects the value of the element's inert attribute. It is a boolean value that, when present, makes the browser "ignore" user input events for the element, including focus events and events from assistive technologies. The browser may also ignore page search and text selection in the element. This can be useful when building UIs such as modals where you would want to "trap" the focus inside the modal when it's visible.
         ///
@@ -47068,7 +47068,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLIFrameElement/loading)
         /// </summary>
-        abstract member loading: HTMLIFrameElement.loading with get, set
+        abstract member loading: HTMLIFrameElement.Loading with get, set
 
         [<Obsolete>]
         abstract member longDesc: string with get, set
@@ -47323,7 +47323,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/crossOrigin)
         /// </summary>
-        abstract member crossOrigin: HTMLImageElement.crossOrigin with get, set
+        abstract member crossOrigin: HTMLImageElement.CrossOrigin with get, set
         /// <summary>
         /// The **<c>currentSrc</c>** read-only property of the HTMLImageElement interface indicates the URL of the image selected by the browser to load.
         ///
@@ -47335,13 +47335,13 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/decoding)
         /// </summary>
-        abstract member decoding: HTMLImageElement.decoding with get, set
+        abstract member decoding: HTMLImageElement.Decoding with get, set
         /// <summary>
         /// The **<c>fetchPriority</c>** property of the HTMLImageElement interface represents a hint to the browser indicating how it should prioritize fetching a particular image relative to other images. It reflects the <img> element's fetchpriority content attribute.
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/fetchPriority)
         /// </summary>
-        abstract member fetchPriority: HTMLImageElement.fetchPriority with get, set
+        abstract member fetchPriority: HTMLImageElement.FetchPriority with get, set
         /// <summary>
         /// The **<c>height</c>** property of the HTMLImageElement interface indicates the height at which the image is drawn, in CSS pixels, if the image is being drawn or rendered to any visual medium such as a screen or printer. Otherwise, it's the natural, pixel density-corrected height of the image.
         ///
@@ -47366,7 +47366,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLImageElement/loading)
         /// </summary>
-        abstract member loading: HTMLImageElement.loading with get, set
+        abstract member loading: HTMLImageElement.Loading with get, set
 
         /// <summary>
         /// The deprecated **<c>longDesc</c>** property of the HTMLImageElement interface specifies the URL of a text or HTML file which contains a long-form description of the image. This can be used to provide optional added details beyond the short description provided in the title attribute. It reflects the <img> element's longdesc content attribute.
@@ -48720,7 +48720,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLLinkElement/fetchPriority)
         /// </summary>
-        abstract member fetchPriority: HTMLLinkElement.fetchPriority with get, set
+        abstract member fetchPriority: HTMLLinkElement.FetchPriority with get, set
         /// <summary>
         /// The **<c>href</c>** property of the HTMLLinkElement interface contains a string that is the URL associated with the link.
         ///
@@ -49939,7 +49939,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLMediaElement/preload)
         /// </summary>
-        abstract member preload: HTMLMediaElement.preload with get, set
+        abstract member preload: HTMLMediaElement.Preload with get, set
         /// <summary>
         /// The **<c>HTMLMediaElement.preservesPitch</c>** property determines whether or not the browser should adjust the pitch of the audio to compensate for changes to the playback rate made by setting HTMLMediaElement.playbackRate.
         ///
@@ -53308,7 +53308,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLScriptElement/fetchPriority)
         /// </summary>
-        abstract member fetchPriority: HTMLScriptElement.fetchPriority with get, set
+        abstract member fetchPriority: HTMLScriptElement.FetchPriority with get, set
 
         [<Obsolete>]
         abstract member htmlFor: string with get, set
@@ -53606,7 +53606,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/HTMLSelectElement/type)
         /// </summary>
-        abstract member ``type``: HTMLSelectElement.``type`` with get
+        abstract member ``type``: HTMLSelectElement.Type with get
         /// <summary>
         /// The **<c>validationMessage</c>** read-only property of the HTMLSelectElement interface returns a string representing a localized message that describes the validation constraints that the <select> control does not satisfy (if any). This is the empty string if the control is not a candidate for constraint validation (HTMLSelectElement.willValidate is false), or it satisfies its constraints.
         ///
@@ -58750,7 +58750,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Headers/set)
         /// </summary>
         abstract member set: name: string * value: string -> unit
-        abstract member forEach: callbackfn: Headers.forEach.callbackfn * ?thisArg: obj -> unit
+        abstract member forEach: callbackfn: Headers.ForEach.Callbackfn * ?thisArg: obj -> unit
         /// <summary>
         /// Returns an iterator allowing to go through all key/value pairs contained in this object.
         /// </summary>
@@ -58785,7 +58785,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Highlight/type)
         /// </summary>
         abstract member ``type``: Web.HighlightType with get, set
-        abstract member forEach: callbackfn: Highlight.forEach.callbackfn * ?thisArg: obj -> unit
+        abstract member forEach: callbackfn: Highlight.ForEach.Callbackfn * ?thisArg: obj -> unit
 
     /// <summary>
     /// The **<c>HighlightRegistry</c>** interface of the CSS Custom Highlight API is used to register Highlight objects to be styled using the API. It is accessed via CSS.highlights.
@@ -58806,7 +58806,7 @@ module Web =
                 ResizeArray<Web.HighlightHitResult>
 
         abstract member forEach:
-            callbackfn: HighlightRegistry.forEach.callbackfn * ?thisArg: obj -> unit
+            callbackfn: HighlightRegistry.ForEach.Callbackfn * ?thisArg: obj -> unit
 
     /// <summary>
     /// The **<c>History</c>** interface of the History API allows manipulation of the browser session history, that is the pages visited in the tab or frame that the current page is loaded in.
@@ -62677,7 +62677,7 @@ module Web =
     [<Global("MIDIInputMap")>]
     type MIDIInputMap =
         inherit ReadonlyMap<string, Web.MIDIInput>
-        abstract member forEach: callbackfn: MIDIInputMap.forEach.callbackfn * ?thisArg: obj -> unit
+        abstract member forEach: callbackfn: MIDIInputMap.ForEach.Callbackfn * ?thisArg: obj -> unit
 
     /// <summary>
     /// The **<c>MIDIMessageEvent</c>** interface of the Web MIDI API represents the event passed to the midimessage event of the MIDIInput interface. A midimessage event is fired every time a MIDI message is sent from a device represented by a MIDIInput, for example when a MIDI keyboard key is pressed, a knob is tweaked, or a slider is moved.
@@ -62889,7 +62889,7 @@ module Web =
         inherit ReadonlyMap<string, Web.MIDIOutput>
 
         abstract member forEach:
-            callbackfn: MIDIOutputMap.forEach.callbackfn * ?thisArg: obj -> unit
+            callbackfn: MIDIOutputMap.ForEach.Callbackfn * ?thisArg: obj -> unit
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -64472,7 +64472,7 @@ module Web =
         abstract member has: keyId: JS.ArrayBufferView -> bool
 
         abstract member forEach:
-            callbackfn: MediaKeyStatusMap.forEach.callbackfn * ?thisArg: obj -> unit
+            callbackfn: MediaKeyStatusMap.ForEach.Callbackfn * ?thisArg: obj -> unit
 
         abstract member entries:
             unit -> Web.MediaKeyStatusMapIterator<Web.BufferSource * Web.MediaKeyStatus>
@@ -68594,7 +68594,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/NodeList/item)
         /// </summary>
         abstract member item: index: float -> Web.Node option
-        abstract member forEach: callbackfn: NodeList.forEach.callbackfn * ?thisArg: obj -> unit
+        abstract member forEach: callbackfn: NodeList.ForEach.Callbackfn * ?thisArg: obj -> unit
 
         [<EmitIndexer>]
         abstract member Item: index: int -> Web.Node with get, set
@@ -68624,7 +68624,7 @@ module Web =
         abstract member item: index: float -> 'TNode
 
         abstract member forEach:
-            callbackfn: NodeListOf.forEach.callbackfn<'TNode> * ?thisArg: obj -> unit
+            callbackfn: NodeListOf.ForEach.Callbackfn<'TNode> * ?thisArg: obj -> unit
 
         [<EmitIndexer>]
         abstract member Item: index: int -> 'TNode with get, set
@@ -75277,7 +75277,7 @@ module Web =
         inherit ReadonlyMap<string, obj>
 
         abstract member forEach:
-            callbackfn: RTCStatsReport.forEach.callbackfn * ?thisArg: obj -> unit
+            callbackfn: RTCStatsReport.ForEach.Callbackfn * ?thisArg: obj -> unit
 
     /// <summary>
     /// The WebRTC API interface **<c>RTCTrackEvent</c>** represents the track event, which is sent when a new MediaStreamTrack is added to an RTCRtpReceiver which is part of the RTCPeerConnection.
@@ -75560,7 +75560,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/ReadableStream/getReader)
         /// </summary>
         abstract member getReader:
-            options: ReadableStream.getReader.options -> Web.ReadableStreamBYOBReader
+            options: ReadableStream.GetReader.Options -> Web.ReadableStreamBYOBReader
 
         /// <summary>
         /// The **<c>getReader()</c>** method of the ReadableStream interface creates a reader and locks the stream to it. While the stream is locked, no other reader can be acquired until this one is released.
@@ -88753,11 +88753,11 @@ module Web =
 
         abstract member getEnclosureList:
             rect: Web.SVGRect * referenceElement: Web.SVGElement option ->
-                Web.NodeListOf<SVGSVGElement.getEnclosureList>
+                Web.NodeListOf<SVGSVGElement.GetEnclosureList>
 
         abstract member getIntersectionList:
             rect: Web.SVGRect * referenceElement: Web.SVGElement option ->
-                Web.NodeListOf<SVGSVGElement.getIntersectionList>
+                Web.NodeListOf<SVGSVGElement.GetIntersectionList>
 
         /// <summary>
         /// The **<c>pauseAnimations()</c>** method of the SVGSVGElement interface suspends (i.e., pauses) all currently running animations that are defined within the SVG document fragment corresponding to this <svg> element, causing the animation clock corresponding to this document fragment to stand still until it is unpaused.
@@ -96103,7 +96103,7 @@ module Web =
         abstract member has: property: string -> bool
 
         abstract member forEach:
-            callbackfn: StylePropertyMapReadOnly.forEach.callbackfn * ?thisArg: obj -> unit
+            callbackfn: StylePropertyMapReadOnly.ForEach.Callbackfn * ?thisArg: obj -> unit
 
         abstract member entries:
             unit -> Web.StylePropertyMapReadOnlyIterator<string * Iterable<Web.CSSStyleValue>>
@@ -96625,7 +96625,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/exportKey)
         /// </summary>
         abstract member exportKey:
-            format: SubtleCrypto.exportKey.format * key: Web.CryptoKey -> JS.Promise<JS.ArrayBuffer>
+            format: SubtleCrypto.ExportKey.Format * key: Web.CryptoKey -> JS.Promise<JS.ArrayBuffer>
 
         /// <summary>
         /// The **<c>exportKey()</c>** method of the SubtleCrypto interface exports a key: that is, it takes as input a CryptoKey object and gives you the key in an external, portable format.
@@ -96642,9 +96642,9 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/generateKey)
         /// </summary>
         abstract member generateKey:
-            algorithm: SubtleCrypto.generateKey.algorithm *
+            algorithm: SubtleCrypto.GenerateKey.Algorithm *
             extractable: bool *
-            keyUsages: ResizeArray<SubtleCrypto.generateKey.keyUsages.Item> ->
+            keyUsages: ResizeArray<SubtleCrypto.GenerateKey.KeyUsages.Item> ->
                 JS.Promise<Web.CryptoKeyPair>
 
         /// <summary>
@@ -96653,9 +96653,9 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/generateKey)
         /// </summary>
         abstract member generateKey:
-            algorithm: SubtleCrypto.generateKey.algorithm_1 *
+            algorithm: SubtleCrypto.GenerateKey.Algorithm_1 *
             extractable: bool *
-            keyUsages: ResizeArray<SubtleCrypto.generateKey.keyUsages.Item_1> ->
+            keyUsages: ResizeArray<SubtleCrypto.GenerateKey.KeyUsages.Item_1> ->
                 JS.Promise<Web.CryptoKeyPair>
 
         /// <summary>
@@ -96811,7 +96811,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBuffer *
             algorithm: Web.Algorithm *
             extractable: bool *
@@ -96824,7 +96824,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBuffer *
             algorithm: string *
             extractable: bool *
@@ -96837,7 +96837,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBuffer *
             algorithm: Web.RsaHashedImportParams *
             extractable: bool *
@@ -96850,7 +96850,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBuffer *
             algorithm: Web.EcKeyImportParams *
             extractable: bool *
@@ -96863,7 +96863,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBuffer *
             algorithm: Web.HmacImportParams *
             extractable: bool *
@@ -96876,7 +96876,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBuffer *
             algorithm: Web.AesKeyAlgorithm *
             extractable: bool *
@@ -96889,7 +96889,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBufferView *
             algorithm: Web.Algorithm *
             extractable: bool *
@@ -96902,7 +96902,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBufferView *
             algorithm: string *
             extractable: bool *
@@ -96915,7 +96915,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBufferView *
             algorithm: Web.RsaHashedImportParams *
             extractable: bool *
@@ -96928,7 +96928,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBufferView *
             algorithm: Web.EcKeyImportParams *
             extractable: bool *
@@ -96941,7 +96941,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBufferView *
             algorithm: Web.HmacImportParams *
             extractable: bool *
@@ -96954,7 +96954,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBufferView *
             algorithm: Web.AesKeyAlgorithm *
             extractable: bool *
@@ -97685,7 +97685,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBuffer *
             algorithm: Web.Algorithm *
             extractable: bool *
@@ -97698,7 +97698,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBuffer *
             algorithm: string *
             extractable: bool *
@@ -97711,7 +97711,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBuffer *
             algorithm: Web.RsaHashedImportParams *
             extractable: bool *
@@ -97724,7 +97724,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBuffer *
             algorithm: Web.EcKeyImportParams *
             extractable: bool *
@@ -97737,7 +97737,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBuffer *
             algorithm: Web.HmacImportParams *
             extractable: bool *
@@ -97750,7 +97750,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBuffer *
             algorithm: Web.AesKeyAlgorithm *
             extractable: bool *
@@ -97763,7 +97763,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBufferView *
             algorithm: Web.Algorithm *
             extractable: bool *
@@ -97776,7 +97776,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBufferView *
             algorithm: string *
             extractable: bool *
@@ -97789,7 +97789,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBufferView *
             algorithm: Web.RsaHashedImportParams *
             extractable: bool *
@@ -97802,7 +97802,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBufferView *
             algorithm: Web.EcKeyImportParams *
             extractable: bool *
@@ -97815,7 +97815,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBufferView *
             algorithm: Web.HmacImportParams *
             extractable: bool *
@@ -97828,7 +97828,7 @@ module Web =
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/SubtleCrypto/importKey)
         /// </summary>
         abstract member importKey:
-            format: SubtleCrypto.importKey.format *
+            format: SubtleCrypto.ImportKey.Format *
             keyData: JS.ArrayBufferView *
             algorithm: Web.AesKeyAlgorithm *
             extractable: bool *
@@ -100157,7 +100157,7 @@ module Web =
         abstract member toString: unit -> string
 
         abstract member forEach:
-            callbackfn: URLSearchParams.forEach.callbackfn * ?thisArg: obj -> unit
+            callbackfn: URLSearchParams.ForEach.Callbackfn * ?thisArg: obj -> unit
 
         /// <summary>
         /// Returns an array of key, value pairs for every entry in the search params.
@@ -101356,7 +101356,7 @@ module Web =
     [<Global("ViewTransitionTypeSet")>]
     type ViewTransitionTypeSet =
         abstract member forEach:
-            callbackfn: ViewTransitionTypeSet.forEach.callbackfn * ?thisArg: obj -> unit
+            callbackfn: ViewTransitionTypeSet.ForEach.Callbackfn * ?thisArg: obj -> unit
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -102644,7 +102644,7 @@ module Web =
         inherit ReadonlySet<string>
 
         abstract member forEach:
-            callbackfn: WGSLLanguageFeatures.forEach.callbackfn * ?thisArg: obj -> unit
+            callbackfn: WGSLLanguageFeatures.ForEach.Callbackfn * ?thisArg: obj -> unit
 
     /// <summary>
     /// The **<c>WakeLock</c>** interface of the Screen Wake Lock API can be used to request a lock that prevents device screens from dimming or locking when an application needs to keep running.
@@ -107493,7 +107493,7 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebSocket/readyState)
         /// </summary>
-        abstract member readyState: WebSocket.readyState with get
+        abstract member readyState: WebSocket.ReadyState with get
         /// <summary>
         /// The **<c>WebSocket.url</c>** read-only property returns the absolute URL of the WebSocket as resolved by the constructor.
         ///
@@ -112603,7 +112603,7 @@ module Web =
 
                     [<EmitConstructor>]
                     abstract member Create:
-                        descriptor: Web.WebAssembly_.Exports.Memory.Type.Create.descriptor ->
+                        descriptor: Web.WebAssembly_.Exports.Memory.Type.Create.Descriptor ->
                             Web.WebAssembly_.Memory<JS.ArrayBuffer>
 
                     [<EmitConstructor>]
@@ -112617,7 +112617,7 @@ module Web =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type descriptor =
+                        type Descriptor =
                             abstract member address: Web.WebAssembly_.AddressType option with get, set
                             abstract member initial: Web.WebAssembly_.AddressValue with get, set
                             abstract member maximum: Web.WebAssembly_.AddressValue option with get, set
@@ -112631,7 +112631,7 @@ module Web =
                                     ?maximum: Web.WebAssembly_.AddressValue,
                                     ?shared: bool
                                 )
-                                : descriptor
+                                : Descriptor
                                 =
                                 nativeOnly
 
@@ -119322,7 +119322,7 @@ module Web =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type parameterData =
+        type ParameterData =
             [<EmitIndexer>]
             abstract member Item: key: string -> float with get, set
 
@@ -119330,7 +119330,7 @@ module Web =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type evalByCredential =
+        type EvalByCredential =
             [<EmitIndexer>]
             abstract member Item: key: string -> Web.AuthenticationExtensionsPRFValues with get, set
 
@@ -119338,7 +119338,7 @@ module Web =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type evalByCredential =
+        type EvalByCredential =
             [<EmitIndexer>]
             abstract member Item: key: string -> Web.AuthenticationExtensionsPRFValuesJSON with get, set
 
@@ -119346,7 +119346,7 @@ module Web =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type requiredLimits =
+        type RequiredLimits =
             [<EmitIndexer>]
             abstract member Item: key: string -> Web.GPUSize64 option with get, set
 
@@ -119354,7 +119354,7 @@ module Web =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type constants =
+        type Constants =
             [<EmitIndexer>]
             abstract member Item: key: string -> Web.GPUPipelineConstantValue with get, set
 
@@ -119362,7 +119362,7 @@ module Web =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type constants =
+        type Constants =
             [<EmitIndexer>]
             abstract member Item: key: string -> Web.GPUPipelineConstantValue with get, set
 
@@ -119370,7 +119370,7 @@ module Web =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type constants =
+        type Constants =
             [<EmitIndexer>]
             abstract member Item: key: string -> Web.GPUPipelineConstantValue with get, set
 
@@ -119378,7 +119378,7 @@ module Web =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type qualityLimitationDurations =
+        type QualityLimitationDurations =
             [<EmitIndexer>]
             abstract member Item: key: string -> float with get, set
 
@@ -119386,7 +119386,7 @@ module Web =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type headers =
+        type Headers =
             [<EmitIndexer>]
             abstract member Item: key: string -> string with get, set
 
@@ -119394,7 +119394,7 @@ module Web =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type headers =
+        type Headers =
             [<EmitIndexer>]
             abstract member Item: key: string -> string with get, set
 
@@ -119402,7 +119402,7 @@ module Web =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type groups =
+        type Groups =
             [<EmitIndexer>]
             abstract member Item: key: string -> string option with get, set
 
@@ -119433,56 +119433,56 @@ module Web =
 
     module AudioParamMap =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of value: Web.AudioParam * key: string * parent: Web.AudioParamMap -> unit
 
     module CSSNumericArray =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of
                     value: Web.CSSNumericValue * key: float * parent: Web.CSSNumericArray -> unit
 
     module CSSTransformValue =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of
                     value: Web.CSSTransformComponent * key: float * parent: Web.CSSTransformValue ->
                         unit
 
     module CSSUnparsedValue =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of
                     value: Web.CSSUnparsedSegment * key: float * parent: Web.CSSUnparsedValue ->
                         unit
 
     module CustomStateSet =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of value: string * key: string * parent: Web.CustomStateSet -> unit
 
     module DOMTokenList =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of value: string * key: float * parent: Web.DOMTokenList -> unit
 
     module DataTransfer =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type dropEffect =
+        type DropEffect =
             | none
             | copy
             | link
@@ -119490,7 +119490,7 @@ module Web =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type effectAllowed =
+        type EffectAllowed =
             | none
             | copy
             | copyLink
@@ -119503,47 +119503,47 @@ module Web =
 
     module EventCounts =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of value: float * key: string * parent: Web.EventCounts -> unit
 
     module FileReader =
 
         [<RequireQualifiedAccess>]
-        type readyState =
+        type ReadyState =
             | ``0`` = 0
             | ``1`` = 1
             | ``2`` = 2
 
     module FontFaceSet =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of
                     value: Web.FontFace * key: Web.FontFace * parent: Web.FontFaceSet -> unit
 
     module FormData =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of
                     value: Web.FormDataEntryValue * key: string * parent: Web.FormData -> unit
 
     module GPUSupportedFeatures =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of value: string * key: string * parent: Web.GPUSupportedFeatures -> unit
 
     module HTMLButtonElement =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type ``type`` =
+        type Type =
             | submit
             | reset
             | button
@@ -119552,7 +119552,7 @@ module Web =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type hidden =
+        type Hidden =
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
             | ``until-found``
@@ -119561,7 +119561,7 @@ module Web =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type loading =
+        type Loading =
             | ``eager``
             | ``lazy``
 
@@ -119569,27 +119569,27 @@ module Web =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type crossOrigin =
+        type CrossOrigin =
             | anonymous
             | ``use-credentials``
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type decoding =
+        type Decoding =
             | async
             | sync
             | auto
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type fetchPriority =
+        type FetchPriority =
             | high
             | low
             | auto
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type loading =
+        type Loading =
             | ``eager``
             | ``lazy``
 
@@ -119597,7 +119597,7 @@ module Web =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type fetchPriority =
+        type FetchPriority =
             | high
             | low
             | auto
@@ -119606,7 +119606,7 @@ module Web =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type preload =
+        type Preload =
             | none
             | metadata
             | auto
@@ -119616,7 +119616,7 @@ module Web =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type fetchPriority =
+        type FetchPriority =
             | high
             | low
             | auto
@@ -119625,52 +119625,52 @@ module Web =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type ``type`` =
+        type Type =
             | ``select-one``
             | ``select-multiple``
 
     module Headers =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn = delegate of value: string * key: string * parent: Web.Headers -> unit
+            type Callbackfn = delegate of value: string * key: string * parent: Web.Headers -> unit
 
     module Highlight =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of
                     value: Web.AbstractRange * key: Web.AbstractRange * parent: Web.Highlight ->
                         unit
 
     module HighlightRegistry =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of
                     value: Web.Highlight * key: string * parent: Web.HighlightRegistry -> unit
 
     module MIDIInputMap =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of value: Web.MIDIInput * key: string * parent: Web.MIDIInputMap -> unit
 
     module MIDIOutputMap =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of value: Web.MIDIOutput * key: string * parent: Web.MIDIOutputMap -> unit
 
     module MediaKeyStatusMap =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of
                     value: Web.MediaKeyStatus *
                     key: Web.BufferSource *
@@ -119679,42 +119679,42 @@ module Web =
 
     module NodeList =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of value: Web.Node * key: float * parent: Web.NodeList -> unit
 
     module NodeListOf =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn<'TNode> =
+            type Callbackfn<'TNode> =
                 delegate of value: 'TNode * key: float * parent: Web.NodeListOf<'TNode> -> unit
 
     module RTCStatsReport =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of value: obj * key: string * parent: Web.RTCStatsReport -> unit
 
     module ReadableStream =
 
-        module getReader =
+        module GetReader =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member mode: string with get, set
 
                 [<ParamObject; Emit("$0")>]
-                static member Create(mode: string) : options = nativeOnly
+                static member Create(mode: string) : Options = nativeOnly
 
     module SVGSVGElement =
 
         [<RequireQualifiedAccess>]
         [<Erase>]
-        type getEnclosureList =
+        type GetEnclosureList =
             | SVGCircleElement of Web.SVGCircleElement
             | SVGEllipseElement of Web.SVGEllipseElement
             | SVGImageElement of Web.SVGImageElement
@@ -119727,67 +119727,67 @@ module Web =
             | SVGUseElement of Web.SVGUseElement
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGCircleElement) : getEnclosureList = nativeOnly
+            static member op_Implicit(value: Web.SVGCircleElement) : GetEnclosureList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGCircleElement) : getEnclosureList = nativeOnly
+            static member op_ErasedCast(value: Web.SVGCircleElement) : GetEnclosureList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGEllipseElement) : getEnclosureList = nativeOnly
+            static member op_Implicit(value: Web.SVGEllipseElement) : GetEnclosureList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGEllipseElement) : getEnclosureList =
+            static member op_ErasedCast(value: Web.SVGEllipseElement) : GetEnclosureList =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGImageElement) : getEnclosureList = nativeOnly
+            static member op_Implicit(value: Web.SVGImageElement) : GetEnclosureList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGImageElement) : getEnclosureList = nativeOnly
+            static member op_ErasedCast(value: Web.SVGImageElement) : GetEnclosureList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGLineElement) : getEnclosureList = nativeOnly
+            static member op_Implicit(value: Web.SVGLineElement) : GetEnclosureList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGLineElement) : getEnclosureList = nativeOnly
+            static member op_ErasedCast(value: Web.SVGLineElement) : GetEnclosureList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGPathElement) : getEnclosureList = nativeOnly
+            static member op_Implicit(value: Web.SVGPathElement) : GetEnclosureList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGPathElement) : getEnclosureList = nativeOnly
+            static member op_ErasedCast(value: Web.SVGPathElement) : GetEnclosureList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGPolygonElement) : getEnclosureList = nativeOnly
+            static member op_Implicit(value: Web.SVGPolygonElement) : GetEnclosureList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGPolygonElement) : getEnclosureList =
+            static member op_ErasedCast(value: Web.SVGPolygonElement) : GetEnclosureList =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGPolylineElement) : getEnclosureList = nativeOnly
+            static member op_Implicit(value: Web.SVGPolylineElement) : GetEnclosureList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGPolylineElement) : getEnclosureList =
+            static member op_ErasedCast(value: Web.SVGPolylineElement) : GetEnclosureList =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGRectElement) : getEnclosureList = nativeOnly
+            static member op_Implicit(value: Web.SVGRectElement) : GetEnclosureList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGRectElement) : getEnclosureList = nativeOnly
+            static member op_ErasedCast(value: Web.SVGRectElement) : GetEnclosureList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGTextElement) : getEnclosureList = nativeOnly
+            static member op_Implicit(value: Web.SVGTextElement) : GetEnclosureList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGTextElement) : getEnclosureList = nativeOnly
+            static member op_ErasedCast(value: Web.SVGTextElement) : GetEnclosureList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGUseElement) : getEnclosureList = nativeOnly
+            static member op_Implicit(value: Web.SVGUseElement) : GetEnclosureList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGUseElement) : getEnclosureList = nativeOnly
+            static member op_ErasedCast(value: Web.SVGUseElement) : GetEnclosureList = nativeOnly
 
             /// Unchecked, the value as <c>SVGCircleElement</c> whatever case it holds
             [<Emit("$0")>]
@@ -119831,7 +119831,7 @@ module Web =
 
         [<RequireQualifiedAccess>]
         [<Erase>]
-        type getIntersectionList =
+        type GetIntersectionList =
             | SVGCircleElement of Web.SVGCircleElement
             | SVGEllipseElement of Web.SVGEllipseElement
             | SVGImageElement of Web.SVGImageElement
@@ -119844,77 +119844,77 @@ module Web =
             | SVGUseElement of Web.SVGUseElement
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGCircleElement) : getIntersectionList =
+            static member op_Implicit(value: Web.SVGCircleElement) : GetIntersectionList =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGCircleElement) : getIntersectionList =
+            static member op_ErasedCast(value: Web.SVGCircleElement) : GetIntersectionList =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGEllipseElement) : getIntersectionList =
+            static member op_Implicit(value: Web.SVGEllipseElement) : GetIntersectionList =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGEllipseElement) : getIntersectionList =
+            static member op_ErasedCast(value: Web.SVGEllipseElement) : GetIntersectionList =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGImageElement) : getIntersectionList = nativeOnly
+            static member op_Implicit(value: Web.SVGImageElement) : GetIntersectionList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGImageElement) : getIntersectionList =
+            static member op_ErasedCast(value: Web.SVGImageElement) : GetIntersectionList =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGLineElement) : getIntersectionList = nativeOnly
+            static member op_Implicit(value: Web.SVGLineElement) : GetIntersectionList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGLineElement) : getIntersectionList =
+            static member op_ErasedCast(value: Web.SVGLineElement) : GetIntersectionList =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGPathElement) : getIntersectionList = nativeOnly
+            static member op_Implicit(value: Web.SVGPathElement) : GetIntersectionList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGPathElement) : getIntersectionList =
+            static member op_ErasedCast(value: Web.SVGPathElement) : GetIntersectionList =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGPolygonElement) : getIntersectionList =
+            static member op_Implicit(value: Web.SVGPolygonElement) : GetIntersectionList =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGPolygonElement) : getIntersectionList =
+            static member op_ErasedCast(value: Web.SVGPolygonElement) : GetIntersectionList =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGPolylineElement) : getIntersectionList =
+            static member op_Implicit(value: Web.SVGPolylineElement) : GetIntersectionList =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGPolylineElement) : getIntersectionList =
+            static member op_ErasedCast(value: Web.SVGPolylineElement) : GetIntersectionList =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGRectElement) : getIntersectionList = nativeOnly
+            static member op_Implicit(value: Web.SVGRectElement) : GetIntersectionList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGRectElement) : getIntersectionList =
+            static member op_ErasedCast(value: Web.SVGRectElement) : GetIntersectionList =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGTextElement) : getIntersectionList = nativeOnly
+            static member op_Implicit(value: Web.SVGTextElement) : GetIntersectionList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGTextElement) : getIntersectionList =
+            static member op_ErasedCast(value: Web.SVGTextElement) : GetIntersectionList =
                 nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Web.SVGUseElement) : getIntersectionList = nativeOnly
+            static member op_Implicit(value: Web.SVGUseElement) : GetIntersectionList = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Web.SVGUseElement) : getIntersectionList = nativeOnly
+            static member op_ErasedCast(value: Web.SVGUseElement) : GetIntersectionList = nativeOnly
 
             /// Unchecked, the value as <c>SVGCircleElement</c> whatever case it holds
             [<Emit("$0")>]
@@ -119958,9 +119958,9 @@ module Web =
 
     module StylePropertyMapReadOnly =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of
                     value: ResizeArray<Web.CSSStyleValue> *
                     key: string *
@@ -119969,42 +119969,42 @@ module Web =
 
     module SubtleCrypto =
 
-        module exportKey =
+        module ExportKey =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type format =
+            type Format =
                 | pkcs8
                 | raw
                 | spki
 
-        module generateKey =
+        module GenerateKey =
 
             [<RequireQualifiedAccess>]
             [<Erase(CaseRules.None)>]
-            type algorithm =
+            type Algorithm =
                 | Ed25519
-                | Case1 of SubtleCrypto.generateKey.algorithm.Cases.Case1
+                | Case1 of SubtleCrypto.GenerateKey.Algorithm.Cases.Case1
 
                 [<Emit("$0")>]
                 static member op_Implicit
-                    (value: SubtleCrypto.generateKey.algorithm.Cases.Case1)
-                    : algorithm
+                    (value: SubtleCrypto.GenerateKey.Algorithm.Cases.Case1)
+                    : Algorithm
                     =
                     nativeOnly
 
                 [<Emit("$0")>]
                 static member op_ErasedCast
-                    (value: SubtleCrypto.generateKey.algorithm.Cases.Case1)
-                    : algorithm
+                    (value: SubtleCrypto.GenerateKey.Algorithm.Cases.Case1)
+                    : Algorithm
                     =
                     nativeOnly
 
                 /// Unchecked, the value as <c>Case1</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase1: SubtleCrypto.generateKey.algorithm.Cases.Case1 = nativeOnly
+                member _.AsCase1: SubtleCrypto.GenerateKey.Algorithm.Cases.Case1 = nativeOnly
 
-            module algorithm =
+            module Algorithm =
 
                 module Cases =
 
@@ -120024,7 +120024,7 @@ module Web =
                         [<ParamObject; Emit("$0")>]
                         static member Create(name: string) : Case1_1 = nativeOnly
 
-            module keyUsages =
+            module KeyUsages =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
@@ -120040,62 +120040,62 @@ module Web =
 
             [<RequireQualifiedAccess>]
             [<Erase(CaseRules.None)>]
-            type algorithm_1 =
+            type Algorithm_1 =
                 | X25519
-                | Case1 of SubtleCrypto.generateKey.algorithm.Cases.Case1_1
+                | Case1 of SubtleCrypto.GenerateKey.Algorithm.Cases.Case1_1
 
                 [<Emit("$0")>]
                 static member op_Implicit
-                    (value: SubtleCrypto.generateKey.algorithm.Cases.Case1_1)
-                    : algorithm_1
+                    (value: SubtleCrypto.GenerateKey.Algorithm.Cases.Case1_1)
+                    : Algorithm_1
                     =
                     nativeOnly
 
                 [<Emit("$0")>]
                 static member op_ErasedCast
-                    (value: SubtleCrypto.generateKey.algorithm.Cases.Case1_1)
-                    : algorithm_1
+                    (value: SubtleCrypto.GenerateKey.Algorithm.Cases.Case1_1)
+                    : Algorithm_1
                     =
                     nativeOnly
 
                 /// Unchecked, the value as <c>Case1</c> whatever case it holds
                 [<Emit("$0")>]
-                member _.AsCase1: SubtleCrypto.generateKey.algorithm.Cases.Case1_1 = nativeOnly
+                member _.AsCase1: SubtleCrypto.GenerateKey.Algorithm.Cases.Case1_1 = nativeOnly
 
-        module importKey =
+        module ImportKey =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type format =
+            type Format =
                 | pkcs8
                 | raw
                 | spki
 
     module URLSearchParams =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of value: string * key: string * parent: Web.URLSearchParams -> unit
 
     module ViewTransitionTypeSet =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of value: string * key: string * parent: Web.ViewTransitionTypeSet -> unit
 
     module WGSLLanguageFeatures =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn =
+            type Callbackfn =
                 delegate of value: string * key: string * parent: Web.WGSLLanguageFeatures -> unit
 
     module WebSocket =
 
         [<RequireQualifiedAccess>]
-        type readyState =
+        type ReadyState =
             | ``0`` = 0
             | ``1`` = 1
             | ``2`` = 2
@@ -121492,7 +121492,7 @@ module Web =
 
                 [<EmitConstructor>]
                 abstract member Create:
-                    items: Exports.ClipboardItem__.Type.Create.items *
+                    items: Exports.ClipboardItem__.Type.Create.Items *
                     ?options: Web.ClipboardItemOptions ->
                         Web.ClipboardItem
 
@@ -121509,7 +121509,7 @@ module Web =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type items =
+                    type Items =
                         [<EmitIndexer>]
                         abstract member Item:
                             key: string -> U3<string, Web.Blob, PromiseLike<U2<string, Web.Blob>>> with get, set
@@ -123805,7 +123805,7 @@ module Web =
                 abstract member Create: init: ResizeArray<string * string> -> Web.Headers
 
                 [<EmitConstructor>]
-                abstract member Create: init: Exports.Headers__.Type.Create.init -> Web.Headers
+                abstract member Create: init: Exports.Headers__.Type.Create.Init -> Web.Headers
 
                 [<EmitConstructor>]
                 abstract member Create: init: Web.Headers -> Web.Headers
@@ -123816,7 +123816,7 @@ module Web =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type init =
+                    type Init =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> string with get, set
 
@@ -125875,7 +125875,7 @@ module Web =
                 [<EmitConstructor>]
                 abstract member Create:
                     underlyingSource: Web.UnderlyingByteSource *
-                    ?strategy: Exports.ReadableStream__.Type.Create.strategy ->
+                    ?strategy: Exports.ReadableStream__.Type.Create.Strategy ->
                         Web.ReadableStream<JS.Uint8Array>
 
                 [<EmitConstructor>]
@@ -125908,11 +125908,11 @@ module Web =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type strategy =
+                    type Strategy =
                         abstract member highWaterMark: float option with get, set
 
                         [<ParamObject; Emit("$0")>]
-                        static member Create(?highWaterMark: float) : strategy = nativeOnly
+                        static member Create(?highWaterMark: float) : Strategy = nativeOnly
 
         module ReadableStreamBYOBReader__ =
 
@@ -128074,7 +128074,7 @@ module Web =
 
                 [<EmitConstructor>]
                 abstract member Create:
-                    init: Exports.URLSearchParams__.Type.Create.init -> Web.URLSearchParams
+                    init: Exports.URLSearchParams__.Type.Create.Init -> Web.URLSearchParams
 
                 [<EmitConstructor>]
                 abstract member Create: init: string -> Web.URLSearchParams
@@ -128088,7 +128088,7 @@ module Web =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type init =
+                    type Init =
                         [<EmitIndexer>]
                         abstract member Item: key: string -> string with get, set
 

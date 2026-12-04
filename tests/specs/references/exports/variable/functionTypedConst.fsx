@@ -30,14 +30,14 @@ type Exports =
     [<Import("handler", "REPLACE_ME_WITH_MODULE_NAME")>]
     static member inline handler: Handler = nativeOnly
     [<Import("formatters", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member inline formatters: Exports.formatters__.Type = nativeOnly
+    static member inline formatters: Exports.Formatters.Type = nativeOnly
 
 type Handler =
     float -> unit
 
 module Exports =
 
-    module formatters__ =
+    module Formatters =
 
         [<AllowNullLiteral>]
         [<Interface>]

@@ -7,15 +7,15 @@ open System
 [<AllowNullLiteral>]
 [<Interface>]
 type Props =
-    abstract member shape: Props.shape with get, set
+    abstract member shape: Props.Shape with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (shape: Props.shape) : Props = nativeOnly
+    static member Create (shape: Props.Shape) : Props = nativeOnly
 
 module Props =
 
     [<RequireQualifiedAccess>]
     [<TypeScriptTaggedUnion("kind", CaseRules.None)>]
-    type shape =
+    type Shape =
         | a of value: string
         | b of count: float
 

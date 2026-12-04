@@ -23,24 +23,24 @@ type BasePrivateKeyEncodingOptions<'T> =
 [<Interface>]
 type RSAKeyPairOptions<'PubF, 'PrivF> =
     abstract member modulusLength: float with get, set
-    abstract member privateKeyEncoding: RSAKeyPairOptions.privateKeyEncoding<'PrivF> with get, set
+    abstract member privateKeyEncoding: RSAKeyPairOptions.PrivateKeyEncoding<'PrivF> with get, set
 
 module RSAKeyPairOptions =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type privateKeyEncoding<'PrivF> =
+    type PrivateKeyEncoding<'PrivF> =
         abstract member format: 'PrivF with get, set
         abstract member cipher: string option with get, set
-        abstract member ``type``: RSAKeyPairOptions.privateKeyEncoding.``type`` with get, set
+        abstract member ``type``: RSAKeyPairOptions.PrivateKeyEncoding.Type with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (format: 'PrivF, ``type``: RSAKeyPairOptions.privateKeyEncoding.``type``, ?cipher: string) : privateKeyEncoding<'PrivF> = nativeOnly
+        static member Create (format: 'PrivF, ``type``: RSAKeyPairOptions.PrivateKeyEncoding.Type, ?cipher: string) : PrivateKeyEncoding<'PrivF> = nativeOnly
 
-    module privateKeyEncoding =
+    module PrivateKeyEncoding =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type ``type`` =
+        type Type =
             | pkcs1
             | pkcs8
 

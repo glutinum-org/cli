@@ -8,21 +8,21 @@ open System
 [<Erase>]
 type Exports =
     [<Import("show", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member show (?options: Exports.show__.options) : unit = nativeOnly
+    static member show (?options: Exports.Show.Options) : unit = nativeOnly
 
 module Exports =
 
-    module show__ =
+    module Show =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type options =
+        type Options =
             abstract member value: U2<bool, string> with get, set
             abstract member delay: float option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (value: bool, ?delay: float) : options = nativeOnly
+            static member Create (value: bool, ?delay: float) : Options = nativeOnly
             [<ParamObject; Emit("$0")>]
-            static member Create (value: string, ?delay: float) : options = nativeOnly
+            static member Create (value: string, ?delay: float) : Options = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

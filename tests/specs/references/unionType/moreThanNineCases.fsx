@@ -8,7 +8,7 @@ open System
 [<Erase>]
 type Exports =
     [<Import("f", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member f (value: Exports.f__.value option) : unit = nativeOnly
+    static member f (value: Exports.F.Value option) : unit = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -197,15 +197,15 @@ type Big =
 [<AllowNullLiteral>]
 [<Interface>]
 type Holder =
-    abstract member value: Holder.value with get, set
+    abstract member value: Holder.Value with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (value: Holder.value) : Holder = nativeOnly
+    static member Create (value: Holder.Value) : Holder = nativeOnly
 
 module Holder =
 
     [<RequireQualifiedAccess>]
     [<Erase>]
-    type value =
+    type Value =
         | A of A
         | B of B
         | C of C
@@ -218,64 +218,64 @@ module Holder =
         | J of J
 
         [<Emit("$0")>]
-        static member op_Implicit(value: A) : value = nativeOnly
+        static member op_Implicit(value: A) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: A) : value = nativeOnly
+        static member op_ErasedCast(value: A) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_Implicit(value: B) : value = nativeOnly
+        static member op_Implicit(value: B) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: B) : value = nativeOnly
+        static member op_ErasedCast(value: B) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_Implicit(value: C) : value = nativeOnly
+        static member op_Implicit(value: C) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: C) : value = nativeOnly
+        static member op_ErasedCast(value: C) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_Implicit(value: D) : value = nativeOnly
+        static member op_Implicit(value: D) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: D) : value = nativeOnly
+        static member op_ErasedCast(value: D) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_Implicit(value: E) : value = nativeOnly
+        static member op_Implicit(value: E) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: E) : value = nativeOnly
+        static member op_ErasedCast(value: E) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_Implicit(value: F) : value = nativeOnly
+        static member op_Implicit(value: F) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: F) : value = nativeOnly
+        static member op_ErasedCast(value: F) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_Implicit(value: G) : value = nativeOnly
+        static member op_Implicit(value: G) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: G) : value = nativeOnly
+        static member op_ErasedCast(value: G) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_Implicit(value: H) : value = nativeOnly
+        static member op_Implicit(value: H) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: H) : value = nativeOnly
+        static member op_ErasedCast(value: H) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_Implicit(value: I) : value = nativeOnly
+        static member op_Implicit(value: I) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: I) : value = nativeOnly
+        static member op_ErasedCast(value: I) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_Implicit(value: J) : value = nativeOnly
+        static member op_Implicit(value: J) : Value = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: J) : value = nativeOnly
+        static member op_ErasedCast(value: J) : Value = nativeOnly
 
         /// Unchecked, the value as <c>A</c> whatever case it holds
         [<Emit("$0")>]
@@ -319,11 +319,11 @@ module Holder =
 
 module Exports =
 
-    module f__ =
+    module F =
 
         [<RequireQualifiedAccess>]
         [<Erase>]
-        type value =
+        type Value =
             | A of A
             | B of B
             | C of C
@@ -336,64 +336,64 @@ module Exports =
             | J of J
 
             [<Emit("$0")>]
-            static member op_Implicit(value: A) : value = nativeOnly
+            static member op_Implicit(value: A) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: A) : value = nativeOnly
+            static member op_ErasedCast(value: A) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: B) : value = nativeOnly
+            static member op_Implicit(value: B) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: B) : value = nativeOnly
+            static member op_ErasedCast(value: B) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: C) : value = nativeOnly
+            static member op_Implicit(value: C) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: C) : value = nativeOnly
+            static member op_ErasedCast(value: C) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: D) : value = nativeOnly
+            static member op_Implicit(value: D) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: D) : value = nativeOnly
+            static member op_ErasedCast(value: D) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: E) : value = nativeOnly
+            static member op_Implicit(value: E) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: E) : value = nativeOnly
+            static member op_ErasedCast(value: E) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: F) : value = nativeOnly
+            static member op_Implicit(value: F) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: F) : value = nativeOnly
+            static member op_ErasedCast(value: F) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: G) : value = nativeOnly
+            static member op_Implicit(value: G) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: G) : value = nativeOnly
+            static member op_ErasedCast(value: G) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: H) : value = nativeOnly
+            static member op_Implicit(value: H) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: H) : value = nativeOnly
+            static member op_ErasedCast(value: H) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: I) : value = nativeOnly
+            static member op_Implicit(value: I) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: I) : value = nativeOnly
+            static member op_ErasedCast(value: I) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: J) : value = nativeOnly
+            static member op_Implicit(value: J) : Value = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: J) : value = nativeOnly
+            static member op_ErasedCast(value: J) : Value = nativeOnly
 
             /// Unchecked, the value as <c>A</c> whatever case it holds
             [<Emit("$0")>]

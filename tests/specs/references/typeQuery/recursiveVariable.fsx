@@ -8,7 +8,7 @@ open System
 [<Erase>]
 type Exports =
     [<Import("minimatch", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member inline minimatch: Exports.minimatch__.Type = nativeOnly
+    static member inline minimatch: Exports.Minimatch.Type = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -19,20 +19,20 @@ type Options =
 
 module Exports =
 
-    module minimatch__ =
+    module Minimatch =
 
         [<AllowNullLiteral>]
         [<Interface>]
         type Type =
             [<Emit("$0($1...)")>]
             abstract member Invoke: p: string * pattern: string * ?options: Options -> bool
-            abstract member defaults: (Options -> Exports.minimatch__.Type.defaults) with get, set
+            abstract member defaults: (Options -> Exports.Minimatch.Type.Defaults) with get, set
 
         module Type =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type defaults =
+            type Defaults =
                 [<Emit("$0($1...)")>]
                 abstract member Invoke: p: string * pattern: string * ?options: Options -> bool
                 abstract member defaults: (Options -> unit) with get, set

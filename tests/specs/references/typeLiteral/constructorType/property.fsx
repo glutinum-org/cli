@@ -14,15 +14,15 @@ type Instance =
 [<AllowNullLiteral>]
 [<Interface>]
 type Registry =
-    abstract member instanceType: Registry.instanceType with get, set
+    abstract member instanceType: Registry.InstanceType with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (instanceType: Registry.instanceType) : Registry = nativeOnly
+    static member Create (instanceType: Registry.InstanceType) : Registry = nativeOnly
 
 module Registry =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type instanceType =
+    type InstanceType =
         [<EmitConstructor>]
         abstract member Create: unit -> Instance
 

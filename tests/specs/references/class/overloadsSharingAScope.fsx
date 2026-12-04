@@ -22,29 +22,29 @@ type Events =
 [<Interface>]
 [<Import("Map", "REPLACE_ME_WITH_MODULE_NAME")>]
 type Map =
-    abstract member once: unit -> JS.Promise<Map.once>
-    abstract member once: ``type``: Map.once.``type_1`` -> Map
+    abstract member once: unit -> JS.Promise<Map.Once>
+    abstract member once: ``type``: Map.Once.Type_1 -> Map
 
 module Map =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type once =
-        abstract member ``type``: Map.once.``type`` with get, set
+    type Once =
+        abstract member ``type``: Map.Once.Type with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (``type``: Map.once.``type``) : once = nativeOnly
+        static member Create (``type``: Map.Once.Type) : Once = nativeOnly
 
-    module once =
+    module Once =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type ``type`` =
+        type Type =
             | a
             | b
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type ``type_1`` =
+        type Type_1 =
             | load
             | zoom
 

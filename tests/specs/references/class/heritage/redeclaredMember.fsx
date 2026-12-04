@@ -19,9 +19,9 @@ type Exports =
 [<AllowNullLiteral>]
 [<Interface>]
 type CommonOptions =
-    abstract member headers: CommonOptions.headers option with get, set
+    abstract member headers: CommonOptions.Headers option with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (?headers: CommonOptions.headers) : CommonOptions = nativeOnly
+    static member Create (?headers: CommonOptions.Headers) : CommonOptions = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -29,7 +29,7 @@ type RecordOptions =
     inherit CommonOptions
     abstract member expand: string option with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (?headers: RecordOptions.headers, ?expand: string) : RecordOptions = nativeOnly
+    static member Create (?headers: RecordOptions.Headers, ?expand: string) : RecordOptions = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -74,7 +74,7 @@ module CommonOptions =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type headers =
+    type Headers =
         [<EmitIndexer>]
         abstract member Item: key: string -> string with get, set
 
@@ -82,7 +82,7 @@ module RecordOptions =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type headers =
+    type Headers =
         [<EmitIndexer>]
         abstract member Item: key: string -> string with get, set
 

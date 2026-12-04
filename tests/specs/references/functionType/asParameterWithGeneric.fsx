@@ -8,9 +8,9 @@ open System
 [<Erase>]
 type Exports =
     [<Import("funcA", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member funcA<'R> (task: Exports.funcA__.task<'R>) : Thenable<'R> = nativeOnly
+    static member funcA<'R> (task: Exports.FuncA.Task<'R>) : Thenable<'R> = nativeOnly
     [<Import("funcB", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member funcB<'R> (task: Exports.funcB__.task<'R>) : Thenable<'R> = nativeOnly
+    static member funcB<'R> (task: Exports.FuncB.Task<'R>) : Thenable<'R> = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -19,14 +19,14 @@ type Thenable<'R> =
 
 module Exports =
 
-    module funcA__ =
+    module FuncA =
 
-        type task<'R> =
+        type Task<'R> =
             delegate of progress: obj * data: obj -> Thenable<'R>
 
-    module funcB__ =
+    module FuncB =
 
-        type task<'R> =
+        type Task<'R> =
             delegate of progress: obj * data: obj -> Thenable<'R> * Thenable<'R>
 
 (***)

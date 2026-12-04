@@ -14,15 +14,15 @@ type TerminalOptions =
 [<AllowNullLiteral>]
 [<Interface>]
 type Foo =
-    abstract member terminal: Foo.terminal with get, set
+    abstract member terminal: Foo.Terminal with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (terminal: Foo.terminal) : Foo = nativeOnly
+    static member Create (terminal: Foo.Terminal) : Foo = nativeOnly
 
 module Foo =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type terminal =
+    type Terminal =
         abstract member prefix: string with get
 
 (***)

@@ -7,11 +7,11 @@ open System
 [<AllowNullLiteral>]
 [<Interface>]
 type MyObject<'A, 'B, 'NotNeeded> =
-    abstract member foo: MyObject.foo<'A, 'B> with get, set
+    abstract member foo: MyObject.Foo<'A, 'B> with get, set
 
 module MyObject =
 
-    type foo<'A, 'B> =
+    type Foo<'A, 'B> =
         delegate of min: 'A * max: 'B -> 'B
 
 (***)

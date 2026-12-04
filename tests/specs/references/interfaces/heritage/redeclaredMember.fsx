@@ -8,7 +8,7 @@ open System
 [<Interface>]
 type Base =
     abstract member name: string with get, set
-    abstract member find: selector: string * ?options: Base.find.options -> Base
+    abstract member find: selector: string * ?options: Base.Find.Options -> Base
     abstract member on<'K>: ``type``: BaseEventMap.Key<'K> * listener: ('K -> unit) -> unit
 
 [<AllowNullLiteral>]
@@ -34,7 +34,7 @@ module BaseEventMap =
 [<AllowNullLiteral>]
 [<Interface>]
 type Derived =
-    abstract member find: selector: string * ?options: Derived.find.options -> Derived
+    abstract member find: selector: string * ?options: Derived.Find.Options -> Derived
     abstract member name: string with get, set
     abstract member on<'K>: ``type``: BaseEventMap.Key<'K> * listener: ('K -> unit) -> unit
 
@@ -69,26 +69,26 @@ type Sibling =
 
 module Base =
 
-    module find =
+    module Find =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type options =
+        type Options =
             abstract member deep: bool option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (?deep: bool) : options = nativeOnly
+            static member Create (?deep: bool) : Options = nativeOnly
 
 module Derived =
 
-    module find =
+    module Find =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type options =
+        type Options =
             abstract member deep: bool option with get, set
             abstract member limit: float option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (?deep: bool, ?limit: float) : options = nativeOnly
+            static member Create (?deep: bool, ?limit: float) : Options = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

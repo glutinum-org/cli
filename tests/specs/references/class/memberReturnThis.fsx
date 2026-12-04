@@ -9,9 +9,9 @@ open System
 type MyObject =
     abstract member instance: (unit -> MyObject) with get, set
     abstract member instance1: (bool -> MyObject) with get, set
-    abstract member instance2: MyObject.instance2 with get, set
+    abstract member instance2: MyObject.Instance2 with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (instance: (unit -> MyObject), instance1: (bool -> MyObject), instance2: MyObject.instance2) : MyObject = nativeOnly
+    static member Create (instance: (unit -> MyObject), instance1: (bool -> MyObject), instance2: MyObject.Instance2) : MyObject = nativeOnly
 
 [<AutoOpen>]
 module MyObjectExtensions =
@@ -22,7 +22,7 @@ module MyObjectExtensions =
 
 module MyObject =
 
-    type instance2 =
+    type Instance2 =
         delegate of a: bool * b: float -> MyObject
 
 (***)

@@ -7,11 +7,11 @@ open System
 [<AllowNullLiteral>]
 [<Interface>]
 type MyObject =
-    abstract member random: MyObject.random with get, set
+    abstract member random: MyObject.Random with get, set
     abstract member onDone: (float -> unit) option with get, set
     abstract member log: System.Delegate with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (random: MyObject.random, log: System.Delegate, ?onDone: (float -> unit)) : MyObject = nativeOnly
+    static member Create (random: MyObject.Random, log: System.Delegate, ?onDone: (float -> unit)) : MyObject = nativeOnly
 
 [<AutoOpen>]
 module MyObjectExtensions =
@@ -26,16 +26,16 @@ type Child =
     inherit MyObject
     abstract member name: string with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (random: Child.random, log: System.Delegate, name: string, ?onDone: (float -> unit)) : Child = nativeOnly
+    static member Create (random: Child.Random, log: System.Delegate, name: string, ?onDone: (float -> unit)) : Child = nativeOnly
 
 module MyObject =
 
-    type random =
+    type Random =
         delegate of min: float * max: float -> float
 
 module Child =
 
-    type random =
+    type Random =
         delegate of min: float * max: float -> float
 
 (***)

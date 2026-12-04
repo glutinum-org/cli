@@ -15,7 +15,7 @@ type Message =
 [<AllowNullLiteral>]
 [<Interface>]
 type Publisher =
-    abstract member publish: message: Publisher.publish.message -> unit
+    abstract member publish: message: Publisher.Publish.Message -> unit
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -25,33 +25,33 @@ type Distributive<'T> =
 [<AllowNullLiteral>]
 [<Interface>]
 type Sender =
-    abstract member send: message: Sender.send.message -> unit
+    abstract member send: message: Sender.Send.Message -> unit
     abstract member name: string with get, set
 
 module Publisher =
 
-    module publish =
+    module Publish =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type message =
+        type Message =
             abstract member ``type``: string with get, set
             abstract member data: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (``type``: string, data: float) : message = nativeOnly
+            static member Create (``type``: string, data: float) : Message = nativeOnly
 
 module Sender =
 
-    module send =
+    module Send =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type message =
+        type Message =
             abstract member nsp: string with get, set
             abstract member ``type``: string with get, set
             abstract member data: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (nsp: string, ``type``: string, data: float) : message = nativeOnly
+            static member Create (nsp: string, ``type``: string, data: float) : Message = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

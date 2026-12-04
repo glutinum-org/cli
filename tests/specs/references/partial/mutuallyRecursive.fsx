@@ -7,47 +7,47 @@ open System
 [<AllowNullLiteral>]
 [<Interface>]
 type A =
-    abstract member b: A.b with get, set
+    abstract member b: A.B with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (b: A.b) : A = nativeOnly
+    static member Create (b: A.B) : A = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
 type B =
-    abstract member a: B.a with get, set
+    abstract member a: B.A with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (a: B.a) : B = nativeOnly
+    static member Create (a: B.A) : B = nativeOnly
 
 module A =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type b =
-        abstract member a: A.b.Partial.a option with get, set
+    type B =
+        abstract member a: A.B.Partial.A option with get, set
 
-    module b =
+    module B =
 
         module Partial =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type a =
+            type A =
                 abstract member b: obj option with get, set
 
 module B =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type a =
-        abstract member b: B.a.Partial.b option with get, set
+    type A =
+        abstract member b: B.A.Partial.B option with get, set
 
-    module a =
+    module A =
 
         module Partial =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type b =
+            type B =
                 abstract member a: obj option with get, set
 
 (***)

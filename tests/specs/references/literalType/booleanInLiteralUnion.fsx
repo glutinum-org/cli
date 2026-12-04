@@ -7,45 +7,45 @@ open System
 [<AllowNullLiteral>]
 [<Interface>]
 type Options =
-    abstract member colorMode: Options.colorMode option with get, set
-    abstract member mode: Options.mode option with get, set
+    abstract member colorMode: Options.ColorMode option with get, set
+    abstract member mode: Options.Mode option with get, set
     abstract member plain: U2<string, bool> option with get, set
-    abstract member withNumber: Options.withNumber option with get, set
+    abstract member withNumber: Options.WithNumber option with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (?colorMode: Options.colorMode, ?mode: Options.mode, ?withNumber: Options.withNumber) : Options = nativeOnly
+    static member Create (?colorMode: Options.ColorMode, ?mode: Options.Mode, ?withNumber: Options.WithNumber) : Options = nativeOnly
     [<ParamObject; Emit("$0")>]
-    static member Create (plain: string, ?colorMode: Options.colorMode, ?mode: Options.mode, ?withNumber: Options.withNumber) : Options = nativeOnly
+    static member Create (plain: string, ?colorMode: Options.ColorMode, ?mode: Options.Mode, ?withNumber: Options.WithNumber) : Options = nativeOnly
     [<ParamObject; Emit("$0")>]
-    static member Create (plain: bool, ?colorMode: Options.colorMode, ?mode: Options.mode, ?withNumber: Options.withNumber) : Options = nativeOnly
+    static member Create (plain: bool, ?colorMode: Options.ColorMode, ?mode: Options.Mode, ?withNumber: Options.WithNumber) : Options = nativeOnly
 
 module Options =
 
     [<RequireQualifiedAccess>]
     [<StringEnum(CaseRules.None)>]
-    type colorMode =
+    type ColorMode =
         | [<CompiledValue(true)>] True
         | [<CompiledValue(false)>] False
         | auto
 
     [<RequireQualifiedAccess>]
     [<StringEnum(CaseRules.None)>]
-    type mode =
+    type Mode =
         | strip
         | transform
         | [<CompiledValue(false)>] False
 
     [<RequireQualifiedAccess>]
     [<Erase(CaseRules.None)>]
-    type withNumber =
+    type WithNumber =
         | IPv4
         | IPv6
         | Case1 of float
 
         [<Emit("$0")>]
-        static member op_Implicit(value: float) : withNumber = nativeOnly
+        static member op_Implicit(value: float) : WithNumber = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: float) : withNumber = nativeOnly
+        static member op_ErasedCast(value: float) : WithNumber = nativeOnly
 
         /// Unchecked, the value as <c>Case1</c> whatever case it holds
         [<Emit("$0")>]

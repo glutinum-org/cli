@@ -7,15 +7,15 @@ open System
 [<AllowNullLiteral>]
 [<Interface>]
 type BrowserPage =
-    abstract member extend: methods: BrowserPage.extend.methods -> BrowserPage
+    abstract member extend: methods: BrowserPage.Extend.Methods -> BrowserPage
 
 module BrowserPage =
 
-    module extend =
+    module Extend =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type methods =
+        type Methods =
             abstract member extend: methods: obj -> BrowserPage
 
 (***)

@@ -15,9 +15,9 @@ type Exports =
 type Options =
     abstract member animation: float option with get, set
     abstract member group: string option with get, set
-    abstract member setData: Options.setData option with get, set
+    abstract member setData: Options.SetData option with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (?animation: float, ?group: string, ?setData: Options.setData) : Options = nativeOnly
+    static member Create (?animation: float, ?group: string, ?setData: Options.SetData) : Options = nativeOnly
 
 module Options =
 
@@ -34,9 +34,9 @@ module Options =
         [<Emit("\"group\"")>]
         static member inline group: Key<string> = nativeOnly
         [<Emit("\"setData\"")>]
-        static member inline setData: Key<Options.setData> = nativeOnly
+        static member inline setData: Key<Options.SetData> = nativeOnly
 
-    type setData =
+    type SetData =
         delegate of dataTransfer: string * draggedElement: float -> unit
 
 [<AllowNullLiteral>]

@@ -50,7 +50,7 @@ module TypeScript =
         inherit Iterable<'K * 'V>
 
         abstract member forEach:
-            callbackfn: ReadonlyMap.forEach.callbackfn<'K, 'V> * ?thisArg: obj -> unit
+            callbackfn: ReadonlyMap.ForEach.Callbackfn<'K, 'V> * ?thisArg: obj -> unit
 
         abstract member get: key: 'K -> 'V option
         abstract member has: key: 'K -> bool
@@ -74,7 +74,7 @@ module TypeScript =
         inherit Iterable<'T>
 
         abstract member forEach:
-            callbackfn: ReadonlySet.forEach.callbackfn<'T> * ?thisArg: obj -> unit
+            callbackfn: ReadonlySet.ForEach.Callbackfn<'T> * ?thisArg: obj -> unit
 
         abstract member has: value: 'T -> bool
         abstract member size: float with get
@@ -390,7 +390,7 @@ module TypeScript =
         /// <param name="o">
         /// Object that contains the properties and methods. This can be an object that you created or an existing Document Object Model (DOM) object.
         /// </param>
-        abstract member values<'T> : o: ObjectConstructor.values.o<'T> -> ResizeArray<'T>
+        abstract member values<'T> : o: ObjectConstructor.Values.O<'T> -> ResizeArray<'T>
         /// <summary>
         /// Returns an array of values of the enumerable own properties of an object
         /// </summary>
@@ -411,7 +411,7 @@ module TypeScript =
         /// <param name="o">
         /// Object that contains the properties and methods. This can be an object that you created or an existing Document Object Model (DOM) object.
         /// </param>
-        abstract member entries<'T> : o: ObjectConstructor.entries.o<'T> -> ResizeArray<string * 'T>
+        abstract member entries<'T> : o: ObjectConstructor.Entries.O<'T> -> ResizeArray<string * 'T>
         /// <summary>
         /// Returns an array of key/values of the enumerable own properties of an object
         /// </summary>
@@ -434,7 +434,7 @@ module TypeScript =
         /// Object that contains the properties and methods. This can be an object that you created or an existing Document Object Model (DOM) object.
         /// </param>
         abstract member getOwnPropertyDescriptors<'T> :
-            o: 'T -> ObjectConstructor.getOwnPropertyDescriptors
+            o: 'T -> ObjectConstructor.GetOwnPropertyDescriptors
 
         /// <summary>
         /// Returns an object created by key-value entries for properties and methods
@@ -443,7 +443,7 @@ module TypeScript =
         /// An iterable object that contains key-value entries for properties and methods.
         /// </param>
         abstract member fromEntries<'T> :
-            entries: Iterable<TypeScript.PropertyKey * 'T> -> ObjectConstructor.fromEntries<'T>
+            entries: Iterable<TypeScript.PropertyKey * 'T> -> ObjectConstructor.FromEntries<'T>
 
         /// <summary>
         /// Returns an object created by key-value entries for properties and methods
@@ -493,8 +493,8 @@ module TypeScript =
         /// A callback which will be invoked for each item in items.
         /// </param>
         abstract member groupBy<'K, 'T> :
-            items: Iterable<'T> * keySelector: ObjectConstructor.groupBy.keySelector<'K, 'T> ->
-                ObjectConstructor.groupBy
+            items: Iterable<'T> * keySelector: ObjectConstructor.GroupBy.KeySelector<'K, 'T> ->
+                ObjectConstructor.GroupBy
 
         [<EmitConstructor>]
         abstract member Create: ?value: obj -> obj
@@ -597,7 +597,7 @@ module TypeScript =
         /// Descriptor for the property. It can be for a data property or an accessor property.
         /// </param>
         abstract member defineProperty<'T> :
-            o: 'T * p: string * attributes: ObjectConstructor.defineProperty.attributes -> 'T
+            o: 'T * p: string * attributes: ObjectConstructor.DefineProperty.Attributes -> 'T
 
         /// <summary>
         /// Adds a property to an object, or modifies attributes of an existing property.
@@ -612,7 +612,7 @@ module TypeScript =
         /// Descriptor for the property. It can be for a data property or an accessor property.
         /// </param>
         abstract member defineProperty<'T> :
-            o: 'T * p: float * attributes: ObjectConstructor.defineProperty.attributes -> 'T
+            o: 'T * p: float * attributes: ObjectConstructor.DefineProperty.Attributes -> 'T
 
         /// <summary>
         /// Adds a property to an object, or modifies attributes of an existing property.
@@ -627,7 +627,7 @@ module TypeScript =
         /// Descriptor for the property. It can be for a data property or an accessor property.
         /// </param>
         abstract member defineProperty<'T> :
-            o: 'T * p: obj * attributes: ObjectConstructor.defineProperty.attributes -> 'T
+            o: 'T * p: obj * attributes: ObjectConstructor.DefineProperty.Attributes -> 'T
 
         /// <summary>
         /// Adds one or more properties to an object, and/or modifies attributes of existing properties.
@@ -701,14 +701,14 @@ module TypeScript =
         /// predicate. If it is not provided, undefined is used instead.
         /// </param>
         abstract member find<'S> :
-            predicate: ReadonlyArray.find.predicate<'T> * ?thisArg: obj -> 'S option
+            predicate: ReadonlyArray.Find.Predicate<'T> * ?thisArg: obj -> 'S option
 
         /// <summary>
         /// Returns the value of the first element in the array where predicate is true, and undefined
         /// otherwise.
         /// </summary>
         abstract member find:
-            predicate: ReadonlyArray.find.predicate_1<'T> * ?thisArg: obj -> 'T option
+            predicate: ReadonlyArray.Find.Predicate_1<'T> * ?thisArg: obj -> 'T option
 
         /// <summary>
         /// Returns the index of the first element in the array where predicate is true, and -1
@@ -724,19 +724,19 @@ module TypeScript =
         /// predicate. If it is not provided, undefined is used instead.
         /// </param>
         abstract member findIndex:
-            predicate: ReadonlyArray.findIndex.predicate<'T> * ?thisArg: obj -> float
+            predicate: ReadonlyArray.FindIndex.Predicate<'T> * ?thisArg: obj -> float
 
         /// <summary>
         /// Returns a string representation of an array. The elements are converted to string using their toLocaleString methods.
         /// </summary>
         abstract member toLocaleString:
-            locales: string * ?options: ReadonlyArray.toLocaleString.options -> string
+            locales: string * ?options: ReadonlyArray.ToLocaleString.Options -> string
 
         /// <summary>
         /// Returns a string representation of an array. The elements are converted to string using their toLocaleString methods.
         /// </summary>
         abstract member toLocaleString:
-            locales: ResizeArray<string> * ?options: ReadonlyArray.toLocaleString.options -> string
+            locales: ResizeArray<string> * ?options: ReadonlyArray.ToLocaleString.Options -> string
 
         /// <summary>
         /// Returns an iterable of key, value pairs for every entry in the array
@@ -775,7 +775,7 @@ module TypeScript =
         /// thisArg is omitted, undefined is used as the this value.
         /// </param>
         abstract member flatMap<'U, 'This> :
-            callback: ReadonlyArray.flatMap.callback<'U, 'T> * ?thisArg: 'This -> ResizeArray<'U>
+            callback: ReadonlyArray.FlatMap.Callback<'U, 'T> * ?thisArg: 'This -> ResizeArray<'U>
 
         /// <summary>
         /// Returns a new array with all sub-array elements concatenated into it recursively up to the
@@ -807,14 +807,14 @@ module TypeScript =
         /// predicate. If it is not provided, undefined is used instead.
         /// </param>
         abstract member findLast<'S> :
-            predicate: ReadonlyArray.findLast.predicate<'T> * ?thisArg: obj -> 'S option
+            predicate: ReadonlyArray.FindLast.Predicate<'T> * ?thisArg: obj -> 'S option
 
         /// <summary>
         /// Returns the value of the last element in the array where predicate is true, and undefined
         /// otherwise.
         /// </summary>
         abstract member findLast:
-            predicate: ReadonlyArray.findLast.predicate_1<'T> * ?thisArg: obj -> 'T option
+            predicate: ReadonlyArray.FindLast.Predicate_1<'T> * ?thisArg: obj -> 'T option
 
         /// <summary>
         /// Returns the index of the last element in the array where predicate is true, and -1
@@ -830,7 +830,7 @@ module TypeScript =
         /// predicate. If it is not provided, undefined is used instead.
         /// </param>
         abstract member findLastIndex:
-            predicate: ReadonlyArray.findLastIndex.predicate<'T> * ?thisArg: obj -> float
+            predicate: ReadonlyArray.FindLastIndex.Predicate<'T> * ?thisArg: obj -> float
 
         /// <summary>
         /// Copies the array and returns the copied array with all of its elements reversed.
@@ -849,7 +849,7 @@ module TypeScript =
         /// </code>
         /// </param>
         abstract member toSorted:
-            ?compareFn: ReadonlyArray.toSorted.compareFn<'T> -> ResizeArray<'T>
+            ?compareFn: ReadonlyArray.ToSorted.CompareFn<'T> -> ResizeArray<'T>
 
         /// <summary>
         /// Copies an array and removes elements while, if necessary, inserting new elements in their place, returning the remaining elements.
@@ -971,7 +971,7 @@ module TypeScript =
         /// An object to which the this keyword can refer in the predicate function.
         /// If thisArg is omitted, undefined is used as the this value.
         /// </param>
-        abstract member every: predicate: ReadonlyArray.every.predicate<'T> * ?thisArg: obj -> bool
+        abstract member every: predicate: ReadonlyArray.Every.Predicate<'T> * ?thisArg: obj -> bool
 
         /// <summary>
         /// Determines whether all the members of an array satisfy the specified test.
@@ -986,7 +986,7 @@ module TypeScript =
         /// If thisArg is omitted, undefined is used as the this value.
         /// </param>
         abstract member every:
-            predicate: ReadonlyArray.every.predicate_1<'T> * ?thisArg: obj -> bool
+            predicate: ReadonlyArray.Every.Predicate_1<'T> * ?thisArg: obj -> bool
 
         /// <summary>
         /// Determines whether the specified callback function returns true for any element of an array.
@@ -1000,7 +1000,7 @@ module TypeScript =
         /// An object to which the this keyword can refer in the predicate function.
         /// If thisArg is omitted, undefined is used as the this value.
         /// </param>
-        abstract member some: predicate: ReadonlyArray.some.predicate<'T> * ?thisArg: obj -> bool
+        abstract member some: predicate: ReadonlyArray.Some.Predicate<'T> * ?thisArg: obj -> bool
 
         /// <summary>
         /// Performs the specified action for each element in an array.
@@ -1012,7 +1012,7 @@ module TypeScript =
         /// An object to which the this keyword can refer in the callbackfn function. If thisArg is omitted, undefined is used as the this value.
         /// </param>
         abstract member forEach:
-            callbackfn: ReadonlyArray.forEach.callbackfn<'T> * ?thisArg: obj -> unit
+            callbackfn: ReadonlyArray.ForEach.Callbackfn<'T> * ?thisArg: obj -> unit
 
         /// <summary>
         /// Calls a defined callback function on each element of an array, and returns an array that contains the results.
@@ -1024,7 +1024,7 @@ module TypeScript =
         /// An object to which the this keyword can refer in the callbackfn function. If thisArg is omitted, undefined is used as the this value.
         /// </param>
         abstract member map<'U> :
-            callbackfn: ReadonlyArray.map.callbackfn<'U, 'T> * ?thisArg: obj -> ResizeArray<'U>
+            callbackfn: ReadonlyArray.Map.Callbackfn<'U, 'T> * ?thisArg: obj -> ResizeArray<'U>
 
         /// <summary>
         /// Returns the elements of an array that meet the condition specified in a callback function.
@@ -1036,7 +1036,7 @@ module TypeScript =
         /// An object to which the this keyword can refer in the predicate function. If thisArg is omitted, undefined is used as the this value.
         /// </param>
         abstract member filter<'S> :
-            predicate: ReadonlyArray.filter.predicate<'T> * ?thisArg: obj -> ResizeArray<'S>
+            predicate: ReadonlyArray.Filter.Predicate<'T> * ?thisArg: obj -> ResizeArray<'S>
 
         /// <summary>
         /// Returns the elements of an array that meet the condition specified in a callback function.
@@ -1048,7 +1048,7 @@ module TypeScript =
         /// An object to which the this keyword can refer in the predicate function. If thisArg is omitted, undefined is used as the this value.
         /// </param>
         abstract member filter:
-            predicate: ReadonlyArray.filter.predicate_1<'T> * ?thisArg: obj -> ResizeArray<'T>
+            predicate: ReadonlyArray.Filter.Predicate_1<'T> * ?thisArg: obj -> ResizeArray<'T>
 
         /// <summary>
         /// Calls the specified callback function for all the elements in an array. The return value of the callback function is the accumulated result, and is provided as an argument in the next call to the callback function.
@@ -1059,13 +1059,13 @@ module TypeScript =
         /// <param name="initialValue">
         /// If initialValue is specified, it is used as the initial value to start the accumulation. The first call to the callbackfn function provides this value as an argument instead of an array value.
         /// </param>
-        abstract member reduce: callbackfn: ReadonlyArray.reduce.callbackfn<'T> -> 'T
+        abstract member reduce: callbackfn: ReadonlyArray.Reduce.Callbackfn<'T> -> 'T
 
         /// <summary>
         /// Calls the specified callback function for all the elements in an array. The return value of the callback function is the accumulated result, and is provided as an argument in the next call to the callback function.
         /// </summary>
         abstract member reduce:
-            callbackfn: ReadonlyArray.reduce.callbackfn<'T> * initialValue: 'T -> 'T
+            callbackfn: ReadonlyArray.Reduce.Callbackfn<'T> * initialValue: 'T -> 'T
 
         /// <summary>
         /// Calls the specified callback function for all the elements in an array. The return value of the callback function is the accumulated result, and is provided as an argument in the next call to the callback function.
@@ -1077,7 +1077,7 @@ module TypeScript =
         /// If initialValue is specified, it is used as the initial value to start the accumulation. The first call to the callbackfn function provides this value as an argument instead of an array value.
         /// </param>
         abstract member reduce<'U> :
-            callbackfn: ReadonlyArray.reduce.callbackfn_1<'U, 'T> * initialValue: 'U -> 'U
+            callbackfn: ReadonlyArray.Reduce.Callbackfn_1<'U, 'T> * initialValue: 'U -> 'U
 
         /// <summary>
         /// Calls the specified callback function for all the elements in an array, in descending order. The return value of the callback function is the accumulated result, and is provided as an argument in the next call to the callback function.
@@ -1088,13 +1088,13 @@ module TypeScript =
         /// <param name="initialValue">
         /// If initialValue is specified, it is used as the initial value to start the accumulation. The first call to the callbackfn function provides this value as an argument instead of an array value.
         /// </param>
-        abstract member reduceRight: callbackfn: ReadonlyArray.reduceRight.callbackfn<'T> -> 'T
+        abstract member reduceRight: callbackfn: ReadonlyArray.ReduceRight.Callbackfn<'T> -> 'T
 
         /// <summary>
         /// Calls the specified callback function for all the elements in an array, in descending order. The return value of the callback function is the accumulated result, and is provided as an argument in the next call to the callback function.
         /// </summary>
         abstract member reduceRight:
-            callbackfn: ReadonlyArray.reduceRight.callbackfn<'T> * initialValue: 'T -> 'T
+            callbackfn: ReadonlyArray.ReduceRight.Callbackfn<'T> * initialValue: 'T -> 'T
 
         /// <summary>
         /// Calls the specified callback function for all the elements in an array, in descending order. The return value of the callback function is the accumulated result, and is provided as an argument in the next call to the callback function.
@@ -1106,7 +1106,7 @@ module TypeScript =
         /// If initialValue is specified, it is used as the initial value to start the accumulation. The first call to the callbackfn function provides this value as an argument instead of an array value.
         /// </param>
         abstract member reduceRight<'U> :
-            callbackfn: ReadonlyArray.reduceRight.callbackfn_1<'U, 'T> * initialValue: 'U -> 'U
+            callbackfn: ReadonlyArray.ReduceRight.Callbackfn_1<'U, 'T> * initialValue: 'U -> 'U
 
         [<EmitIndexer>]
         abstract member Item: n: int -> 'T with get
@@ -1134,7 +1134,7 @@ module TypeScript =
         /// A set of substitution values.
         /// </param>
         abstract member raw:
-            template: StringConstructor.raw.template * [<ParamArray>] substitutions: obj[] -> string
+            template: StringConstructor.Raw.Template * [<ParamArray>] substitutions: obj[] -> string
 
         [<EmitConstructor>]
         abstract member Create: ?value: obj -> string
@@ -1352,7 +1352,7 @@ module TypeScript =
         /// <param name="target">
         /// The original callable object which is being proxied.
         /// </param>
-        abstract member apply: ProxyHandler.apply option with get, set
+        abstract member apply: ProxyHandler.Apply option with get, set
         /// <summary>
         /// A trap for the <c>new</c> operator.
         /// </summary>
@@ -1362,7 +1362,7 @@ module TypeScript =
         /// <param name="newTarget">
         /// The constructor that was originally called.
         /// </param>
-        abstract member construct: ProxyHandler.construct option with get, set
+        abstract member construct: ProxyHandler.Construct option with get, set
         /// <summary>
         /// A trap for <c>Object.defineProperty()</c>.
         /// </summary>
@@ -1372,7 +1372,7 @@ module TypeScript =
         /// <returns>
         /// A <c>Boolean</c> indicating whether or not the property has been defined.
         /// </returns>
-        abstract member defineProperty: ProxyHandler.defineProperty option with get, set
+        abstract member defineProperty: ProxyHandler.DefineProperty option with get, set
         /// <summary>
         /// A trap for the <c>delete</c> operator.
         /// </summary>
@@ -1385,7 +1385,7 @@ module TypeScript =
         /// <returns>
         /// A <c>Boolean</c> indicating whether or not the property was deleted.
         /// </returns>
-        abstract member deleteProperty: ProxyHandler.deleteProperty option with get, set
+        abstract member deleteProperty: ProxyHandler.DeleteProperty option with get, set
         /// <summary>
         /// A trap for getting a property value.
         /// </summary>
@@ -1398,7 +1398,7 @@ module TypeScript =
         /// <param name="receiver">
         /// The proxy or an object that inherits from the proxy.
         /// </param>
-        abstract member get: ProxyHandler.get option with get, set
+        abstract member get: ProxyHandler.Get option with get, set
         /// <summary>
         /// A trap for <c>Object.getOwnPropertyDescriptor()</c>.
         /// </summary>
@@ -1408,7 +1408,7 @@ module TypeScript =
         /// <param name="p">
         /// The name of the property whose description should be retrieved.
         /// </param>
-        abstract member getOwnPropertyDescriptor: ProxyHandler.getOwnPropertyDescriptor option with get, set
+        abstract member getOwnPropertyDescriptor: ProxyHandler.GetOwnPropertyDescriptor option with get, set
         /// <summary>
         /// A trap for the <c>[[GetPrototypeOf]]</c> internal method.
         /// </summary>
@@ -1425,7 +1425,7 @@ module TypeScript =
         /// <param name="p">
         /// The name or <c>Symbol</c> of the property to check for existence.
         /// </param>
-        abstract member has: ProxyHandler.has option with get, set
+        abstract member has: ProxyHandler.Has option with get, set
         /// <summary>
         /// A trap for <c>Object.isExtensible()</c>.
         /// </summary>
@@ -1462,7 +1462,7 @@ module TypeScript =
         /// <returns>
         /// A <c>Boolean</c> indicating whether or not the property was set.
         /// </returns>
-        abstract member set: ProxyHandler.set option with get, set
+        abstract member set: ProxyHandler.Set option with get, set
         /// <summary>
         /// A trap for <c>Object.setPrototypeOf()</c>.
         /// </summary>
@@ -1472,7 +1472,7 @@ module TypeScript =
         /// <param name="newPrototype">
         /// The object's new prototype or <c>null</c>.
         /// </param>
-        abstract member setPrototypeOf: ProxyHandler.setPrototypeOf option with get, set
+        abstract member setPrototypeOf: ProxyHandler.SetPrototypeOf option with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -1487,7 +1487,7 @@ module TypeScript =
         /// An object whose properties define the behavior of Proxy when an operation is attempted on it.
         /// </param>
         abstract member revocable<'T> :
-            target: 'T * handler: TypeScript.ProxyHandler<'T> -> ProxyConstructor.revocable<'T>
+            target: 'T * handler: TypeScript.ProxyHandler<'T> -> ProxyConstructor.Revocable<'T>
 
         [<EmitConstructor>]
         abstract member Create: target: 'T * handler: TypeScript.ProxyHandler<'T> -> 'T
@@ -1514,7 +1514,7 @@ module TypeScript =
             abstract member apply<'T, 'A, 'R> :
                 target: System.Delegate *
                 thisArgument: 'T *
-                argumentsList: Exports.apply.argumentsList<'T> ->
+                argumentsList: Exports.Apply.ArgumentsList<'T> ->
                     'R
 
             [<Emit("$0.apply($1...)")>]
@@ -1536,9 +1536,9 @@ module TypeScript =
             /// </param>
             [<Emit("$0.construct($1...)")>]
             abstract member construct<'A, 'R> :
-                target: TypeScript.Reflect.Exports.construct.target<'R, 'A> *
-                argumentsList: Exports.construct.argumentsList<obj> *
-                ?newTarget: TypeScript.Reflect.Exports.construct.newTarget ->
+                target: TypeScript.Reflect.Exports.Construct.Target<'R, 'A> *
+                argumentsList: Exports.Construct.ArgumentsList<obj> *
+                ?newTarget: TypeScript.Reflect.Exports.Construct.NewTarget ->
                     'R
 
             [<Emit("$0.construct($1...)")>]
@@ -1563,7 +1563,7 @@ module TypeScript =
             abstract member defineProperty:
                 target: obj *
                 propertyKey: string *
-                attributes: TypeScript.Reflect.Exports.defineProperty.attributes ->
+                attributes: TypeScript.Reflect.Exports.DefineProperty.Attributes ->
                     bool
 
             /// <summary>
@@ -1583,7 +1583,7 @@ module TypeScript =
             abstract member defineProperty:
                 target: obj *
                 propertyKey: float *
-                attributes: TypeScript.Reflect.Exports.defineProperty.attributes ->
+                attributes: TypeScript.Reflect.Exports.DefineProperty.Attributes ->
                     bool
 
             /// <summary>
@@ -1603,7 +1603,7 @@ module TypeScript =
             abstract member defineProperty:
                 target: obj *
                 propertyKey: obj *
-                attributes: TypeScript.Reflect.Exports.defineProperty.attributes ->
+                attributes: TypeScript.Reflect.Exports.DefineProperty.Attributes ->
                     bool
 
             /// <summary>
@@ -1793,11 +1793,11 @@ module TypeScript =
 
         module Exports =
 
-            module apply =
+            module Apply =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type argumentsList<'T> =
+                type ArgumentsList<'T> =
                     /// <summary>
                     /// Returns the value of the first element in the array where predicate is true, and undefined
                     /// otherwise.
@@ -1812,7 +1812,7 @@ module TypeScript =
                     /// predicate. If it is not provided, undefined is used instead.
                     /// </param>
                     abstract member find<'S> :
-                        predicate: TypeScript.Reflect.Exports.apply.argumentsList.find.predicate<'T> *
+                        predicate: TypeScript.Reflect.Exports.Apply.ArgumentsList.Find.Predicate<'T> *
                         ?thisArg: obj ->
                             'S option
 
@@ -1822,7 +1822,7 @@ module TypeScript =
                     /// </summary>
                     abstract member find:
                         predicate:
-                            TypeScript.Reflect.Exports.apply.argumentsList.find.predicate_1<'T> *
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.Find.Predicate_1<'T> *
                         ?thisArg: obj ->
                             'T option
 
@@ -1841,7 +1841,7 @@ module TypeScript =
                     /// </param>
                     abstract member findIndex:
                         predicate:
-                            TypeScript.Reflect.Exports.apply.argumentsList.findIndex.predicate *
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.FindIndex.Predicate *
                         ?thisArg: obj ->
                             float
 
@@ -1851,7 +1851,7 @@ module TypeScript =
                     abstract member toLocaleString:
                         locales: string *
                         ?options:
-                            TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options ->
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options ->
                             string
 
                     /// <summary>
@@ -1860,7 +1860,7 @@ module TypeScript =
                     abstract member toLocaleString:
                         locales: ResizeArray<string> *
                         ?options:
-                            TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options ->
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options ->
                             string
 
                     /// <summary>
@@ -1904,7 +1904,7 @@ module TypeScript =
                     /// thisArg is omitted, undefined is used as the this value.
                     /// </param>
                     abstract member flatMap<'U, 'This> :
-                        callback: TypeScript.Reflect.Exports.apply.argumentsList.flatMap.callback *
+                        callback: TypeScript.Reflect.Exports.Apply.ArgumentsList.FlatMap.Callback *
                         ?thisArg: 'This ->
                             ResizeArray<'U>
 
@@ -1939,7 +1939,7 @@ module TypeScript =
                     /// </param>
                     abstract member findLast<'S> :
                         predicate:
-                            TypeScript.Reflect.Exports.apply.argumentsList.findLast.predicate<'T> *
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.FindLast.Predicate<'T> *
                         ?thisArg: obj ->
                             'S option
 
@@ -1949,7 +1949,7 @@ module TypeScript =
                     /// </summary>
                     abstract member findLast:
                         predicate:
-                            TypeScript.Reflect.Exports.apply.argumentsList.findLast.predicate_1<'T> *
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.FindLast.Predicate_1<'T> *
                         ?thisArg: obj ->
                             'T option
 
@@ -1968,7 +1968,7 @@ module TypeScript =
                     /// </param>
                     abstract member findLastIndex:
                         predicate:
-                            TypeScript.Reflect.Exports.apply.argumentsList.findLastIndex.predicate *
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.FindLastIndex.Predicate *
                         ?thisArg: obj ->
                             float
 
@@ -1990,7 +1990,7 @@ module TypeScript =
                     /// </param>
                     abstract member toSorted:
                         ?compareFn:
-                            TypeScript.Reflect.Exports.apply.argumentsList.toSorted.compareFn ->
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.ToSorted.CompareFn ->
                             ResizeArray<obj>
 
                     /// <summary>
@@ -2114,7 +2114,7 @@ module TypeScript =
                     /// </param>
                     abstract member every:
                         predicate:
-                            TypeScript.Reflect.Exports.apply.argumentsList.every.predicate<'T> *
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.Every.Predicate<'T> *
                         ?thisArg: obj ->
                             bool
 
@@ -2132,7 +2132,7 @@ module TypeScript =
                     /// </param>
                     abstract member every:
                         predicate:
-                            TypeScript.Reflect.Exports.apply.argumentsList.every.predicate_1<'T> *
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.Every.Predicate_1<'T> *
                         ?thisArg: obj ->
                             bool
 
@@ -2149,7 +2149,7 @@ module TypeScript =
                     /// If thisArg is omitted, undefined is used as the this value.
                     /// </param>
                     abstract member some:
-                        predicate: TypeScript.Reflect.Exports.apply.argumentsList.some.predicate *
+                        predicate: TypeScript.Reflect.Exports.Apply.ArgumentsList.Some.Predicate *
                         ?thisArg: obj ->
                             bool
 
@@ -2164,7 +2164,7 @@ module TypeScript =
                     /// </param>
                     abstract member forEach:
                         callbackfn:
-                            TypeScript.Reflect.Exports.apply.argumentsList.forEach.callbackfn *
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.ForEach.Callbackfn *
                         ?thisArg: obj ->
                             unit
 
@@ -2178,7 +2178,7 @@ module TypeScript =
                     /// An object to which the this keyword can refer in the callbackfn function. If thisArg is omitted, undefined is used as the this value.
                     /// </param>
                     abstract member map<'U> :
-                        callbackfn: TypeScript.Reflect.Exports.apply.argumentsList.map.callbackfn *
+                        callbackfn: TypeScript.Reflect.Exports.Apply.ArgumentsList.Map.Callbackfn *
                         ?thisArg: obj ->
                             ResizeArray<'U>
 
@@ -2193,7 +2193,7 @@ module TypeScript =
                     /// </param>
                     abstract member filter<'S> :
                         predicate:
-                            TypeScript.Reflect.Exports.apply.argumentsList.filter.predicate<'T> *
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.Filter.Predicate<'T> *
                         ?thisArg: obj ->
                             ResizeArray<'S>
 
@@ -2208,7 +2208,7 @@ module TypeScript =
                     /// </param>
                     abstract member filter:
                         predicate:
-                            TypeScript.Reflect.Exports.apply.argumentsList.filter.predicate_1<'T> *
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.Filter.Predicate_1<'T> *
                         ?thisArg: obj ->
                             ResizeArray<'T>
 
@@ -2223,7 +2223,7 @@ module TypeScript =
                     /// </param>
                     abstract member reduce:
                         callbackfn:
-                            TypeScript.Reflect.Exports.apply.argumentsList.reduce.callbackfn<'T> ->
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.Reduce.Callbackfn<'T> ->
                             'T
 
                     /// <summary>
@@ -2231,7 +2231,7 @@ module TypeScript =
                     /// </summary>
                     abstract member reduce:
                         callbackfn:
-                            TypeScript.Reflect.Exports.apply.argumentsList.reduce.callbackfn<'T> *
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.Reduce.Callbackfn<'T> *
                         initialValue: 'T ->
                             'T
 
@@ -2246,7 +2246,7 @@ module TypeScript =
                     /// </param>
                     abstract member reduce<'U> :
                         callbackfn:
-                            TypeScript.Reflect.Exports.apply.argumentsList.reduce.callbackfn_1<
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.Reduce.Callbackfn_1<
                                 'U,
                                 'T
                              > *
@@ -2264,7 +2264,7 @@ module TypeScript =
                     /// </param>
                     abstract member reduceRight:
                         callbackfn:
-                            TypeScript.Reflect.Exports.apply.argumentsList.reduceRight.callbackfn<'T> ->
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.ReduceRight.Callbackfn<'T> ->
                             'T
 
                     /// <summary>
@@ -2272,7 +2272,7 @@ module TypeScript =
                     /// </summary>
                     abstract member reduceRight:
                         callbackfn:
-                            TypeScript.Reflect.Exports.apply.argumentsList.reduceRight.callbackfn<'T> *
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.ReduceRight.Callbackfn<'T> *
                         initialValue: 'T ->
                             'T
 
@@ -2287,71 +2287,71 @@ module TypeScript =
                     /// </param>
                     abstract member reduceRight<'U> :
                         callbackfn:
-                            TypeScript.Reflect.Exports.apply.argumentsList.reduceRight.callbackfn_1<
+                            TypeScript.Reflect.Exports.Apply.ArgumentsList.ReduceRight.Callbackfn_1<
                                 'U,
                                 'T
                              > *
                         initialValue: 'U ->
                             'U
 
-                module argumentsList =
+                module ArgumentsList =
 
-                    module find =
+                    module Find =
 
-                        type predicate<'T> =
+                        type Predicate<'T> =
                             delegate of value: 'T * index: float * obj: ResizeArray<'T> -> bool
 
-                        type predicate_1<'T> =
+                        type Predicate_1<'T> =
                             delegate of value: 'T * index: float * obj: ResizeArray<'T> -> unit
 
-                    module findIndex =
+                    module FindIndex =
 
-                        type predicate =
+                        type Predicate =
                             delegate of value: obj * index: float * obj: ResizeArray<obj> -> unit
 
-                    module toLocaleString =
+                    module ToLocaleString =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type options =
+                        type Options =
                             abstract member numberingSystem: string option with get, set
 
                             abstract member compactDisplay:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.compactDisplay option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.CompactDisplay option with get, set
 
                             abstract member notation:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.notation option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.Notation option with get, set
 
                             abstract member signDisplay: obj option with get, set
                             abstract member unit: string option with get, set
 
                             abstract member unitDisplay:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.unitDisplay option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.UnitDisplay option with get, set
 
                             abstract member currencySign:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.currencySign option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.CurrencySign option with get, set
 
                             abstract member roundingPriority:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.roundingPriority option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.RoundingPriority option with get, set
 
                             abstract member roundingIncrement:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.roundingIncrement option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.RoundingIncrement option with get, set
 
                             abstract member roundingMode:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.roundingMode option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.RoundingMode option with get, set
 
                             abstract member trailingZeroDisplay:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.trailingZeroDisplay option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.TrailingZeroDisplay option with get, set
 
                             abstract member localeMatcher:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.localeMatcher option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.LocaleMatcher option with get, set
 
                             abstract member style: obj option with get, set
                             abstract member currency: string option with get, set
                             abstract member currencyDisplay: obj option with get, set
 
                             abstract member useGrouping:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.useGrouping option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.UseGrouping option with get, set
 
                             abstract member minimumIntegerDigits: float option with get, set
                             abstract member minimumFractionDigits: float option with get, set
@@ -2361,49 +2361,49 @@ module TypeScript =
                             abstract member calendar: string option with get, set
 
                             abstract member dayPeriod:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.dayPeriod option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.DayPeriod option with get, set
 
                             abstract member dateStyle:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.dateStyle option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.DateStyle option with get, set
 
                             abstract member timeStyle:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.timeStyle option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.TimeStyle option with get, set
 
                             abstract member hourCycle:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.hourCycle option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.HourCycle option with get, set
 
                             abstract member formatMatcher:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.formatMatcher option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.FormatMatcher option with get, set
 
                             abstract member fractionalSecondDigits:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.fractionalSecondDigits option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.FractionalSecondDigits option with get, set
 
                             abstract member weekday:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.weekday option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.Weekday option with get, set
 
                             abstract member era:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.era option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.Era option with get, set
 
                             abstract member year:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.year option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.Year option with get, set
 
                             abstract member month:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.month option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.Month option with get, set
 
                             abstract member day:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.day option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.Day option with get, set
 
                             abstract member hour:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.hour option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.Hour option with get, set
 
                             abstract member minute:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.minute option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.Minute option with get, set
 
                             abstract member second:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.second option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.Second option with get, set
 
                             abstract member timeZoneName:
-                                TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.timeZoneName option with get, set
+                                TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.TimeZoneName option with get, set
 
                             abstract member hour12: bool option with get, set
                             abstract member timeZone: string option with get, set
@@ -2413,30 +2413,30 @@ module TypeScript =
                                 (
                                     ?numberingSystem: string,
                                     ?compactDisplay:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.compactDisplay,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.CompactDisplay,
                                     ?notation:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.notation,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.Notation,
                                     ?signDisplay: obj,
                                     ?unit: string,
                                     ?unitDisplay:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.unitDisplay,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.UnitDisplay,
                                     ?currencySign:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.currencySign,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.CurrencySign,
                                     ?roundingPriority:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.roundingPriority,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.RoundingPriority,
                                     ?roundingIncrement:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.roundingIncrement,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.RoundingIncrement,
                                     ?roundingMode:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.roundingMode,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.RoundingMode,
                                     ?trailingZeroDisplay:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.trailingZeroDisplay,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.TrailingZeroDisplay,
                                     ?localeMatcher:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.localeMatcher,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.LocaleMatcher,
                                     ?style: obj,
                                     ?currency: string,
                                     ?currencyDisplay: obj,
                                     ?useGrouping:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.useGrouping,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.UseGrouping,
                                     ?minimumIntegerDigits: float,
                                     ?minimumFractionDigits: float,
                                     ?maximumFractionDigits: float,
@@ -2444,53 +2444,53 @@ module TypeScript =
                                     ?maximumSignificantDigits: float,
                                     ?calendar: string,
                                     ?dayPeriod:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.dayPeriod,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.DayPeriod,
                                     ?dateStyle:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.dateStyle,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.DateStyle,
                                     ?timeStyle:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.timeStyle,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.TimeStyle,
                                     ?hourCycle:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.hourCycle,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.HourCycle,
                                     ?formatMatcher:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.formatMatcher,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.FormatMatcher,
                                     ?fractionalSecondDigits:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.fractionalSecondDigits,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.FractionalSecondDigits,
                                     ?weekday:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.weekday,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.Weekday,
                                     ?era:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.era,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.Era,
                                     ?year:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.year,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.Year,
                                     ?month:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.month,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.Month,
                                     ?day:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.day,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.Day,
                                     ?hour:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.hour,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.Hour,
                                     ?minute:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.minute,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.Minute,
                                     ?second:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.second,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.Second,
                                     ?timeZoneName:
-                                        TypeScript.Reflect.Exports.apply.argumentsList.toLocaleString.options.timeZoneName,
+                                        TypeScript.Reflect.Exports.Apply.ArgumentsList.ToLocaleString.Options.TimeZoneName,
                                     ?hour12: bool,
                                     ?timeZone: string
                                 )
-                                : options
+                                : Options
                                 =
                                 nativeOnly
 
-                        module options =
+                        module Options =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type compactDisplay =
+                            type CompactDisplay =
                                 | short
                                 | long
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type notation =
+                            type Notation =
                                 | standard
                                 | scientific
                                 | engineering
@@ -2498,26 +2498,26 @@ module TypeScript =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type unitDisplay =
+                            type UnitDisplay =
                                 | short
                                 | long
                                 | narrow
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type currencySign =
+                            type CurrencySign =
                                 | standard
                                 | accounting
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type roundingPriority =
+                            type RoundingPriority =
                                 | auto
                                 | morePrecision
                                 | lessPrecision
 
                             [<RequireQualifiedAccess>]
-                            type roundingIncrement =
+                            type RoundingIncrement =
                                 | ``1`` = 1
                                 | ``2`` = 2
                                 | ``5`` = 5
@@ -2536,7 +2536,7 @@ module TypeScript =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type roundingMode =
+                            type RoundingMode =
                                 | ceil
                                 | floor
                                 | expand
@@ -2549,35 +2549,35 @@ module TypeScript =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type trailingZeroDisplay =
+                            type TrailingZeroDisplay =
                                 | auto
                                 | stripIfInteger
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type localeMatcher =
+                            type LocaleMatcher =
                                 | lookup
                                 | ``best fit``
 
                             [<RequireQualifiedAccess>]
                             [<Erase(CaseRules.None)>]
-                            type useGrouping =
+                            type UseGrouping =
                                 | ``true``
                                 | ``false``
                                 | Case1 of bool
                                 | Case2 of obj
 
                                 [<Emit("$0")>]
-                                static member op_Implicit(value: bool) : useGrouping = nativeOnly
+                                static member op_Implicit(value: bool) : UseGrouping = nativeOnly
 
                                 [<Emit("$0")>]
-                                static member op_ErasedCast(value: bool) : useGrouping = nativeOnly
+                                static member op_ErasedCast(value: bool) : UseGrouping = nativeOnly
 
                                 [<Emit("$0")>]
-                                static member op_Implicit(value: obj) : useGrouping = nativeOnly
+                                static member op_Implicit(value: obj) : UseGrouping = nativeOnly
 
                                 [<Emit("$0")>]
-                                static member op_ErasedCast(value: obj) : useGrouping = nativeOnly
+                                static member op_ErasedCast(value: obj) : UseGrouping = nativeOnly
 
                                 /// Unchecked, the value as <c>Case1</c> whatever case it holds
                                 [<Emit("$0")>]
@@ -2589,14 +2589,14 @@ module TypeScript =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type dayPeriod =
+                            type DayPeriod =
                                 | short
                                 | long
                                 | narrow
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type dateStyle =
+                            type DateStyle =
                                 | short
                                 | long
                                 | full
@@ -2604,7 +2604,7 @@ module TypeScript =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type timeStyle =
+                            type TimeStyle =
                                 | short
                                 | long
                                 | full
@@ -2612,7 +2612,7 @@ module TypeScript =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type hourCycle =
+                            type HourCycle =
                                 | h11
                                 | h12
                                 | h23
@@ -2620,39 +2620,39 @@ module TypeScript =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type formatMatcher =
+                            type FormatMatcher =
                                 | ``best fit``
                                 | basic
 
                             [<RequireQualifiedAccess>]
-                            type fractionalSecondDigits =
+                            type FractionalSecondDigits =
                                 | ``1`` = 1
                                 | ``2`` = 2
                                 | ``3`` = 3
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type weekday =
+                            type Weekday =
                                 | long
                                 | short
                                 | narrow
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type era =
+                            type Era =
                                 | long
                                 | short
                                 | narrow
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type year =
+                            type Year =
                                 | numeric
                                 | ``2-digit``
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type month =
+                            type Month =
                                 | numeric
                                 | ``2-digit``
                                 | long
@@ -2661,31 +2661,31 @@ module TypeScript =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type day =
+                            type Day =
                                 | numeric
                                 | ``2-digit``
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type hour =
+                            type Hour =
                                 | numeric
                                 | ``2-digit``
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type minute =
+                            type Minute =
                                 | numeric
                                 | ``2-digit``
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type second =
+                            type Second =
                                 | numeric
                                 | ``2-digit``
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type timeZoneName =
+                            type TimeZoneName =
                                 | short
                                 | long
                                 | shortOffset
@@ -2693,64 +2693,64 @@ module TypeScript =
                                 | shortGeneric
                                 | longGeneric
 
-                    module flatMap =
+                    module FlatMap =
 
-                        type callback =
+                        type Callback =
                             delegate of
                                 value: obj * index: float * array: ResizeArray<obj> ->
                                     U2<obj, ResizeArray<obj>>
 
-                    module findLast =
+                    module FindLast =
 
-                        type predicate<'T> =
+                        type Predicate<'T> =
                             delegate of value: 'T * index: float * array: ResizeArray<'T> -> bool
 
-                        type predicate_1<'T> =
+                        type Predicate_1<'T> =
                             delegate of value: 'T * index: float * array: ResizeArray<'T> -> unit
 
-                    module findLastIndex =
+                    module FindLastIndex =
 
-                        type predicate =
+                        type Predicate =
                             delegate of value: obj * index: float * array: ResizeArray<obj> -> unit
 
-                    module toSorted =
+                    module ToSorted =
 
-                        type compareFn = delegate of a: obj * b: obj -> float
+                        type CompareFn = delegate of a: obj * b: obj -> float
 
-                    module every =
+                    module Every =
 
-                        type predicate<'T> =
+                        type Predicate<'T> =
                             delegate of value: 'T * index: float * array: ResizeArray<'T> -> bool
 
-                        type predicate_1<'T> =
+                        type Predicate_1<'T> =
                             delegate of value: 'T * index: float * array: ResizeArray<'T> -> unit
 
-                    module some =
+                    module Some =
 
-                        type predicate =
+                        type Predicate =
                             delegate of value: obj * index: float * array: ResizeArray<obj> -> unit
 
-                    module forEach =
+                    module ForEach =
 
-                        type callbackfn =
+                        type Callbackfn =
                             delegate of value: obj * index: float * array: ResizeArray<obj> -> unit
 
-                    module map =
+                    module Map =
 
-                        type callbackfn =
+                        type Callbackfn =
                             delegate of value: obj * index: float * array: ResizeArray<obj> -> obj
 
-                    module filter =
+                    module Filter =
 
-                        type predicate<'T> =
+                        type Predicate<'T> =
                             delegate of value: 'T * index: float * array: ResizeArray<'T> -> bool
 
-                        type predicate_1<'T> =
+                        type Predicate_1<'T> =
                             delegate of value: 'T * index: float * array: ResizeArray<'T> -> unit
 
-                    module reduce =
+                    module Reduce =
 
-                        type callbackfn<'T> =
+                        type Callbackfn<'T> =
                             delegate of
                                 previousValue: 'T *
                                 currentValue: 'T *
@@ -2758,7 +2758,7 @@ module TypeScript =
                                 array: ResizeArray<'T> ->
                                     'T
 
-                        type callbackfn_1<'U, 'T> =
+                        type Callbackfn_1<'U, 'T> =
                             delegate of
                                 previousValue: 'U *
                                 currentValue: 'T *
@@ -2766,9 +2766,9 @@ module TypeScript =
                                 array: ResizeArray<'T> ->
                                     'U
 
-                    module reduceRight =
+                    module ReduceRight =
 
-                        type callbackfn<'T> =
+                        type Callbackfn<'T> =
                             delegate of
                                 previousValue: 'T *
                                 currentValue: 'T *
@@ -2776,7 +2776,7 @@ module TypeScript =
                                 array: ResizeArray<'T> ->
                                     'T
 
-                        type callbackfn_1<'U, 'T> =
+                        type Callbackfn_1<'U, 'T> =
                             delegate of
                                 previousValue: 'U *
                                 currentValue: 'T *
@@ -2784,17 +2784,17 @@ module TypeScript =
                                 array: ResizeArray<'T> ->
                                     'U
 
-            module construct =
+            module Construct =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type target<'R, 'A> =
+                type Target<'R, 'A> =
                     [<EmitConstructor>]
                     abstract member Create: [<ParamArray>] args: obj[] -> 'R
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type argumentsList<'T> =
+                type ArgumentsList<'T> =
                     /// <summary>
                     /// Returns the value of the first element in the array where predicate is true, and undefined
                     /// otherwise.
@@ -2810,7 +2810,7 @@ module TypeScript =
                     /// </param>
                     abstract member find<'S> :
                         predicate:
-                            TypeScript.Reflect.Exports.construct.argumentsList.find.predicate<'T> *
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.Find.Predicate<'T> *
                         ?thisArg: obj ->
                             'S option
 
@@ -2820,7 +2820,7 @@ module TypeScript =
                     /// </summary>
                     abstract member find:
                         predicate:
-                            TypeScript.Reflect.Exports.construct.argumentsList.find.predicate_1<'T> *
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.Find.Predicate_1<'T> *
                         ?thisArg: obj ->
                             'T option
 
@@ -2839,7 +2839,7 @@ module TypeScript =
                     /// </param>
                     abstract member findIndex:
                         predicate:
-                            TypeScript.Reflect.Exports.construct.argumentsList.findIndex.predicate *
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.FindIndex.Predicate *
                         ?thisArg: obj ->
                             float
 
@@ -2849,7 +2849,7 @@ module TypeScript =
                     abstract member toLocaleString:
                         locales: string *
                         ?options:
-                            TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options ->
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options ->
                             string
 
                     /// <summary>
@@ -2858,7 +2858,7 @@ module TypeScript =
                     abstract member toLocaleString:
                         locales: ResizeArray<string> *
                         ?options:
-                            TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options ->
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options ->
                             string
 
                     /// <summary>
@@ -2903,7 +2903,7 @@ module TypeScript =
                     /// </param>
                     abstract member flatMap<'U, 'This> :
                         callback:
-                            TypeScript.Reflect.Exports.construct.argumentsList.flatMap.callback *
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.FlatMap.Callback *
                         ?thisArg: 'This ->
                             ResizeArray<'U>
 
@@ -2938,7 +2938,7 @@ module TypeScript =
                     /// </param>
                     abstract member findLast<'S> :
                         predicate:
-                            TypeScript.Reflect.Exports.construct.argumentsList.findLast.predicate<'T> *
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.FindLast.Predicate<'T> *
                         ?thisArg: obj ->
                             'S option
 
@@ -2948,7 +2948,7 @@ module TypeScript =
                     /// </summary>
                     abstract member findLast:
                         predicate:
-                            TypeScript.Reflect.Exports.construct.argumentsList.findLast.predicate_1<
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.FindLast.Predicate_1<
                                 'T
                              > *
                         ?thisArg: obj ->
@@ -2969,7 +2969,7 @@ module TypeScript =
                     /// </param>
                     abstract member findLastIndex:
                         predicate:
-                            TypeScript.Reflect.Exports.construct.argumentsList.findLastIndex.predicate *
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.FindLastIndex.Predicate *
                         ?thisArg: obj ->
                             float
 
@@ -2991,7 +2991,7 @@ module TypeScript =
                     /// </param>
                     abstract member toSorted:
                         ?compareFn:
-                            TypeScript.Reflect.Exports.construct.argumentsList.toSorted.compareFn ->
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.ToSorted.CompareFn ->
                             ResizeArray<obj>
 
                     /// <summary>
@@ -3115,7 +3115,7 @@ module TypeScript =
                     /// </param>
                     abstract member every:
                         predicate:
-                            TypeScript.Reflect.Exports.construct.argumentsList.every.predicate<'T> *
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.Every.Predicate<'T> *
                         ?thisArg: obj ->
                             bool
 
@@ -3133,7 +3133,7 @@ module TypeScript =
                     /// </param>
                     abstract member every:
                         predicate:
-                            TypeScript.Reflect.Exports.construct.argumentsList.every.predicate_1<'T> *
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.Every.Predicate_1<'T> *
                         ?thisArg: obj ->
                             bool
 
@@ -3150,7 +3150,7 @@ module TypeScript =
                     /// If thisArg is omitted, undefined is used as the this value.
                     /// </param>
                     abstract member some:
-                        predicate: TypeScript.Reflect.Exports.construct.argumentsList.some.predicate *
+                        predicate: TypeScript.Reflect.Exports.Construct.ArgumentsList.Some.Predicate *
                         ?thisArg: obj ->
                             bool
 
@@ -3165,7 +3165,7 @@ module TypeScript =
                     /// </param>
                     abstract member forEach:
                         callbackfn:
-                            TypeScript.Reflect.Exports.construct.argumentsList.forEach.callbackfn *
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.ForEach.Callbackfn *
                         ?thisArg: obj ->
                             unit
 
@@ -3180,7 +3180,7 @@ module TypeScript =
                     /// </param>
                     abstract member map<'U> :
                         callbackfn:
-                            TypeScript.Reflect.Exports.construct.argumentsList.map.callbackfn *
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.Map.Callbackfn *
                         ?thisArg: obj ->
                             ResizeArray<'U>
 
@@ -3195,7 +3195,7 @@ module TypeScript =
                     /// </param>
                     abstract member filter<'S> :
                         predicate:
-                            TypeScript.Reflect.Exports.construct.argumentsList.filter.predicate<'T> *
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.Filter.Predicate<'T> *
                         ?thisArg: obj ->
                             ResizeArray<'S>
 
@@ -3210,7 +3210,7 @@ module TypeScript =
                     /// </param>
                     abstract member filter:
                         predicate:
-                            TypeScript.Reflect.Exports.construct.argumentsList.filter.predicate_1<'T> *
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.Filter.Predicate_1<'T> *
                         ?thisArg: obj ->
                             ResizeArray<'T>
 
@@ -3225,7 +3225,7 @@ module TypeScript =
                     /// </param>
                     abstract member reduce:
                         callbackfn:
-                            TypeScript.Reflect.Exports.construct.argumentsList.reduce.callbackfn<'T> ->
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.Reduce.Callbackfn<'T> ->
                             'T
 
                     /// <summary>
@@ -3233,7 +3233,7 @@ module TypeScript =
                     /// </summary>
                     abstract member reduce:
                         callbackfn:
-                            TypeScript.Reflect.Exports.construct.argumentsList.reduce.callbackfn<'T> *
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.Reduce.Callbackfn<'T> *
                         initialValue: 'T ->
                             'T
 
@@ -3248,7 +3248,7 @@ module TypeScript =
                     /// </param>
                     abstract member reduce<'U> :
                         callbackfn:
-                            TypeScript.Reflect.Exports.construct.argumentsList.reduce.callbackfn_1<
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.Reduce.Callbackfn_1<
                                 'U,
                                 'T
                              > *
@@ -3266,7 +3266,7 @@ module TypeScript =
                     /// </param>
                     abstract member reduceRight:
                         callbackfn:
-                            TypeScript.Reflect.Exports.construct.argumentsList.reduceRight.callbackfn<
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.ReduceRight.Callbackfn<
                                 'T
                              > ->
                             'T
@@ -3276,7 +3276,7 @@ module TypeScript =
                     /// </summary>
                     abstract member reduceRight:
                         callbackfn:
-                            TypeScript.Reflect.Exports.construct.argumentsList.reduceRight.callbackfn<
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.ReduceRight.Callbackfn<
                                 'T
                              > *
                         initialValue: 'T ->
@@ -3293,7 +3293,7 @@ module TypeScript =
                     /// </param>
                     abstract member reduceRight<'U> :
                         callbackfn:
-                            TypeScript.Reflect.Exports.construct.argumentsList.reduceRight.callbackfn_1<
+                            TypeScript.Reflect.Exports.Construct.ArgumentsList.ReduceRight.Callbackfn_1<
                                 'U,
                                 'T
                              > *
@@ -3302,68 +3302,68 @@ module TypeScript =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type newTarget =
+                type NewTarget =
                     [<EmitConstructor>]
                     abstract member Create: [<ParamArray>] args: obj[] -> obj
 
-                module argumentsList =
+                module ArgumentsList =
 
-                    module find =
+                    module Find =
 
-                        type predicate<'T> =
+                        type Predicate<'T> =
                             delegate of value: 'T * index: float * obj: ResizeArray<'T> -> bool
 
-                        type predicate_1<'T> =
+                        type Predicate_1<'T> =
                             delegate of value: 'T * index: float * obj: ResizeArray<'T> -> unit
 
-                    module findIndex =
+                    module FindIndex =
 
-                        type predicate =
+                        type Predicate =
                             delegate of value: obj * index: float * obj: ResizeArray<obj> -> unit
 
-                    module toLocaleString =
+                    module ToLocaleString =
 
                         [<AllowNullLiteral>]
                         [<Interface>]
-                        type options =
+                        type Options =
                             abstract member numberingSystem: string option with get, set
 
                             abstract member compactDisplay:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.compactDisplay option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.CompactDisplay option with get, set
 
                             abstract member notation:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.notation option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.Notation option with get, set
 
                             abstract member signDisplay: obj option with get, set
                             abstract member unit: string option with get, set
 
                             abstract member unitDisplay:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.unitDisplay option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.UnitDisplay option with get, set
 
                             abstract member currencySign:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.currencySign option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.CurrencySign option with get, set
 
                             abstract member roundingPriority:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.roundingPriority option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.RoundingPriority option with get, set
 
                             abstract member roundingIncrement:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.roundingIncrement option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.RoundingIncrement option with get, set
 
                             abstract member roundingMode:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.roundingMode option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.RoundingMode option with get, set
 
                             abstract member trailingZeroDisplay:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.trailingZeroDisplay option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.TrailingZeroDisplay option with get, set
 
                             abstract member localeMatcher:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.localeMatcher option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.LocaleMatcher option with get, set
 
                             abstract member style: obj option with get, set
                             abstract member currency: string option with get, set
                             abstract member currencyDisplay: obj option with get, set
 
                             abstract member useGrouping:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.useGrouping option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.UseGrouping option with get, set
 
                             abstract member minimumIntegerDigits: float option with get, set
                             abstract member minimumFractionDigits: float option with get, set
@@ -3373,49 +3373,49 @@ module TypeScript =
                             abstract member calendar: string option with get, set
 
                             abstract member dayPeriod:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.dayPeriod option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.DayPeriod option with get, set
 
                             abstract member dateStyle:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.dateStyle option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.DateStyle option with get, set
 
                             abstract member timeStyle:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.timeStyle option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.TimeStyle option with get, set
 
                             abstract member hourCycle:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.hourCycle option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.HourCycle option with get, set
 
                             abstract member formatMatcher:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.formatMatcher option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.FormatMatcher option with get, set
 
                             abstract member fractionalSecondDigits:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.fractionalSecondDigits option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.FractionalSecondDigits option with get, set
 
                             abstract member weekday:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.weekday option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.Weekday option with get, set
 
                             abstract member era:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.era option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.Era option with get, set
 
                             abstract member year:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.year option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.Year option with get, set
 
                             abstract member month:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.month option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.Month option with get, set
 
                             abstract member day:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.day option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.Day option with get, set
 
                             abstract member hour:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.hour option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.Hour option with get, set
 
                             abstract member minute:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.minute option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.Minute option with get, set
 
                             abstract member second:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.second option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.Second option with get, set
 
                             abstract member timeZoneName:
-                                TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.timeZoneName option with get, set
+                                TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.TimeZoneName option with get, set
 
                             abstract member hour12: bool option with get, set
                             abstract member timeZone: string option with get, set
@@ -3425,30 +3425,30 @@ module TypeScript =
                                 (
                                     ?numberingSystem: string,
                                     ?compactDisplay:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.compactDisplay,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.CompactDisplay,
                                     ?notation:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.notation,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.Notation,
                                     ?signDisplay: obj,
                                     ?unit: string,
                                     ?unitDisplay:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.unitDisplay,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.UnitDisplay,
                                     ?currencySign:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.currencySign,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.CurrencySign,
                                     ?roundingPriority:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.roundingPriority,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.RoundingPriority,
                                     ?roundingIncrement:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.roundingIncrement,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.RoundingIncrement,
                                     ?roundingMode:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.roundingMode,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.RoundingMode,
                                     ?trailingZeroDisplay:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.trailingZeroDisplay,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.TrailingZeroDisplay,
                                     ?localeMatcher:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.localeMatcher,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.LocaleMatcher,
                                     ?style: obj,
                                     ?currency: string,
                                     ?currencyDisplay: obj,
                                     ?useGrouping:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.useGrouping,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.UseGrouping,
                                     ?minimumIntegerDigits: float,
                                     ?minimumFractionDigits: float,
                                     ?maximumFractionDigits: float,
@@ -3456,53 +3456,53 @@ module TypeScript =
                                     ?maximumSignificantDigits: float,
                                     ?calendar: string,
                                     ?dayPeriod:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.dayPeriod,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.DayPeriod,
                                     ?dateStyle:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.dateStyle,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.DateStyle,
                                     ?timeStyle:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.timeStyle,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.TimeStyle,
                                     ?hourCycle:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.hourCycle,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.HourCycle,
                                     ?formatMatcher:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.formatMatcher,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.FormatMatcher,
                                     ?fractionalSecondDigits:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.fractionalSecondDigits,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.FractionalSecondDigits,
                                     ?weekday:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.weekday,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.Weekday,
                                     ?era:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.era,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.Era,
                                     ?year:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.year,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.Year,
                                     ?month:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.month,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.Month,
                                     ?day:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.day,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.Day,
                                     ?hour:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.hour,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.Hour,
                                     ?minute:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.minute,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.Minute,
                                     ?second:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.second,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.Second,
                                     ?timeZoneName:
-                                        TypeScript.Reflect.Exports.construct.argumentsList.toLocaleString.options.timeZoneName,
+                                        TypeScript.Reflect.Exports.Construct.ArgumentsList.ToLocaleString.Options.TimeZoneName,
                                     ?hour12: bool,
                                     ?timeZone: string
                                 )
-                                : options
+                                : Options
                                 =
                                 nativeOnly
 
-                        module options =
+                        module Options =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type compactDisplay =
+                            type CompactDisplay =
                                 | short
                                 | long
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type notation =
+                            type Notation =
                                 | standard
                                 | scientific
                                 | engineering
@@ -3510,26 +3510,26 @@ module TypeScript =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type unitDisplay =
+                            type UnitDisplay =
                                 | short
                                 | long
                                 | narrow
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type currencySign =
+                            type CurrencySign =
                                 | standard
                                 | accounting
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type roundingPriority =
+                            type RoundingPriority =
                                 | auto
                                 | morePrecision
                                 | lessPrecision
 
                             [<RequireQualifiedAccess>]
-                            type roundingIncrement =
+                            type RoundingIncrement =
                                 | ``1`` = 1
                                 | ``2`` = 2
                                 | ``5`` = 5
@@ -3548,7 +3548,7 @@ module TypeScript =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type roundingMode =
+                            type RoundingMode =
                                 | ceil
                                 | floor
                                 | expand
@@ -3561,35 +3561,35 @@ module TypeScript =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type trailingZeroDisplay =
+                            type TrailingZeroDisplay =
                                 | auto
                                 | stripIfInteger
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type localeMatcher =
+                            type LocaleMatcher =
                                 | lookup
                                 | ``best fit``
 
                             [<RequireQualifiedAccess>]
                             [<Erase(CaseRules.None)>]
-                            type useGrouping =
+                            type UseGrouping =
                                 | ``true``
                                 | ``false``
                                 | Case1 of bool
                                 | Case2 of obj
 
                                 [<Emit("$0")>]
-                                static member op_Implicit(value: bool) : useGrouping = nativeOnly
+                                static member op_Implicit(value: bool) : UseGrouping = nativeOnly
 
                                 [<Emit("$0")>]
-                                static member op_ErasedCast(value: bool) : useGrouping = nativeOnly
+                                static member op_ErasedCast(value: bool) : UseGrouping = nativeOnly
 
                                 [<Emit("$0")>]
-                                static member op_Implicit(value: obj) : useGrouping = nativeOnly
+                                static member op_Implicit(value: obj) : UseGrouping = nativeOnly
 
                                 [<Emit("$0")>]
-                                static member op_ErasedCast(value: obj) : useGrouping = nativeOnly
+                                static member op_ErasedCast(value: obj) : UseGrouping = nativeOnly
 
                                 /// Unchecked, the value as <c>Case1</c> whatever case it holds
                                 [<Emit("$0")>]
@@ -3601,14 +3601,14 @@ module TypeScript =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type dayPeriod =
+                            type DayPeriod =
                                 | short
                                 | long
                                 | narrow
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type dateStyle =
+                            type DateStyle =
                                 | short
                                 | long
                                 | full
@@ -3616,7 +3616,7 @@ module TypeScript =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type timeStyle =
+                            type TimeStyle =
                                 | short
                                 | long
                                 | full
@@ -3624,7 +3624,7 @@ module TypeScript =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type hourCycle =
+                            type HourCycle =
                                 | h11
                                 | h12
                                 | h23
@@ -3632,39 +3632,39 @@ module TypeScript =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type formatMatcher =
+                            type FormatMatcher =
                                 | ``best fit``
                                 | basic
 
                             [<RequireQualifiedAccess>]
-                            type fractionalSecondDigits =
+                            type FractionalSecondDigits =
                                 | ``1`` = 1
                                 | ``2`` = 2
                                 | ``3`` = 3
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type weekday =
+                            type Weekday =
                                 | long
                                 | short
                                 | narrow
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type era =
+                            type Era =
                                 | long
                                 | short
                                 | narrow
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type year =
+                            type Year =
                                 | numeric
                                 | ``2-digit``
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type month =
+                            type Month =
                                 | numeric
                                 | ``2-digit``
                                 | long
@@ -3673,31 +3673,31 @@ module TypeScript =
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type day =
+                            type Day =
                                 | numeric
                                 | ``2-digit``
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type hour =
+                            type Hour =
                                 | numeric
                                 | ``2-digit``
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type minute =
+                            type Minute =
                                 | numeric
                                 | ``2-digit``
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type second =
+                            type Second =
                                 | numeric
                                 | ``2-digit``
 
                             [<RequireQualifiedAccess>]
                             [<StringEnum(CaseRules.None)>]
-                            type timeZoneName =
+                            type TimeZoneName =
                                 | short
                                 | long
                                 | shortOffset
@@ -3705,64 +3705,64 @@ module TypeScript =
                                 | shortGeneric
                                 | longGeneric
 
-                    module flatMap =
+                    module FlatMap =
 
-                        type callback =
+                        type Callback =
                             delegate of
                                 value: obj * index: float * array: ResizeArray<obj> ->
                                     U2<obj, ResizeArray<obj>>
 
-                    module findLast =
+                    module FindLast =
 
-                        type predicate<'T> =
+                        type Predicate<'T> =
                             delegate of value: 'T * index: float * array: ResizeArray<'T> -> bool
 
-                        type predicate_1<'T> =
+                        type Predicate_1<'T> =
                             delegate of value: 'T * index: float * array: ResizeArray<'T> -> unit
 
-                    module findLastIndex =
+                    module FindLastIndex =
 
-                        type predicate =
+                        type Predicate =
                             delegate of value: obj * index: float * array: ResizeArray<obj> -> unit
 
-                    module toSorted =
+                    module ToSorted =
 
-                        type compareFn = delegate of a: obj * b: obj -> float
+                        type CompareFn = delegate of a: obj * b: obj -> float
 
-                    module every =
+                    module Every =
 
-                        type predicate<'T> =
+                        type Predicate<'T> =
                             delegate of value: 'T * index: float * array: ResizeArray<'T> -> bool
 
-                        type predicate_1<'T> =
+                        type Predicate_1<'T> =
                             delegate of value: 'T * index: float * array: ResizeArray<'T> -> unit
 
-                    module some =
+                    module Some =
 
-                        type predicate =
+                        type Predicate =
                             delegate of value: obj * index: float * array: ResizeArray<obj> -> unit
 
-                    module forEach =
+                    module ForEach =
 
-                        type callbackfn =
+                        type Callbackfn =
                             delegate of value: obj * index: float * array: ResizeArray<obj> -> unit
 
-                    module map =
+                    module Map =
 
-                        type callbackfn =
+                        type Callbackfn =
                             delegate of value: obj * index: float * array: ResizeArray<obj> -> obj
 
-                    module filter =
+                    module Filter =
 
-                        type predicate<'T> =
+                        type Predicate<'T> =
                             delegate of value: 'T * index: float * array: ResizeArray<'T> -> bool
 
-                        type predicate_1<'T> =
+                        type Predicate_1<'T> =
                             delegate of value: 'T * index: float * array: ResizeArray<'T> -> unit
 
-                    module reduce =
+                    module Reduce =
 
-                        type callbackfn<'T> =
+                        type Callbackfn<'T> =
                             delegate of
                                 previousValue: 'T *
                                 currentValue: 'T *
@@ -3770,7 +3770,7 @@ module TypeScript =
                                 array: ResizeArray<'T> ->
                                     'T
 
-                        type callbackfn_1<'U, 'T> =
+                        type Callbackfn_1<'U, 'T> =
                             delegate of
                                 previousValue: 'U *
                                 currentValue: 'T *
@@ -3778,9 +3778,9 @@ module TypeScript =
                                 array: ResizeArray<'T> ->
                                     'U
 
-                    module reduceRight =
+                    module ReduceRight =
 
-                        type callbackfn<'T> =
+                        type Callbackfn<'T> =
                             delegate of
                                 previousValue: 'T *
                                 currentValue: 'T *
@@ -3788,7 +3788,7 @@ module TypeScript =
                                 array: ResizeArray<'T> ->
                                     'T
 
-                        type callbackfn_1<'U, 'T> =
+                        type Callbackfn_1<'U, 'T> =
                             delegate of
                                 previousValue: 'U *
                                 currentValue: 'T *
@@ -3796,11 +3796,11 @@ module TypeScript =
                                 array: ResizeArray<'T> ->
                                     'U
 
-            module defineProperty =
+            module DefineProperty =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type attributes =
+                type Attributes =
                     abstract member configurable: bool option with get, set
                     abstract member enumerable: bool option with get, set
                     abstract member value: obj option with get, set
@@ -3818,7 +3818,7 @@ module TypeScript =
                             ?get: (unit -> unit),
                             ?set: (obj -> unit)
                         )
-                        : attributes
+                        : Attributes
                         =
                         nativeOnly
 
@@ -4291,7 +4291,7 @@ module TypeScript =
 
         [<EmitConstructor>]
         abstract member Create:
-            byteLength: float * ?options: SharedArrayBufferConstructor.Create.options ->
+            byteLength: float * ?options: SharedArrayBufferConstructor.Create.Options ->
                 TypeScript.SharedArrayBuffer
 
     [<AllowNullLiteral>]
@@ -4555,83 +4555,83 @@ module TypeScript =
 
     module ReadonlyMap =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn<'K, 'V> =
+            type Callbackfn<'K, 'V> =
                 delegate of value: 'V * key: 'K * map: TypeScript.ReadonlyMap<'K, 'V> -> unit
 
     module ReadonlySet =
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn<'T> =
+            type Callbackfn<'T> =
                 delegate of value: 'T * value2: 'T * set: TypeScript.ReadonlySet<'T> -> unit
 
     module ObjectConstructor =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getOwnPropertyDescriptors =
+        type GetOwnPropertyDescriptors =
             [<EmitIndexer>]
             abstract member Item: x: string -> TypeScript.PropertyDescriptor with get, set
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type fromEntries<'T> =
+        type FromEntries<'T> =
             [<EmitIndexer>]
             abstract member Item: k: string -> 'T with get, set
 
             [<Emit("Object.fromEntries($0)")>]
-            static member Create(entries: seq<string * 'T>) : fromEntries<'T> = nativeOnly
+            static member Create(entries: seq<string * 'T>) : FromEntries<'T> = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type fromEntries_1 =
+        type FromEntries_1 =
             [<EmitIndexer>]
             abstract member Item: k: string -> obj with get, set
 
             [<Emit("Object.fromEntries($0)")>]
-            static member Create(entries: seq<string * obj>) : fromEntries_1 = nativeOnly
+            static member Create(entries: seq<string * obj>) : FromEntries_1 = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type groupBy = interface end
+        type GroupBy = interface end
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type freeze = interface end
+        type Freeze = interface end
 
-        module values =
+        module Values =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type o<'T> =
+            type O<'T> =
                 [<EmitIndexer>]
                 abstract member Item: s: string -> 'T with get, set
 
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create(entries: seq<string * 'T>) : o<'T> = nativeOnly
+                static member Create(entries: seq<string * 'T>) : O<'T> = nativeOnly
 
-        module entries =
+        module Entries =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type o<'T> =
+            type O<'T> =
                 [<EmitIndexer>]
                 abstract member Item: s: string -> 'T with get, set
 
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create(entries: seq<string * 'T>) : o<'T> = nativeOnly
+                static member Create(entries: seq<string * 'T>) : O<'T> = nativeOnly
 
-        module groupBy =
+        module GroupBy =
 
-            type keySelector<'K, 'T> = delegate of item: 'T * index: float -> 'K
+            type KeySelector<'K, 'T> = delegate of item: 'T * index: float -> 'K
 
-        module defineProperty =
+        module DefineProperty =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type attributes =
+            type Attributes =
                 abstract member configurable: bool option with get, set
                 abstract member enumerable: bool option with get, set
                 abstract member value: obj option with get, set
@@ -4649,88 +4649,88 @@ module TypeScript =
                         ?get: (unit -> unit),
                         ?set: (obj -> unit)
                     )
-                    : attributes
+                    : Attributes
                     =
                     nativeOnly
 
     module ReadonlyArray =
 
-        module find =
+        module Find =
 
-            type predicate<'T> = delegate of value: 'T * index: float * obj: ResizeArray<'T> -> bool
+            type Predicate<'T> = delegate of value: 'T * index: float * obj: ResizeArray<'T> -> bool
 
-            type predicate_1<'T> =
+            type Predicate_1<'T> =
                 delegate of value: 'T * index: float * obj: ResizeArray<'T> -> unit
 
-        module findIndex =
+        module FindIndex =
 
-            type predicate<'T> = delegate of value: 'T * index: float * obj: ResizeArray<'T> -> unit
+            type Predicate<'T> = delegate of value: 'T * index: float * obj: ResizeArray<'T> -> unit
 
-        module toLocaleString =
+        module ToLocaleString =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member numberingSystem: string option with get, set
 
                 abstract member compactDisplay:
-                    ReadonlyArray.toLocaleString.options.compactDisplay option with get, set
+                    ReadonlyArray.ToLocaleString.Options.CompactDisplay option with get, set
 
-                abstract member notation: ReadonlyArray.toLocaleString.options.notation option with get, set
+                abstract member notation: ReadonlyArray.ToLocaleString.Options.Notation option with get, set
                 abstract member signDisplay: obj option with get, set
                 abstract member unit: string option with get, set
-                abstract member unitDisplay: ReadonlyArray.toLocaleString.options.unitDisplay option with get, set
+                abstract member unitDisplay: ReadonlyArray.ToLocaleString.Options.UnitDisplay option with get, set
 
                 abstract member currencySign:
-                    ReadonlyArray.toLocaleString.options.currencySign option with get, set
+                    ReadonlyArray.ToLocaleString.Options.CurrencySign option with get, set
 
                 abstract member roundingPriority:
-                    ReadonlyArray.toLocaleString.options.roundingPriority option with get, set
+                    ReadonlyArray.ToLocaleString.Options.RoundingPriority option with get, set
 
                 abstract member roundingIncrement:
-                    ReadonlyArray.toLocaleString.options.roundingIncrement option with get, set
+                    ReadonlyArray.ToLocaleString.Options.RoundingIncrement option with get, set
 
                 abstract member roundingMode:
-                    ReadonlyArray.toLocaleString.options.roundingMode option with get, set
+                    ReadonlyArray.ToLocaleString.Options.RoundingMode option with get, set
 
                 abstract member trailingZeroDisplay:
-                    ReadonlyArray.toLocaleString.options.trailingZeroDisplay option with get, set
+                    ReadonlyArray.ToLocaleString.Options.TrailingZeroDisplay option with get, set
 
                 abstract member localeMatcher:
-                    ReadonlyArray.toLocaleString.options.localeMatcher option with get, set
+                    ReadonlyArray.ToLocaleString.Options.LocaleMatcher option with get, set
 
                 abstract member style: obj option with get, set
                 abstract member currency: string option with get, set
                 abstract member currencyDisplay: obj option with get, set
-                abstract member useGrouping: ReadonlyArray.toLocaleString.options.useGrouping option with get, set
+                abstract member useGrouping: ReadonlyArray.ToLocaleString.Options.UseGrouping option with get, set
                 abstract member minimumIntegerDigits: float option with get, set
                 abstract member minimumFractionDigits: float option with get, set
                 abstract member maximumFractionDigits: float option with get, set
                 abstract member minimumSignificantDigits: float option with get, set
                 abstract member maximumSignificantDigits: float option with get, set
                 abstract member calendar: string option with get, set
-                abstract member dayPeriod: ReadonlyArray.toLocaleString.options.dayPeriod option with get, set
-                abstract member dateStyle: ReadonlyArray.toLocaleString.options.dateStyle option with get, set
-                abstract member timeStyle: ReadonlyArray.toLocaleString.options.timeStyle option with get, set
-                abstract member hourCycle: ReadonlyArray.toLocaleString.options.hourCycle option with get, set
+                abstract member dayPeriod: ReadonlyArray.ToLocaleString.Options.DayPeriod option with get, set
+                abstract member dateStyle: ReadonlyArray.ToLocaleString.Options.DateStyle option with get, set
+                abstract member timeStyle: ReadonlyArray.ToLocaleString.Options.TimeStyle option with get, set
+                abstract member hourCycle: ReadonlyArray.ToLocaleString.Options.HourCycle option with get, set
 
                 abstract member formatMatcher:
-                    ReadonlyArray.toLocaleString.options.formatMatcher option with get, set
+                    ReadonlyArray.ToLocaleString.Options.FormatMatcher option with get, set
 
                 abstract member fractionalSecondDigits:
-                    ReadonlyArray.toLocaleString.options.fractionalSecondDigits option with get, set
+                    ReadonlyArray.ToLocaleString.Options.FractionalSecondDigits option with get, set
 
-                abstract member weekday: ReadonlyArray.toLocaleString.options.weekday option with get, set
-                abstract member era: ReadonlyArray.toLocaleString.options.era option with get, set
-                abstract member year: ReadonlyArray.toLocaleString.options.year option with get, set
-                abstract member month: ReadonlyArray.toLocaleString.options.month option with get, set
-                abstract member day: ReadonlyArray.toLocaleString.options.day option with get, set
-                abstract member hour: ReadonlyArray.toLocaleString.options.hour option with get, set
-                abstract member minute: ReadonlyArray.toLocaleString.options.minute option with get, set
-                abstract member second: ReadonlyArray.toLocaleString.options.second option with get, set
+                abstract member weekday: ReadonlyArray.ToLocaleString.Options.Weekday option with get, set
+                abstract member era: ReadonlyArray.ToLocaleString.Options.Era option with get, set
+                abstract member year: ReadonlyArray.ToLocaleString.Options.Year option with get, set
+                abstract member month: ReadonlyArray.ToLocaleString.Options.Month option with get, set
+                abstract member day: ReadonlyArray.ToLocaleString.Options.Day option with get, set
+                abstract member hour: ReadonlyArray.ToLocaleString.Options.Hour option with get, set
+                abstract member minute: ReadonlyArray.ToLocaleString.Options.Minute option with get, set
+                abstract member second: ReadonlyArray.ToLocaleString.Options.Second option with get, set
 
                 abstract member timeZoneName:
-                    ReadonlyArray.toLocaleString.options.timeZoneName option with get, set
+                    ReadonlyArray.ToLocaleString.Options.TimeZoneName option with get, set
 
                 abstract member hour12: bool option with get, set
                 abstract member timeZone: string option with get, set
@@ -4739,62 +4739,62 @@ module TypeScript =
                 static member Create
                     (
                         ?numberingSystem: string,
-                        ?compactDisplay: ReadonlyArray.toLocaleString.options.compactDisplay,
-                        ?notation: ReadonlyArray.toLocaleString.options.notation,
+                        ?compactDisplay: ReadonlyArray.ToLocaleString.Options.CompactDisplay,
+                        ?notation: ReadonlyArray.ToLocaleString.Options.Notation,
                         ?signDisplay: obj,
                         ?unit: string,
-                        ?unitDisplay: ReadonlyArray.toLocaleString.options.unitDisplay,
-                        ?currencySign: ReadonlyArray.toLocaleString.options.currencySign,
-                        ?roundingPriority: ReadonlyArray.toLocaleString.options.roundingPriority,
-                        ?roundingIncrement: ReadonlyArray.toLocaleString.options.roundingIncrement,
-                        ?roundingMode: ReadonlyArray.toLocaleString.options.roundingMode,
+                        ?unitDisplay: ReadonlyArray.ToLocaleString.Options.UnitDisplay,
+                        ?currencySign: ReadonlyArray.ToLocaleString.Options.CurrencySign,
+                        ?roundingPriority: ReadonlyArray.ToLocaleString.Options.RoundingPriority,
+                        ?roundingIncrement: ReadonlyArray.ToLocaleString.Options.RoundingIncrement,
+                        ?roundingMode: ReadonlyArray.ToLocaleString.Options.RoundingMode,
                         ?trailingZeroDisplay:
-                            ReadonlyArray.toLocaleString.options.trailingZeroDisplay,
-                        ?localeMatcher: ReadonlyArray.toLocaleString.options.localeMatcher,
+                            ReadonlyArray.ToLocaleString.Options.TrailingZeroDisplay,
+                        ?localeMatcher: ReadonlyArray.ToLocaleString.Options.LocaleMatcher,
                         ?style: obj,
                         ?currency: string,
                         ?currencyDisplay: obj,
-                        ?useGrouping: ReadonlyArray.toLocaleString.options.useGrouping,
+                        ?useGrouping: ReadonlyArray.ToLocaleString.Options.UseGrouping,
                         ?minimumIntegerDigits: float,
                         ?minimumFractionDigits: float,
                         ?maximumFractionDigits: float,
                         ?minimumSignificantDigits: float,
                         ?maximumSignificantDigits: float,
                         ?calendar: string,
-                        ?dayPeriod: ReadonlyArray.toLocaleString.options.dayPeriod,
-                        ?dateStyle: ReadonlyArray.toLocaleString.options.dateStyle,
-                        ?timeStyle: ReadonlyArray.toLocaleString.options.timeStyle,
-                        ?hourCycle: ReadonlyArray.toLocaleString.options.hourCycle,
-                        ?formatMatcher: ReadonlyArray.toLocaleString.options.formatMatcher,
+                        ?dayPeriod: ReadonlyArray.ToLocaleString.Options.DayPeriod,
+                        ?dateStyle: ReadonlyArray.ToLocaleString.Options.DateStyle,
+                        ?timeStyle: ReadonlyArray.ToLocaleString.Options.TimeStyle,
+                        ?hourCycle: ReadonlyArray.ToLocaleString.Options.HourCycle,
+                        ?formatMatcher: ReadonlyArray.ToLocaleString.Options.FormatMatcher,
                         ?fractionalSecondDigits:
-                            ReadonlyArray.toLocaleString.options.fractionalSecondDigits,
-                        ?weekday: ReadonlyArray.toLocaleString.options.weekday,
-                        ?era: ReadonlyArray.toLocaleString.options.era,
-                        ?year: ReadonlyArray.toLocaleString.options.year,
-                        ?month: ReadonlyArray.toLocaleString.options.month,
-                        ?day: ReadonlyArray.toLocaleString.options.day,
-                        ?hour: ReadonlyArray.toLocaleString.options.hour,
-                        ?minute: ReadonlyArray.toLocaleString.options.minute,
-                        ?second: ReadonlyArray.toLocaleString.options.second,
-                        ?timeZoneName: ReadonlyArray.toLocaleString.options.timeZoneName,
+                            ReadonlyArray.ToLocaleString.Options.FractionalSecondDigits,
+                        ?weekday: ReadonlyArray.ToLocaleString.Options.Weekday,
+                        ?era: ReadonlyArray.ToLocaleString.Options.Era,
+                        ?year: ReadonlyArray.ToLocaleString.Options.Year,
+                        ?month: ReadonlyArray.ToLocaleString.Options.Month,
+                        ?day: ReadonlyArray.ToLocaleString.Options.Day,
+                        ?hour: ReadonlyArray.ToLocaleString.Options.Hour,
+                        ?minute: ReadonlyArray.ToLocaleString.Options.Minute,
+                        ?second: ReadonlyArray.ToLocaleString.Options.Second,
+                        ?timeZoneName: ReadonlyArray.ToLocaleString.Options.TimeZoneName,
                         ?hour12: bool,
                         ?timeZone: string
                     )
-                    : options
+                    : Options
                     =
                     nativeOnly
 
-            module options =
+            module Options =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type compactDisplay =
+                type CompactDisplay =
                     | short
                     | long
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type notation =
+                type Notation =
                     | standard
                     | scientific
                     | engineering
@@ -4802,26 +4802,26 @@ module TypeScript =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type unitDisplay =
+                type UnitDisplay =
                     | short
                     | long
                     | narrow
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type currencySign =
+                type CurrencySign =
                     | standard
                     | accounting
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type roundingPriority =
+                type RoundingPriority =
                     | auto
                     | morePrecision
                     | lessPrecision
 
                 [<RequireQualifiedAccess>]
-                type roundingIncrement =
+                type RoundingIncrement =
                     | ``1`` = 1
                     | ``2`` = 2
                     | ``5`` = 5
@@ -4840,7 +4840,7 @@ module TypeScript =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type roundingMode =
+                type RoundingMode =
                     | ceil
                     | floor
                     | expand
@@ -4853,35 +4853,35 @@ module TypeScript =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type trailingZeroDisplay =
+                type TrailingZeroDisplay =
                     | auto
                     | stripIfInteger
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type localeMatcher =
+                type LocaleMatcher =
                     | lookup
                     | ``best fit``
 
                 [<RequireQualifiedAccess>]
                 [<Erase(CaseRules.None)>]
-                type useGrouping =
+                type UseGrouping =
                     | ``true``
                     | ``false``
                     | Case1 of bool
                     | Case2 of obj
 
                     [<Emit("$0")>]
-                    static member op_Implicit(value: bool) : useGrouping = nativeOnly
+                    static member op_Implicit(value: bool) : UseGrouping = nativeOnly
 
                     [<Emit("$0")>]
-                    static member op_ErasedCast(value: bool) : useGrouping = nativeOnly
+                    static member op_ErasedCast(value: bool) : UseGrouping = nativeOnly
 
                     [<Emit("$0")>]
-                    static member op_Implicit(value: obj) : useGrouping = nativeOnly
+                    static member op_Implicit(value: obj) : UseGrouping = nativeOnly
 
                     [<Emit("$0")>]
-                    static member op_ErasedCast(value: obj) : useGrouping = nativeOnly
+                    static member op_ErasedCast(value: obj) : UseGrouping = nativeOnly
 
                     /// Unchecked, the value as <c>Case1</c> whatever case it holds
                     [<Emit("$0")>]
@@ -4893,14 +4893,14 @@ module TypeScript =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type dayPeriod =
+                type DayPeriod =
                     | short
                     | long
                     | narrow
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type dateStyle =
+                type DateStyle =
                     | short
                     | long
                     | full
@@ -4908,7 +4908,7 @@ module TypeScript =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type timeStyle =
+                type TimeStyle =
                     | short
                     | long
                     | full
@@ -4916,7 +4916,7 @@ module TypeScript =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type hourCycle =
+                type HourCycle =
                     | h11
                     | h12
                     | h23
@@ -4924,39 +4924,39 @@ module TypeScript =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type formatMatcher =
+                type FormatMatcher =
                     | ``best fit``
                     | basic
 
                 [<RequireQualifiedAccess>]
-                type fractionalSecondDigits =
+                type FractionalSecondDigits =
                     | ``1`` = 1
                     | ``2`` = 2
                     | ``3`` = 3
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type weekday =
+                type Weekday =
                     | long
                     | short
                     | narrow
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type era =
+                type Era =
                     | long
                     | short
                     | narrow
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type year =
+                type Year =
                     | numeric
                     | ``2-digit``
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type month =
+                type Month =
                     | numeric
                     | ``2-digit``
                     | long
@@ -4965,31 +4965,31 @@ module TypeScript =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type day =
+                type Day =
                     | numeric
                     | ``2-digit``
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type hour =
+                type Hour =
                     | numeric
                     | ``2-digit``
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type minute =
+                type Minute =
                     | numeric
                     | ``2-digit``
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type second =
+                type Second =
                     | numeric
                     | ``2-digit``
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type timeZoneName =
+                type TimeZoneName =
                     | short
                     | long
                     | shortOffset
@@ -4997,64 +4997,64 @@ module TypeScript =
                     | shortGeneric
                     | longGeneric
 
-        module flatMap =
+        module FlatMap =
 
-            type callback<'U, 'T> =
+            type Callback<'U, 'T> =
                 delegate of
                     value: 'T * index: float * array: ResizeArray<'T> ->
                         U2<'U, TypeScript.ReadonlyArray<'U>>
 
-        module findLast =
+        module FindLast =
 
-            type predicate<'T> =
+            type Predicate<'T> =
                 delegate of value: 'T * index: float * array: ResizeArray<'T> -> bool
 
-            type predicate_1<'T> =
+            type Predicate_1<'T> =
                 delegate of value: 'T * index: float * array: ResizeArray<'T> -> unit
 
-        module findLastIndex =
+        module FindLastIndex =
 
-            type predicate<'T> =
+            type Predicate<'T> =
                 delegate of value: 'T * index: float * array: ResizeArray<'T> -> unit
 
-        module toSorted =
+        module ToSorted =
 
-            type compareFn<'T> = delegate of a: 'T * b: 'T -> float
+            type CompareFn<'T> = delegate of a: 'T * b: 'T -> float
 
-        module every =
+        module Every =
 
-            type predicate<'T> =
+            type Predicate<'T> =
                 delegate of value: 'T * index: float * array: ResizeArray<'T> -> bool
 
-            type predicate_1<'T> =
+            type Predicate_1<'T> =
                 delegate of value: 'T * index: float * array: ResizeArray<'T> -> unit
 
-        module some =
+        module Some =
 
-            type predicate<'T> =
+            type Predicate<'T> =
                 delegate of value: 'T * index: float * array: ResizeArray<'T> -> unit
 
-        module forEach =
+        module ForEach =
 
-            type callbackfn<'T> =
+            type Callbackfn<'T> =
                 delegate of value: 'T * index: float * array: ResizeArray<'T> -> unit
 
-        module map =
+        module Map =
 
-            type callbackfn<'U, 'T> =
+            type Callbackfn<'U, 'T> =
                 delegate of value: 'T * index: float * array: ResizeArray<'T> -> 'U
 
-        module filter =
+        module Filter =
 
-            type predicate<'T> =
+            type Predicate<'T> =
                 delegate of value: 'T * index: float * array: ResizeArray<'T> -> bool
 
-            type predicate_1<'T> =
+            type Predicate_1<'T> =
                 delegate of value: 'T * index: float * array: ResizeArray<'T> -> unit
 
-        module reduce =
+        module Reduce =
 
-            type callbackfn<'T> =
+            type Callbackfn<'T> =
                 delegate of
                     previousValue: 'T *
                     currentValue: 'T *
@@ -5062,7 +5062,7 @@ module TypeScript =
                     array: ResizeArray<'T> ->
                         'T
 
-            type callbackfn_1<'U, 'T> =
+            type Callbackfn_1<'U, 'T> =
                 delegate of
                     previousValue: 'U *
                     currentValue: 'T *
@@ -5070,9 +5070,9 @@ module TypeScript =
                     array: ResizeArray<'T> ->
                         'U
 
-        module reduceRight =
+        module ReduceRight =
 
-            type callbackfn<'T> =
+            type Callbackfn<'T> =
                 delegate of
                     previousValue: 'T *
                     currentValue: 'T *
@@ -5080,7 +5080,7 @@ module TypeScript =
                     array: ResizeArray<'T> ->
                         'T
 
-            type callbackfn_1<'U, 'T> =
+            type Callbackfn_1<'U, 'T> =
                 delegate of
                     previousValue: 'U *
                     currentValue: 'T *
@@ -5090,68 +5090,68 @@ module TypeScript =
 
     module StringConstructor =
 
-        module raw =
+        module Raw =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type template =
+            type Template =
                 abstract member raw: U2<ResizeArray<string>, TypeScript.ArrayLike<string>> with get, set
 
                 [<ParamObject; Emit("$0")>]
-                static member Create(raw: ResizeArray<string>) : template = nativeOnly
+                static member Create(raw: ResizeArray<string>) : Template = nativeOnly
 
                 [<ParamObject; Emit("$0")>]
-                static member Create(raw: TypeScript.ArrayLike<string>) : template = nativeOnly
+                static member Create(raw: TypeScript.ArrayLike<string>) : Template = nativeOnly
 
     module ProxyHandler =
 
-        type apply = delegate of target: obj * thisArg: obj * argArray: ResizeArray<obj> -> unit
+        type Apply = delegate of target: obj * thisArg: obj * argArray: ResizeArray<obj> -> unit
 
-        type construct =
+        type Construct =
             delegate of target: obj * argArray: ResizeArray<obj> * newTarget: Action -> obj
 
-        type defineProperty =
+        type DefineProperty =
             delegate of
                 target: obj * property: string * attributes: TypeScript.PropertyDescriptor -> bool
 
-        type defineProperty_1 =
+        type DefineProperty_1 =
             delegate of
                 target: obj * property: obj * attributes: TypeScript.PropertyDescriptor -> bool
 
-        type deleteProperty = delegate of target: obj * p: string -> bool
+        type DeleteProperty = delegate of target: obj * p: string -> bool
 
-        type deleteProperty_1 = delegate of target: obj * p: obj -> bool
+        type DeleteProperty_1 = delegate of target: obj * p: obj -> bool
 
-        type get = delegate of target: obj * p: string * receiver: obj -> unit
+        type Get = delegate of target: obj * p: string * receiver: obj -> unit
 
-        type get_1 = delegate of target: obj * p: obj * receiver: obj -> unit
+        type Get_1 = delegate of target: obj * p: obj * receiver: obj -> unit
 
-        type getOwnPropertyDescriptor =
+        type GetOwnPropertyDescriptor =
             delegate of target: obj * p: string -> TypeScript.PropertyDescriptor option
 
-        type getOwnPropertyDescriptor_1 =
+        type GetOwnPropertyDescriptor_1 =
             delegate of target: obj * p: obj -> TypeScript.PropertyDescriptor option
 
-        type has = delegate of target: obj * p: string -> bool
+        type Has = delegate of target: obj * p: string -> bool
 
-        type has_1 = delegate of target: obj * p: obj -> bool
+        type Has_1 = delegate of target: obj * p: obj -> bool
 
-        type set = delegate of target: obj * p: string * newValue: obj * receiver: obj -> bool
+        type Set = delegate of target: obj * p: string * newValue: obj * receiver: obj -> bool
 
-        type set_1 = delegate of target: obj * p: obj * newValue: obj * receiver: obj -> bool
+        type Set_1 = delegate of target: obj * p: obj * newValue: obj * receiver: obj -> bool
 
-        type setPrototypeOf = delegate of target: obj * v: obj option -> bool
+        type SetPrototypeOf = delegate of target: obj * v: obj option -> bool
 
     module ProxyConstructor =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type revocable<'T> =
+        type Revocable<'T> =
             abstract member proxy: 'T with get, set
             abstract member revoke: (unit -> unit) with get, set
 
             [<ParamObject; Emit("$0")>]
-            static member Create(proxy: 'T, revoke: (unit -> unit)) : revocable<'T> = nativeOnly
+            static member Create(proxy: 'T, revoke: (unit -> unit)) : Revocable<'T> = nativeOnly
 
     module SharedArrayBufferConstructor =
 
@@ -5159,8 +5159,8 @@ module TypeScript =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type options =
+            type Options =
                 abstract member maxByteLength: float option with get, set
 
                 [<ParamObject; Emit("$0")>]
-                static member Create(?maxByteLength: float) : options = nativeOnly
+                static member Create(?maxByteLength: float) : Options = nativeOnly

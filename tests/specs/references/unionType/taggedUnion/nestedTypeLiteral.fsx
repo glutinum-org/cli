@@ -7,8 +7,8 @@ open System
 [<RequireQualifiedAccess>]
 [<TypeScriptTaggedUnion("kind", CaseRules.None)>]
 type Geometry =
-    | point of at: Geometry.Cases.point.at
-    | line of from: Geometry.Cases.line.from * ``to``: Geometry.Cases.line.``to``
+    | point of at: Geometry.Cases.point.At
+    | line of from: Geometry.Cases.line.From * ``to``: Geometry.Cases.line.To
 
 module Geometry =
 
@@ -18,27 +18,27 @@ module Geometry =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type at =
+            type At =
                 abstract member x: float with get, set
                 abstract member y: float with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (x: float, y: float) : at = nativeOnly
+                static member Create (x: float, y: float) : At = nativeOnly
 
         module line =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type from =
+            type From =
                 abstract member x: float with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (x: float) : from = nativeOnly
+                static member Create (x: float) : From = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type ``to`` =
+            type To =
                 abstract member x: float with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (x: float) : ``to`` = nativeOnly
+                static member Create (x: float) : To = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

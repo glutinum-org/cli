@@ -15,19 +15,19 @@ type Compare =
 [<AllowNullLiteral>]
 [<Interface>]
 type InParamObject =
-    abstract member options: InParamObject.options with get, set
+    abstract member options: InParamObject.Options with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (options: InParamObject.options) : InParamObject = nativeOnly
+    static member Create (options: InParamObject.Options) : InParamObject = nativeOnly
 
 module InParamObject =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type options =
+    type Options =
         abstract member a: string with get, set
         abstract member maybe: (string -> unit) option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (a: string, ?maybe: (string -> unit)) : options = nativeOnly
+        static member Create (a: string, ?maybe: (string -> unit)) : Options = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

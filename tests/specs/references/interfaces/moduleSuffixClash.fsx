@@ -14,7 +14,7 @@ type Module =
 [<AllowNullLiteral>]
 [<Interface>]
 type Formatter =
-    abstract member add: name: string * fc: Formatter_.add.fc -> unit
+    abstract member add: name: string * fc: Formatter_.Add.Fc -> unit
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -25,9 +25,9 @@ type FormatterModule =
 
 module Formatter_ =
 
-    module add =
+    module Add =
 
-        type fc =
+        type Fc =
             delegate of value: obj * lng: string option * options: obj -> string
 
 (***)

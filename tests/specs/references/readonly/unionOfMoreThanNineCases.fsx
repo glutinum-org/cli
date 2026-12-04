@@ -80,127 +80,127 @@ type J =
 [<AllowNullLiteral>]
 [<Interface>]
 type Stack =
-    abstract member frames: ReadonlyArray<Stack.frames.Item> with get
+    abstract member frames: ReadonlyArray<Stack.Frames.Item> with get
     [<ParamObject; Emit("$0")>]
-    static member Create (frames: ResizeArray<Stack.frames.Item>) : Stack = nativeOnly
+    static member Create (frames: ResizeArray<Stack.Frames.Item>) : Stack = nativeOnly
 
 module Stack =
 
-    module frames =
+    module Frames =
 
         [<RequireQualifiedAccess>]
         [<Erase>]
         type Item =
-            | Case1 of Stack.frames.Item.ReadOnlyA
-            | Case2 of Stack.frames.Item.ReadOnlyB
-            | Case3 of Stack.frames.Item.ReadOnlyC
-            | Case4 of Stack.frames.Item.ReadOnlyD
-            | Case5 of Stack.frames.Item.ReadOnlyE
-            | Case6 of Stack.frames.Item.ReadOnlyF
-            | Case7 of Stack.frames.Item.ReadOnlyG
-            | Case8 of Stack.frames.Item.ReadOnlyH
-            | Case9 of Stack.frames.Item.ReadOnlyI
-            | Case10 of Stack.frames.Item.ReadOnlyJ
+            | Case1 of Stack.Frames.Item.ReadOnlyA
+            | Case2 of Stack.Frames.Item.ReadOnlyB
+            | Case3 of Stack.Frames.Item.ReadOnlyC
+            | Case4 of Stack.Frames.Item.ReadOnlyD
+            | Case5 of Stack.Frames.Item.ReadOnlyE
+            | Case6 of Stack.Frames.Item.ReadOnlyF
+            | Case7 of Stack.Frames.Item.ReadOnlyG
+            | Case8 of Stack.Frames.Item.ReadOnlyH
+            | Case9 of Stack.Frames.Item.ReadOnlyI
+            | Case10 of Stack.Frames.Item.ReadOnlyJ
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Stack.frames.Item.ReadOnlyA) : Item = nativeOnly
+            static member op_Implicit(value: Stack.Frames.Item.ReadOnlyA) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Stack.frames.Item.ReadOnlyA) : Item = nativeOnly
+            static member op_ErasedCast(value: Stack.Frames.Item.ReadOnlyA) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Stack.frames.Item.ReadOnlyB) : Item = nativeOnly
+            static member op_Implicit(value: Stack.Frames.Item.ReadOnlyB) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Stack.frames.Item.ReadOnlyB) : Item = nativeOnly
+            static member op_ErasedCast(value: Stack.Frames.Item.ReadOnlyB) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Stack.frames.Item.ReadOnlyC) : Item = nativeOnly
+            static member op_Implicit(value: Stack.Frames.Item.ReadOnlyC) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Stack.frames.Item.ReadOnlyC) : Item = nativeOnly
+            static member op_ErasedCast(value: Stack.Frames.Item.ReadOnlyC) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Stack.frames.Item.ReadOnlyD) : Item = nativeOnly
+            static member op_Implicit(value: Stack.Frames.Item.ReadOnlyD) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Stack.frames.Item.ReadOnlyD) : Item = nativeOnly
+            static member op_ErasedCast(value: Stack.Frames.Item.ReadOnlyD) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Stack.frames.Item.ReadOnlyE) : Item = nativeOnly
+            static member op_Implicit(value: Stack.Frames.Item.ReadOnlyE) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Stack.frames.Item.ReadOnlyE) : Item = nativeOnly
+            static member op_ErasedCast(value: Stack.Frames.Item.ReadOnlyE) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Stack.frames.Item.ReadOnlyF) : Item = nativeOnly
+            static member op_Implicit(value: Stack.Frames.Item.ReadOnlyF) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Stack.frames.Item.ReadOnlyF) : Item = nativeOnly
+            static member op_ErasedCast(value: Stack.Frames.Item.ReadOnlyF) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Stack.frames.Item.ReadOnlyG) : Item = nativeOnly
+            static member op_Implicit(value: Stack.Frames.Item.ReadOnlyG) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Stack.frames.Item.ReadOnlyG) : Item = nativeOnly
+            static member op_ErasedCast(value: Stack.Frames.Item.ReadOnlyG) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Stack.frames.Item.ReadOnlyH) : Item = nativeOnly
+            static member op_Implicit(value: Stack.Frames.Item.ReadOnlyH) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Stack.frames.Item.ReadOnlyH) : Item = nativeOnly
+            static member op_ErasedCast(value: Stack.Frames.Item.ReadOnlyH) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Stack.frames.Item.ReadOnlyI) : Item = nativeOnly
+            static member op_Implicit(value: Stack.Frames.Item.ReadOnlyI) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Stack.frames.Item.ReadOnlyI) : Item = nativeOnly
+            static member op_ErasedCast(value: Stack.Frames.Item.ReadOnlyI) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Stack.frames.Item.ReadOnlyJ) : Item = nativeOnly
+            static member op_Implicit(value: Stack.Frames.Item.ReadOnlyJ) : Item = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Stack.frames.Item.ReadOnlyJ) : Item = nativeOnly
+            static member op_ErasedCast(value: Stack.Frames.Item.ReadOnlyJ) : Item = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase1: Stack.frames.Item.ReadOnlyA = nativeOnly
+            member _.AsCase1: Stack.Frames.Item.ReadOnlyA = nativeOnly
 
             /// Unchecked, the value as <c>Case2</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase2: Stack.frames.Item.ReadOnlyB = nativeOnly
+            member _.AsCase2: Stack.Frames.Item.ReadOnlyB = nativeOnly
 
             /// Unchecked, the value as <c>Case3</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase3: Stack.frames.Item.ReadOnlyC = nativeOnly
+            member _.AsCase3: Stack.Frames.Item.ReadOnlyC = nativeOnly
 
             /// Unchecked, the value as <c>Case4</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase4: Stack.frames.Item.ReadOnlyD = nativeOnly
+            member _.AsCase4: Stack.Frames.Item.ReadOnlyD = nativeOnly
 
             /// Unchecked, the value as <c>Case5</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase5: Stack.frames.Item.ReadOnlyE = nativeOnly
+            member _.AsCase5: Stack.Frames.Item.ReadOnlyE = nativeOnly
 
             /// Unchecked, the value as <c>Case6</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase6: Stack.frames.Item.ReadOnlyF = nativeOnly
+            member _.AsCase6: Stack.Frames.Item.ReadOnlyF = nativeOnly
 
             /// Unchecked, the value as <c>Case7</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase7: Stack.frames.Item.ReadOnlyG = nativeOnly
+            member _.AsCase7: Stack.Frames.Item.ReadOnlyG = nativeOnly
 
             /// Unchecked, the value as <c>Case8</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase8: Stack.frames.Item.ReadOnlyH = nativeOnly
+            member _.AsCase8: Stack.Frames.Item.ReadOnlyH = nativeOnly
 
             /// Unchecked, the value as <c>Case9</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase9: Stack.frames.Item.ReadOnlyI = nativeOnly
+            member _.AsCase9: Stack.Frames.Item.ReadOnlyI = nativeOnly
 
             /// Unchecked, the value as <c>Case10</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase10: Stack.frames.Item.ReadOnlyJ = nativeOnly
+            member _.AsCase10: Stack.Frames.Item.ReadOnlyJ = nativeOnly
 
         module Item =
 

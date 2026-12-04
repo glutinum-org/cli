@@ -25,11 +25,11 @@ module ns_ =
     [<Erase>]
     type Exports =
         [<Emit("$0.make")>]
-        abstract member make: ns_.Exports.make.Type<obj>
+        abstract member make: ns_.Exports.Make.Type<obj>
 
     module Exports =
 
-        module make =
+        module Make =
 
             [<AllowNullLiteral>]
             [<Interface>]

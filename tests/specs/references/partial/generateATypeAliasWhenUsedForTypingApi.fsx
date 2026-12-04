@@ -8,7 +8,7 @@ open System
 [<Erase>]
 type Exports =
     [<Import("UpdateTodo", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member UpdateTodo (todo: Exports.UpdateTodo__.todo) : obj = nativeOnly
+    static member UpdateTodo (todo: Exports.UpdateTodo__.Todo) : obj = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -24,7 +24,7 @@ module Exports =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type todo =
+        type Todo =
             abstract member title: string option with get, set
             abstract member description: string option with get, set
 

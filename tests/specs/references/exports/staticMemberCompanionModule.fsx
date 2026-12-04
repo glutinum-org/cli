@@ -8,7 +8,7 @@ open System
 [<Erase>]
 type Exports =
     [<ImportDefault("REPLACE_ME_WITH_MODULE_NAME")>]
-    static member widget () : Exports.widget__ = nativeOnly
+    static member widget () : Exports.Widget = nativeOnly
     [<ImportAll("REPLACE_ME_WITH_MODULE_NAME")>]
     static member inline widget_
         with get () : widget_.Exports =
@@ -29,10 +29,10 @@ module Exports =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type widget__ =
+    type Widget =
         abstract member id: string with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (id: string) : widget__ = nativeOnly
+        static member Create (id: string) : Widget = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

@@ -21,11 +21,11 @@ type StaggerParams =
     /// <summary>
     /// Where the stagger starts from.
     /// </summary>
-    abstract member from: StaggerParams.from option with get, set
+    abstract member from: StaggerParams.From option with get, set
     abstract member reversed: bool option with get, set
     abstract member total: float with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (total: float, ?from: StaggerParams.from, ?reversed: bool) : StaggerParams = nativeOnly
+    static member Create (total: float, ?from: StaggerParams.From, ?reversed: bool) : StaggerParams = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -39,16 +39,16 @@ module StaggerParams =
 
     [<RequireQualifiedAccess>]
     [<Erase(CaseRules.None)>]
-    type from =
+    type From =
         | first
         | last
         | Case1 of float
 
         [<Emit("$0")>]
-        static member op_Implicit(value: float) : from = nativeOnly
+        static member op_Implicit(value: float) : From = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: float) : from = nativeOnly
+        static member op_ErasedCast(value: float) : From = nativeOnly
 
         /// Unchecked, the value as <c>Case1</c> whatever case it holds
         [<Emit("$0")>]

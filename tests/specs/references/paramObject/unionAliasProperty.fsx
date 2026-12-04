@@ -43,11 +43,11 @@ type Value =
 [<AllowNullLiteral>]
 [<Interface>]
 type Inline =
-    abstract member ``inline``: U2<Inline.``inline``.U2.Case1, ResizeArray<string>> option with get, set
+    abstract member ``inline``: U2<Inline.Inline.U2.Case1, ResizeArray<string>> option with get, set
     [<ParamObject; Emit("$0")>]
     static member Create () : Inline = nativeOnly
     [<ParamObject; Emit("$0")>]
-    static member Create (``inline``: Inline.``inline``.U2.Case1) : Inline = nativeOnly
+    static member Create (``inline``: Inline.Inline.U2.Case1) : Inline = nativeOnly
     [<ParamObject; Emit("$0")>]
     static member Create (``inline``: ResizeArray<string>) : Inline = nativeOnly
 
@@ -75,7 +75,7 @@ module Value =
 
 module Inline =
 
-    module ``inline`` =
+    module Inline =
 
         module U2 =
 

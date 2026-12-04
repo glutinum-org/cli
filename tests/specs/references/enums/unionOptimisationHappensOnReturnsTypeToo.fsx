@@ -7,15 +7,15 @@ open System
 [<AllowNullLiteral>]
 [<Interface>]
 type UnsetInline =
-    abstract member unset: UnsetInline.unset option with get, set
+    abstract member unset: UnsetInline.Unset option with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (?unset: UnsetInline.unset) : UnsetInline = nativeOnly
+    static member Create (?unset: UnsetInline.Unset) : UnsetInline = nativeOnly
 
 module UnsetInline =
 
     [<RequireQualifiedAccess>]
     [<StringEnum(CaseRules.None)>]
-    type unset =
+    type Unset =
         | destroy
         | keep
 

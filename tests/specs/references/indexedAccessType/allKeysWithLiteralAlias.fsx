@@ -18,9 +18,9 @@ type Note =
 type UnitMap =
     abstract member number: float with get, set
     abstract member decibels: Decibels with get, set
-    abstract member frequency: UnitMap.frequency with get, set
+    abstract member frequency: UnitMap.Frequency with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (number: float, decibels: Decibels, frequency: UnitMap.frequency) : UnitMap = nativeOnly
+    static member Create (number: float, decibels: Decibels, frequency: UnitMap.Frequency) : UnitMap = nativeOnly
 
 [<RequireQualifiedAccess>]
 [<Erase(CaseRules.None)>]
@@ -43,16 +43,16 @@ module UnitMap =
 
     [<RequireQualifiedAccess>]
     [<Erase(CaseRules.None)>]
-    type frequency =
+    type Frequency =
         | C4
         | D4
         | Case1 of float
 
         [<Emit("$0")>]
-        static member op_Implicit(value: float) : frequency = nativeOnly
+        static member op_Implicit(value: float) : Frequency = nativeOnly
 
         [<Emit("$0")>]
-        static member op_ErasedCast(value: float) : frequency = nativeOnly
+        static member op_ErasedCast(value: float) : Frequency = nativeOnly
 
         /// Unchecked, the value as <c>Case1</c> whatever case it holds
         [<Emit("$0")>]

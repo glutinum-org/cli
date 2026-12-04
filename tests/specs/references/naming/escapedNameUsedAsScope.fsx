@@ -7,17 +7,17 @@ open System
 [<AllowNullLiteral>]
 [<Interface>]
 type Names =
-    abstract member ``type``: Names.``type`` with get, set
+    abstract member ``type``: Names.Type with get, set
     abstract member ``1st``: Names.``1st`` with get, set
-    abstract member ``x-options``: Names.``x-options`` with get, set
+    abstract member ``x-options``: Names.``X-options`` with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (``type``: Names.``type``, ``1st``: Names.``1st``, ``x-options``: Names.``x-options``) : Names = nativeOnly
+    static member Create (``type``: Names.Type, ``1st``: Names.``1st``, ``x-options``: Names.``X-options``) : Names = nativeOnly
 
 module Names =
 
     [<RequireQualifiedAccess>]
     [<StringEnum(CaseRules.None)>]
-    type ``type`` =
+    type Type =
         | a
         | b
 
@@ -29,10 +29,10 @@ module Names =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type ``x-options`` =
+    type ``X-options`` =
         abstract member debug: bool with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (debug: bool) : ``x-options`` = nativeOnly
+        static member Create (debug: bool) : ``X-options`` = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

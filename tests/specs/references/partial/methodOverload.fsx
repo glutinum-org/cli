@@ -21,21 +21,21 @@ type B =
 [<AllowNullLiteral>]
 [<Interface>]
 type Page =
-    abstract member m: options: Page.m.options -> string
-    abstract member m: options: Page.m.options_1 -> float
+    abstract member m: options: Page.M.Options -> string
+    abstract member m: options: Page.M.Options_1 -> float
 
 module Page =
 
-    module m =
+    module M =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type options =
+        type Options =
             abstract member a: string option with get, set
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type options_1 =
+        type Options_1 =
             abstract member b: float option with get, set
 
 (***)

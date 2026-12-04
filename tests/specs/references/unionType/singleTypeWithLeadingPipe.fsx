@@ -18,19 +18,19 @@ type FunctionType =
 [<AllowNullLiteral>]
 [<Interface>]
 type Props =
-    abstract member shape: Props.shape with get, set
+    abstract member shape: Props.Shape with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (shape: Props.shape) : Props = nativeOnly
+    static member Create (shape: Props.Shape) : Props = nativeOnly
 
 module Props =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type shape =
+    type Shape =
         abstract member kind: string with get, set
         abstract member x: float with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (kind: string, x: float) : shape = nativeOnly
+        static member Create (kind: string, x: float) : Shape = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

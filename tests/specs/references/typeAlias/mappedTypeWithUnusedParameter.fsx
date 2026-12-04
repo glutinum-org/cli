@@ -31,10 +31,10 @@ type View =
 [<AllowNullLiteral>]
 [<Interface>]
 type Handlers<'This> =
-    abstract member click: Handlers.click option with get, set
-    abstract member keydown: Handlers.keydown option with get, set
+    abstract member click: Handlers.Click option with get, set
+    abstract member keydown: Handlers.Keydown option with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (?click: Handlers.click, ?keydown: Handlers.keydown) : Handlers<'This> = nativeOnly
+    static member Create (?click: Handlers.Click, ?keydown: Handlers.Keydown) : Handlers<'This> = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -45,10 +45,10 @@ type PluginSpec<'V> =
 
 module Handlers =
 
-    type click =
+    type Click =
         delegate of event: MouseEvent * view: View -> U2<bool, unit>
 
-    type keydown =
+    type Keydown =
         delegate of event: KeyboardEvent * view: View -> U2<bool, unit>
 
 (***)

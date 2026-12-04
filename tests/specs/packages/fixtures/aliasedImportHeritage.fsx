@@ -16,7 +16,7 @@ module AliasedImportHeritage =
     [<Interface>]
     type StreamParser<'State> =
         inherit StreamBase.StreamParser<'State>
-        abstract member tokenTable: StreamParser.tokenTable option with get, set
+        abstract member tokenTable: StreamParser.TokenTable option with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -29,11 +29,11 @@ module AliasedImportHeritage =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type tokenTable =
+        type TokenTable =
             [<EmitIndexer>]
             abstract member Item: name: string -> string with get, set
             [<Emit("Object.fromEntries($0)")>]
-            static member Create (entries: seq<string * string>) : tokenTable = nativeOnly
+            static member Create (entries: seq<string * string>) : TokenTable = nativeOnly
 
 module StreamBase =
 

@@ -467,15 +467,23 @@ type TransformContext
             typ
         | _ -> typ
 
-// The scope names a module for the anonymous types of the member, `$` is invalid there
+let private pascalCase (name: string) =
+    if name.Length > 0 && System.Char.IsLower name.[0] then
+        string (System.Char.ToUpperInvariant name.[0]) + name.Substring 1
+    else
+        name
+
+// In an expression F# resolves `options.button` to the member of a type `options` beside the module
 let sanitizeNameAndPushScope (name: string) (context: TransformContext) =
-    let context = context.PushScope(Naming.sanitizeTypeName name)
+    let context =
+        context.PushScope(Naming.sanitizeTypeName (pascalCase name), Naming.sanitizeTypeName name)
+
     (Naming.sanitizeName name, context)
 
 /// `Holder.foo` reached through an `open` is the companion module, not the static member:
 /// the module of a static member takes a suffix so the member stays reachable
 let sanitizeMemberNameAndPushScope (isStatic: bool) (name: string) (context: TransformContext) =
-    if isStatic then
+    if isStatic && pascalCase name = name then
         // The suffix goes on the raw name: `open` is escaped as ``open`` and the suffix
         // would land inside the escape
         let context =

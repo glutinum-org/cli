@@ -7,13 +7,13 @@ open System
 [<AllowNullLiteral>]
 [<Interface>]
 type MyObject2<'A, 'B> =
-    abstract member foo: MyObject2.foo<'A, 'B> with get, set
+    abstract member foo: MyObject2.Foo<'A, 'B> with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (foo: MyObject2.foo<'A, 'B>) : MyObject2<'A, 'B> = nativeOnly
+    static member Create (foo: MyObject2.Foo<'A, 'B>) : MyObject2<'A, 'B> = nativeOnly
 
 module MyObject2 =
 
-    type foo<'A, 'B> =
+    type Foo<'A, 'B> =
         delegate of min: 'A * max: 'B -> 'B
 
 (***)

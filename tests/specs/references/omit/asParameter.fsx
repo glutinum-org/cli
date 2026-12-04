@@ -8,9 +8,9 @@ open System
 [<Erase>]
 type Exports =
     [<Import("run", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member run (options: Exports.run__.options) : unit = nativeOnly
+    static member run (options: Exports.Run.Options) : unit = nativeOnly
     [<Import("runGeneric", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member runGeneric<'T> (options: Exports.runGeneric__.options) : unit = nativeOnly
+    static member runGeneric<'T> (options: Exports.RunGeneric.Options) : unit = nativeOnly
     [<Import("runAlias", "REPLACE_ME_WITH_MODULE_NAME")>]
     static member runAlias<'T> (options: Picked<'T>) : unit = nativeOnly
 
@@ -42,25 +42,25 @@ type Picked<'T> =
 
 module Exports =
 
-    module run__ =
+    module Run =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type options =
+        type Options =
             abstract member a: string with get, set
             abstract member b: float option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (a: string, ?b: float) : options = nativeOnly
+            static member Create (a: string, ?b: float) : Options = nativeOnly
 
-    module runGeneric__ =
+    module RunGeneric =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type options =
+        type Options =
             abstract member a: string with get, set
             abstract member b: float option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (a: string, ?b: float) : options = nativeOnly
+            static member Create (a: string, ?b: float) : Options = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

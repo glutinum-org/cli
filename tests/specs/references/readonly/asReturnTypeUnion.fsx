@@ -21,15 +21,15 @@ type ExtersionTerminalOptions =
 [<AllowNullLiteral>]
 [<Interface>]
 type Foo =
-    abstract member terminal: U2<Foo.terminal.U2.ReadOnlyTerminalOptions, Foo.terminal.U2.ReadOnlyExtersionTerminalOptions> with get, set
+    abstract member terminal: U2<Foo.Terminal.U2.ReadOnlyTerminalOptions, Foo.Terminal.U2.ReadOnlyExtersionTerminalOptions> with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (terminal: Foo.terminal.U2.ReadOnlyTerminalOptions) : Foo = nativeOnly
+    static member Create (terminal: Foo.Terminal.U2.ReadOnlyTerminalOptions) : Foo = nativeOnly
     [<ParamObject; Emit("$0")>]
-    static member Create (terminal: Foo.terminal.U2.ReadOnlyExtersionTerminalOptions) : Foo = nativeOnly
+    static member Create (terminal: Foo.Terminal.U2.ReadOnlyExtersionTerminalOptions) : Foo = nativeOnly
 
 module Foo =
 
-    module terminal =
+    module Terminal =
 
         module U2 =
 

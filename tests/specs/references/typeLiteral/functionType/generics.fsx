@@ -5,24 +5,24 @@ open Fable.Core.JsInterop
 open System
 
 type Callback<'Param, 'AtomType> =
-    Callback.event<'Param, 'AtomType> -> unit
+    Callback.Event<'Param, 'AtomType> -> unit
 
 module Callback =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type event<'Param, 'AtomType> =
-        abstract member ``type``: Callback.event.``type`` with get, set
+    type Event<'Param, 'AtomType> =
+        abstract member ``type``: Callback.Event.Type with get, set
         abstract member param: 'Param with get, set
         abstract member atom: 'AtomType with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (``type``: Callback.event.``type``, param: 'Param, atom: 'AtomType) : event<'Param, 'AtomType> = nativeOnly
+        static member Create (``type``: Callback.Event.Type, param: 'Param, atom: 'AtomType) : Event<'Param, 'AtomType> = nativeOnly
 
-    module event =
+    module Event =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type ``type`` =
+        type Type =
             | CREATE
             | REMOVE
 

@@ -5,7 +5,7 @@ open Fable.Core.JsInterop
 open System
 
 type PluginModuleFactory =
-    delegate of ``mod``: PluginModuleFactory.``mod`` * ?``land``: float -> string
+    delegate of ``mod``: PluginModuleFactory.Mod * ?``land``: float -> string
 
 [<RequireQualifiedAccess>]
 [<StringEnum(CaseRules.None)>]
@@ -17,10 +17,10 @@ module PluginModuleFactory =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type ``mod`` =
+    type Mod =
         abstract member typescript: string with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (typescript: string) : ``mod`` = nativeOnly
+        static member Create (typescript: string) : Mod = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

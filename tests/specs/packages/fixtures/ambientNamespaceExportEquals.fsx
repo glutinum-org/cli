@@ -19,7 +19,7 @@ module NodeLikeNamespace =
         static member join ([<ParamArray>] paths: string []) : string = nativeOnly
         [<ImportDefault("node-like-namespace")>]
         [<Emit("$0.sep")>]
-        static member inline sep: Exports.sep__.Type = nativeOnly
+        static member inline sep: Exports.Sep.Type = nativeOnly
 
     module path_ =
 
@@ -29,7 +29,7 @@ module NodeLikeNamespace =
             [<Emit("$0.join($1...)")>]
             abstract member join: [<ParamArray>] paths: string [] -> string
             [<Emit("$0.sep")>]
-            abstract member sep: NodeLikeNamespace.path_.Exports.sep.Type
+            abstract member sep: NodeLikeNamespace.path_.Exports.Sep.Type
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -40,7 +40,7 @@ module NodeLikeNamespace =
 
         module Exports =
 
-            module sep =
+            module Sep =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
@@ -53,7 +53,7 @@ module NodeLikeNamespace =
 
     module Exports =
 
-        module sep__ =
+        module Sep =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]

@@ -8,46 +8,46 @@ open System
 [<Erase>]
 type Exports =
     [<Import("openTextDocument", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member openTextDocument (?options: Exports.openTextDocument__.options) : obj = nativeOnly
+    static member openTextDocument (?options: Exports.OpenTextDocument.Options) : obj = nativeOnly
     [<Import("openTextDocument", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member openTextDocument (prefix: string, ?options: Exports.openTextDocument__.options_1) : obj = nativeOnly
+    static member openTextDocument (prefix: string, ?options: Exports.OpenTextDocument.Options_1) : obj = nativeOnly
 
 module Exports =
 
-    module openTextDocument__ =
+    module OpenTextDocument =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type options =
+        type Options =
             abstract member encoding: string option with get
-            abstract member clamp: Exports.openTextDocument__.options.clamp with get
+            abstract member clamp: Exports.OpenTextDocument.Options.Clamp with get
             [<ParamObject; Emit("$0")>]
-            static member Create (clamp: Exports.openTextDocument__.options.clamp, ?encoding: string) : options = nativeOnly
+            static member Create (clamp: Exports.OpenTextDocument.Options.Clamp, ?encoding: string) : Options = nativeOnly
 
-        module options =
+        module Options =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type clamp =
+            type Clamp =
                 abstract member min: float with get
                 abstract member max: float with get
                 [<ParamObject; Emit("$0")>]
-                static member Create (min: float, max: float) : clamp = nativeOnly
+                static member Create (min: float, max: float) : Clamp = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type clamp_1 =
+            type Clamp_1 =
                 abstract member min: float with get
                 [<ParamObject; Emit("$0")>]
-                static member Create (min: float) : clamp_1 = nativeOnly
+                static member Create (min: float) : Clamp_1 = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type options_1 =
+        type Options_1 =
             abstract member encoding: string option with get
-            abstract member clamp: Exports.openTextDocument__.options.clamp_1 with get
+            abstract member clamp: Exports.OpenTextDocument.Options.Clamp_1 with get
             [<ParamObject; Emit("$0")>]
-            static member Create (clamp: Exports.openTextDocument__.options.clamp_1, ?encoding: string) : options_1 = nativeOnly
+            static member Create (clamp: Exports.OpenTextDocument.Options.Clamp_1, ?encoding: string) : Options_1 = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

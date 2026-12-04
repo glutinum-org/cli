@@ -8,18 +8,18 @@ open System
 [<Erase>]
 type Exports =
     [<Import("withProgress", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member withProgress<'R> (task: Exports.withProgress__.task) : unit = nativeOnly
+    static member withProgress<'R> (task: Exports.WithProgress.Task) : unit = nativeOnly
     [<Import("withProgress", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member withProgress<'R> (task: Exports.withProgress__.task_1<'R>) : unit = nativeOnly
+    static member withProgress<'R> (task: Exports.WithProgress.Task_1<'R>) : unit = nativeOnly
 
 module Exports =
 
-    module withProgress__ =
+    module WithProgress =
 
-        type task =
+        type Task =
             delegate of progress: obj * data: obj -> bool
 
-        type task_1<'R> =
+        type Task_1<'R> =
             delegate of progress: obj * data: obj -> U2<string, JS.Promise<'R>>
 
 (***)

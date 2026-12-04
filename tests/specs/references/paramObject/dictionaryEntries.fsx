@@ -7,10 +7,10 @@ open System
 [<AllowNullLiteral>]
 [<Interface>]
 type LineDecorationSpec =
-    abstract member attributes: LineDecorationSpec.attributes option with get, set
+    abstract member attributes: LineDecorationSpec.Attributes option with get, set
     abstract member ``class``: string option with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (?attributes: LineDecorationSpec.attributes, ?``class``: string) : LineDecorationSpec = nativeOnly
+    static member Create (?attributes: LineDecorationSpec.Attributes, ?``class``: string) : LineDecorationSpec = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -49,11 +49,11 @@ module LineDecorationSpec =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type attributes =
+    type Attributes =
         [<EmitIndexer>]
         abstract member Item: key: string -> string with get, set
         [<Emit("Object.fromEntries($0)")>]
-        static member Create (entries: seq<string * string>) : attributes = nativeOnly
+        static member Create (entries: seq<string * string>) : Attributes = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

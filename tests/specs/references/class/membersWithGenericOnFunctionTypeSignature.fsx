@@ -14,11 +14,11 @@ type Exports =
 [<Interface>]
 [<Import("Test", "REPLACE_ME_WITH_MODULE_NAME")>]
 type Test =
-    abstract member parseArg: Test.parseArg<obj> option with get, set
+    abstract member parseArg: Test.ParseArg<obj> option with get, set
 
 module Test =
 
-    type parseArg<'T> =
+    type ParseArg<'T> =
         delegate of value: string * previous: 'T -> 'T
 
 (***)

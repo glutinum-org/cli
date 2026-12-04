@@ -8,7 +8,7 @@ open System
 [<Erase>]
 type Exports =
     [<Import("createWebviewPanel", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member createWebviewPanel (?options: Exports.createWebviewPanel__.options) : unit = nativeOnly
+    static member createWebviewPanel (?options: Exports.CreateWebviewPanel.Options) : unit = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -26,15 +26,15 @@ type WebviewPanelOptions =
 
 module Exports =
 
-    module createWebviewPanel__ =
+    module CreateWebviewPanel =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type options =
+        type Options =
             abstract member enableFindWidget: bool option with get
             abstract member enableScripts: bool option with get
             [<ParamObject; Emit("$0")>]
-            static member Create (?enableFindWidget: bool, ?enableScripts: bool) : options = nativeOnly
+            static member Create (?enableFindWidget: bool, ?enableScripts: bool) : Options = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

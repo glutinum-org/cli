@@ -7,18 +7,18 @@ open System
 [<AllowNullLiteral>]
 [<Interface>]
 type Test =
-    abstract member now: unit -> Test.now
+    abstract member now: unit -> Test.Now
 
 module Test =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type now =
+    type Now =
         abstract member day: float with get, set
         abstract member month: float with get, set
         abstract member year: float with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (day: float, month: float, year: float) : now = nativeOnly
+        static member Create (day: float, month: float, year: float) : Now = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

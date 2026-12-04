@@ -51,17 +51,17 @@ module Ts =
         [<Emit("$0.couldStartTrivia($1...)")>]
         abstract member couldStartTrivia: text: string * pos: float -> bool
         [<Emit("$0.forEachLeadingCommentRange($1...)")>]
-        abstract member forEachLeadingCommentRange<'U>: text: string * pos: float * cb: Ts.Exports.forEachLeadingCommentRange.cb<'U> -> 'U option
+        abstract member forEachLeadingCommentRange<'U>: text: string * pos: float * cb: Ts.Exports.ForEachLeadingCommentRange.Cb<'U> -> 'U option
         [<Emit("$0.forEachLeadingCommentRange($1...)")>]
-        abstract member forEachLeadingCommentRange<'T, 'U>: text: string * pos: float * cb: Ts.Exports.forEachLeadingCommentRange.cb_1<'T, 'U> * state: 'T -> 'U option
+        abstract member forEachLeadingCommentRange<'T, 'U>: text: string * pos: float * cb: Ts.Exports.ForEachLeadingCommentRange.Cb_1<'T, 'U> * state: 'T -> 'U option
         [<Emit("$0.forEachTrailingCommentRange($1...)")>]
-        abstract member forEachTrailingCommentRange<'U>: text: string * pos: float * cb: Ts.Exports.forEachTrailingCommentRange.cb<'U> -> 'U option
+        abstract member forEachTrailingCommentRange<'U>: text: string * pos: float * cb: Ts.Exports.ForEachTrailingCommentRange.Cb<'U> -> 'U option
         [<Emit("$0.forEachTrailingCommentRange($1...)")>]
-        abstract member forEachTrailingCommentRange<'T, 'U>: text: string * pos: float * cb: Ts.Exports.forEachTrailingCommentRange.cb_1<'T, 'U> * state: 'T -> 'U option
+        abstract member forEachTrailingCommentRange<'T, 'U>: text: string * pos: float * cb: Ts.Exports.ForEachTrailingCommentRange.Cb_1<'T, 'U> * state: 'T -> 'U option
         [<Emit("$0.reduceEachLeadingCommentRange($1...)")>]
-        abstract member reduceEachLeadingCommentRange<'T, 'U>: text: string * pos: float * cb: Ts.Exports.reduceEachLeadingCommentRange.cb<'T, 'U> * state: 'T * initial: 'U -> 'U option
+        abstract member reduceEachLeadingCommentRange<'T, 'U>: text: string * pos: float * cb: Ts.Exports.ReduceEachLeadingCommentRange.Cb<'T, 'U> * state: 'T * initial: 'U -> 'U option
         [<Emit("$0.reduceEachTrailingCommentRange($1...)")>]
-        abstract member reduceEachTrailingCommentRange<'T, 'U>: text: string * pos: float * cb: Ts.Exports.reduceEachTrailingCommentRange.cb<'T, 'U> * state: 'T * initial: 'U -> 'U option
+        abstract member reduceEachTrailingCommentRange<'T, 'U>: text: string * pos: float * cb: Ts.Exports.ReduceEachTrailingCommentRange.Cb<'T, 'U> * state: 'T * initial: 'U -> 'U option
         [<Emit("$0.getLeadingCommentRanges($1...)")>]
         abstract member getLeadingCommentRanges: text: string * pos: float -> ResizeArray<CommentRange> option
         [<Emit("$0.getTrailingCommentRanges($1...)")>]
@@ -150,7 +150,7 @@ module Ts =
         /// and if it is, attempts to set the appropriate language.
         /// </summary>
         [<Emit("$0.validateLocaleAndSetLanguage($1...)")>]
-        abstract member validateLocaleAndSetLanguage: locale: string * sys: Ts.Exports.validateLocaleAndSetLanguage.sys * ?errors: ResizeArray<Diagnostic> -> unit
+        abstract member validateLocaleAndSetLanguage: locale: string * sys: Ts.Exports.ValidateLocaleAndSetLanguage.Sys * ?errors: ResizeArray<Diagnostic> -> unit
         [<Emit("$0.getOriginalNode($1...)")>]
         abstract member getOriginalNode: node: Node -> Node
         [<Emit("$0.getOriginalNode($1...)")>]
@@ -164,7 +164,7 @@ module Ts =
         [<Emit("$0.findAncestor($1...)")>]
         abstract member findAncestor<'T>: node: Node option * callback: (Node -> bool) -> 'T option
         [<Emit("$0.findAncestor($1...)")>]
-        abstract member findAncestor: node: Node option * callback: (Node -> Ts.Exports.findAncestor.callback) -> Node option
+        abstract member findAncestor: node: Node option * callback: (Node -> Ts.Exports.FindAncestor.Callback) -> Node option
         /// <summary>
         /// Gets a value indicating whether a node originated in the parse tree.
         /// </summary>
@@ -224,7 +224,7 @@ module Ts =
         /// The unescaped identifier text.
         /// </returns>
         [<Emit("$0.unescapeLeadingUnderscores($1...)")>]
-        abstract member unescapeLeadingUnderscores: identifier: Ts.Exports.unescapeLeadingUnderscores.identifier -> string
+        abstract member unescapeLeadingUnderscores: identifier: Ts.Exports.UnescapeLeadingUnderscores.Identifier -> string
         /// <summary>
         /// Remove extra underscore from escaped identifier text content.
         /// </summary>
@@ -1432,7 +1432,7 @@ module Ts =
         /// The path to the config file
         /// </param>
         [<Emit("$0.readConfigFile($1...)")>]
-        abstract member readConfigFile: fileName: string * readFile: (string -> string option) -> Ts.Exports.readConfigFile
+        abstract member readConfigFile: fileName: string * readFile: (string -> string option) -> Ts.Exports.ReadConfigFile
         /// <summary>
         /// Parse the text of the tsconfig.json file
         /// </summary>
@@ -1443,7 +1443,7 @@ module Ts =
         /// The text of the config file
         /// </param>
         [<Emit("$0.parseConfigFileTextToJson($1...)")>]
-        abstract member parseConfigFileTextToJson: fileName: string * jsonText: string -> Ts.Exports.parseConfigFileTextToJson
+        abstract member parseConfigFileTextToJson: fileName: string * jsonText: string -> Ts.Exports.ParseConfigFileTextToJson
         /// <summary>
         /// Read tsconfig.json file
         /// </summary>
@@ -1488,9 +1488,9 @@ module Ts =
         [<Emit("$0.parseJsonSourceFileConfigFileContent($1...)")>]
         abstract member parseJsonSourceFileConfigFileContent: sourceFile: TsConfigSourceFile * host: ParseConfigHost * basePath: string * ?existingOptions: CompilerOptions * ?configFileName: string * ?resolutionStack: ResizeArray<Path> * ?extraFileExtensions: ResizeArray<FileExtensionInfo> * ?extendedConfigCache: JS.Map<string, ExtendedConfigCacheEntry> * ?existingWatchOptions: WatchOptions -> ParsedCommandLine
         [<Emit("$0.convertCompilerOptionsFromJson($1...)")>]
-        abstract member convertCompilerOptionsFromJson: jsonOptions: obj * basePath: string * ?configFileName: string -> Ts.Exports.convertCompilerOptionsFromJson
+        abstract member convertCompilerOptionsFromJson: jsonOptions: obj * basePath: string * ?configFileName: string -> Ts.Exports.ConvertCompilerOptionsFromJson
         [<Emit("$0.convertTypeAcquisitionFromJson($1...)")>]
-        abstract member convertTypeAcquisitionFromJson: jsonOptions: obj * basePath: string * ?configFileName: string -> Ts.Exports.convertTypeAcquisitionFromJson
+        abstract member convertTypeAcquisitionFromJson: jsonOptions: obj * basePath: string * ?configFileName: string -> Ts.Exports.ConvertTypeAcquisitionFromJson
         [<Emit("$0.getEffectiveTypeRoots($1...)")>]
         abstract member getEffectiveTypeRoots: options: CompilerOptions * host: GetEffectiveTypeRootsHost -> ResizeArray<string> option
         /// <param name="containingFile">
@@ -2104,7 +2104,7 @@ module Ts =
             [<Emit("$0.convertFormatOptions($1...)")>]
             abstract member convertFormatOptions: protocolOptions: Ts.server.protocol.FormatCodeSettings -> FormatCodeSettings
             [<Emit("$0.convertCompilerOptions($1...)")>]
-            abstract member convertCompilerOptions: protocolOptions: Ts.server.protocol.ExternalProjectCompilerOptions -> Ts.server.Exports.convertCompilerOptions
+            abstract member convertCompilerOptions: protocolOptions: Ts.server.protocol.ExternalProjectCompilerOptions -> Ts.server.Exports.ConvertCompilerOptions
             [<Emit("$0.convertWatchOptions($1...)")>]
             abstract member convertWatchOptions: protocolOptions: Ts.server.protocol.ExternalProjectCompilerOptions * ?currentDirectory: string -> WatchOptionsAndErrors option
             [<Emit("$0.convertTypeAcquisition($1...)")>]
@@ -2150,7 +2150,7 @@ module Ts =
             [<Emit("$0.nullTypingsInstaller")>]
             abstract member nullTypingsInstaller: ITypingsInstaller
             [<Emit("$0.formatMessage($1...)")>]
-            abstract member formatMessage<'T>: msg: 'T * logger: Logger * byteLength: Ts.server.Exports.formatMessage.byteLength * newLine: string -> string
+            abstract member formatMessage<'T>: msg: 'T * logger: Logger * byteLength: Ts.server.Exports.FormatMessage.ByteLength * newLine: string -> string
             [<Emit("$0.nullCancellationToken")>]
             abstract member nullCancellationToken: ServerCancellationToken
             [<Emit("$0.CommandNames")>]
@@ -2283,9 +2283,9 @@ module Ts =
                 /// <summary>
                 /// One of "request", "response", or "event"
                 /// </summary>
-                abstract member ``type``: Ts.server.protocol.Message.``type`` with get, set
+                abstract member ``type``: Ts.server.protocol.Message.Type with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (seq: float, ``type``: Ts.server.protocol.Message.``type``) : Message = nativeOnly
+                static member Create (seq: float, ``type``: Ts.server.protocol.Message.Type) : Message = nativeOnly
 
             /// <summary>
             /// Client-initiated request message
@@ -3043,9 +3043,9 @@ module Ts =
                 /// <summary>
                 /// Contains message body if success === true.
                 /// </summary>
-                abstract member body: Ts.server.protocol.GetMoveToRefactoringFileSuggestions.body with get, set
+                abstract member body: Ts.server.protocol.GetMoveToRefactoringFileSuggestions.Body with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (seq: float, ``type``: string, request_seq: float, success: bool, command: string, body: Ts.server.protocol.GetMoveToRefactoringFileSuggestions.body, ?message: string, ?metadata: obj, ?performanceData: PerformanceData) : GetMoveToRefactoringFileSuggestions = nativeOnly
+                static member Create (seq: float, ``type``: string, request_seq: float, success: bool, command: string, body: Ts.server.protocol.GetMoveToRefactoringFileSuggestions.Body, ?message: string, ?metadata: obj, ?performanceData: PerformanceData) : GetMoveToRefactoringFileSuggestions = nativeOnly
 
             /// <summary>
             /// Request to check if <c>pasteEdits</c> should be provided for a given location post copying text from that location.
@@ -3118,9 +3118,9 @@ module Ts =
                 /// <summary>
                 /// The source location of each <c>pastedText</c>. If present, the length of <c>spans</c> must be equal to the length of <c>pastedText</c>.
                 /// </summary>
-                abstract member copiedFrom: Ts.server.protocol.GetPasteEditsRequestArgs.copiedFrom option with get, set
+                abstract member copiedFrom: Ts.server.protocol.GetPasteEditsRequestArgs.CopiedFrom option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (file: string, pastedText: ResizeArray<string>, pasteLocations: ResizeArray<TextSpan>, ?projectFileName: string, ?copiedFrom: Ts.server.protocol.GetPasteEditsRequestArgs.copiedFrom) : GetPasteEditsRequestArgs = nativeOnly
+                static member Create (file: string, pastedText: ResizeArray<string>, pasteLocations: ResizeArray<TextSpan>, ?projectFileName: string, ?copiedFrom: Ts.server.protocol.GetPasteEditsRequestArgs.CopiedFrom) : GetPasteEditsRequestArgs = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -3459,9 +3459,9 @@ module Ts =
                 /// <summary>
                 /// Object containing arguments for the command
                 /// </summary>
-                abstract member arguments: Ts.server.protocol.GetSupportedCodeFixesRequest.arguments option with get, set
+                abstract member arguments: Ts.server.protocol.GetSupportedCodeFixesRequest.Arguments option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (seq: float, ``type``: string, command: Ts.server.protocol.CommandTypes, ?arguments: Ts.server.protocol.GetSupportedCodeFixesRequest.arguments) : GetSupportedCodeFixesRequest = nativeOnly
+                static member Create (seq: float, ``type``: string, command: Ts.server.protocol.CommandTypes, ?arguments: Ts.server.protocol.GetSupportedCodeFixesRequest.Arguments) : GetSupportedCodeFixesRequest = nativeOnly
 
             /// <summary>
             /// A response for GetSupportedCodeFixesRequest request.
@@ -3510,9 +3510,9 @@ module Ts =
                 /// Optional parameter for the semantic highlighting response, if absent it
                 /// defaults to "original".
                 /// </summary>
-                abstract member format: Ts.server.protocol.EncodedSemanticClassificationsRequestArgs.format option with get, set
+                abstract member format: Ts.server.protocol.EncodedSemanticClassificationsRequestArgs.Format option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (file: string, start: float, length: float, ?projectFileName: string, ?format: Ts.server.protocol.EncodedSemanticClassificationsRequestArgs.format) : EncodedSemanticClassificationsRequestArgs = nativeOnly
+                static member Create (file: string, start: float, length: float, ?projectFileName: string, ?format: Ts.server.protocol.EncodedSemanticClassificationsRequestArgs.Format) : EncodedSemanticClassificationsRequestArgs = nativeOnly
 
             /// <summary>
             /// The response for a EncodedSemanticClassificationsRequest
@@ -4224,7 +4224,7 @@ module Ts =
                 /// <summary>
                 /// Script kind of the file
                 /// </summary>
-                abstract member scriptKind: Ts.server.protocol.ExternalFile.scriptKind option with get, set
+                abstract member scriptKind: Ts.server.protocol.ExternalFile.ScriptKind option with get, set
                 /// <summary>
                 /// Whether file has mixed content (i.e. .cshtml file that combines html markup with C#/JavaScript)
                 /// </summary>
@@ -4234,7 +4234,7 @@ module Ts =
                 /// </summary>
                 abstract member content: string option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (fileName: string, ?scriptKind: Ts.server.protocol.ExternalFile.scriptKind, ?hasMixedContent: bool, ?content: string) : ExternalFile = nativeOnly
+                static member Create (fileName: string, ?scriptKind: Ts.server.protocol.ExternalFile.ScriptKind, ?hasMixedContent: bool, ?content: string) : ExternalFile = nativeOnly
 
             /// <summary>
             /// Represent an external project
@@ -5815,13 +5815,13 @@ module Ts =
                 /// Indicates to client to continue requesting completions on subsequent keystrokes.
                 /// </summary>
                 abstract member isIncomplete: bool option with get, set
-                abstract member entries: ReadonlyArray<ChangePropertyTypes<Ts.server.protocol.CompletionInfo.entries.Item, Ts.server.protocol.CompletionInfo.entries.Item_1>> with get, set
+                abstract member entries: ReadonlyArray<ChangePropertyTypes<Ts.server.protocol.CompletionInfo.Entries.Item, Ts.server.protocol.CompletionInfo.Entries.Item_1>> with get, set
                 /// <summary>
                 /// Default commit characters for the completion entries.
                 /// </summary>
                 abstract member defaultCommitCharacters: ResizeArray<string> option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (isGlobalCompletion: bool, isMemberCompletion: bool, isNewIdentifierLocation: bool, entries: ResizeArray<ChangePropertyTypes<Ts.server.protocol.CompletionInfo.entries.Item, Ts.server.protocol.CompletionInfo.entries.Item_1>>, ?flags: CompletionInfoFlags, ?optionalReplacementSpan: TextSpan, ?isIncomplete: bool, ?defaultCommitCharacters: ResizeArray<string>) : CompletionInfo = nativeOnly
+                static member Create (isGlobalCompletion: bool, isMemberCompletion: bool, isNewIdentifierLocation: bool, entries: ResizeArray<ChangePropertyTypes<Ts.server.protocol.CompletionInfo.Entries.Item, Ts.server.protocol.CompletionInfo.Entries.Item_1>>, ?flags: CompletionInfoFlags, ?optionalReplacementSpan: TextSpan, ?isIncomplete: bool, ?defaultCommitCharacters: ResizeArray<string>) : CompletionInfo = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -7617,7 +7617,7 @@ module Ts =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type ``type`` =
+                type Type =
                     | request
                     | response
                     | event
@@ -7626,27 +7626,27 @@ module Ts =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type body =
+                type Body =
                     abstract member newFileName: string with get, set
                     abstract member files: ResizeArray<string> with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (newFileName: string, files: ResizeArray<string>) : body = nativeOnly
+                    static member Create (newFileName: string, files: ResizeArray<string>) : Body = nativeOnly
 
             module GetPasteEditsRequestArgs =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type copiedFrom =
+                type CopiedFrom =
                     abstract member file: string with get, set
                     abstract member spans: ResizeArray<TextSpan> with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (file: string, spans: ResizeArray<TextSpan>) : copiedFrom = nativeOnly
+                    static member Create (file: string, spans: ResizeArray<TextSpan>) : CopiedFrom = nativeOnly
 
             module GetSupportedCodeFixesRequest =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type arguments =
+                type Arguments =
                     /// <summary>
                     /// The file for the request (absolute pathname required).
                     /// </summary>
@@ -7657,7 +7657,7 @@ module Ts =
 
                 [<RequireQualifiedAccess>]
                 [<StringEnum(CaseRules.None)>]
-                type format =
+                type Format =
                     | original
                     | ``2020``
 
@@ -7665,7 +7665,7 @@ module Ts =
 
                 [<RequireQualifiedAccess>]
                 [<Erase(CaseRules.None)>]
-                type scriptKind =
+                type ScriptKind =
                     | TS
                     | JS
                     | TSX
@@ -7673,10 +7673,10 @@ module Ts =
                     | Case1 of ScriptKind
 
                     [<Emit("$0")>]
-                    static member op_Implicit(value: ScriptKind) : scriptKind = nativeOnly
+                    static member op_Implicit(value: ScriptKind) : ScriptKind = nativeOnly
 
                     [<Emit("$0")>]
-                    static member op_ErasedCast(value: ScriptKind) : scriptKind = nativeOnly
+                    static member op_ErasedCast(value: ScriptKind) : ScriptKind = nativeOnly
 
                     /// Unchecked, the value as <c>Case1</c> whatever case it holds
                     [<Emit("$0")>]
@@ -7684,7 +7684,7 @@ module Ts =
 
             module CompletionInfo =
 
-                module entries =
+                module Entries =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
@@ -8099,7 +8099,7 @@ module Ts =
             abstract member clearImmediate: timeoutId: obj -> unit
             abstract member gc: (unit -> unit) option with get, set
             abstract member trace: (string -> unit) option with get, set
-            abstract member require: Ts.server.ServerHost.require option with get, set
+            abstract member require: Ts.server.ServerHost.Require option with get, set
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -8238,7 +8238,7 @@ module Ts =
         [<Interface>]
         type PluginModule =
             abstract member create: createInfo: PluginCreateInfo -> LanguageService
-            abstract member getExternalFiles: Ts.server.PluginModule.getExternalFiles option with get, set
+            abstract member getExternalFiles: Ts.server.PluginModule.GetExternalFiles option with get, set
             abstract member onConfigurationChanged: (obj -> unit) option with get, set
 
         [<AllowNullLiteral>]
@@ -8250,7 +8250,7 @@ module Ts =
             static member Create (name: string, ``module``: PluginModule) : PluginModuleWithName = nativeOnly
 
         type PluginModuleFactory =
-            Ts.server.PluginModuleFactory.``mod`` -> PluginModule
+            Ts.server.PluginModuleFactory.Mod -> PluginModule
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -8308,7 +8308,7 @@ module Ts =
             /// <summary>
             /// Returns true if emit was conducted
             /// </summary>
-            abstract member emitFile: scriptInfo: ScriptInfo * writeFile: Ts.server.Project.emitFile.writeFile -> EmitResult
+            abstract member emitFile: scriptInfo: ScriptInfo * writeFile: Ts.server.Project.EmitFile.WriteFile -> EmitResult
             abstract member enableLanguageService: unit -> unit
             abstract member disableLanguageService: ?lastFileExceededProgramSize: string -> unit
             abstract member getProjectName: unit -> string
@@ -8438,49 +8438,49 @@ module Ts =
         [<Interface>]
         type ProjectsUpdatedInBackgroundEvent =
             abstract member eventName: string with get, set
-            abstract member data: Ts.server.ProjectsUpdatedInBackgroundEvent.data with get, set
+            abstract member data: Ts.server.ProjectsUpdatedInBackgroundEvent.Data with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (eventName: string, data: Ts.server.ProjectsUpdatedInBackgroundEvent.data) : ProjectsUpdatedInBackgroundEvent = nativeOnly
+            static member Create (eventName: string, data: Ts.server.ProjectsUpdatedInBackgroundEvent.Data) : ProjectsUpdatedInBackgroundEvent = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
         type ProjectLoadingStartEvent =
             abstract member eventName: string with get, set
-            abstract member data: Ts.server.ProjectLoadingStartEvent.data with get, set
+            abstract member data: Ts.server.ProjectLoadingStartEvent.Data with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (eventName: string, data: Ts.server.ProjectLoadingStartEvent.data) : ProjectLoadingStartEvent = nativeOnly
+            static member Create (eventName: string, data: Ts.server.ProjectLoadingStartEvent.Data) : ProjectLoadingStartEvent = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
         type ProjectLoadingFinishEvent =
             abstract member eventName: string with get, set
-            abstract member data: Ts.server.ProjectLoadingFinishEvent.data with get, set
+            abstract member data: Ts.server.ProjectLoadingFinishEvent.Data with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (eventName: string, data: Ts.server.ProjectLoadingFinishEvent.data) : ProjectLoadingFinishEvent = nativeOnly
+            static member Create (eventName: string, data: Ts.server.ProjectLoadingFinishEvent.Data) : ProjectLoadingFinishEvent = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
         type LargeFileReferencedEvent =
             abstract member eventName: string with get, set
-            abstract member data: Ts.server.LargeFileReferencedEvent.data with get, set
+            abstract member data: Ts.server.LargeFileReferencedEvent.Data with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (eventName: string, data: Ts.server.LargeFileReferencedEvent.data) : LargeFileReferencedEvent = nativeOnly
+            static member Create (eventName: string, data: Ts.server.LargeFileReferencedEvent.Data) : LargeFileReferencedEvent = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
         type ConfigFileDiagEvent =
             abstract member eventName: string with get, set
-            abstract member data: Ts.server.ConfigFileDiagEvent.data with get, set
+            abstract member data: Ts.server.ConfigFileDiagEvent.Data with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (eventName: string, data: Ts.server.ConfigFileDiagEvent.data) : ConfigFileDiagEvent = nativeOnly
+            static member Create (eventName: string, data: Ts.server.ConfigFileDiagEvent.Data) : ConfigFileDiagEvent = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
         type ProjectLanguageServiceStateEvent =
             abstract member eventName: string with get, set
-            abstract member data: Ts.server.ProjectLanguageServiceStateEvent.data with get, set
+            abstract member data: Ts.server.ProjectLanguageServiceStateEvent.Data with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (eventName: string, data: Ts.server.ProjectLanguageServiceStateEvent.data) : ProjectLanguageServiceStateEvent = nativeOnly
+            static member Create (eventName: string, data: Ts.server.ProjectLanguageServiceStateEvent.Data) : ProjectLanguageServiceStateEvent = nativeOnly
 
         /// <summary>
         /// This will be converted to the payload of a protocol.TelemetryEvent in session.defaultEventHandler.
@@ -8552,15 +8552,15 @@ module Ts =
             abstract member exclude: bool option with get
             abstract member compileOnSave: bool with get
             abstract member typeAcquisition: ProjectInfoTypeAcquisitionData with get
-            abstract member configFileName: Ts.server.ProjectInfoTelemetryEventData.configFileName with get
-            abstract member projectType: Ts.server.ProjectInfoTelemetryEventData.projectType with get
+            abstract member configFileName: Ts.server.ProjectInfoTelemetryEventData.ConfigFileName with get
+            abstract member projectType: Ts.server.ProjectInfoTelemetryEventData.ProjectType with get
             abstract member languageServiceEnabled: bool with get
             /// <summary>
             /// TypeScript version used by the server.
             /// </summary>
             abstract member version: string with get
             [<ParamObject; Emit("$0")>]
-            static member Create (projectId: string, fileStats: FileStats, compilerOptions: CompilerOptions, compileOnSave: bool, typeAcquisition: ProjectInfoTypeAcquisitionData, configFileName: Ts.server.ProjectInfoTelemetryEventData.configFileName, projectType: Ts.server.ProjectInfoTelemetryEventData.projectType, languageServiceEnabled: bool, version: string, ?extends: bool, ?files: bool, ?``include``: bool, ?exclude: bool) : ProjectInfoTelemetryEventData = nativeOnly
+            static member Create (projectId: string, fileStats: FileStats, compilerOptions: CompilerOptions, compileOnSave: bool, typeAcquisition: ProjectInfoTypeAcquisitionData, configFileName: Ts.server.ProjectInfoTelemetryEventData.ConfigFileName, projectType: Ts.server.ProjectInfoTelemetryEventData.ProjectType, languageServiceEnabled: bool, version: string, ?extends: bool, ?files: bool, ?``include``: bool, ?exclude: bool) : ProjectInfoTelemetryEventData = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -8743,9 +8743,9 @@ module Ts =
         [<Interface>]
         type TypesMapFile =
             abstract member typesMap: SafeList with get, set
-            abstract member simpleMap: Ts.server.TypesMapFile.simpleMap with get, set
+            abstract member simpleMap: Ts.server.TypesMapFile.SimpleMap with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (typesMap: SafeList, simpleMap: Ts.server.TypesMapFile.simpleMap) : TypesMapFile = nativeOnly
+            static member Create (typesMap: SafeList, simpleMap: Ts.server.TypesMapFile.SimpleMap) : TypesMapFile = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -8844,7 +8844,7 @@ module Ts =
             abstract member getHostFormatCodeOptions: unit -> FormatCodeSettings
             abstract member getHostPreferences: unit -> Ts.UserPreferences
             abstract member getScriptInfo: uncheckedFileName: string -> ScriptInfo option
-            abstract member getOrCreateScriptInfoForNormalizedPath: fileName: NormalizedPath * openedByClient: bool * ?fileContent: string * ?scriptKind: ScriptKind * ?hasMixedContent: bool * ?hostToQueryFileExistsOn: Ts.server.ProjectService.getOrCreateScriptInfoForNormalizedPath.hostToQueryFileExistsOn -> ScriptInfo option
+            abstract member getOrCreateScriptInfoForNormalizedPath: fileName: NormalizedPath * openedByClient: bool * ?fileContent: string * ?scriptKind: ScriptKind * ?hasMixedContent: bool * ?hostToQueryFileExistsOn: Ts.server.ProjectService.GetOrCreateScriptInfoForNormalizedPath.HostToQueryFileExistsOn -> ScriptInfo option
             /// <summary>
             /// This gets the script info for the normalized path. If the path is not rooted disk path then the open script info with project root context is preferred
             /// </summary>
@@ -8922,7 +8922,7 @@ module Ts =
             abstract member useSingleInferredProject: bool with get, set
             abstract member useInferredProjectPerProjectRoot: bool with get, set
             abstract member typingsInstaller: ITypingsInstaller option with get, set
-            abstract member byteLength: Ts.server.SessionOptions.byteLength with get, set
+            abstract member byteLength: Ts.server.SessionOptions.ByteLength with get, set
             abstract member hrtime: (float * float option -> float * float) with get, set
             abstract member logger: Logger with get, set
             /// <summary>
@@ -8943,7 +8943,7 @@ module Ts =
             abstract member allowLocalPluginLoads: bool option with get, set
             abstract member typesMapLocation: string option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (host: ServerHost, cancellationToken: ServerCancellationToken, useSingleInferredProject: bool, useInferredProjectPerProjectRoot: bool, byteLength: Ts.server.SessionOptions.byteLength, hrtime: (float * float option -> float * float), logger: Logger, canUseEvents: bool, ?typingsInstaller: ITypingsInstaller, ?canUseWatchEvents: bool, ?eventHandler: ProjectServiceEventHandler, ?suppressDiagnosticEvents: bool, ?serverMode: LanguageServiceMode, ?throttleWaitMilliseconds: float, ?noGetErrOnBackgroundUpdate: bool, ?globalPlugins: ResizeArray<string>, ?pluginProbeLocations: ResizeArray<string>, ?allowLocalPluginLoads: bool, ?typesMapLocation: string) : SessionOptions = nativeOnly
+            static member Create (host: ServerHost, cancellationToken: ServerCancellationToken, useSingleInferredProject: bool, useInferredProjectPerProjectRoot: bool, byteLength: Ts.server.SessionOptions.ByteLength, hrtime: (float * float option -> float * float), logger: Logger, canUseEvents: bool, ?typingsInstaller: ITypingsInstaller, ?canUseWatchEvents: bool, ?eventHandler: ProjectServiceEventHandler, ?suppressDiagnosticEvents: bool, ?serverMode: LanguageServiceMode, ?throttleWaitMilliseconds: float, ?noGetErrOnBackgroundUpdate: bool, ?globalPlugins: ResizeArray<string>, ?pluginProbeLocations: ResizeArray<string>, ?allowLocalPluginLoads: bool, ?typesMapLocation: string) : SessionOptions = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -8992,118 +8992,118 @@ module Ts =
                 [<Interface>]
                 type Case2 =
                     abstract member ``module``: obj with get, set
-                    abstract member error: Ts.server.ModuleImportResult.Cases.Case2.error with get, set
+                    abstract member error: Ts.server.ModuleImportResult.Cases.Case2.Error with get, set
                     [<ParamObject; Emit("$0")>]
-                    static member Create (``module``: obj, error: Ts.server.ModuleImportResult.Cases.Case2.error) : Case2 = nativeOnly
+                    static member Create (``module``: obj, error: Ts.server.ModuleImportResult.Cases.Case2.Error) : Case2 = nativeOnly
 
                 module Case2 =
 
                     [<AllowNullLiteral>]
                     [<Interface>]
-                    type error =
+                    type Error =
                         abstract member stack: string option with get, set
                         abstract member message: string option with get, set
                         [<ParamObject; Emit("$0")>]
-                        static member Create (?stack: string, ?message: string) : error = nativeOnly
+                        static member Create (?stack: string, ?message: string) : Error = nativeOnly
 
         module ServerHost =
 
-            type require =
+            type Require =
                 delegate of initialPath: string * moduleName: string -> ModuleImportResult
 
         module PluginModule =
 
-            type getExternalFiles =
+            type GetExternalFiles =
                 delegate of proj: Project * updateLevel: ProgramUpdateLevel -> ResizeArray<string>
 
         module PluginModuleFactory =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type ``mod`` =
+            type Mod =
                 abstract member typescript: Ts.Exports with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (typescript: Ts.Exports) : ``mod`` = nativeOnly
+                static member Create (typescript: Ts.Exports) : Mod = nativeOnly
 
         module Project =
 
-            module emitFile =
+            module EmitFile =
 
-                type writeFile =
+                type WriteFile =
                     delegate of path: string * data: string * ?writeByteOrderMark: bool -> unit
 
         module ProjectsUpdatedInBackgroundEvent =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type data =
+            type Data =
                 abstract member openFiles: ResizeArray<string> with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (openFiles: ResizeArray<string>) : data = nativeOnly
+                static member Create (openFiles: ResizeArray<string>) : Data = nativeOnly
 
         module ProjectLoadingStartEvent =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type data =
+            type Data =
                 abstract member project: Project with get, set
                 abstract member reason: string with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (project: Project, reason: string) : data = nativeOnly
+                static member Create (project: Project, reason: string) : Data = nativeOnly
 
         module ProjectLoadingFinishEvent =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type data =
+            type Data =
                 abstract member project: Project with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (project: Project) : data = nativeOnly
+                static member Create (project: Project) : Data = nativeOnly
 
         module LargeFileReferencedEvent =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type data =
+            type Data =
                 abstract member file: string with get, set
                 abstract member fileSize: float with get, set
                 abstract member maxFileSize: float with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (file: string, fileSize: float, maxFileSize: float) : data = nativeOnly
+                static member Create (file: string, fileSize: float, maxFileSize: float) : Data = nativeOnly
 
         module ConfigFileDiagEvent =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type data =
+            type Data =
                 abstract member triggerFile: string with get, set
                 abstract member configFileName: string with get, set
                 abstract member diagnostics: ReadonlyArray<Diagnostic> with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (triggerFile: string, configFileName: string, diagnostics: ResizeArray<Diagnostic>) : data = nativeOnly
+                static member Create (triggerFile: string, configFileName: string, diagnostics: ResizeArray<Diagnostic>) : Data = nativeOnly
 
         module ProjectLanguageServiceStateEvent =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type data =
+            type Data =
                 abstract member project: Project with get, set
                 abstract member languageServiceEnabled: bool with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (project: Project, languageServiceEnabled: bool) : data = nativeOnly
+                static member Create (project: Project, languageServiceEnabled: bool) : Data = nativeOnly
 
         module ProjectInfoTelemetryEventData =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type configFileName =
+            type ConfigFileName =
                 | [<CompiledName("tsconfig.json")>] tsconfig_json
                 | [<CompiledName("jsconfig.json")>] jsconfig_json
                 | other
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type projectType =
+            type ProjectType =
                 | external
                 | configured
 
@@ -9122,33 +9122,33 @@ module Ts =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type simpleMap =
+            type SimpleMap =
                 [<EmitIndexer>]
                 abstract member Item: libName: string -> string with get, set
                 [<Emit("Object.fromEntries($0)")>]
-                static member Create (entries: seq<string * string>) : simpleMap = nativeOnly
+                static member Create (entries: seq<string * string>) : SimpleMap = nativeOnly
 
         module ProjectService =
 
-            module getOrCreateScriptInfoForNormalizedPath =
+            module GetOrCreateScriptInfoForNormalizedPath =
 
                 [<AllowNullLiteral>]
                 [<Interface>]
-                type hostToQueryFileExistsOn =
+                type HostToQueryFileExistsOn =
                     abstract member fileExists: path: string -> bool
                     [<ParamObject; Emit("$0")>]
-                    static member Create (fileExists: (string -> bool)) : hostToQueryFileExistsOn = nativeOnly
+                    static member Create (fileExists: (string -> bool)) : HostToQueryFileExistsOn = nativeOnly
 
         module SessionOptions =
 
-            type byteLength =
+            type ByteLength =
                 delegate of buf: string * ?encoding: BufferEncoding -> float
 
         module Exports =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type convertCompilerOptions =
+            type ConvertCompilerOptions =
                 abstract member allowImportingTsExtensions: bool option with get, set
                 abstract member allowJs: bool option with get, set
                 abstract member allowArbitraryExtensions: bool option with get, set
@@ -9277,11 +9277,11 @@ module Ts =
                 /// </summary>
                 abstract member compileOnSave: bool option with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (?allowImportingTsExtensions: bool, ?allowJs: bool, ?allowArbitraryExtensions: bool, ?allowSyntheticDefaultImports: bool, ?allowUmdGlobalAccess: bool, ?allowUnreachableCode: bool, ?allowUnusedLabels: bool, ?alwaysStrict: bool, ?baseUrl: string, ?charset: string, ?checkJs: bool, ?customConditions: ResizeArray<string>, ?declaration: bool, ?declarationMap: bool, ?emitDeclarationOnly: bool, ?declarationDir: string, ?disableSizeLimit: bool, ?disableSourceOfProjectReferenceRedirect: bool, ?disableSolutionSearching: bool, ?disableReferencedProjectLoad: bool, ?downlevelIteration: bool, ?emitBOM: bool, ?emitDecoratorMetadata: bool, ?exactOptionalPropertyTypes: bool, ?experimentalDecorators: bool, ?forceConsistentCasingInFileNames: bool, ?ignoreDeprecations: string, ?importHelpers: bool, ?importsNotUsedAsValues: ImportsNotUsedAsValues, ?inlineSourceMap: bool, ?inlineSources: bool, ?isolatedModules: bool, ?isolatedDeclarations: bool, ?jsx: JsxEmit, ?keyofStringsOnly: bool, ?lib: ResizeArray<string>, ?libReplacement: bool, ?locale: string, ?mapRoot: string, ?maxNodeModuleJsDepth: float, ?``module``: ModuleKind, ?moduleResolution: ModuleResolutionKind, ?moduleSuffixes: ResizeArray<string>, ?moduleDetection: ModuleDetectionKind, ?newLine: NewLineKind, ?noEmit: bool, ?noCheck: bool, ?noEmitHelpers: bool, ?noEmitOnError: bool, ?noErrorTruncation: bool, ?noFallthroughCasesInSwitch: bool, ?noImplicitAny: bool, ?noImplicitReturns: bool, ?noImplicitThis: bool, ?noStrictGenericChecks: bool, ?noUnusedLocals: bool, ?noUnusedParameters: bool, ?noImplicitUseStrict: bool, ?noPropertyAccessFromIndexSignature: bool, ?assumeChangesOnlyAffectDirectDependencies: bool, ?noLib: bool, ?noResolve: bool, ?noUncheckedIndexedAccess: bool, ?out: string, ?outDir: string, ?outFile: string, ?paths: MapLike<ResizeArray<string>>, ?preserveConstEnums: bool, ?noImplicitOverride: bool, ?preserveSymlinks: bool, ?preserveValueImports: bool, ?project: string, ?reactNamespace: string, ?jsxFactory: string, ?jsxFragmentFactory: string, ?jsxImportSource: string, ?composite: bool, ?incremental: bool, ?tsBuildInfoFile: string, ?removeComments: bool, ?resolvePackageJsonExports: bool, ?resolvePackageJsonImports: bool, ?rewriteRelativeImportExtensions: bool, ?rootDir: string, ?rootDirs: ResizeArray<string>, ?skipLibCheck: bool, ?skipDefaultLibCheck: bool, ?sourceMap: bool, ?sourceRoot: string, ?strict: bool, ?strictFunctionTypes: bool, ?strictBindCallApply: bool, ?strictNullChecks: bool, ?strictPropertyInitialization: bool, ?strictBuiltinIteratorReturn: bool, ?stripInternal: bool, ?suppressExcessPropertyErrors: bool, ?suppressImplicitAnyIndexErrors: bool, ?target: ScriptTarget, ?traceResolution: bool, ?useUnknownInCatchVariables: bool, ?noUncheckedSideEffectImports: bool, ?resolveJsonModule: bool, ?types: ResizeArray<string>, ?typeRoots: ResizeArray<string>, ?verbatimModuleSyntax: bool, ?erasableSyntaxOnly: bool, ?esModuleInterop: bool, ?useDefineForClassFields: bool, ?compileOnSave: bool) : convertCompilerOptions = nativeOnly
+                static member Create (?allowImportingTsExtensions: bool, ?allowJs: bool, ?allowArbitraryExtensions: bool, ?allowSyntheticDefaultImports: bool, ?allowUmdGlobalAccess: bool, ?allowUnreachableCode: bool, ?allowUnusedLabels: bool, ?alwaysStrict: bool, ?baseUrl: string, ?charset: string, ?checkJs: bool, ?customConditions: ResizeArray<string>, ?declaration: bool, ?declarationMap: bool, ?emitDeclarationOnly: bool, ?declarationDir: string, ?disableSizeLimit: bool, ?disableSourceOfProjectReferenceRedirect: bool, ?disableSolutionSearching: bool, ?disableReferencedProjectLoad: bool, ?downlevelIteration: bool, ?emitBOM: bool, ?emitDecoratorMetadata: bool, ?exactOptionalPropertyTypes: bool, ?experimentalDecorators: bool, ?forceConsistentCasingInFileNames: bool, ?ignoreDeprecations: string, ?importHelpers: bool, ?importsNotUsedAsValues: ImportsNotUsedAsValues, ?inlineSourceMap: bool, ?inlineSources: bool, ?isolatedModules: bool, ?isolatedDeclarations: bool, ?jsx: JsxEmit, ?keyofStringsOnly: bool, ?lib: ResizeArray<string>, ?libReplacement: bool, ?locale: string, ?mapRoot: string, ?maxNodeModuleJsDepth: float, ?``module``: ModuleKind, ?moduleResolution: ModuleResolutionKind, ?moduleSuffixes: ResizeArray<string>, ?moduleDetection: ModuleDetectionKind, ?newLine: NewLineKind, ?noEmit: bool, ?noCheck: bool, ?noEmitHelpers: bool, ?noEmitOnError: bool, ?noErrorTruncation: bool, ?noFallthroughCasesInSwitch: bool, ?noImplicitAny: bool, ?noImplicitReturns: bool, ?noImplicitThis: bool, ?noStrictGenericChecks: bool, ?noUnusedLocals: bool, ?noUnusedParameters: bool, ?noImplicitUseStrict: bool, ?noPropertyAccessFromIndexSignature: bool, ?assumeChangesOnlyAffectDirectDependencies: bool, ?noLib: bool, ?noResolve: bool, ?noUncheckedIndexedAccess: bool, ?out: string, ?outDir: string, ?outFile: string, ?paths: MapLike<ResizeArray<string>>, ?preserveConstEnums: bool, ?noImplicitOverride: bool, ?preserveSymlinks: bool, ?preserveValueImports: bool, ?project: string, ?reactNamespace: string, ?jsxFactory: string, ?jsxFragmentFactory: string, ?jsxImportSource: string, ?composite: bool, ?incremental: bool, ?tsBuildInfoFile: string, ?removeComments: bool, ?resolvePackageJsonExports: bool, ?resolvePackageJsonImports: bool, ?rewriteRelativeImportExtensions: bool, ?rootDir: string, ?rootDirs: ResizeArray<string>, ?skipLibCheck: bool, ?skipDefaultLibCheck: bool, ?sourceMap: bool, ?sourceRoot: string, ?strict: bool, ?strictFunctionTypes: bool, ?strictBindCallApply: bool, ?strictNullChecks: bool, ?strictPropertyInitialization: bool, ?strictBuiltinIteratorReturn: bool, ?stripInternal: bool, ?suppressExcessPropertyErrors: bool, ?suppressImplicitAnyIndexErrors: bool, ?target: ScriptTarget, ?traceResolution: bool, ?useUnknownInCatchVariables: bool, ?noUncheckedSideEffectImports: bool, ?resolveJsonModule: bool, ?types: ResizeArray<string>, ?typeRoots: ResizeArray<string>, ?verbatimModuleSyntax: bool, ?erasableSyntaxOnly: bool, ?esModuleInterop: bool, ?useDefineForClassFields: bool, ?compileOnSave: bool) : ConvertCompilerOptions = nativeOnly
 
-            module formatMessage =
+            module FormatMessage =
 
-                type byteLength =
+                type ByteLength =
                     delegate of s: string * encoding: BufferEncoding -> float
 
     module JsTyping =
@@ -11896,7 +11896,7 @@ module Ts =
         [<ParamObject; Emit("$0")>]
         static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: Node, _expressionBrand: obj, _unaryExpressionBrand: obj, _updateExpressionBrand: obj, _leftHandSideExpressionBrand: obj, _memberExpressionBrand: obj, _primaryExpressionBrand: obj, _declarationBrand: obj, _jsdocContainerBrand: obj, _flowContainerBrand: obj, kind: Ts.SyntaxKind, escapedText: obj, resolvedSymbol: Symbol) : TransientIdentifier = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: Node, _expressionBrand: obj, _unaryExpressionBrand: obj, _updateExpressionBrand: obj, _leftHandSideExpressionBrand: obj, _memberExpressionBrand: obj, _primaryExpressionBrand: obj, _declarationBrand: obj, _jsdocContainerBrand: obj, _flowContainerBrand: obj, kind: Ts.SyntaxKind, escapedText: Ts.TransientIdentifier.escapedText, resolvedSymbol: Symbol) : TransientIdentifier = nativeOnly
+        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: Node, _expressionBrand: obj, _unaryExpressionBrand: obj, _updateExpressionBrand: obj, _leftHandSideExpressionBrand: obj, _memberExpressionBrand: obj, _primaryExpressionBrand: obj, _declarationBrand: obj, _jsdocContainerBrand: obj, _flowContainerBrand: obj, kind: Ts.SyntaxKind, escapedText: Ts.TransientIdentifier.EscapedText, resolvedSymbol: Symbol) : TransientIdentifier = nativeOnly
         [<ParamObject; Emit("$0")>]
         static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: Node, _expressionBrand: obj, _unaryExpressionBrand: obj, _updateExpressionBrand: obj, _leftHandSideExpressionBrand: obj, _memberExpressionBrand: obj, _primaryExpressionBrand: obj, _declarationBrand: obj, _jsdocContainerBrand: obj, _flowContainerBrand: obj, kind: Ts.SyntaxKind, escapedText: InternalSymbolName, resolvedSymbol: Symbol) : TransientIdentifier = nativeOnly
 
@@ -15893,9 +15893,9 @@ module Ts =
     type ImportDeferProperty =
         inherit MetaProperty
         abstract member keywordToken: Ts.SyntaxKind with get
-        abstract member name: Ts.ImportDeferProperty.name with get
+        abstract member name: Ts.ImportDeferProperty.Name with get
         [<ParamObject; Emit("$0")>]
-        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: Node, _expressionBrand: obj, _unaryExpressionBrand: obj, _updateExpressionBrand: obj, _leftHandSideExpressionBrand: obj, _memberExpressionBrand: obj, _primaryExpressionBrand: obj, _flowContainerBrand: obj, kind: Ts.SyntaxKind, keywordToken: Ts.SyntaxKind, name: Ts.ImportDeferProperty.name) : ImportDeferProperty = nativeOnly
+        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: Node, _expressionBrand: obj, _unaryExpressionBrand: obj, _updateExpressionBrand: obj, _leftHandSideExpressionBrand: obj, _memberExpressionBrand: obj, _primaryExpressionBrand: obj, _flowContainerBrand: obj, kind: Ts.SyntaxKind, keywordToken: Ts.SyntaxKind, name: Ts.ImportDeferProperty.Name) : ImportDeferProperty = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -18413,38 +18413,38 @@ module Ts =
     type JSDocAugmentsTag =
         inherit JSDocTag
         abstract member kind: Ts.SyntaxKind with get
-        abstract member ``class``: Ts.JSDocAugmentsTag.``class`` with get
+        abstract member ``class``: Ts.JSDocAugmentsTag.Class with get
         [<ParamObject; Emit("$0")>]
-        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDoc, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocAugmentsTag.``class``) : JSDocAugmentsTag = nativeOnly
+        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDoc, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocAugmentsTag.Class) : JSDocAugmentsTag = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDoc, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocAugmentsTag.``class``, comment: string) : JSDocAugmentsTag = nativeOnly
+        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDoc, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocAugmentsTag.Class, comment: string) : JSDocAugmentsTag = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDoc, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocAugmentsTag.``class``, comment: NodeArray<JSDocComment>) : JSDocAugmentsTag = nativeOnly
+        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDoc, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocAugmentsTag.Class, comment: NodeArray<JSDocComment>) : JSDocAugmentsTag = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDocTypeLiteral, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocAugmentsTag.``class``) : JSDocAugmentsTag = nativeOnly
+        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDocTypeLiteral, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocAugmentsTag.Class) : JSDocAugmentsTag = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDocTypeLiteral, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocAugmentsTag.``class``, comment: string) : JSDocAugmentsTag = nativeOnly
+        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDocTypeLiteral, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocAugmentsTag.Class, comment: string) : JSDocAugmentsTag = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDocTypeLiteral, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocAugmentsTag.``class``, comment: NodeArray<JSDocComment>) : JSDocAugmentsTag = nativeOnly
+        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDocTypeLiteral, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocAugmentsTag.Class, comment: NodeArray<JSDocComment>) : JSDocAugmentsTag = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
     type JSDocImplementsTag =
         inherit JSDocTag
         abstract member kind: Ts.SyntaxKind with get
-        abstract member ``class``: Ts.JSDocImplementsTag.``class`` with get
+        abstract member ``class``: Ts.JSDocImplementsTag.Class with get
         [<ParamObject; Emit("$0")>]
-        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDoc, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocImplementsTag.``class``) : JSDocImplementsTag = nativeOnly
+        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDoc, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocImplementsTag.Class) : JSDocImplementsTag = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDoc, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocImplementsTag.``class``, comment: string) : JSDocImplementsTag = nativeOnly
+        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDoc, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocImplementsTag.Class, comment: string) : JSDocImplementsTag = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDoc, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocImplementsTag.``class``, comment: NodeArray<JSDocComment>) : JSDocImplementsTag = nativeOnly
+        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDoc, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocImplementsTag.Class, comment: NodeArray<JSDocComment>) : JSDocImplementsTag = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDocTypeLiteral, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocImplementsTag.``class``) : JSDocImplementsTag = nativeOnly
+        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDocTypeLiteral, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocImplementsTag.Class) : JSDocImplementsTag = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDocTypeLiteral, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocImplementsTag.``class``, comment: string) : JSDocImplementsTag = nativeOnly
+        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDocTypeLiteral, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocImplementsTag.Class, comment: string) : JSDocImplementsTag = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDocTypeLiteral, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocImplementsTag.``class``, comment: NodeArray<JSDocComment>) : JSDocImplementsTag = nativeOnly
+        static member Create (pos: float, ``end``: float, flags: NodeFlags, parent: JSDocTypeLiteral, tagName: Identifier, kind: Ts.SyntaxKind, ``class``: Ts.JSDocImplementsTag.Class, comment: NodeArray<JSDocComment>) : JSDocImplementsTag = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -18933,10 +18933,10 @@ module Ts =
     [<AllowNullLiteral>]
     [<Interface>]
     type IncompleteType =
-        abstract member flags: Ts.IncompleteType.flags with get, set
+        abstract member flags: Ts.IncompleteType.Flags with get, set
         abstract member ``type``: Type with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (flags: Ts.IncompleteType.flags, ``type``: Type) : IncompleteType = nativeOnly
+        static member Create (flags: Ts.IncompleteType.Flags, ``type``: Type) : IncompleteType = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -19239,7 +19239,7 @@ module Ts =
         abstract member getSymbolCount: unit -> float
         abstract member getTypeCount: unit -> float
         abstract member getInstantiationCount: unit -> float
-        abstract member getRelationCacheSizes: unit -> Ts.Program.getRelationCacheSizes
+        abstract member getRelationCacheSizes: unit -> Ts.Program.GetRelationCacheSizes
         abstract member isSourceFileFromExternalLibrary: file: SourceFile -> bool
         abstract member isSourceFileDefaultLibrary: file: SourceFile -> bool
         /// <summary>
@@ -19438,7 +19438,7 @@ module Ts =
         abstract member getPrivateIdentifierPropertyOfType: leftType: Type * name: string * location: Node -> Symbol option
         abstract member getIndexInfoOfType: ``type``: Type * kind: IndexKind -> IndexInfo option
         abstract member getIndexInfosOfType: ``type``: Type -> ReadonlyArray<IndexInfo>
-        abstract member getIndexInfosOfIndexSymbol: Ts.TypeChecker.getIndexInfosOfIndexSymbol with get, set
+        abstract member getIndexInfosOfIndexSymbol: Ts.TypeChecker.GetIndexInfosOfIndexSymbol with get, set
         abstract member getSignaturesOfType: ``type``: Type * kind: SignatureKind -> ReadonlyArray<Signature>
         abstract member getIndexTypeOfType: ``type``: Type * kind: IndexKind -> Type option
         abstract member getBaseTypes: ``type``: InterfaceType -> ResizeArray<BaseType>
@@ -19476,7 +19476,7 @@ module Ts =
         /// <summary>
         /// Note that the resulting nodes cannot be checked.
         /// </summary>
-        abstract member signatureToSignatureDeclaration: signature: Signature * kind: SyntaxKind * enclosingDeclaration: Node option * flags: NodeBuilderFlags option -> Ts.TypeChecker.signatureToSignatureDeclaration option
+        abstract member signatureToSignatureDeclaration: signature: Signature * kind: SyntaxKind * enclosingDeclaration: Node option * flags: NodeBuilderFlags option -> Ts.TypeChecker.SignatureToSignatureDeclaration option
         /// <summary>
         /// Note that the resulting nodes cannot be checked.
         /// </summary>
@@ -20215,15 +20215,15 @@ module Ts =
         [<ParamObject; Emit("$0")>]
         static member Create (flags: TypeFlags, symbol: Symbol, escapedName: obj, pattern: ArrayLiteralExpression, ?aliasSymbol: Symbol, ?aliasTypeArguments: ResizeArray<Type>) : UniqueESSymbolType = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (flags: TypeFlags, symbol: Symbol, escapedName: Ts.UniqueESSymbolType.escapedName, ?aliasSymbol: Symbol, ?aliasTypeArguments: ResizeArray<Type>) : UniqueESSymbolType = nativeOnly
+        static member Create (flags: TypeFlags, symbol: Symbol, escapedName: Ts.UniqueESSymbolType.EscapedName, ?aliasSymbol: Symbol, ?aliasTypeArguments: ResizeArray<Type>) : UniqueESSymbolType = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (flags: TypeFlags, symbol: Symbol, escapedName: Ts.UniqueESSymbolType.escapedName, pattern: ObjectBindingPattern, ?aliasSymbol: Symbol, ?aliasTypeArguments: ResizeArray<Type>) : UniqueESSymbolType = nativeOnly
+        static member Create (flags: TypeFlags, symbol: Symbol, escapedName: Ts.UniqueESSymbolType.EscapedName, pattern: ObjectBindingPattern, ?aliasSymbol: Symbol, ?aliasTypeArguments: ResizeArray<Type>) : UniqueESSymbolType = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (flags: TypeFlags, symbol: Symbol, escapedName: Ts.UniqueESSymbolType.escapedName, pattern: ArrayBindingPattern, ?aliasSymbol: Symbol, ?aliasTypeArguments: ResizeArray<Type>) : UniqueESSymbolType = nativeOnly
+        static member Create (flags: TypeFlags, symbol: Symbol, escapedName: Ts.UniqueESSymbolType.EscapedName, pattern: ArrayBindingPattern, ?aliasSymbol: Symbol, ?aliasTypeArguments: ResizeArray<Type>) : UniqueESSymbolType = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (flags: TypeFlags, symbol: Symbol, escapedName: Ts.UniqueESSymbolType.escapedName, pattern: ObjectLiteralExpression, ?aliasSymbol: Symbol, ?aliasTypeArguments: ResizeArray<Type>) : UniqueESSymbolType = nativeOnly
+        static member Create (flags: TypeFlags, symbol: Symbol, escapedName: Ts.UniqueESSymbolType.EscapedName, pattern: ObjectLiteralExpression, ?aliasSymbol: Symbol, ?aliasTypeArguments: ResizeArray<Type>) : UniqueESSymbolType = nativeOnly
         [<ParamObject; Emit("$0")>]
-        static member Create (flags: TypeFlags, symbol: Symbol, escapedName: Ts.UniqueESSymbolType.escapedName, pattern: ArrayLiteralExpression, ?aliasSymbol: Symbol, ?aliasTypeArguments: ResizeArray<Type>) : UniqueESSymbolType = nativeOnly
+        static member Create (flags: TypeFlags, symbol: Symbol, escapedName: Ts.UniqueESSymbolType.EscapedName, pattern: ArrayLiteralExpression, ?aliasSymbol: Symbol, ?aliasTypeArguments: ResizeArray<Type>) : UniqueESSymbolType = nativeOnly
         [<ParamObject; Emit("$0")>]
         static member Create (flags: TypeFlags, symbol: Symbol, escapedName: InternalSymbolName, ?aliasSymbol: Symbol, ?aliasTypeArguments: ResizeArray<Type>) : UniqueESSymbolType = nativeOnly
         [<ParamObject; Emit("$0")>]
@@ -21437,7 +21437,7 @@ module Ts =
         inherit ModuleResolutionHost
         abstract member getSourceFile: fileName: string * languageVersionOrOptions: ScriptTarget * ?onError: (string -> unit) * ?shouldCreateNewSourceFile: bool -> SourceFile option
         abstract member getSourceFile: fileName: string * languageVersionOrOptions: CreateSourceFileOptions * ?onError: (string -> unit) * ?shouldCreateNewSourceFile: bool -> SourceFile option
-        abstract member getSourceFileByPath: Ts.CompilerHost.getSourceFileByPath option with get, set
+        abstract member getSourceFileByPath: Ts.CompilerHost.GetSourceFileByPath option with get, set
         abstract member getCancellationToken: (unit -> CancellationToken) option with get, set
         abstract member getDefaultLibFileName: options: CompilerOptions -> string
         abstract member getDefaultLibLocation: (unit -> string) option with get, set
@@ -21446,17 +21446,17 @@ module Ts =
         abstract member getCanonicalFileName: fileName: string -> string
         abstract member useCaseSensitiveFileNames: unit -> bool
         abstract member getNewLine: unit -> string
-        abstract member readDirectory: Ts.CompilerHost.readDirectory option with get, set
+        abstract member readDirectory: Ts.CompilerHost.ReadDirectory option with get, set
         [<Obsolete("supply resolveModuleNameLiterals instead for resolution that can handle newer resolution modes like nodenext")>]
-        abstract member resolveModuleNames: Ts.CompilerHost.resolveModuleNames option with get, set
+        abstract member resolveModuleNames: Ts.CompilerHost.ResolveModuleNames option with get, set
         /// <summary>
         /// Returns the module resolution cache used by a provided <c>resolveModuleNames</c> implementation so that any non-name module resolution operations (eg, package.json lookup) can reuse it
         /// </summary>
         abstract member getModuleResolutionCache: (unit -> ModuleResolutionCache option) option with get, set
         [<Obsolete("supply resolveTypeReferenceDirectiveReferences instead for resolution that can handle newer resolution modes like nodenext\n\nThis method is a companion for 'resolveModuleNames' and is used to resolve 'types' references to actual type declaration files")>]
-        abstract member resolveTypeReferenceDirectives: Ts.CompilerHost.resolveTypeReferenceDirectives option with get, set
-        abstract member resolveModuleNameLiterals: Ts.CompilerHost.resolveModuleNameLiterals option with get, set
-        abstract member resolveTypeReferenceDirectiveReferences: Ts.CompilerHost.resolveTypeReferenceDirectiveReferences<obj> option with get, set
+        abstract member resolveTypeReferenceDirectives: Ts.CompilerHost.ResolveTypeReferenceDirectives option with get, set
+        abstract member resolveModuleNameLiterals: Ts.CompilerHost.ResolveModuleNameLiterals option with get, set
+        abstract member resolveTypeReferenceDirectiveReferences: Ts.CompilerHost.ResolveTypeReferenceDirectiveReferences<obj> option with get, set
         abstract member getEnvironmentVariable: (string -> string option) option with get, set
         /// <summary>
         /// If provided along with custom resolveModuleNames or resolveTypeReferenceDirectives, used to determine if unchanged file path needs to re-resolve modules/type reference directives
@@ -22655,7 +22655,7 @@ module Ts =
         /// NOTE: Transformation hooks should only be modified during <c>Transformer</c> initialization,
         /// before returning the <c>NodeTransformer</c> callback.
         /// </summary>
-        abstract member onSubstituteNode: Ts.TransformationContext.onSubstituteNode with get, set
+        abstract member onSubstituteNode: Ts.TransformationContext.OnSubstituteNode with get, set
         /// <summary>
         /// Enables before/after emit notifications in the pretty printer for the provided
         /// SyntaxKind.
@@ -22673,7 +22673,7 @@ module Ts =
         /// NOTE: Transformation hooks should only be modified during <c>Transformer</c> initialization,
         /// before returning the <c>NodeTransformer</c> callback.
         /// </summary>
-        abstract member onEmitNode: Ts.TransformationContext.onEmitNode with get, set
+        abstract member onEmitNode: Ts.TransformationContext.OnEmitNode with get, set
 
     [<AutoOpen>]
     module TransformationContextExtensions =
@@ -22715,7 +22715,7 @@ module Ts =
         /// <param name="emitCallback">
         /// A callback used to emit the node.
         /// </param>
-        abstract member emitNodeWithNotification: hint: EmitHint * node: Node * emitCallback: Ts.TransformationResult.emitNodeWithNotification.emitCallback -> unit
+        abstract member emitNodeWithNotification: hint: EmitHint * node: Node * emitCallback: Ts.TransformationResult.EmitNodeWithNotification.EmitCallback -> unit
         /// <summary>
         /// Indicates if a given node needs an emit notification
         /// </summary>
@@ -22728,7 +22728,7 @@ module Ts =
         /// </summary>
         abstract member dispose: unit -> unit
         [<ParamObject; Emit("$0")>]
-        static member Create (transformed: ResizeArray<'T>, substituteNode: Ts.TransformationResult.substituteNode, emitNodeWithNotification: Ts.TransformationResult.emitNodeWithNotification, dispose: (unit -> unit), ?diagnostics: ResizeArray<DiagnosticWithLocation>, ?isEmitNotificationEnabled: (Node -> bool)) : TransformationResult<'T> = nativeOnly
+        static member Create (transformed: ResizeArray<'T>, substituteNode: Ts.TransformationResult.SubstituteNode, emitNodeWithNotification: Ts.TransformationResult.EmitNodeWithNotification, dispose: (unit -> unit), ?diagnostics: ResizeArray<DiagnosticWithLocation>, ?isEmitNotificationEnabled: (Node -> bool)) : TransformationResult<'T> = nativeOnly
 
     /// <summary>
     /// A function that is used to initialize and return a <c>Transformer</c> callback, which in turn
@@ -22883,7 +22883,7 @@ module Ts =
         /// <param name="emitCallback">
         /// A callback that, when invoked, will emit the node.
         /// </param>
-        abstract member onEmitNode: Ts.PrintHandlers.onEmitNode option with get, set
+        abstract member onEmitNode: Ts.PrintHandlers.OnEmitNode option with get, set
         /// <summary>
         /// A hook used to check if an emit notification is required for a node.
         /// </summary>
@@ -22912,7 +22912,7 @@ module Ts =
         /// <param name="node">
         /// The node to emit.
         /// </param>
-        abstract member substituteNode: Ts.PrintHandlers.substituteNode option with get, set
+        abstract member substituteNode: Ts.PrintHandlers.SubstituteNode option with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -23036,7 +23036,7 @@ module Ts =
     [<Interface>]
     type UserPreferences =
         abstract member disableSuggestions: bool option with get
-        abstract member quotePreference: Ts.UserPreferences.quotePreference option with get
+        abstract member quotePreference: Ts.UserPreferences.QuotePreference option with get
         /// <summary>
         /// If enabled, TypeScript will search through all external modules' exports and add them to the completions list.
         /// This affects lone identifier completions but not completions on the right hand side of <c>obj.</c>.
@@ -23082,17 +23082,17 @@ module Ts =
         /// </summary>
         abstract member useLabelDetailsInCompletionEntries: bool option with get
         abstract member allowIncompleteCompletions: bool option with get
-        abstract member importModuleSpecifierPreference: Ts.UserPreferences.importModuleSpecifierPreference option with get
+        abstract member importModuleSpecifierPreference: Ts.UserPreferences.ImportModuleSpecifierPreference option with get
         /// <summary>
         /// Determines whether we import <c>foo/index.ts</c> as "foo", "foo/index", or "foo/index.js"
         /// </summary>
-        abstract member importModuleSpecifierEnding: Ts.UserPreferences.importModuleSpecifierEnding option with get
+        abstract member importModuleSpecifierEnding: Ts.UserPreferences.ImportModuleSpecifierEnding option with get
         abstract member allowTextChangesInNewFiles: bool option with get
         abstract member providePrefixAndSuffixTextForRename: bool option with get
-        abstract member includePackageJsonAutoImports: Ts.UserPreferences.includePackageJsonAutoImports option with get
+        abstract member includePackageJsonAutoImports: Ts.UserPreferences.IncludePackageJsonAutoImports option with get
         abstract member provideRefactorNotApplicableReason: bool option with get
-        abstract member jsxAttributeCompletionStyle: Ts.UserPreferences.jsxAttributeCompletionStyle option with get
-        abstract member includeInlayParameterNameHints: Ts.UserPreferences.includeInlayParameterNameHints option with get
+        abstract member jsxAttributeCompletionStyle: Ts.UserPreferences.JsxAttributeCompletionStyle option with get
+        abstract member includeInlayParameterNameHints: Ts.UserPreferences.IncludeInlayParameterNameHints option with get
         abstract member includeInlayParameterNameHintsWhenArgumentMatchesName: bool option with get
         abstract member includeInlayFunctionParameterTypeHints: bool option with get
         abstract member includeInlayVariableTypeHints: bool option with get
@@ -23108,7 +23108,7 @@ module Ts =
         /// <summary>
         /// Indicates whether imports should be organized in a case-insensitive manner.
         /// </summary>
-        abstract member organizeImportsIgnoreCase: Ts.UserPreferences.organizeImportsIgnoreCase option with get
+        abstract member organizeImportsIgnoreCase: Ts.UserPreferences.OrganizeImportsIgnoreCase option with get
         /// <summary>
         /// Indicates whether imports should be organized via an "ordinal" (binary) comparison using the numeric value
         /// of their code points, or via "unicode" collation (via the
@@ -23117,7 +23117,7 @@ module Ts =
         ///
         /// Default: <c>"ordinal"</c>.
         /// </summary>
-        abstract member organizeImportsCollation: Ts.UserPreferences.organizeImportsCollation option with get
+        abstract member organizeImportsCollation: Ts.UserPreferences.OrganizeImportsCollation option with get
         /// <summary>
         /// Indicates the locale to use for "unicode" collation. If not specified, the locale <c>"en"</c> is used as an invariant
         /// for the sake of consistent sorting. Use <c>"auto"</c> to use the detected UI locale.
@@ -23157,7 +23157,7 @@ module Ts =
         ///
         /// Default: <c>false</c>
         /// </summary>
-        abstract member organizeImportsCaseFirst: Ts.UserPreferences.organizeImportsCaseFirst option with get
+        abstract member organizeImportsCaseFirst: Ts.UserPreferences.OrganizeImportsCaseFirst option with get
         /// <summary>
         /// Indicates where named type-only imports should sort. "inline" sorts named imports without regard to if the import is
         /// type-only.
@@ -23180,7 +23180,7 @@ module Ts =
         /// </summary>
         abstract member maximumHoverLength: float option with get
         [<ParamObject; Emit("$0")>]
-        static member Create (?disableSuggestions: bool, ?quotePreference: Ts.UserPreferences.quotePreference, ?includeCompletionsForModuleExports: bool, ?includeCompletionsForImportStatements: bool, ?includeCompletionsWithSnippetText: bool, ?includeAutomaticOptionalChainCompletions: bool, ?includeCompletionsWithInsertText: bool, ?includeCompletionsWithClassMemberSnippets: bool, ?includeCompletionsWithObjectLiteralMethodSnippets: bool, ?useLabelDetailsInCompletionEntries: bool, ?allowIncompleteCompletions: bool, ?importModuleSpecifierPreference: Ts.UserPreferences.importModuleSpecifierPreference, ?importModuleSpecifierEnding: Ts.UserPreferences.importModuleSpecifierEnding, ?allowTextChangesInNewFiles: bool, ?providePrefixAndSuffixTextForRename: bool, ?includePackageJsonAutoImports: Ts.UserPreferences.includePackageJsonAutoImports, ?provideRefactorNotApplicableReason: bool, ?jsxAttributeCompletionStyle: Ts.UserPreferences.jsxAttributeCompletionStyle, ?includeInlayParameterNameHints: Ts.UserPreferences.includeInlayParameterNameHints, ?includeInlayParameterNameHintsWhenArgumentMatchesName: bool, ?includeInlayFunctionParameterTypeHints: bool, ?includeInlayVariableTypeHints: bool, ?includeInlayVariableTypeHintsWhenTypeMatchesName: bool, ?includeInlayPropertyDeclarationTypeHints: bool, ?includeInlayFunctionLikeReturnTypeHints: bool, ?includeInlayEnumMemberValueHints: bool, ?interactiveInlayHints: bool, ?allowRenameOfImportPath: bool, ?autoImportFileExcludePatterns: ResizeArray<string>, ?autoImportSpecifierExcludeRegexes: ResizeArray<string>, ?preferTypeOnlyAutoImports: bool, ?organizeImportsIgnoreCase: Ts.UserPreferences.organizeImportsIgnoreCase, ?organizeImportsCollation: Ts.UserPreferences.organizeImportsCollation, ?organizeImportsLocale: string, ?organizeImportsNumericCollation: bool, ?organizeImportsAccentCollation: bool, ?organizeImportsCaseFirst: Ts.UserPreferences.organizeImportsCaseFirst, ?organizeImportsTypeOrder: OrganizeImportsTypeOrder, ?excludeLibrarySymbolsInNavTo: bool, ?lazyConfiguredProjectsFromExternalProject: bool, ?displayPartsForJSDoc: bool, ?generateReturnInDocTemplate: bool, ?disableLineTextInReferences: bool, ?maximumHoverLength: float) : UserPreferences = nativeOnly
+        static member Create (?disableSuggestions: bool, ?quotePreference: Ts.UserPreferences.QuotePreference, ?includeCompletionsForModuleExports: bool, ?includeCompletionsForImportStatements: bool, ?includeCompletionsWithSnippetText: bool, ?includeAutomaticOptionalChainCompletions: bool, ?includeCompletionsWithInsertText: bool, ?includeCompletionsWithClassMemberSnippets: bool, ?includeCompletionsWithObjectLiteralMethodSnippets: bool, ?useLabelDetailsInCompletionEntries: bool, ?allowIncompleteCompletions: bool, ?importModuleSpecifierPreference: Ts.UserPreferences.ImportModuleSpecifierPreference, ?importModuleSpecifierEnding: Ts.UserPreferences.ImportModuleSpecifierEnding, ?allowTextChangesInNewFiles: bool, ?providePrefixAndSuffixTextForRename: bool, ?includePackageJsonAutoImports: Ts.UserPreferences.IncludePackageJsonAutoImports, ?provideRefactorNotApplicableReason: bool, ?jsxAttributeCompletionStyle: Ts.UserPreferences.JsxAttributeCompletionStyle, ?includeInlayParameterNameHints: Ts.UserPreferences.IncludeInlayParameterNameHints, ?includeInlayParameterNameHintsWhenArgumentMatchesName: bool, ?includeInlayFunctionParameterTypeHints: bool, ?includeInlayVariableTypeHints: bool, ?includeInlayVariableTypeHintsWhenTypeMatchesName: bool, ?includeInlayPropertyDeclarationTypeHints: bool, ?includeInlayFunctionLikeReturnTypeHints: bool, ?includeInlayEnumMemberValueHints: bool, ?interactiveInlayHints: bool, ?allowRenameOfImportPath: bool, ?autoImportFileExcludePatterns: ResizeArray<string>, ?autoImportSpecifierExcludeRegexes: ResizeArray<string>, ?preferTypeOnlyAutoImports: bool, ?organizeImportsIgnoreCase: Ts.UserPreferences.OrganizeImportsIgnoreCase, ?organizeImportsCollation: Ts.UserPreferences.OrganizeImportsCollation, ?organizeImportsLocale: string, ?organizeImportsNumericCollation: bool, ?organizeImportsAccentCollation: bool, ?organizeImportsCaseFirst: Ts.UserPreferences.OrganizeImportsCaseFirst, ?organizeImportsTypeOrder: OrganizeImportsTypeOrder, ?excludeLibrarySymbolsInNavTo: bool, ?lazyConfiguredProjectsFromExternalProject: bool, ?displayPartsForJSDoc: bool, ?generateReturnInDocTemplate: bool, ?disableLineTextInReferences: bool, ?maximumHoverLength: float) : UserPreferences = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<StringEnum(CaseRules.None)>]
@@ -23238,8 +23238,8 @@ module Ts =
         abstract member readFile: path: string * ?encoding: string -> string option
         abstract member getFileSize: (string -> float) option with get, set
         abstract member writeFile: path: string * data: string * ?writeByteOrderMark: bool -> unit
-        abstract member watchFile: Ts.System.watchFile option with get, set
-        abstract member watchDirectory: Ts.System.watchDirectory option with get, set
+        abstract member watchFile: Ts.System.WatchFile option with get, set
+        abstract member watchDirectory: Ts.System.WatchDirectory option with get, set
         abstract member resolvePath: path: string -> string
         abstract member fileExists: path: string -> bool
         abstract member directoryExists: path: string -> bool
@@ -23249,7 +23249,7 @@ module Ts =
         abstract member getDirectories: path: string -> ResizeArray<string>
         abstract member readDirectory: path: string * ?extensions: ResizeArray<string> * ?exclude: ResizeArray<string> * ?``include``: ResizeArray<string> * ?depth: float -> ResizeArray<string>
         abstract member getModifiedTime: (string -> Date option) option with get, set
-        abstract member setModifiedTime: Ts.System.setModifiedTime option with get, set
+        abstract member setModifiedTime: Ts.System.SetModifiedTime option with get, set
         abstract member deleteFile: (string -> unit) option with get, set
         /// <summary>
         /// A good implementation is node.js' <c>crypto.createHash</c>. (https://nodejs.org/api/crypto.html#crypto_crypto_createhash_algorithm)
@@ -23262,7 +23262,7 @@ module Ts =
         abstract member getMemoryUsage: (unit -> float) option with get, set
         abstract member exit: ?exitCode: float -> unit
         abstract member realpath: (string -> string) option with get, set
-        abstract member setTimeout: Ts.System.setTimeout option with get, set
+        abstract member setTimeout: Ts.System.SetTimeout option with get, set
         abstract member clearTimeout: (obj -> unit) option with get, set
         abstract member clearScreen: (unit -> unit) option with get, set
         abstract member base64decode: (string -> string) option with get, set
@@ -23459,7 +23459,7 @@ module Ts =
         abstract member set: key: string * mode: ResolutionMode * value: 'T -> ModeAwareCache<'T>
         abstract member delete: key: string * mode: ResolutionMode -> ModeAwareCache<'T>
         abstract member has: key: string * mode: ResolutionMode -> bool
-        abstract member forEach: cb: Ts.ModeAwareCache.forEach.cb<'T> -> unit
+        abstract member forEach: cb: Ts.ModeAwareCache.ForEach.Cb<'T> -> unit
         abstract member size: unit -> float
 
     /// <summary>
@@ -23709,7 +23709,7 @@ module Ts =
         /// <summary>
         /// If provided, called with Diagnostic message that informs about change in watch status
         /// </summary>
-        abstract member onWatchStatusChange: Ts.WatchHost.onWatchStatusChange option with get, set
+        abstract member onWatchStatusChange: Ts.WatchHost.OnWatchStatusChange option with get, set
         /// <summary>
         /// Used to watch changes in source files, missing files needed to update the program or config file
         /// </summary>
@@ -23721,7 +23721,7 @@ module Ts =
         /// <summary>
         /// If provided, will be used to set delayed compilation, so that multiple changes in short span are compiled together
         /// </summary>
-        abstract member setTimeout: Ts.WatchHost.setTimeout option with get, set
+        abstract member setTimeout: Ts.WatchHost.SetTimeout option with get, set
         /// <summary>
         /// If provided, will be used to reset existing delayed compilation
         /// </summary>
@@ -23762,7 +23762,7 @@ module Ts =
         /// <summary>
         /// If provided, used to cache and handle directory structure modifications
         /// </summary>
-        abstract member readDirectory: Ts.ProgramHost.readDirectory option with get, set
+        abstract member readDirectory: Ts.ProgramHost.ReadDirectory option with get, set
         /// <summary>
         /// Symbol links resolution
         /// </summary>
@@ -23776,11 +23776,11 @@ module Ts =
         /// </summary>
         abstract member getEnvironmentVariable: (string -> string option) option with get, set
         [<Obsolete("supply resolveModuleNameLiterals instead for resolution that can handle newer resolution modes like nodenext\n\nIf provided, used to resolve the module names, otherwise typescript's default module resolution")>]
-        abstract member resolveModuleNames: Ts.ProgramHost.resolveModuleNames option with get, set
+        abstract member resolveModuleNames: Ts.ProgramHost.ResolveModuleNames option with get, set
         [<Obsolete("supply resolveTypeReferenceDirectiveReferences instead for resolution that can handle newer resolution modes like nodenext\n\nIf provided, used to resolve type reference directives, otherwise typescript's default resolution")>]
-        abstract member resolveTypeReferenceDirectives: Ts.ProgramHost.resolveTypeReferenceDirectives option with get, set
-        abstract member resolveModuleNameLiterals: Ts.ProgramHost.resolveModuleNameLiterals option with get, set
-        abstract member resolveTypeReferenceDirectiveReferences: Ts.ProgramHost.resolveTypeReferenceDirectiveReferences<obj> option with get, set
+        abstract member resolveTypeReferenceDirectives: Ts.ProgramHost.ResolveTypeReferenceDirectives option with get, set
+        abstract member resolveModuleNameLiterals: Ts.ProgramHost.ResolveModuleNameLiterals option with get, set
+        abstract member resolveTypeReferenceDirectiveReferences: Ts.ProgramHost.ResolveTypeReferenceDirectiveReferences<obj> option with get, set
         /// <summary>
         /// If provided along with custom resolveModuleNames or resolveTypeReferenceDirectives, used to determine if unchanged file path needs to re-resolve modules/type reference directives
         /// </summary>
@@ -23926,7 +23926,7 @@ module Ts =
         /// Should provide create directory and writeFile if done of invalidatedProjects is not invoked with
         /// writeFileCallback
         /// </summary>
-        abstract member writeFile: Ts.SolutionBuilderHostBase.writeFile option with get, set
+        abstract member writeFile: Ts.SolutionBuilderHostBase.WriteFile option with get, set
         abstract member getCustomTransformers: (string -> CustomTransformers option) option with get, set
         abstract member getModifiedTime: fileName: string -> Date option
         abstract member setModifiedTime: fileName: string * date: Date -> unit
@@ -24091,10 +24091,10 @@ module Ts =
     [<AllowNullLiteral>]
     [<Interface>]
     type PerformanceEvent =
-        abstract member kind: Ts.PerformanceEvent.kind with get, set
+        abstract member kind: Ts.PerformanceEvent.Kind with get, set
         abstract member durationMs: float with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (kind: Ts.PerformanceEvent.kind, durationMs: float) : PerformanceEvent = nativeOnly
+        static member Create (kind: Ts.PerformanceEvent.Kind, durationMs: float) : PerformanceEvent = nativeOnly
 
     [<RequireQualifiedAccess>]
     type LanguageServiceMode =
@@ -24130,7 +24130,7 @@ module Ts =
         abstract member trace: (string -> unit) option with get, set
         abstract member error: (string -> unit) option with get, set
         abstract member useCaseSensitiveFileNames: (unit -> bool) option with get, set
-        abstract member readDirectory: Ts.LanguageServiceHost.readDirectory option with get, set
+        abstract member readDirectory: Ts.LanguageServiceHost.ReadDirectory option with get, set
         /// <summary>
         /// Resolve a symbolic link.
         /// </summary>
@@ -24139,12 +24139,12 @@ module Ts =
         abstract member fileExists: path: string -> bool
         abstract member getTypeRootsVersion: (unit -> float) option with get, set
         [<Obsolete("supply resolveModuleNameLiterals instead for resolution that can handle newer resolution modes like nodenext")>]
-        abstract member resolveModuleNames: Ts.LanguageServiceHost.resolveModuleNames option with get, set
-        abstract member getResolvedModuleWithFailedLookupLocationsFromCache: Ts.LanguageServiceHost.getResolvedModuleWithFailedLookupLocationsFromCache option with get, set
+        abstract member resolveModuleNames: Ts.LanguageServiceHost.ResolveModuleNames option with get, set
+        abstract member getResolvedModuleWithFailedLookupLocationsFromCache: Ts.LanguageServiceHost.GetResolvedModuleWithFailedLookupLocationsFromCache option with get, set
         [<Obsolete("supply resolveTypeReferenceDirectiveReferences instead for resolution that can handle newer resolution modes like nodenext")>]
-        abstract member resolveTypeReferenceDirectives: Ts.LanguageServiceHost.resolveTypeReferenceDirectives option with get, set
-        abstract member resolveModuleNameLiterals: Ts.LanguageServiceHost.resolveModuleNameLiterals option with get, set
-        abstract member resolveTypeReferenceDirectiveReferences: Ts.LanguageServiceHost.resolveTypeReferenceDirectiveReferences<obj> option with get, set
+        abstract member resolveTypeReferenceDirectives: Ts.LanguageServiceHost.ResolveTypeReferenceDirectives option with get, set
+        abstract member resolveModuleNameLiterals: Ts.LanguageServiceHost.ResolveModuleNameLiterals option with get, set
+        abstract member resolveTypeReferenceDirectiveReferences: Ts.LanguageServiceHost.ResolveTypeReferenceDirectiveReferences<obj> option with get, set
         abstract member getDirectories: (string -> ResizeArray<string>) option with get, set
         /// <summary>
         /// Gets a set of custom transformers to use during emit.
@@ -24152,7 +24152,7 @@ module Ts =
         abstract member getCustomTransformers: (unit -> CustomTransformers option) option with get, set
         abstract member isKnownTypesPackageName: (string -> bool) option with get, set
         abstract member installPackage: (InstallPackageOptions -> JS.Promise<ApplyCodeActionCommandResult>) option with get, set
-        abstract member writeFile: Ts.LanguageServiceHost.writeFile option with get, set
+        abstract member writeFile: Ts.LanguageServiceHost.WriteFile option with get, set
         abstract member getParsedCommandLine: (string -> ParsedCommandLine option) option with get, set
         abstract member jsDocParsingMode: JSDocParsingMode option with get, set
 
@@ -24427,7 +24427,7 @@ module Ts =
         abstract member getJsxClosingTagAtPosition: fileName: string * position: float -> JsxClosingTagInfo option
         abstract member getLinkedEditingRangeAtPosition: fileName: string * position: float -> LinkedEditingInfo option
         abstract member getSpanOfEnclosingComment: fileName: string * position: float * onlyMultiLine: bool -> TextSpan option
-        abstract member toLineColumnOffset: Ts.LanguageService.toLineColumnOffset option with get, set
+        abstract member toLineColumnOffset: Ts.LanguageService.ToLineColumnOffset option with get, set
         abstract member getCodeFixesAtPosition: fileName: string * start: float * ``end``: float * errorCodes: ResizeArray<float> * formatOptions: FormatCodeSettings * preferences: UserPreferences -> ReadonlyArray<CodeFixAction>
         abstract member getCombinedCodeFix: scope: CombinedCodeFixScope * fixId: obj * formatOptions: FormatCodeSettings * preferences: UserPreferences -> CombinedCodeActions
         [<AllowOverloadOnReturnType>]
@@ -24462,8 +24462,8 @@ module Ts =
         abstract member getApplicableRefactors: fileName: string * positionOrRange: TextRange * preferences: UserPreferences option * ?triggerReason: RefactorTriggerReason * ?kind: string * ?includeInteractiveActions: bool -> ResizeArray<ApplicableRefactorInfo>
         abstract member getEditsForRefactor: fileName: string * formatOptions: FormatCodeSettings * positionOrRange: float * refactorName: string * actionName: string * preferences: UserPreferences option * ?interactiveRefactorArguments: InteractiveRefactorArguments -> RefactorEditInfo option
         abstract member getEditsForRefactor: fileName: string * formatOptions: FormatCodeSettings * positionOrRange: TextRange * refactorName: string * actionName: string * preferences: UserPreferences option * ?interactiveRefactorArguments: InteractiveRefactorArguments -> RefactorEditInfo option
-        abstract member getMoveToRefactoringFileSuggestions: fileName: string * positionOrRange: float * preferences: UserPreferences option * ?triggerReason: RefactorTriggerReason * ?kind: string -> Ts.LanguageService.getMoveToRefactoringFileSuggestions
-        abstract member getMoveToRefactoringFileSuggestions: fileName: string * positionOrRange: TextRange * preferences: UserPreferences option * ?triggerReason: RefactorTriggerReason * ?kind: string -> Ts.LanguageService.getMoveToRefactoringFileSuggestions
+        abstract member getMoveToRefactoringFileSuggestions: fileName: string * positionOrRange: float * preferences: UserPreferences option * ?triggerReason: RefactorTriggerReason * ?kind: string -> Ts.LanguageService.GetMoveToRefactoringFileSuggestions
+        abstract member getMoveToRefactoringFileSuggestions: fileName: string * positionOrRange: TextRange * preferences: UserPreferences option * ?triggerReason: RefactorTriggerReason * ?kind: string -> Ts.LanguageService.GetMoveToRefactoringFileSuggestions
         abstract member organizeImports: args: OrganizeImportsArgs * formatOptions: FormatCodeSettings * preferences: UserPreferences option -> ReadonlyArray<FileTextChanges>
         abstract member getEditsForFileRename: oldFilePath: string * newFilePath: string * formatOptions: FormatCodeSettings * preferences: UserPreferences option -> ReadonlyArray<FileTextChanges>
         abstract member getEmitOutput: fileName: string * ?emitOnlyDtsFiles: bool * ?forceDtsEmit: bool -> EmitOutput
@@ -24521,10 +24521,10 @@ module Ts =
         abstract member targetFile: string with get, set
         abstract member pastedText: ResizeArray<string> with get, set
         abstract member pasteLocations: ResizeArray<TextRange> with get, set
-        abstract member copiedFrom: Ts.PasteEditsArgs.copiedFrom option with get, set
+        abstract member copiedFrom: Ts.PasteEditsArgs.CopiedFrom option with get, set
         abstract member preferences: UserPreferences with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (targetFile: string, pastedText: ResizeArray<string>, pasteLocations: ResizeArray<TextRange>, preferences: UserPreferences, ?copiedFrom: Ts.PasteEditsArgs.copiedFrom) : PasteEditsArgs = nativeOnly
+        static member Create (targetFile: string, pastedText: ResizeArray<string>, pasteLocations: ResizeArray<TextRange>, preferences: UserPreferences, ?copiedFrom: Ts.PasteEditsArgs.CopiedFrom) : PasteEditsArgs = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -24576,7 +24576,7 @@ module Ts =
         [<Obsolete("Use includeCompletionsWithInsertText")>]
         abstract member includeInsertTextCompletions: bool option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (?disableSuggestions: bool, ?quotePreference: Ts.GetCompletionsAtPositionOptions.quotePreference, ?includeCompletionsForModuleExports: bool, ?includeCompletionsForImportStatements: bool, ?includeCompletionsWithSnippetText: bool, ?includeAutomaticOptionalChainCompletions: bool, ?includeCompletionsWithInsertText: bool, ?includeCompletionsWithClassMemberSnippets: bool, ?includeCompletionsWithObjectLiteralMethodSnippets: bool, ?useLabelDetailsInCompletionEntries: bool, ?allowIncompleteCompletions: bool, ?importModuleSpecifierPreference: Ts.GetCompletionsAtPositionOptions.importModuleSpecifierPreference, ?importModuleSpecifierEnding: Ts.GetCompletionsAtPositionOptions.importModuleSpecifierEnding, ?allowTextChangesInNewFiles: bool, ?providePrefixAndSuffixTextForRename: bool, ?includePackageJsonAutoImports: Ts.GetCompletionsAtPositionOptions.includePackageJsonAutoImports, ?provideRefactorNotApplicableReason: bool, ?jsxAttributeCompletionStyle: Ts.GetCompletionsAtPositionOptions.jsxAttributeCompletionStyle, ?includeInlayParameterNameHints: Ts.GetCompletionsAtPositionOptions.includeInlayParameterNameHints, ?includeInlayParameterNameHintsWhenArgumentMatchesName: bool, ?includeInlayFunctionParameterTypeHints: bool, ?includeInlayVariableTypeHints: bool, ?includeInlayVariableTypeHintsWhenTypeMatchesName: bool, ?includeInlayPropertyDeclarationTypeHints: bool, ?includeInlayFunctionLikeReturnTypeHints: bool, ?includeInlayEnumMemberValueHints: bool, ?interactiveInlayHints: bool, ?allowRenameOfImportPath: bool, ?autoImportFileExcludePatterns: ResizeArray<string>, ?autoImportSpecifierExcludeRegexes: ResizeArray<string>, ?preferTypeOnlyAutoImports: bool, ?organizeImportsIgnoreCase: Ts.GetCompletionsAtPositionOptions.organizeImportsIgnoreCase, ?organizeImportsCollation: Ts.GetCompletionsAtPositionOptions.organizeImportsCollation, ?organizeImportsLocale: string, ?organizeImportsNumericCollation: bool, ?organizeImportsAccentCollation: bool, ?organizeImportsCaseFirst: Ts.GetCompletionsAtPositionOptions.organizeImportsCaseFirst, ?organizeImportsTypeOrder: OrganizeImportsTypeOrder, ?excludeLibrarySymbolsInNavTo: bool, ?lazyConfiguredProjectsFromExternalProject: bool, ?displayPartsForJSDoc: bool, ?generateReturnInDocTemplate: bool, ?disableLineTextInReferences: bool, ?maximumHoverLength: float, ?triggerCharacter: CompletionsTriggerCharacter, ?triggerKind: CompletionTriggerKind, ?includeSymbol: bool, ?includeExternalModuleExports: bool, ?includeInsertTextCompletions: bool) : GetCompletionsAtPositionOptions = nativeOnly
+        static member Create (?disableSuggestions: bool, ?quotePreference: Ts.GetCompletionsAtPositionOptions.QuotePreference, ?includeCompletionsForModuleExports: bool, ?includeCompletionsForImportStatements: bool, ?includeCompletionsWithSnippetText: bool, ?includeAutomaticOptionalChainCompletions: bool, ?includeCompletionsWithInsertText: bool, ?includeCompletionsWithClassMemberSnippets: bool, ?includeCompletionsWithObjectLiteralMethodSnippets: bool, ?useLabelDetailsInCompletionEntries: bool, ?allowIncompleteCompletions: bool, ?importModuleSpecifierPreference: Ts.GetCompletionsAtPositionOptions.ImportModuleSpecifierPreference, ?importModuleSpecifierEnding: Ts.GetCompletionsAtPositionOptions.ImportModuleSpecifierEnding, ?allowTextChangesInNewFiles: bool, ?providePrefixAndSuffixTextForRename: bool, ?includePackageJsonAutoImports: Ts.GetCompletionsAtPositionOptions.IncludePackageJsonAutoImports, ?provideRefactorNotApplicableReason: bool, ?jsxAttributeCompletionStyle: Ts.GetCompletionsAtPositionOptions.JsxAttributeCompletionStyle, ?includeInlayParameterNameHints: Ts.GetCompletionsAtPositionOptions.IncludeInlayParameterNameHints, ?includeInlayParameterNameHintsWhenArgumentMatchesName: bool, ?includeInlayFunctionParameterTypeHints: bool, ?includeInlayVariableTypeHints: bool, ?includeInlayVariableTypeHintsWhenTypeMatchesName: bool, ?includeInlayPropertyDeclarationTypeHints: bool, ?includeInlayFunctionLikeReturnTypeHints: bool, ?includeInlayEnumMemberValueHints: bool, ?interactiveInlayHints: bool, ?allowRenameOfImportPath: bool, ?autoImportFileExcludePatterns: ResizeArray<string>, ?autoImportSpecifierExcludeRegexes: ResizeArray<string>, ?preferTypeOnlyAutoImports: bool, ?organizeImportsIgnoreCase: Ts.GetCompletionsAtPositionOptions.OrganizeImportsIgnoreCase, ?organizeImportsCollation: Ts.GetCompletionsAtPositionOptions.OrganizeImportsCollation, ?organizeImportsLocale: string, ?organizeImportsNumericCollation: bool, ?organizeImportsAccentCollation: bool, ?organizeImportsCaseFirst: Ts.GetCompletionsAtPositionOptions.OrganizeImportsCaseFirst, ?organizeImportsTypeOrder: OrganizeImportsTypeOrder, ?excludeLibrarySymbolsInNavTo: bool, ?lazyConfiguredProjectsFromExternalProject: bool, ?displayPartsForJSDoc: bool, ?generateReturnInDocTemplate: bool, ?disableLineTextInReferences: bool, ?maximumHoverLength: float, ?triggerCharacter: CompletionsTriggerCharacter, ?triggerKind: CompletionTriggerKind, ?includeSymbol: bool, ?includeExternalModuleExports: bool, ?includeInsertTextCompletions: bool) : GetCompletionsAtPositionOptions = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<StringEnum(CaseRules.None)>]
@@ -24962,9 +24962,9 @@ module Ts =
         /// <summary>
         /// Range of code the refactoring will be applied to.
         /// </summary>
-        abstract member range: Ts.RefactorActionInfo.range option with get, set
+        abstract member range: Ts.RefactorActionInfo.Range option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (name: string, description: string, ?notApplicableReason: string, ?kind: string, ?isInteractive: bool, ?range: Ts.RefactorActionInfo.range) : RefactorActionInfo = nativeOnly
+        static member Create (name: string, description: string, ?notApplicableReason: string, ?kind: string, ?isInteractive: bool, ?range: Ts.RefactorActionInfo.Range) : RefactorActionInfo = nativeOnly
 
     /// <summary>
     /// A set of edits to make in response to a refactor action, plus an optional
@@ -25070,14 +25070,14 @@ module Ts =
         abstract member name: string with get, set
         abstract member kind: ScriptElementKind with get, set
         abstract member kindModifiers: string with get, set
-        abstract member matchKind: Ts.NavigateToItem.matchKind with get, set
+        abstract member matchKind: Ts.NavigateToItem.MatchKind with get, set
         abstract member isCaseSensitive: bool with get, set
         abstract member fileName: string with get, set
         abstract member textSpan: TextSpan with get, set
         abstract member containerName: string with get, set
         abstract member containerKind: ScriptElementKind with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (name: string, kind: ScriptElementKind, kindModifiers: string, matchKind: Ts.NavigateToItem.matchKind, isCaseSensitive: bool, fileName: string, textSpan: TextSpan, containerName: string, containerKind: ScriptElementKind) : NavigateToItem = nativeOnly
+        static member Create (name: string, kind: ScriptElementKind, kindModifiers: string, matchKind: Ts.NavigateToItem.MatchKind, isCaseSensitive: bool, fileName: string, textSpan: TextSpan, containerName: string, containerKind: ScriptElementKind) : NavigateToItem = nativeOnly
 
     [<RequireQualifiedAccess>]
     type IndentStyle =
@@ -26113,16 +26113,16 @@ module Ts =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type escapedText =
+        type EscapedText =
             abstract member __escapedIdentifier: obj with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (__escapedIdentifier: unit) : escapedText = nativeOnly
+            static member Create (__escapedIdentifier: unit) : EscapedText = nativeOnly
 
     module ImportDeferProperty =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type name =
+        type Name =
             abstract member kind: Ts.SyntaxKind with get
             abstract member escapedText: obj with get, set
             abstract member text: string with get
@@ -26155,17 +26155,17 @@ module Ts =
             abstract member _jsdocContainerBrand: obj with get, set
             abstract member _flowContainerBrand: obj with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (kind: Ts.SyntaxKind, escapedText: obj, text: string, _primaryExpressionBrand: obj, _memberExpressionBrand: obj, _leftHandSideExpressionBrand: obj, _updateExpressionBrand: obj, _unaryExpressionBrand: obj, _expressionBrand: obj, flags: NodeFlags, parent: Node, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.ImportDeferProperty.name.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.ImportDeferProperty.name.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.ImportDeferProperty.name.forEachChild<obj>, pos: float, ``end``: float, _declarationBrand: obj, _jsdocContainerBrand: obj, _flowContainerBrand: obj) : name = nativeOnly
+            static member Create (kind: Ts.SyntaxKind, escapedText: obj, text: string, _primaryExpressionBrand: obj, _memberExpressionBrand: obj, _leftHandSideExpressionBrand: obj, _updateExpressionBrand: obj, _unaryExpressionBrand: obj, _expressionBrand: obj, flags: NodeFlags, parent: Node, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.ImportDeferProperty.Name.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.ImportDeferProperty.Name.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.ImportDeferProperty.Name.ForEachChild<obj>, pos: float, ``end``: float, _declarationBrand: obj, _jsdocContainerBrand: obj, _flowContainerBrand: obj) : Name = nativeOnly
 
-        module name =
+        module Name =
 
-            type getChildAt =
+            type GetChildAt =
                 delegate of index: float * ?sourceFile: SourceFile -> Node
 
-            type getStart =
+            type GetStart =
                 delegate of ?sourceFile: SourceFile * ?includeJsDocComment: bool -> float
 
-            type forEachChild<'T> =
+            type ForEachChild<'T> =
                 delegate of cbNode: (Node -> 'T option) * ?cbNodeArray: (NodeArray<Node> -> 'T option) -> 'T option
 
     module TypeOnlyImportDeclaration =
@@ -26201,17 +26201,17 @@ module Ts =
                 abstract member pos: float with get
                 abstract member ``end``: float with get
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: ImportDeclaration, isTypeOnly: bool, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case1.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case1.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case1.forEachChild<obj>, pos: float, ``end``: float, ?phaseModifier: ImportPhaseModifierSyntaxKind) : Case1 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: ImportDeclaration, isTypeOnly: bool, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case1.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case1.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case1.ForEachChild<obj>, pos: float, ``end``: float, ?phaseModifier: ImportPhaseModifierSyntaxKind) : Case1 = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: ImportDeclaration, isTypeOnly: bool, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case1.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case1.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case1.forEachChild<obj>, pos: float, ``end``: float, namedBindings: NamespaceImport, ?phaseModifier: ImportPhaseModifierSyntaxKind) : Case1 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: ImportDeclaration, isTypeOnly: bool, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case1.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case1.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case1.ForEachChild<obj>, pos: float, ``end``: float, namedBindings: NamespaceImport, ?phaseModifier: ImportPhaseModifierSyntaxKind) : Case1 = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: ImportDeclaration, isTypeOnly: bool, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case1.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case1.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case1.forEachChild<obj>, pos: float, ``end``: float, namedBindings: NamedImports, ?phaseModifier: ImportPhaseModifierSyntaxKind) : Case1 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: ImportDeclaration, isTypeOnly: bool, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case1.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case1.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case1.ForEachChild<obj>, pos: float, ``end``: float, namedBindings: NamedImports, ?phaseModifier: ImportPhaseModifierSyntaxKind) : Case1 = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: JSDocImportTag, isTypeOnly: bool, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case1.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case1.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case1.forEachChild<obj>, pos: float, ``end``: float, ?phaseModifier: ImportPhaseModifierSyntaxKind) : Case1 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: JSDocImportTag, isTypeOnly: bool, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case1.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case1.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case1.ForEachChild<obj>, pos: float, ``end``: float, ?phaseModifier: ImportPhaseModifierSyntaxKind) : Case1 = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: JSDocImportTag, isTypeOnly: bool, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case1.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case1.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case1.forEachChild<obj>, pos: float, ``end``: float, namedBindings: NamespaceImport, ?phaseModifier: ImportPhaseModifierSyntaxKind) : Case1 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: JSDocImportTag, isTypeOnly: bool, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case1.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case1.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case1.ForEachChild<obj>, pos: float, ``end``: float, namedBindings: NamespaceImport, ?phaseModifier: ImportPhaseModifierSyntaxKind) : Case1 = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: JSDocImportTag, isTypeOnly: bool, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case1.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case1.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case1.forEachChild<obj>, pos: float, ``end``: float, namedBindings: NamedImports, ?phaseModifier: ImportPhaseModifierSyntaxKind) : Case1 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: JSDocImportTag, isTypeOnly: bool, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case1.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case1.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case1.ForEachChild<obj>, pos: float, ``end``: float, namedBindings: NamedImports, ?phaseModifier: ImportPhaseModifierSyntaxKind) : Case1 = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -26244,17 +26244,17 @@ module Ts =
                 abstract member _statementBrand: obj with get, set
                 abstract member _jsdocContainerBrand: obj with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: SourceFile, name: Identifier, isTypeOnly: bool, moduleReference: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case2.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case2.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case2.forEachChild<obj>, pos: float, ``end``: float, _statementBrand: obj, _jsdocContainerBrand: obj, ?modifiers: NodeArray<ModifierLike>) : Case2 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: SourceFile, name: Identifier, isTypeOnly: bool, moduleReference: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case2.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case2.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case2.ForEachChild<obj>, pos: float, ``end``: float, _statementBrand: obj, _jsdocContainerBrand: obj, ?modifiers: NodeArray<ModifierLike>) : Case2 = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: SourceFile, name: Identifier, isTypeOnly: bool, moduleReference: QualifiedName, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case2.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case2.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case2.forEachChild<obj>, pos: float, ``end``: float, _statementBrand: obj, _jsdocContainerBrand: obj, ?modifiers: NodeArray<ModifierLike>) : Case2 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: SourceFile, name: Identifier, isTypeOnly: bool, moduleReference: QualifiedName, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case2.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case2.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case2.ForEachChild<obj>, pos: float, ``end``: float, _statementBrand: obj, _jsdocContainerBrand: obj, ?modifiers: NodeArray<ModifierLike>) : Case2 = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: SourceFile, name: Identifier, isTypeOnly: bool, moduleReference: ExternalModuleReference, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case2.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case2.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case2.forEachChild<obj>, pos: float, ``end``: float, _statementBrand: obj, _jsdocContainerBrand: obj, ?modifiers: NodeArray<ModifierLike>) : Case2 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: SourceFile, name: Identifier, isTypeOnly: bool, moduleReference: ExternalModuleReference, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case2.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case2.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case2.ForEachChild<obj>, pos: float, ``end``: float, _statementBrand: obj, _jsdocContainerBrand: obj, ?modifiers: NodeArray<ModifierLike>) : Case2 = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: ModuleBlock, name: Identifier, isTypeOnly: bool, moduleReference: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case2.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case2.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case2.forEachChild<obj>, pos: float, ``end``: float, _statementBrand: obj, _jsdocContainerBrand: obj, ?modifiers: NodeArray<ModifierLike>) : Case2 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: ModuleBlock, name: Identifier, isTypeOnly: bool, moduleReference: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case2.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case2.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case2.ForEachChild<obj>, pos: float, ``end``: float, _statementBrand: obj, _jsdocContainerBrand: obj, ?modifiers: NodeArray<ModifierLike>) : Case2 = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: ModuleBlock, name: Identifier, isTypeOnly: bool, moduleReference: QualifiedName, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case2.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case2.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case2.forEachChild<obj>, pos: float, ``end``: float, _statementBrand: obj, _jsdocContainerBrand: obj, ?modifiers: NodeArray<ModifierLike>) : Case2 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: ModuleBlock, name: Identifier, isTypeOnly: bool, moduleReference: QualifiedName, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case2.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case2.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case2.ForEachChild<obj>, pos: float, ``end``: float, _statementBrand: obj, _jsdocContainerBrand: obj, ?modifiers: NodeArray<ModifierLike>) : Case2 = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: ModuleBlock, name: Identifier, isTypeOnly: bool, moduleReference: ExternalModuleReference, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case2.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case2.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case2.forEachChild<obj>, pos: float, ``end``: float, _statementBrand: obj, _jsdocContainerBrand: obj, ?modifiers: NodeArray<ModifierLike>) : Case2 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: ModuleBlock, name: Identifier, isTypeOnly: bool, moduleReference: ExternalModuleReference, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case2.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case2.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case2.ForEachChild<obj>, pos: float, ``end``: float, _statementBrand: obj, _jsdocContainerBrand: obj, ?modifiers: NodeArray<ModifierLike>) : Case2 = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -26282,7 +26282,7 @@ module Ts =
                 abstract member pos: float with get
                 abstract member ``end``: float with get
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: obj, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case3.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case3.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case3.forEachChild<obj>, pos: float, ``end``: float) : Case3 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: obj, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case3.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case3.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case3.ForEachChild<obj>, pos: float, ``end``: float) : Case3 = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -26312,54 +26312,54 @@ module Ts =
                 abstract member pos: float with get
                 abstract member ``end``: float with get
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: NamedImports, name: Identifier, isTypeOnly: bool, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case4.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case4.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case4.forEachChild<obj>, pos: float, ``end``: float) : Case4 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: NamedImports, name: Identifier, isTypeOnly: bool, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case4.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case4.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case4.ForEachChild<obj>, pos: float, ``end``: float) : Case4 = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: NamedImports, name: Identifier, isTypeOnly: bool, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case4.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case4.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case4.forEachChild<obj>, pos: float, ``end``: float, propertyName: Identifier) : Case4 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: NamedImports, name: Identifier, isTypeOnly: bool, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case4.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case4.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case4.ForEachChild<obj>, pos: float, ``end``: float, propertyName: Identifier) : Case4 = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: NamedImports, name: Identifier, isTypeOnly: bool, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case4.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case4.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case4.forEachChild<obj>, pos: float, ``end``: float, propertyName: StringLiteral) : Case4 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: NamedImports, name: Identifier, isTypeOnly: bool, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyImportDeclaration.Cases.Case4.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyImportDeclaration.Cases.Case4.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyImportDeclaration.Cases.Case4.ForEachChild<obj>, pos: float, ``end``: float, propertyName: StringLiteral) : Case4 = nativeOnly
 
             module Case1 =
 
-                type getChildAt =
+                type GetChildAt =
                     delegate of index: float * ?sourceFile: SourceFile -> Node
 
-                type getStart =
+                type GetStart =
                     delegate of ?sourceFile: SourceFile * ?includeJsDocComment: bool -> float
 
-                type forEachChild<'T> =
+                type ForEachChild<'T> =
                     delegate of cbNode: (Node -> 'T option) * ?cbNodeArray: (NodeArray<Node> -> 'T option) -> 'T option
 
             module Case2 =
 
-                type getChildAt =
+                type GetChildAt =
                     delegate of index: float * ?sourceFile: SourceFile -> Node
 
-                type getStart =
+                type GetStart =
                     delegate of ?sourceFile: SourceFile * ?includeJsDocComment: bool -> float
 
-                type forEachChild<'T> =
+                type ForEachChild<'T> =
                     delegate of cbNode: (Node -> 'T option) * ?cbNodeArray: (NodeArray<Node> -> 'T option) -> 'T option
 
             module Case3 =
 
-                type getChildAt =
+                type GetChildAt =
                     delegate of index: float * ?sourceFile: SourceFile -> Node
 
-                type getStart =
+                type GetStart =
                     delegate of ?sourceFile: SourceFile * ?includeJsDocComment: bool -> float
 
-                type forEachChild<'T> =
+                type ForEachChild<'T> =
                     delegate of cbNode: (Node -> 'T option) * ?cbNodeArray: (NodeArray<Node> -> 'T option) -> 'T option
 
             module Case4 =
 
-                type getChildAt =
+                type GetChildAt =
                     delegate of index: float * ?sourceFile: SourceFile -> Node
 
-                type getStart =
+                type GetStart =
                     delegate of ?sourceFile: SourceFile * ?includeJsDocComment: bool -> float
 
-                type forEachChild<'T> =
+                type ForEachChild<'T> =
                     delegate of cbNode: (Node -> 'T option) * ?cbNodeArray: (NodeArray<Node> -> 'T option) -> 'T option
 
     module TypeOnlyExportDeclaration =
@@ -26395,17 +26395,17 @@ module Ts =
                 abstract member ``end``: float with get
                 abstract member _jsdocContainerBrand: obj with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: NamedExports, isTypeOnly: bool, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyExportDeclaration.Cases.Case1.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyExportDeclaration.Cases.Case1.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyExportDeclaration.Cases.Case1.forEachChild<obj>, pos: float, ``end``: float, _jsdocContainerBrand: obj) : Case1 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: NamedExports, isTypeOnly: bool, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyExportDeclaration.Cases.Case1.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyExportDeclaration.Cases.Case1.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyExportDeclaration.Cases.Case1.ForEachChild<obj>, pos: float, ``end``: float, _jsdocContainerBrand: obj) : Case1 = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: NamedExports, isTypeOnly: bool, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyExportDeclaration.Cases.Case1.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyExportDeclaration.Cases.Case1.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyExportDeclaration.Cases.Case1.forEachChild<obj>, pos: float, ``end``: float, _jsdocContainerBrand: obj, propertyName: Identifier) : Case1 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: NamedExports, isTypeOnly: bool, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyExportDeclaration.Cases.Case1.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyExportDeclaration.Cases.Case1.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyExportDeclaration.Cases.Case1.ForEachChild<obj>, pos: float, ``end``: float, _jsdocContainerBrand: obj, propertyName: Identifier) : Case1 = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: NamedExports, isTypeOnly: bool, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyExportDeclaration.Cases.Case1.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyExportDeclaration.Cases.Case1.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyExportDeclaration.Cases.Case1.forEachChild<obj>, pos: float, ``end``: float, _jsdocContainerBrand: obj, propertyName: StringLiteral) : Case1 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: NamedExports, isTypeOnly: bool, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyExportDeclaration.Cases.Case1.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyExportDeclaration.Cases.Case1.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyExportDeclaration.Cases.Case1.ForEachChild<obj>, pos: float, ``end``: float, _jsdocContainerBrand: obj, propertyName: StringLiteral) : Case1 = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: NamedExports, isTypeOnly: bool, name: StringLiteral, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyExportDeclaration.Cases.Case1.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyExportDeclaration.Cases.Case1.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyExportDeclaration.Cases.Case1.forEachChild<obj>, pos: float, ``end``: float, _jsdocContainerBrand: obj) : Case1 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: NamedExports, isTypeOnly: bool, name: StringLiteral, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyExportDeclaration.Cases.Case1.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyExportDeclaration.Cases.Case1.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyExportDeclaration.Cases.Case1.ForEachChild<obj>, pos: float, ``end``: float, _jsdocContainerBrand: obj) : Case1 = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: NamedExports, isTypeOnly: bool, name: StringLiteral, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyExportDeclaration.Cases.Case1.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyExportDeclaration.Cases.Case1.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyExportDeclaration.Cases.Case1.forEachChild<obj>, pos: float, ``end``: float, _jsdocContainerBrand: obj, propertyName: Identifier) : Case1 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: NamedExports, isTypeOnly: bool, name: StringLiteral, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyExportDeclaration.Cases.Case1.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyExportDeclaration.Cases.Case1.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyExportDeclaration.Cases.Case1.ForEachChild<obj>, pos: float, ``end``: float, _jsdocContainerBrand: obj, propertyName: Identifier) : Case1 = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: NamedExports, isTypeOnly: bool, name: StringLiteral, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyExportDeclaration.Cases.Case1.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyExportDeclaration.Cases.Case1.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyExportDeclaration.Cases.Case1.forEachChild<obj>, pos: float, ``end``: float, _jsdocContainerBrand: obj, propertyName: StringLiteral) : Case1 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: NamedExports, isTypeOnly: bool, name: StringLiteral, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyExportDeclaration.Cases.Case1.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyExportDeclaration.Cases.Case1.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyExportDeclaration.Cases.Case1.ForEachChild<obj>, pos: float, ``end``: float, _jsdocContainerBrand: obj, propertyName: StringLiteral) : Case1 = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -26445,7 +26445,7 @@ module Ts =
                 abstract member _statementBrand: obj with get, set
                 abstract member _jsdocContainerBrand: obj with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: U2<SourceFile, ModuleBlock>, isTypeOnly: bool, moduleSpecifier: Expression, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyExportDeclaration.Cases.Case2.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyExportDeclaration.Cases.Case2.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyExportDeclaration.Cases.Case2.forEachChild<obj>, pos: float, ``end``: float, _statementBrand: obj, _jsdocContainerBrand: obj, ?modifiers: NodeArray<ModifierLike>, ?exportClause: NamedExportBindings, ?assertClause: AssertClause, ?attributes: ImportAttributes, ?name: U3<Identifier, StringLiteral, NumericLiteral>) : Case2 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: U2<SourceFile, ModuleBlock>, isTypeOnly: bool, moduleSpecifier: Expression, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyExportDeclaration.Cases.Case2.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyExportDeclaration.Cases.Case2.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyExportDeclaration.Cases.Case2.ForEachChild<obj>, pos: float, ``end``: float, _statementBrand: obj, _jsdocContainerBrand: obj, ?modifiers: NodeArray<ModifierLike>, ?exportClause: NamedExportBindings, ?assertClause: AssertClause, ?attributes: ImportAttributes, ?name: U3<Identifier, StringLiteral, NumericLiteral>) : Case2 = nativeOnly
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -26473,48 +26473,48 @@ module Ts =
                 abstract member pos: float with get
                 abstract member ``end``: float with get
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: obj, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyExportDeclaration.Cases.Case3.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyExportDeclaration.Cases.Case3.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyExportDeclaration.Cases.Case3.forEachChild<obj>, pos: float, ``end``: float) : Case3 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: obj, name: Identifier, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyExportDeclaration.Cases.Case3.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyExportDeclaration.Cases.Case3.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyExportDeclaration.Cases.Case3.ForEachChild<obj>, pos: float, ``end``: float) : Case3 = nativeOnly
                 [<ParamObject; Emit("$0")>]
-                static member Create (kind: Ts.SyntaxKind, parent: obj, name: StringLiteral, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyExportDeclaration.Cases.Case3.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyExportDeclaration.Cases.Case3.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyExportDeclaration.Cases.Case3.forEachChild<obj>, pos: float, ``end``: float) : Case3 = nativeOnly
+                static member Create (kind: Ts.SyntaxKind, parent: obj, name: StringLiteral, _declarationBrand: obj, flags: NodeFlags, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeOnlyExportDeclaration.Cases.Case3.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeOnlyExportDeclaration.Cases.Case3.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeOnlyExportDeclaration.Cases.Case3.ForEachChild<obj>, pos: float, ``end``: float) : Case3 = nativeOnly
 
             module Case1 =
 
-                type getChildAt =
+                type GetChildAt =
                     delegate of index: float * ?sourceFile: SourceFile -> Node
 
-                type getStart =
+                type GetStart =
                     delegate of ?sourceFile: SourceFile * ?includeJsDocComment: bool -> float
 
-                type forEachChild<'T> =
+                type ForEachChild<'T> =
                     delegate of cbNode: (Node -> 'T option) * ?cbNodeArray: (NodeArray<Node> -> 'T option) -> 'T option
 
             module Case2 =
 
-                type getChildAt =
+                type GetChildAt =
                     delegate of index: float * ?sourceFile: SourceFile -> Node
 
-                type getStart =
+                type GetStart =
                     delegate of ?sourceFile: SourceFile * ?includeJsDocComment: bool -> float
 
-                type forEachChild<'T> =
+                type ForEachChild<'T> =
                     delegate of cbNode: (Node -> 'T option) * ?cbNodeArray: (NodeArray<Node> -> 'T option) -> 'T option
 
             module Case3 =
 
-                type getChildAt =
+                type GetChildAt =
                     delegate of index: float * ?sourceFile: SourceFile -> Node
 
-                type getStart =
+                type GetStart =
                     delegate of ?sourceFile: SourceFile * ?includeJsDocComment: bool -> float
 
-                type forEachChild<'T> =
+                type ForEachChild<'T> =
                     delegate of cbNode: (Node -> 'T option) * ?cbNodeArray: (NodeArray<Node> -> 'T option) -> 'T option
 
     module JSDocAugmentsTag =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type ``class`` =
+        type Class =
             abstract member kind: Ts.SyntaxKind with get
             abstract member expression: obj with get, set
             abstract member _memberExpressionBrand: obj with get, set
@@ -26545,24 +26545,24 @@ module Ts =
             abstract member typeArguments: NodeArray<TypeNode> option with get
             abstract member _typeNodeBrand: obj with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (kind: Ts.SyntaxKind, expression: obj, _memberExpressionBrand: obj, _leftHandSideExpressionBrand: obj, _updateExpressionBrand: obj, _unaryExpressionBrand: obj, _expressionBrand: obj, flags: NodeFlags, parent: Node, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.JSDocAugmentsTag.``class``.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.JSDocAugmentsTag.``class``.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.JSDocAugmentsTag.``class``.forEachChild<obj>, pos: float, ``end``: float, _nodeWithTypeArgumentsBrand: obj, _typeNodeBrand: obj, ?typeArguments: NodeArray<TypeNode>) : ``class`` = nativeOnly
+            static member Create (kind: Ts.SyntaxKind, expression: obj, _memberExpressionBrand: obj, _leftHandSideExpressionBrand: obj, _updateExpressionBrand: obj, _unaryExpressionBrand: obj, _expressionBrand: obj, flags: NodeFlags, parent: Node, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.JSDocAugmentsTag.Class.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.JSDocAugmentsTag.Class.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.JSDocAugmentsTag.Class.ForEachChild<obj>, pos: float, ``end``: float, _nodeWithTypeArgumentsBrand: obj, _typeNodeBrand: obj, ?typeArguments: NodeArray<TypeNode>) : Class = nativeOnly
 
-        module ``class`` =
+        module Class =
 
-            type getChildAt =
+            type GetChildAt =
                 delegate of index: float * ?sourceFile: SourceFile -> Node
 
-            type getStart =
+            type GetStart =
                 delegate of ?sourceFile: SourceFile * ?includeJsDocComment: bool -> float
 
-            type forEachChild<'T> =
+            type ForEachChild<'T> =
                 delegate of cbNode: (Node -> 'T option) * ?cbNodeArray: (NodeArray<Node> -> 'T option) -> 'T option
 
     module JSDocImplementsTag =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type ``class`` =
+        type Class =
             abstract member kind: Ts.SyntaxKind with get
             abstract member expression: obj with get, set
             abstract member _memberExpressionBrand: obj with get, set
@@ -26593,32 +26593,32 @@ module Ts =
             abstract member typeArguments: NodeArray<TypeNode> option with get
             abstract member _typeNodeBrand: obj with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (kind: Ts.SyntaxKind, expression: obj, _memberExpressionBrand: obj, _leftHandSideExpressionBrand: obj, _updateExpressionBrand: obj, _unaryExpressionBrand: obj, _expressionBrand: obj, flags: NodeFlags, parent: Node, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.JSDocImplementsTag.``class``.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.JSDocImplementsTag.``class``.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.JSDocImplementsTag.``class``.forEachChild<obj>, pos: float, ``end``: float, _nodeWithTypeArgumentsBrand: obj, _typeNodeBrand: obj, ?typeArguments: NodeArray<TypeNode>) : ``class`` = nativeOnly
+            static member Create (kind: Ts.SyntaxKind, expression: obj, _memberExpressionBrand: obj, _leftHandSideExpressionBrand: obj, _updateExpressionBrand: obj, _unaryExpressionBrand: obj, _expressionBrand: obj, flags: NodeFlags, parent: Node, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.JSDocImplementsTag.Class.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.JSDocImplementsTag.Class.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.JSDocImplementsTag.Class.ForEachChild<obj>, pos: float, ``end``: float, _nodeWithTypeArgumentsBrand: obj, _typeNodeBrand: obj, ?typeArguments: NodeArray<TypeNode>) : Class = nativeOnly
 
-        module ``class`` =
+        module Class =
 
-            type getChildAt =
+            type GetChildAt =
                 delegate of index: float * ?sourceFile: SourceFile -> Node
 
-            type getStart =
+            type GetStart =
                 delegate of ?sourceFile: SourceFile * ?includeJsDocComment: bool -> float
 
-            type forEachChild<'T> =
+            type ForEachChild<'T> =
                 delegate of cbNode: (Node -> 'T option) * ?cbNodeArray: (NodeArray<Node> -> 'T option) -> 'T option
 
     module IncompleteType =
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type flags =
+        type Flags =
             | [<CompiledValue(0)>] ``0``
             | Case1 of TypeFlags
 
             [<Emit("$0")>]
-            static member op_Implicit(value: TypeFlags) : flags = nativeOnly
+            static member op_Implicit(value: TypeFlags) : Flags = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: TypeFlags) : flags = nativeOnly
+            static member op_ErasedCast(value: TypeFlags) : Flags = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
@@ -26628,22 +26628,22 @@ module Ts =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getRelationCacheSizes =
+        type GetRelationCacheSizes =
             abstract member assignable: float with get, set
             abstract member identity: float with get, set
             abstract member subtype: float with get, set
             abstract member strictSubtype: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (assignable: float, identity: float, subtype: float, strictSubtype: float) : getRelationCacheSizes = nativeOnly
+            static member Create (assignable: float, identity: float, subtype: float, strictSubtype: float) : GetRelationCacheSizes = nativeOnly
 
     module TypeChecker =
 
-        type getIndexInfosOfIndexSymbol =
+        type GetIndexInfosOfIndexSymbol =
             delegate of indexSymbol: Symbol * ?siblingSymbols: ResizeArray<Symbol> -> ResizeArray<IndexInfo>
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type signatureToSignatureDeclaration =
+        type SignatureToSignatureDeclaration =
             abstract member kind: Ts.SyntaxKind with get
             abstract member name: PropertyName option with get
             abstract member typeParameters: NodeArray<TypeParameterDeclaration> option with get
@@ -26693,17 +26693,17 @@ module Ts =
             abstract member _expressionBrand: obj with get, set
             abstract member equalsGreaterThanToken: EqualsGreaterThanToken with get
             [<ParamObject; Emit("$0")>]
-            static member Create (kind: Ts.SyntaxKind, parameters: NodeArray<ParameterDeclaration>, _declarationBrand: obj, flags: NodeFlags, parent: Node, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeChecker.signatureToSignatureDeclaration.getChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeChecker.signatureToSignatureDeclaration.getStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeChecker.signatureToSignatureDeclaration.forEachChild<obj>, pos: float, ``end``: float, _jsdocContainerBrand: obj, _typeElementBrand: obj, _localsContainerBrand: obj, _classElementBrand: obj, _typeNodeBrand: obj, _jsDocTypeBrand: obj, _functionLikeDeclarationBrand: obj, _statementBrand: obj, _objectLiteralBrand: obj, _flowContainerBrand: obj, _primaryExpressionBrand: obj, _memberExpressionBrand: obj, _leftHandSideExpressionBrand: obj, _updateExpressionBrand: obj, _unaryExpressionBrand: obj, _expressionBrand: obj, equalsGreaterThanToken: EqualsGreaterThanToken, ?name: PropertyName, ?typeParameters: NodeArray<TypeParameterDeclaration>, ?``type``: TypeNode, ?questionToken: QuestionToken, ?typeArguments: NodeArray<TypeNode>, ?modifiers: NodeArray<Modifier>, ?body: FunctionBody, ?asteriskToken: AsteriskToken, ?exclamationToken: ExclamationToken) : signatureToSignatureDeclaration = nativeOnly
+            static member Create (kind: Ts.SyntaxKind, parameters: NodeArray<ParameterDeclaration>, _declarationBrand: obj, flags: NodeFlags, parent: Node, getSourceFile: (unit -> SourceFile), getChildCount: (SourceFile option -> float), getChildAt: Ts.TypeChecker.SignatureToSignatureDeclaration.GetChildAt, getChildren: (SourceFile option -> ResizeArray<Node>), getStart: Ts.TypeChecker.SignatureToSignatureDeclaration.GetStart, getFullStart: (unit -> float), getEnd: (unit -> float), getWidth: (SourceFileLike option -> float), getFullWidth: (unit -> float), getLeadingTriviaWidth: (SourceFile option -> float), getFullText: (SourceFile option -> string), getText: (SourceFile option -> string), getFirstToken: (SourceFile option -> Node option), getLastToken: (SourceFile option -> Node option), forEachChild: Ts.TypeChecker.SignatureToSignatureDeclaration.ForEachChild<obj>, pos: float, ``end``: float, _jsdocContainerBrand: obj, _typeElementBrand: obj, _localsContainerBrand: obj, _classElementBrand: obj, _typeNodeBrand: obj, _jsDocTypeBrand: obj, _functionLikeDeclarationBrand: obj, _statementBrand: obj, _objectLiteralBrand: obj, _flowContainerBrand: obj, _primaryExpressionBrand: obj, _memberExpressionBrand: obj, _leftHandSideExpressionBrand: obj, _updateExpressionBrand: obj, _unaryExpressionBrand: obj, _expressionBrand: obj, equalsGreaterThanToken: EqualsGreaterThanToken, ?name: PropertyName, ?typeParameters: NodeArray<TypeParameterDeclaration>, ?``type``: TypeNode, ?questionToken: QuestionToken, ?typeArguments: NodeArray<TypeNode>, ?modifiers: NodeArray<Modifier>, ?body: FunctionBody, ?asteriskToken: AsteriskToken, ?exclamationToken: ExclamationToken) : SignatureToSignatureDeclaration = nativeOnly
 
-        module signatureToSignatureDeclaration =
+        module SignatureToSignatureDeclaration =
 
-            type getChildAt =
+            type GetChildAt =
                 delegate of index: float * ?sourceFile: SourceFile -> Node
 
-            type getStart =
+            type GetStart =
                 delegate of ?sourceFile: SourceFile * ?includeJsDocComment: bool -> float
 
-            type forEachChild<'T> =
+            type ForEachChild<'T> =
                 delegate of cbNode: (Node -> 'T option) * ?cbNodeArray: (NodeArray<Node> -> 'T option) -> 'T option
 
     module __String =
@@ -26721,88 +26721,88 @@ module Ts =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type escapedName =
+        type EscapedName =
             abstract member __escapedIdentifier: obj with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (__escapedIdentifier: unit) : escapedName = nativeOnly
+            static member Create (__escapedIdentifier: unit) : EscapedName = nativeOnly
 
     module CompilerHost =
 
-        type getSourceFileByPath =
+        type GetSourceFileByPath =
             delegate of fileName: string * path: Path * languageVersionOrOptions: ScriptTarget * ?onError: (string -> unit) * ?shouldCreateNewSourceFile: bool -> SourceFile option
 
-        type getSourceFileByPath_1 =
+        type GetSourceFileByPath_1 =
             delegate of fileName: string * path: Path * languageVersionOrOptions: CreateSourceFileOptions * ?onError: (string -> unit) * ?shouldCreateNewSourceFile: bool -> SourceFile option
 
-        type readDirectory =
+        type ReadDirectory =
             delegate of rootDir: string * extensions: ResizeArray<string> * excludes: ResizeArray<string> option * includes: ResizeArray<string> * ?depth: float -> ResizeArray<string>
 
-        type resolveModuleNames =
+        type ResolveModuleNames =
             delegate of moduleNames: ResizeArray<string> * containingFile: string * reusedNames: ResizeArray<string> option * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingSourceFile: SourceFile -> ResizeArray<ResolvedModule option>
 
-        type resolveTypeReferenceDirectives =
+        type ResolveTypeReferenceDirectives =
             delegate of typeReferenceDirectiveNames: ResizeArray<string> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingFileMode: ResolutionMode -> ResizeArray<ResolvedTypeReferenceDirective option>
 
-        type resolveTypeReferenceDirectives_1 =
+        type ResolveTypeReferenceDirectives_1 =
             delegate of typeReferenceDirectiveNames: ResizeArray<FileReference> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingFileMode: ResolutionMode -> ResizeArray<ResolvedTypeReferenceDirective option>
 
-        type resolveModuleNameLiterals =
+        type ResolveModuleNameLiterals =
             delegate of moduleLiterals: ResizeArray<StringLiteralLike> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * containingSourceFile: SourceFile * reusedNames: ResizeArray<StringLiteralLike> option -> ResizeArray<ResolvedModuleWithFailedLookupLocations>
 
-        type resolveTypeReferenceDirectiveReferences<'T> =
+        type ResolveTypeReferenceDirectiveReferences<'T> =
             delegate of typeDirectiveReferences: ResizeArray<'T> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * containingSourceFile: SourceFile option * reusedNames: ResizeArray<'T> option -> ResizeArray<ResolvedTypeReferenceDirectiveWithFailedLookupLocations>
 
     module TransformationContext =
 
-        type onSubstituteNode =
+        type OnSubstituteNode =
             delegate of hint: EmitHint * node: Node -> Node
 
-        type onEmitNode =
-            delegate of hint: EmitHint * node: Node * emitCallback: Ts.TransformationContext.onEmitNode.emitCallback -> unit
+        type OnEmitNode =
+            delegate of hint: EmitHint * node: Node * emitCallback: Ts.TransformationContext.OnEmitNode.EmitCallback -> unit
 
-        module onEmitNode =
+        module OnEmitNode =
 
-            type emitCallback =
+            type EmitCallback =
                 delegate of hint: EmitHint * node: Node -> unit
 
     module TransformationResult =
 
-        module emitNodeWithNotification =
+        module EmitNodeWithNotification =
 
-            type emitCallback =
+            type EmitCallback =
                 delegate of hint: EmitHint * node: Node -> unit
 
-        type substituteNode =
+        type SubstituteNode =
             delegate of hint: EmitHint * node: Node -> Node
 
-        type emitNodeWithNotification =
-            delegate of hint: EmitHint * node: Node * emitCallback: Ts.TransformationResult.emitNodeWithNotification.emitCallback -> unit
+        type EmitNodeWithNotification =
+            delegate of hint: EmitHint * node: Node * emitCallback: Ts.TransformationResult.EmitNodeWithNotification.EmitCallback -> unit
 
     module PrintHandlers =
 
-        type onEmitNode =
-            delegate of hint: EmitHint * node: Node * emitCallback: Ts.PrintHandlers.onEmitNode.emitCallback -> unit
+        type OnEmitNode =
+            delegate of hint: EmitHint * node: Node * emitCallback: Ts.PrintHandlers.OnEmitNode.EmitCallback -> unit
 
-        type substituteNode =
+        type SubstituteNode =
             delegate of hint: EmitHint * node: Node -> Node
 
-        module onEmitNode =
+        module OnEmitNode =
 
-            type emitCallback =
+            type EmitCallback =
                 delegate of hint: EmitHint * node: Node -> unit
 
     module UserPreferences =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type quotePreference =
+        type QuotePreference =
             | auto
             | double
             | single
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type importModuleSpecifierPreference =
+        type ImportModuleSpecifierPreference =
             | shortest
             | ``project-relative``
             | relative
@@ -26810,7 +26810,7 @@ module Ts =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type importModuleSpecifierEnding =
+        type ImportModuleSpecifierEnding =
             | auto
             | minimal
             | index
@@ -26818,64 +26818,64 @@ module Ts =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type includePackageJsonAutoImports =
+        type IncludePackageJsonAutoImports =
             | auto
             | on
             | off
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type jsxAttributeCompletionStyle =
+        type JsxAttributeCompletionStyle =
             | auto
             | braces
             | none
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type includeInlayParameterNameHints =
+        type IncludeInlayParameterNameHints =
             | none
             | literals
             | all
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type organizeImportsIgnoreCase =
+        type OrganizeImportsIgnoreCase =
             | auto
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type organizeImportsCollation =
+        type OrganizeImportsCollation =
             | ordinal
             | unicode
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type organizeImportsCaseFirst =
+        type OrganizeImportsCaseFirst =
             | upper
             | lower
             | [<CompiledValue(false)>] False
 
     module System =
 
-        type watchFile =
+        type WatchFile =
             delegate of path: string * callback: FileWatcherCallback * ?pollingInterval: float * ?options: WatchOptions -> FileWatcher
 
-        type watchDirectory =
+        type WatchDirectory =
             delegate of path: string * callback: DirectoryWatcherCallback * ?``recursive``: bool * ?options: WatchOptions -> FileWatcher
 
-        type setModifiedTime =
+        type SetModifiedTime =
             delegate of path: string * time: Date -> unit
 
-        type setTimeout =
+        type SetTimeout =
             delegate of callback: System.Delegate * ms: float * [<ParamArray>] args: obj [] -> unit
 
     module ModeAwareCache =
 
-        module forEach =
+        module ForEach =
 
-            type cb<'T> =
+            type Cb<'T> =
                 delegate of elem: 'T * key: string * mode: ResolutionMode -> unit
 
     module AffectedFileResult =
@@ -26892,106 +26892,106 @@ module Ts =
 
     module WatchHost =
 
-        type onWatchStatusChange =
+        type OnWatchStatusChange =
             delegate of diagnostic: Diagnostic * newLine: string * options: CompilerOptions * ?errorCount: float -> unit
 
-        type setTimeout =
+        type SetTimeout =
             delegate of callback: System.Delegate * ms: float * [<ParamArray>] args: obj [] -> unit
 
     module ProgramHost =
 
-        type readDirectory =
+        type ReadDirectory =
             delegate of path: string * ?extensions: ResizeArray<string> * ?exclude: ResizeArray<string> * ?``include``: ResizeArray<string> * ?depth: float -> ResizeArray<string>
 
-        type resolveModuleNames =
+        type ResolveModuleNames =
             delegate of moduleNames: ResizeArray<string> * containingFile: string * reusedNames: ResizeArray<string> option * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingSourceFile: SourceFile -> ResizeArray<ResolvedModule option>
 
-        type resolveTypeReferenceDirectives =
+        type ResolveTypeReferenceDirectives =
             delegate of typeReferenceDirectiveNames: ResizeArray<string> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingFileMode: ResolutionMode -> ResizeArray<ResolvedTypeReferenceDirective option>
 
-        type resolveTypeReferenceDirectives_1 =
+        type ResolveTypeReferenceDirectives_1 =
             delegate of typeReferenceDirectiveNames: ResizeArray<FileReference> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingFileMode: ResolutionMode -> ResizeArray<ResolvedTypeReferenceDirective option>
 
-        type resolveModuleNameLiterals =
+        type ResolveModuleNameLiterals =
             delegate of moduleLiterals: ResizeArray<StringLiteralLike> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * containingSourceFile: SourceFile * reusedNames: ResizeArray<StringLiteralLike> option -> ResizeArray<ResolvedModuleWithFailedLookupLocations>
 
-        type resolveTypeReferenceDirectiveReferences<'T> =
+        type ResolveTypeReferenceDirectiveReferences<'T> =
             delegate of typeDirectiveReferences: ResizeArray<'T> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * containingSourceFile: SourceFile option * reusedNames: ResizeArray<'T> option -> ResizeArray<ResolvedTypeReferenceDirectiveWithFailedLookupLocations>
 
     module SolutionBuilderHostBase =
 
-        type writeFile =
+        type WriteFile =
             delegate of path: string * data: string * ?writeByteOrderMark: bool -> unit
 
     module PerformanceEvent =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type kind =
+        type Kind =
             | UpdateGraph
             | CreatePackageJsonAutoImportProvider
 
     module LanguageServiceHost =
 
-        type readDirectory =
+        type ReadDirectory =
             delegate of path: string * ?extensions: ResizeArray<string> * ?exclude: ResizeArray<string> * ?``include``: ResizeArray<string> * ?depth: float -> ResizeArray<string>
 
-        type resolveModuleNames =
+        type ResolveModuleNames =
             delegate of moduleNames: ResizeArray<string> * containingFile: string * reusedNames: ResizeArray<string> option * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingSourceFile: SourceFile -> ResizeArray<ResolvedModule option>
 
-        type getResolvedModuleWithFailedLookupLocationsFromCache =
+        type GetResolvedModuleWithFailedLookupLocationsFromCache =
             delegate of modulename: string * containingFile: string * ?resolutionMode: ResolutionMode -> ResolvedModuleWithFailedLookupLocations option
 
-        type resolveTypeReferenceDirectives =
+        type ResolveTypeReferenceDirectives =
             delegate of typeDirectiveNames: ResizeArray<string> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingFileMode: ResolutionMode -> ResizeArray<ResolvedTypeReferenceDirective option>
 
-        type resolveTypeReferenceDirectives_1 =
+        type ResolveTypeReferenceDirectives_1 =
             delegate of typeDirectiveNames: ResizeArray<FileReference> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingFileMode: ResolutionMode -> ResizeArray<ResolvedTypeReferenceDirective option>
 
-        type resolveModuleNameLiterals =
+        type ResolveModuleNameLiterals =
             delegate of moduleLiterals: ResizeArray<StringLiteralLike> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * containingSourceFile: SourceFile * reusedNames: ResizeArray<StringLiteralLike> option -> ResizeArray<ResolvedModuleWithFailedLookupLocations>
 
-        type resolveTypeReferenceDirectiveReferences<'T> =
+        type ResolveTypeReferenceDirectiveReferences<'T> =
             delegate of typeDirectiveReferences: ResizeArray<'T> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * containingSourceFile: SourceFile option * reusedNames: ResizeArray<'T> option -> ResizeArray<ResolvedTypeReferenceDirectiveWithFailedLookupLocations>
 
-        type writeFile =
+        type WriteFile =
             delegate of fileName: string * content: string -> unit
 
     module LanguageService =
 
-        type toLineColumnOffset =
+        type ToLineColumnOffset =
             delegate of fileName: string * position: float -> LineAndCharacter
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type getMoveToRefactoringFileSuggestions =
+        type GetMoveToRefactoringFileSuggestions =
             abstract member newFileName: string with get, set
             abstract member files: ResizeArray<string> with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (newFileName: string, files: ResizeArray<string>) : getMoveToRefactoringFileSuggestions = nativeOnly
+            static member Create (newFileName: string, files: ResizeArray<string>) : GetMoveToRefactoringFileSuggestions = nativeOnly
 
     module PasteEditsArgs =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type copiedFrom =
+        type CopiedFrom =
             abstract member file: string with get, set
             abstract member range: ResizeArray<TextRange> with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (file: string, range: ResizeArray<TextRange>) : copiedFrom = nativeOnly
+            static member Create (file: string, range: ResizeArray<TextRange>) : CopiedFrom = nativeOnly
 
     module GetCompletionsAtPositionOptions =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type quotePreference =
+        type QuotePreference =
             | auto
             | double
             | single
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type importModuleSpecifierPreference =
+        type ImportModuleSpecifierPreference =
             | shortest
             | ``project-relative``
             | relative
@@ -26999,7 +26999,7 @@ module Ts =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type importModuleSpecifierEnding =
+        type ImportModuleSpecifierEnding =
             | auto
             | minimal
             | index
@@ -27007,41 +27007,41 @@ module Ts =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type includePackageJsonAutoImports =
+        type IncludePackageJsonAutoImports =
             | auto
             | on
             | off
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type jsxAttributeCompletionStyle =
+        type JsxAttributeCompletionStyle =
             | auto
             | braces
             | none
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type includeInlayParameterNameHints =
+        type IncludeInlayParameterNameHints =
             | none
             | literals
             | all
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type organizeImportsIgnoreCase =
+        type OrganizeImportsIgnoreCase =
             | auto
             | [<CompiledValue(true)>] True
             | [<CompiledValue(false)>] False
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type organizeImportsCollation =
+        type OrganizeImportsCollation =
             | ordinal
             | unicode
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type organizeImportsCaseFirst =
+        type OrganizeImportsCaseFirst =
             | upper
             | lower
             | [<CompiledValue(false)>] False
@@ -27050,35 +27050,35 @@ module Ts =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type range =
-            abstract member start: Ts.RefactorActionInfo.range.start with get, set
-            abstract member ``end``: Ts.RefactorActionInfo.range.``end`` with get, set
+        type Range =
+            abstract member start: Ts.RefactorActionInfo.Range.Start with get, set
+            abstract member ``end``: Ts.RefactorActionInfo.Range.End with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (start: Ts.RefactorActionInfo.range.start, ``end``: Ts.RefactorActionInfo.range.``end``) : range = nativeOnly
+            static member Create (start: Ts.RefactorActionInfo.Range.Start, ``end``: Ts.RefactorActionInfo.Range.End) : Range = nativeOnly
 
-        module range =
-
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type start =
-                abstract member line: float with get, set
-                abstract member offset: float with get, set
-                [<ParamObject; Emit("$0")>]
-                static member Create (line: float, offset: float) : start = nativeOnly
+        module Range =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type ``end`` =
+            type Start =
                 abstract member line: float with get, set
                 abstract member offset: float with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (line: float, offset: float) : ``end`` = nativeOnly
+                static member Create (line: float, offset: float) : Start = nativeOnly
+
+            [<AllowNullLiteral>]
+            [<Interface>]
+            type End =
+                abstract member line: float with get, set
+                abstract member offset: float with get, set
+                [<ParamObject; Emit("$0")>]
+                static member Create (line: float, offset: float) : End = nativeOnly
 
     module NavigateToItem =
 
         [<RequireQualifiedAccess>]
         [<StringEnum(CaseRules.None)>]
-        type matchKind =
+        type MatchKind =
             | exact
             | prefix
             | substring
@@ -27088,88 +27088,88 @@ module Ts =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type readConfigFile =
+        type ReadConfigFile =
             abstract member config: obj option with get, set
             abstract member error: Diagnostic option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (?config: obj, ?error: Diagnostic) : readConfigFile = nativeOnly
+            static member Create (?config: obj, ?error: Diagnostic) : ReadConfigFile = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type parseConfigFileTextToJson =
+        type ParseConfigFileTextToJson =
             abstract member config: obj option with get, set
             abstract member error: Diagnostic option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (?config: obj, ?error: Diagnostic) : parseConfigFileTextToJson = nativeOnly
+            static member Create (?config: obj, ?error: Diagnostic) : ParseConfigFileTextToJson = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type convertCompilerOptionsFromJson =
+        type ConvertCompilerOptionsFromJson =
             abstract member options: CompilerOptions with get, set
             abstract member errors: ResizeArray<Diagnostic> with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (options: CompilerOptions, errors: ResizeArray<Diagnostic>) : convertCompilerOptionsFromJson = nativeOnly
+            static member Create (options: CompilerOptions, errors: ResizeArray<Diagnostic>) : ConvertCompilerOptionsFromJson = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type convertTypeAcquisitionFromJson =
+        type ConvertTypeAcquisitionFromJson =
             abstract member options: TypeAcquisition with get, set
             abstract member errors: ResizeArray<Diagnostic> with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (options: TypeAcquisition, errors: ResizeArray<Diagnostic>) : convertTypeAcquisitionFromJson = nativeOnly
+            static member Create (options: TypeAcquisition, errors: ResizeArray<Diagnostic>) : ConvertTypeAcquisitionFromJson = nativeOnly
 
-        module forEachLeadingCommentRange =
+        module ForEachLeadingCommentRange =
 
-            type cb<'U> =
+            type Cb<'U> =
                 delegate of pos: float * ``end``: float * kind: CommentKind * hasTrailingNewLine: bool -> 'U
 
-            type cb_1<'T, 'U> =
+            type Cb_1<'T, 'U> =
                 delegate of pos: float * ``end``: float * kind: CommentKind * hasTrailingNewLine: bool * state: 'T -> 'U
 
-        module forEachTrailingCommentRange =
+        module ForEachTrailingCommentRange =
 
-            type cb<'U> =
+            type Cb<'U> =
                 delegate of pos: float * ``end``: float * kind: CommentKind * hasTrailingNewLine: bool -> 'U
 
-            type cb_1<'T, 'U> =
+            type Cb_1<'T, 'U> =
                 delegate of pos: float * ``end``: float * kind: CommentKind * hasTrailingNewLine: bool * state: 'T -> 'U
 
-        module reduceEachLeadingCommentRange =
+        module ReduceEachLeadingCommentRange =
 
-            type cb<'T, 'U> =
+            type Cb<'T, 'U> =
                 delegate of pos: float * ``end``: float * kind: CommentKind * hasTrailingNewLine: bool * state: 'T -> 'U
 
-        module reduceEachTrailingCommentRange =
+        module ReduceEachTrailingCommentRange =
 
-            type cb<'T, 'U> =
+            type Cb<'T, 'U> =
                 delegate of pos: float * ``end``: float * kind: CommentKind * hasTrailingNewLine: bool * state: 'T -> 'U
 
-        module validateLocaleAndSetLanguage =
+        module ValidateLocaleAndSetLanguage =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type sys =
+            type Sys =
                 abstract member getExecutingFilePath: unit -> string
                 abstract member resolvePath: path: string -> string
                 abstract member fileExists: fileName: string -> bool
                 abstract member readFile: fileName: string -> string option
                 [<ParamObject; Emit("$0")>]
-                static member Create (getExecutingFilePath: (unit -> string), resolvePath: (string -> string), fileExists: (string -> bool), readFile: (string -> string option)) : sys = nativeOnly
+                static member Create (getExecutingFilePath: (unit -> string), resolvePath: (string -> string), fileExists: (string -> bool), readFile: (string -> string option)) : Sys = nativeOnly
 
-        module findAncestor =
+        module FindAncestor =
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
-            type callback =
+            type Callback =
                 | [<CompiledValue(true)>] True
                 | [<CompiledValue(false)>] False
                 | quit
 
-        module unescapeLeadingUnderscores =
+        module UnescapeLeadingUnderscores =
 
             [<AllowNullLiteral>]
             [<Interface>]
-            type identifier =
+            type Identifier =
                 abstract member __escapedIdentifier: obj with get, set
                 [<ParamObject; Emit("$0")>]
-                static member Create (__escapedIdentifier: unit) : identifier = nativeOnly
+                static member Create (__escapedIdentifier: unit) : Identifier = nativeOnly

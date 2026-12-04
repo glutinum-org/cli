@@ -8,27 +8,27 @@ open System
 [<Erase>]
 type Exports =
     [<Import("foo", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member foo (``use``: Exports.foo__.``use``) : unit = nativeOnly
+    static member foo (``use``: Exports.Foo.Use) : unit = nativeOnly
     [<Import("foo", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member foo (``use``: Exports.foo__.``use_1``) : unit = nativeOnly
+    static member foo (``use``: Exports.Foo.Use_1) : unit = nativeOnly
 
 module Exports =
 
-    module foo__ =
+    module Foo =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type ``use`` =
+        type Use =
             abstract member a: string with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (a: string) : ``use`` = nativeOnly
+            static member Create (a: string) : Use = nativeOnly
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type ``use_1`` =
+        type Use_1 =
             abstract member b: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (b: float) : ``use_1`` = nativeOnly
+            static member Create (b: float) : Use_1 = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

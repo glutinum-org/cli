@@ -26,28 +26,28 @@ type WithInterface =
 [<AllowNullLiteral>]
 [<Interface>]
 type Holder =
-    abstract member classAndLiteral: Holder.classAndLiteral with get, set
-    abstract member interfaceAndInterface: Holder.interfaceAndInterface with get, set
+    abstract member classAndLiteral: Holder.ClassAndLiteral with get, set
+    abstract member interfaceAndInterface: Holder.InterfaceAndInterface with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (classAndLiteral: Holder.classAndLiteral, interfaceAndInterface: Holder.interfaceAndInterface) : Holder = nativeOnly
+    static member Create (classAndLiteral: Holder.ClassAndLiteral, interfaceAndInterface: Holder.InterfaceAndInterface) : Holder = nativeOnly
 
 module Holder =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type classAndLiteral =
+    type ClassAndLiteral =
         abstract member write: chunk: string -> bool
         abstract member fd: int with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (write: (string -> bool), fd: int) : classAndLiteral = nativeOnly
+        static member Create (write: (string -> bool), fd: int) : ClassAndLiteral = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type interfaceAndInterface =
+    type InterfaceAndInterface =
         abstract member other: string with get, set
         abstract member fd: int with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (other: string, fd: int) : interfaceAndInterface = nativeOnly
+        static member Create (other: string, fd: int) : InterfaceAndInterface = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

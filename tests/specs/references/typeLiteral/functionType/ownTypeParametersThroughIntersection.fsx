@@ -22,14 +22,14 @@ type Req<'G, 'S> =
 [<AllowNullLiteral>]
 [<Interface>]
 type ServerOptions<'Server, 'Logger> =
-    abstract member frameworkErrors: ServerOptions.frameworkErrors<Base, 'Server> option with get, set
+    abstract member frameworkErrors: ServerOptions.FrameworkErrors<Base, 'Server> option with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (?frameworkErrors: ServerOptions.frameworkErrors<Base, 'Server>) : ServerOptions<'Server, 'Logger> = nativeOnly
+    static member Create (?frameworkErrors: ServerOptions.FrameworkErrors<Base, 'Server>) : ServerOptions<'Server, 'Logger> = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
 type HttpOptions<'Server, 'Logger> =
-    abstract member frameworkErrors: HttpOptions.frameworkErrors<'Server, obj> option with get, set
+    abstract member frameworkErrors: HttpOptions.FrameworkErrors<'Server, obj> option with get, set
     abstract member http: bool with get, set
 
 type ServerOptions<'Server> =
@@ -40,12 +40,12 @@ type HttpOptions<'Server> =
 
 module ServerOptions =
 
-    type frameworkErrors<'G, 'Server> =
+    type FrameworkErrors<'G, 'Server> =
         delegate of error: string * req: Req<'G, 'Server> * res: Req<'G, 'Server> -> unit
 
 module HttpOptions =
 
-    type frameworkErrors<'Server, 'G> =
+    type FrameworkErrors<'Server, 'G> =
         delegate of error: string * req: Req<'G, 'Server> * res: Req<'G, 'Server> -> unit
 
 (***)

@@ -7,18 +7,18 @@ open System
 [<AllowNullLiteral>]
 [<Interface>]
 type Animal =
-    abstract member name: Animal.name with get, set
+    abstract member name: Animal.Name with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (name: Animal.name) : Animal = nativeOnly
+    static member Create (name: Animal.Name) : Animal = nativeOnly
 
 module Animal =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type name =
+    type Name =
         abstract member text: string with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (text: string) : name = nativeOnly
+        static member Create (text: string) : Name = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

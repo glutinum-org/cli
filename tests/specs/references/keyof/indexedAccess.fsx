@@ -13,18 +13,18 @@ type Exports =
 [<AllowNullLiteral>]
 [<Interface>]
 type Config =
-    abstract member options: Config.options with get, set
+    abstract member options: Config.Options with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (options: Config.options) : Config = nativeOnly
+    static member Create (options: Config.Options) : Config = nativeOnly
 
 module Config =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type options =
+    type Options =
         abstract member strict: bool with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (strict: bool) : options = nativeOnly
+        static member Create (strict: bool) : Options = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

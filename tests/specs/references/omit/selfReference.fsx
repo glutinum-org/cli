@@ -8,37 +8,37 @@ open System
 [<Interface>]
 type HighlightResult =
     abstract member value: string with get, set
-    abstract member secondBest: HighlightResult.secondBest option with get, set
+    abstract member secondBest: HighlightResult.SecondBest option with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (value: string, ?secondBest: HighlightResult.secondBest_1) : HighlightResult = nativeOnly
+    static member Create (value: string, ?secondBest: HighlightResult.SecondBest_1) : HighlightResult = nativeOnly
 
 module HighlightResult =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type secondBest =
+    type SecondBest =
         abstract member value: string with get, set
-        abstract member secondBest: HighlightResult.secondBest.secondBest option with get, set
+        abstract member secondBest: HighlightResult.SecondBest.SecondBest option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (value: string, ?secondBest: HighlightResult.secondBest.secondBest) : secondBest = nativeOnly
+        static member Create (value: string, ?secondBest: HighlightResult.SecondBest.SecondBest) : SecondBest = nativeOnly
 
-    module secondBest =
+    module SecondBest =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type secondBest =
+        type SecondBest =
             abstract member value: string with get, set
             abstract member secondBest: obj option with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (value: string, ?secondBest: obj) : secondBest = nativeOnly
+            static member Create (value: string, ?secondBest: obj) : SecondBest = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type secondBest_1 =
+    type SecondBest_1 =
         abstract member value: string with get, set
-        abstract member secondBest: HighlightResult.secondBest.secondBest option with get, set
+        abstract member secondBest: HighlightResult.SecondBest.SecondBest option with get, set
         [<ParamObject; Emit("$0")>]
-        static member Create (value: string, ?secondBest: HighlightResult.secondBest.secondBest) : secondBest_1 = nativeOnly
+        static member Create (value: string, ?secondBest: HighlightResult.SecondBest.SecondBest) : SecondBest_1 = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

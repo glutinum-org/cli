@@ -17,9 +17,9 @@ type Tooltip =
     abstract member pos: float with get, set
     abstract member create: view: View -> View
     abstract member above: bool option with get, set
-    abstract member mount: Tooltip.mount option with get, set
+    abstract member mount: Tooltip.Mount option with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (pos: float, create: (View -> View), ?above: bool, ?mount: Tooltip.mount) : Tooltip = nativeOnly
+    static member Create (pos: float, create: (View -> View), ?above: bool, ?mount: Tooltip.Mount) : Tooltip = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -28,7 +28,7 @@ type StreamParser<'State> =
     abstract member token: stream: string * state: 'State -> string option
     abstract member startState: (float -> 'State) option with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (token: StreamParser.token<'State>, ?name: string, ?startState: (float -> 'State)) : StreamParser<'State> = nativeOnly
+    static member Create (token: StreamParser.Token<'State>, ?name: string, ?startState: (float -> 'State)) : StreamParser<'State> = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -38,12 +38,12 @@ type Chain =
 
 module Tooltip =
 
-    type mount =
+    type Mount =
         delegate of view: View * pos: float -> unit
 
 module StreamParser =
 
-    type token<'State> =
+    type Token<'State> =
         delegate of stream: string * state: 'State -> string option
 
 (***)

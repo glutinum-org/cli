@@ -8,31 +8,31 @@ open System
 [<Erase>]
 type Exports =
     [<Import("readdir", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member readdir (path: string, options: Exports.readdir__.options) : ResizeArray<string> = nativeOnly
+    static member readdir (path: string, options: Exports.Readdir.Options) : ResizeArray<string> = nativeOnly
     [<Import("readdir", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member readdir (path: string, options: Exports.readdir__.options_1) : ResizeArray<string> = nativeOnly
+    static member readdir (path: string, options: Exports.Readdir.Options_1) : ResizeArray<string> = nativeOnly
 
 module Exports =
 
-    module readdir__ =
+    module Readdir =
 
         [<RequireQualifiedAccess>]
         [<Erase(CaseRules.None)>]
-        type options =
+        type Options =
             | buffer
-            | Case1 of Exports.readdir__.options.Cases.Case1
+            | Case1 of Exports.Readdir.Options.Cases.Case1
 
             [<Emit("$0")>]
-            static member op_Implicit(value: Exports.readdir__.options.Cases.Case1) : options = nativeOnly
+            static member op_Implicit(value: Exports.Readdir.Options.Cases.Case1) : Options = nativeOnly
 
             [<Emit("$0")>]
-            static member op_ErasedCast(value: Exports.readdir__.options.Cases.Case1) : options = nativeOnly
+            static member op_ErasedCast(value: Exports.Readdir.Options.Cases.Case1) : Options = nativeOnly
 
             /// Unchecked, the value as <c>Case1</c> whatever case it holds
             [<Emit("$0")>]
-            member _.AsCase1: Exports.readdir__.options.Cases.Case1 = nativeOnly
+            member _.AsCase1: Exports.Readdir.Options.Cases.Case1 = nativeOnly
 
-        module options =
+        module Options =
 
             module Cases =
 
@@ -46,11 +46,11 @@ module Exports =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type options_1 =
+        type Options_1 =
             abstract member encoding: string option with get, set
             abstract member withFileTypes: bool with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (withFileTypes: bool, ?encoding: string) : options_1 = nativeOnly
+            static member Create (withFileTypes: bool, ?encoding: string) : Options_1 = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

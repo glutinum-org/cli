@@ -14,20 +14,20 @@ type Exports =
 [<Interface>]
 [<Import("Test", "REPLACE_ME_WITH_MODULE_NAME")>]
 type Test =
-    abstract member date: config: Test.date.config -> string
+    abstract member date: config: Test.Date.Config -> string
 
 module Test =
 
-    module date =
+    module Date =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type config =
+        type Config =
             abstract member day: float with get, set
             abstract member month: float with get, set
             abstract member year: float with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (day: float, month: float, year: float) : config = nativeOnly
+            static member Create (day: float, month: float, year: float) : Config = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

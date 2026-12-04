@@ -7,13 +7,13 @@ open System
 [<AllowNullLiteral>]
 [<Interface>]
 type AlertStatic =
-    abstract member alert: AlertStatic.alert with get, set
+    abstract member alert: AlertStatic.Alert with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (alert: AlertStatic.alert) : AlertStatic = nativeOnly
+    static member Create (alert: AlertStatic.Alert) : AlertStatic = nativeOnly
 
 module AlertStatic =
 
-    type alert =
+    type Alert =
         delegate of title: string * ?message: string -> unit
 
 (***)

@@ -7,13 +7,13 @@ open System
 [<AllowNullLiteral>]
 [<Interface>]
 type Registry<'Value> =
-    abstract member config: Registry.config<'Value> with get, set
+    abstract member config: Registry.Config<'Value> with get, set
 
 module Registry =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type config<'Value> =
+    type Config<'Value> =
         abstract member value: 'Value with get
 
 (***)

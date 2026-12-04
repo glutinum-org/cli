@@ -20,15 +20,15 @@ type Stream =
 [<AllowNullLiteral>]
 [<Interface>]
 type Holder =
-    abstract member out: Holder.out with get, set
+    abstract member out: Holder.Out with get, set
     [<ParamObject; Emit("$0")>]
-    static member Create (out: Holder.out) : Holder = nativeOnly
+    static member Create (out: Holder.Out) : Holder = nativeOnly
 
 module Holder =
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type out =
+    type Out =
         inherit Stream
         abstract member fd: int with get, set
 

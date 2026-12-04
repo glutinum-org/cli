@@ -8,7 +8,7 @@ open System
 [<Erase>]
 type Exports =
     [<Import("f", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member f (x: Exports.f__.x) : unit = nativeOnly
+    static member f (x: Exports.F.X) : unit = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -25,14 +25,14 @@ type Picked<'T, 'K> =
 
 module Exports =
 
-    module f__ =
+    module F =
 
         [<AllowNullLiteral>]
         [<Interface>]
-        type x =
+        type X =
             abstract member id: string with get, set
             [<ParamObject; Emit("$0")>]
-            static member Create (id: string) : x = nativeOnly
+            static member Create (id: string) : X = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

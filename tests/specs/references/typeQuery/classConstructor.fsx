@@ -10,7 +10,7 @@ type Exports =
     [<Import("register", "REPLACE_ME_WITH_MODULE_NAME")>]
     static member register (ctor: AxiosError.Constructor) : unit = nativeOnly
     [<Import("make", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member inline make: Exports.make__.Type = nativeOnly
+    static member inline make: Exports.Make.Type = nativeOnly
     [<Import("AxiosError", "REPLACE_ME_WITH_MODULE_NAME"); EmitConstructor>]
     static member AxiosError (?message: string, ?code: string) : AxiosError = nativeOnly
     [<Import("Box", "REPLACE_ME_WITH_MODULE_NAME"); EmitConstructor>]
@@ -66,7 +66,7 @@ module Box =
 
 module Exports =
 
-    module make__ =
+    module Make =
 
         [<AllowNullLiteral>]
         [<Interface>]
