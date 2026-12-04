@@ -126,6 +126,19 @@ let rec private readUnionTypeCases
                                 | _ ->
                                     reader.ReadTypeNode typeReferenceNode |> List.singleton |> Some
 
+                        // Union cases are deduplicated by full name, which is `SyntaxKind.KeyOfKeyword` for an enum member
+                        | Ts.SyntaxKind.EnumMember ->
+                            match reader.ReadTypeNode typeReferenceNode with
+                            | GlueType.TypeReference reference ->
+                                { reference with
+                                    FullName =
+                                        checker.getFullyQualifiedName (declaration?symbol?parent)
+                                }
+                                |> GlueType.TypeReference
+                            | glueType -> glueType
+                            |> List.singleton
+                            |> Some
+
                         | _ -> reader.ReadTypeNode typeReferenceNode |> List.singleton |> Some
 
                 | None ->
