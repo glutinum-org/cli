@@ -75112,9 +75112,57 @@ module Node =
                     hostname: string * ?rrtype: Node.dns.resolve_.Exports.__promisify__.rrtype ->
                         JS.Promise<ResizeArray<string>>
 
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     hostname: string * rrtype: string -> JS.Promise<ResizeArray<Node.dns.AnyRecord>>
+
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    hostname: string * rrtype: string -> JS.Promise<ResizeArray<Node.dns.CaaRecord>>
+
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    hostname: string * rrtype: string -> JS.Promise<ResizeArray<Node.dns.MxRecord>>
+
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    hostname: string * rrtype: string ->
+                        JS.Promise<ResizeArray<Node.dns.NaptrRecord>>
+
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    hostname: string * rrtype: string -> JS.Promise<Node.dns.SoaRecord>
+
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    hostname: string * rrtype: string -> JS.Promise<ResizeArray<Node.dns.SrvRecord>>
+
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    hostname: string * rrtype: string ->
+                        JS.Promise<ResizeArray<Node.dns.TlsaRecord>>
+
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    hostname: string * rrtype: string ->
+                        JS.Promise<ResizeArray<ResizeArray<string>>>
+
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    hostname: string * rrtype: string ->
+                        JS.Promise<
+                            U9<
+                                ResizeArray<string>,
+                                ResizeArray<Node.dns.CaaRecord>,
+                                ResizeArray<Node.dns.MxRecord>,
+                                ResizeArray<Node.dns.NaptrRecord>,
+                                Node.dns.SoaRecord,
+                                ResizeArray<Node.dns.SrvRecord>,
+                                ResizeArray<Node.dns.TlsaRecord>,
+                                ResizeArray<ResizeArray<string>>,
+                                ResizeArray<Node.dns.AnyRecord>
+                             >
+                         >
 
             module Exports =
 
@@ -75515,10 +75563,78 @@ module Node =
                     =
                     nativeOnly
 
-                [<Import("resolve", "node:dns/promises")>]
+                [<Import("resolve", "node:dns/promises"); AllowOverloadOnReturnType>]
                 static member resolve
                     (hostname: string, rrtype: string)
                     : JS.Promise<ResizeArray<Node.dns.AnyRecord>>
+                    =
+                    nativeOnly
+
+                [<Import("resolve", "node:dns/promises"); AllowOverloadOnReturnType>]
+                static member resolve<'Overload>
+                    (hostname: string, rrtype: string)
+                    : JS.Promise<ResizeArray<Node.dns.CaaRecord>>
+                    =
+                    nativeOnly
+
+                [<Import("resolve", "node:dns/promises"); AllowOverloadOnReturnType>]
+                static member resolve<'Overload>
+                    (hostname: string, rrtype: string)
+                    : JS.Promise<ResizeArray<Node.dns.MxRecord>>
+                    =
+                    nativeOnly
+
+                [<Import("resolve", "node:dns/promises"); AllowOverloadOnReturnType>]
+                static member resolve<'Overload>
+                    (hostname: string, rrtype: string)
+                    : JS.Promise<ResizeArray<Node.dns.NaptrRecord>>
+                    =
+                    nativeOnly
+
+                [<Import("resolve", "node:dns/promises"); AllowOverloadOnReturnType>]
+                static member resolve<'Overload>
+                    (hostname: string, rrtype: string)
+                    : JS.Promise<Node.dns.SoaRecord>
+                    =
+                    nativeOnly
+
+                [<Import("resolve", "node:dns/promises"); AllowOverloadOnReturnType>]
+                static member resolve<'Overload>
+                    (hostname: string, rrtype: string)
+                    : JS.Promise<ResizeArray<Node.dns.SrvRecord>>
+                    =
+                    nativeOnly
+
+                [<Import("resolve", "node:dns/promises"); AllowOverloadOnReturnType>]
+                static member resolve<'Overload>
+                    (hostname: string, rrtype: string)
+                    : JS.Promise<ResizeArray<Node.dns.TlsaRecord>>
+                    =
+                    nativeOnly
+
+                [<Import("resolve", "node:dns/promises"); AllowOverloadOnReturnType>]
+                static member resolve<'Overload>
+                    (hostname: string, rrtype: string)
+                    : JS.Promise<ResizeArray<ResizeArray<string>>>
+                    =
+                    nativeOnly
+
+                [<Import("resolve", "node:dns/promises"); AllowOverloadOnReturnType>]
+                static member resolve<'Overload>
+                    (hostname: string, rrtype: string)
+                    : JS.Promise<
+                          U9<
+                              ResizeArray<string>,
+                              ResizeArray<Node.dns.CaaRecord>,
+                              ResizeArray<Node.dns.MxRecord>,
+                              ResizeArray<Node.dns.NaptrRecord>,
+                              Node.dns.SoaRecord,
+                              ResizeArray<Node.dns.SrvRecord>,
+                              ResizeArray<Node.dns.TlsaRecord>,
+                              ResizeArray<ResizeArray<string>>,
+                              ResizeArray<Node.dns.AnyRecord>
+                           >
+                       >
                     =
                     nativeOnly
 
@@ -84667,8 +84783,21 @@ module Node =
             /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
             /// the link path returned will be passed as a <c>Buffer</c> object.
             /// </summary>
-            [<Import("readlinkSync", "node:fs")>]
+            [<Import("readlinkSync", "node:fs"); AllowOverloadOnReturnType>]
             static member readlinkSync(path: string) : string = nativeOnly
+
+            /// <summary>
+            /// Synchronous readlink(2) - read value of a symbolic link.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("readlinkSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readlinkSync<'Overload>(path: string) : U2<string, Node.NonSharedBuffer> =
+                nativeOnly
 
             /// <summary>
             /// Returns the symbolic link's string value.
@@ -84680,7 +84809,7 @@ module Node =
             /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
             /// the link path returned will be passed as a <c>Buffer</c> object.
             /// </summary>
-            [<Import("readlinkSync", "node:fs")>]
+            [<Import("readlinkSync", "node:fs"); AllowOverloadOnReturnType>]
             static member readlinkSync
                 (path: string, options: Node.fs.ObjectEncodingOptions)
                 : string
@@ -84688,17 +84817,19 @@ module Node =
                 nativeOnly
 
             /// <summary>
-            /// Returns the symbolic link's string value.
-            ///
-            /// See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more details.
-            ///
-            /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-            /// object with an <c>encoding</c> property specifying the character encoding to use for
-            /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
-            /// the link path returned will be passed as a <c>Buffer</c> object.
+            /// Synchronous readlink(2) - read value of a symbolic link.
             /// </summary>
-            [<Import("readlinkSync", "node:fs")>]
-            static member readlinkSync(path: string, options: Node.BufferEncoding) : string =
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("readlinkSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readlinkSync<'Overload>
+                (path: string, options: Node.fs.ObjectEncodingOptions)
+                : U2<string, Node.NonSharedBuffer>
+                =
                 nativeOnly
 
             /// <summary>
@@ -84711,8 +84842,25 @@ module Node =
             /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
             /// the link path returned will be passed as a <c>Buffer</c> object.
             /// </summary>
-            [<Import("readlinkSync", "node:fs")>]
-            static member readlinkSync(path: Node.Buffer) : string = nativeOnly
+            [<Import("readlinkSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readlinkSync(path: string, options: Node.BufferEncoding) : string =
+                nativeOnly
+
+            /// <summary>
+            /// Synchronous readlink(2) - read value of a symbolic link.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("readlinkSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readlinkSync<'Overload>
+                (path: string, options: Node.BufferEncoding)
+                : U2<string, Node.NonSharedBuffer>
+                =
+                nativeOnly
 
             /// <summary>
             /// Returns the symbolic link's string value.
@@ -84724,7 +84872,36 @@ module Node =
             /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
             /// the link path returned will be passed as a <c>Buffer</c> object.
             /// </summary>
-            [<Import("readlinkSync", "node:fs")>]
+            [<Import("readlinkSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readlinkSync(path: Node.Buffer) : string = nativeOnly
+
+            /// <summary>
+            /// Synchronous readlink(2) - read value of a symbolic link.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("readlinkSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readlinkSync<'Overload>
+                (path: Node.Buffer)
+                : U2<string, Node.NonSharedBuffer>
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Returns the symbolic link's string value.
+            ///
+            /// See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more details.
+            ///
+            /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+            /// object with an <c>encoding</c> property specifying the character encoding to use for
+            /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
+            /// the link path returned will be passed as a <c>Buffer</c> object.
+            /// </summary>
+            [<Import("readlinkSync", "node:fs"); AllowOverloadOnReturnType>]
             static member readlinkSync
                 (path: Node.Buffer, options: Node.fs.ObjectEncodingOptions)
                 : string
@@ -84732,46 +84909,18 @@ module Node =
                 nativeOnly
 
             /// <summary>
-            /// Returns the symbolic link's string value.
-            ///
-            /// See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more details.
-            ///
-            /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-            /// object with an <c>encoding</c> property specifying the character encoding to use for
-            /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
-            /// the link path returned will be passed as a <c>Buffer</c> object.
+            /// Synchronous readlink(2) - read value of a symbolic link.
             /// </summary>
-            [<Import("readlinkSync", "node:fs")>]
-            static member readlinkSync(path: Node.Buffer, options: Node.BufferEncoding) : string =
-                nativeOnly
-
-            /// <summary>
-            /// Returns the symbolic link's string value.
-            ///
-            /// See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more details.
-            ///
-            /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-            /// object with an <c>encoding</c> property specifying the character encoding to use for
-            /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
-            /// the link path returned will be passed as a <c>Buffer</c> object.
-            /// </summary>
-            [<Import("readlinkSync", "node:fs")>]
-            static member readlinkSync(path: Node.url.URL) : string = nativeOnly
-
-            /// <summary>
-            /// Returns the symbolic link's string value.
-            ///
-            /// See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more details.
-            ///
-            /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-            /// object with an <c>encoding</c> property specifying the character encoding to use for
-            /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
-            /// the link path returned will be passed as a <c>Buffer</c> object.
-            /// </summary>
-            [<Import("readlinkSync", "node:fs")>]
-            static member readlinkSync
-                (path: Node.url.URL, options: Node.fs.ObjectEncodingOptions)
-                : string
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("readlinkSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readlinkSync<'Overload>
+                (path: Node.Buffer, options: Node.fs.ObjectEncodingOptions)
+                : U2<string, Node.NonSharedBuffer>
                 =
                 nativeOnly
 
@@ -84785,8 +84934,116 @@ module Node =
             /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
             /// the link path returned will be passed as a <c>Buffer</c> object.
             /// </summary>
-            [<Import("readlinkSync", "node:fs")>]
+            [<Import("readlinkSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readlinkSync(path: Node.Buffer, options: Node.BufferEncoding) : string =
+                nativeOnly
+
+            /// <summary>
+            /// Synchronous readlink(2) - read value of a symbolic link.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("readlinkSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readlinkSync<'Overload>
+                (path: Node.Buffer, options: Node.BufferEncoding)
+                : U2<string, Node.NonSharedBuffer>
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Returns the symbolic link's string value.
+            ///
+            /// See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more details.
+            ///
+            /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+            /// object with an <c>encoding</c> property specifying the character encoding to use for
+            /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
+            /// the link path returned will be passed as a <c>Buffer</c> object.
+            /// </summary>
+            [<Import("readlinkSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readlinkSync(path: Node.url.URL) : string = nativeOnly
+
+            /// <summary>
+            /// Synchronous readlink(2) - read value of a symbolic link.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("readlinkSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readlinkSync<'Overload>
+                (path: Node.url.URL)
+                : U2<string, Node.NonSharedBuffer>
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Returns the symbolic link's string value.
+            ///
+            /// See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more details.
+            ///
+            /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+            /// object with an <c>encoding</c> property specifying the character encoding to use for
+            /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
+            /// the link path returned will be passed as a <c>Buffer</c> object.
+            /// </summary>
+            [<Import("readlinkSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readlinkSync
+                (path: Node.url.URL, options: Node.fs.ObjectEncodingOptions)
+                : string
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Synchronous readlink(2) - read value of a symbolic link.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("readlinkSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readlinkSync<'Overload>
+                (path: Node.url.URL, options: Node.fs.ObjectEncodingOptions)
+                : U2<string, Node.NonSharedBuffer>
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Returns the symbolic link's string value.
+            ///
+            /// See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more details.
+            ///
+            /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+            /// object with an <c>encoding</c> property specifying the character encoding to use for
+            /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
+            /// the link path returned will be passed as a <c>Buffer</c> object.
+            /// </summary>
+            [<Import("readlinkSync", "node:fs"); AllowOverloadOnReturnType>]
             static member readlinkSync(path: Node.url.URL, options: Node.BufferEncoding) : string =
+                nativeOnly
+
+            /// <summary>
+            /// Synchronous readlink(2) - read value of a symbolic link.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("readlinkSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readlinkSync<'Overload>
+                (path: Node.url.URL, options: Node.BufferEncoding)
+                : U2<string, Node.NonSharedBuffer>
+                =
                 nativeOnly
 
             /// <summary>
@@ -85278,8 +85535,21 @@ module Node =
             /// For detailed information, see the documentation of the asynchronous version of
             /// this API: <see href="realpath">realpath</see>.
             /// </summary>
-            [<Import("realpathSync", "node:fs")>]
+            [<Import("realpathSync", "node:fs"); AllowOverloadOnReturnType>]
             static member realpathSync(path: string) : string = nativeOnly
+
+            /// <summary>
+            /// Synchronous realpath(3) - return the canonicalized absolute pathname.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("realpathSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member realpathSync<'Overload>(path: string) : U2<string, Node.NonSharedBuffer> =
+                nativeOnly
 
             /// <summary>
             /// Returns the resolved pathname.
@@ -85287,7 +85557,7 @@ module Node =
             /// For detailed information, see the documentation of the asynchronous version of
             /// this API: <see href="realpath">realpath</see>.
             /// </summary>
-            [<Import("realpathSync", "node:fs")>]
+            [<Import("realpathSync", "node:fs"); AllowOverloadOnReturnType>]
             static member realpathSync
                 (path: string, options: Node.fs.ObjectEncodingOptions)
                 : string
@@ -85295,13 +85565,19 @@ module Node =
                 nativeOnly
 
             /// <summary>
-            /// Returns the resolved pathname.
-            ///
-            /// For detailed information, see the documentation of the asynchronous version of
-            /// this API: <see href="realpath">realpath</see>.
+            /// Synchronous realpath(3) - return the canonicalized absolute pathname.
             /// </summary>
-            [<Import("realpathSync", "node:fs")>]
-            static member realpathSync(path: string, options: Node.BufferEncoding) : string =
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("realpathSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member realpathSync<'Overload>
+                (path: string, options: Node.fs.ObjectEncodingOptions)
+                : U2<string, Node.NonSharedBuffer>
+                =
                 nativeOnly
 
             /// <summary>
@@ -85310,8 +85586,25 @@ module Node =
             /// For detailed information, see the documentation of the asynchronous version of
             /// this API: <see href="realpath">realpath</see>.
             /// </summary>
-            [<Import("realpathSync", "node:fs")>]
-            static member realpathSync(path: Node.Buffer) : string = nativeOnly
+            [<Import("realpathSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member realpathSync(path: string, options: Node.BufferEncoding) : string =
+                nativeOnly
+
+            /// <summary>
+            /// Synchronous realpath(3) - return the canonicalized absolute pathname.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("realpathSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member realpathSync<'Overload>
+                (path: string, options: Node.BufferEncoding)
+                : U2<string, Node.NonSharedBuffer>
+                =
+                nativeOnly
 
             /// <summary>
             /// Returns the resolved pathname.
@@ -85319,7 +85612,32 @@ module Node =
             /// For detailed information, see the documentation of the asynchronous version of
             /// this API: <see href="realpath">realpath</see>.
             /// </summary>
-            [<Import("realpathSync", "node:fs")>]
+            [<Import("realpathSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member realpathSync(path: Node.Buffer) : string = nativeOnly
+
+            /// <summary>
+            /// Synchronous realpath(3) - return the canonicalized absolute pathname.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("realpathSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member realpathSync<'Overload>
+                (path: Node.Buffer)
+                : U2<string, Node.NonSharedBuffer>
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Returns the resolved pathname.
+            ///
+            /// For detailed information, see the documentation of the asynchronous version of
+            /// this API: <see href="realpath">realpath</see>.
+            /// </summary>
+            [<Import("realpathSync", "node:fs"); AllowOverloadOnReturnType>]
             static member realpathSync
                 (path: Node.Buffer, options: Node.fs.ObjectEncodingOptions)
                 : string
@@ -85327,34 +85645,18 @@ module Node =
                 nativeOnly
 
             /// <summary>
-            /// Returns the resolved pathname.
-            ///
-            /// For detailed information, see the documentation of the asynchronous version of
-            /// this API: <see href="realpath">realpath</see>.
+            /// Synchronous realpath(3) - return the canonicalized absolute pathname.
             /// </summary>
-            [<Import("realpathSync", "node:fs")>]
-            static member realpathSync(path: Node.Buffer, options: Node.BufferEncoding) : string =
-                nativeOnly
-
-            /// <summary>
-            /// Returns the resolved pathname.
-            ///
-            /// For detailed information, see the documentation of the asynchronous version of
-            /// this API: <see href="realpath">realpath</see>.
-            /// </summary>
-            [<Import("realpathSync", "node:fs")>]
-            static member realpathSync(path: Node.url.URL) : string = nativeOnly
-
-            /// <summary>
-            /// Returns the resolved pathname.
-            ///
-            /// For detailed information, see the documentation of the asynchronous version of
-            /// this API: <see href="realpath">realpath</see>.
-            /// </summary>
-            [<Import("realpathSync", "node:fs")>]
-            static member realpathSync
-                (path: Node.url.URL, options: Node.fs.ObjectEncodingOptions)
-                : string
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("realpathSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member realpathSync<'Overload>
+                (path: Node.Buffer, options: Node.fs.ObjectEncodingOptions)
+                : U2<string, Node.NonSharedBuffer>
                 =
                 nativeOnly
 
@@ -85364,8 +85666,104 @@ module Node =
             /// For detailed information, see the documentation of the asynchronous version of
             /// this API: <see href="realpath">realpath</see>.
             /// </summary>
-            [<Import("realpathSync", "node:fs")>]
+            [<Import("realpathSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member realpathSync(path: Node.Buffer, options: Node.BufferEncoding) : string =
+                nativeOnly
+
+            /// <summary>
+            /// Synchronous realpath(3) - return the canonicalized absolute pathname.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("realpathSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member realpathSync<'Overload>
+                (path: Node.Buffer, options: Node.BufferEncoding)
+                : U2<string, Node.NonSharedBuffer>
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Returns the resolved pathname.
+            ///
+            /// For detailed information, see the documentation of the asynchronous version of
+            /// this API: <see href="realpath">realpath</see>.
+            /// </summary>
+            [<Import("realpathSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member realpathSync(path: Node.url.URL) : string = nativeOnly
+
+            /// <summary>
+            /// Synchronous realpath(3) - return the canonicalized absolute pathname.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("realpathSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member realpathSync<'Overload>
+                (path: Node.url.URL)
+                : U2<string, Node.NonSharedBuffer>
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Returns the resolved pathname.
+            ///
+            /// For detailed information, see the documentation of the asynchronous version of
+            /// this API: <see href="realpath">realpath</see>.
+            /// </summary>
+            [<Import("realpathSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member realpathSync
+                (path: Node.url.URL, options: Node.fs.ObjectEncodingOptions)
+                : string
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Synchronous realpath(3) - return the canonicalized absolute pathname.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("realpathSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member realpathSync<'Overload>
+                (path: Node.url.URL, options: Node.fs.ObjectEncodingOptions)
+                : U2<string, Node.NonSharedBuffer>
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Returns the resolved pathname.
+            ///
+            /// For detailed information, see the documentation of the asynchronous version of
+            /// this API: <see href="realpath">realpath</see>.
+            /// </summary>
+            [<Import("realpathSync", "node:fs"); AllowOverloadOnReturnType>]
             static member realpathSync(path: Node.url.URL, options: Node.BufferEncoding) : string =
+                nativeOnly
+
+            /// <summary>
+            /// Synchronous realpath(3) - return the canonicalized absolute pathname.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("realpathSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member realpathSync<'Overload>
+                (path: Node.url.URL, options: Node.BufferEncoding)
+                : U2<string, Node.NonSharedBuffer>
+                =
                 nativeOnly
 
             /// <summary>
@@ -86196,7 +86594,7 @@ module Node =
             /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
             /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
             /// </param>
-            [<Import("mkdirSync", "node:fs")>]
+            [<Import("mkdirSync", "node:fs"); AllowOverloadOnReturnType>]
             static member mkdirSync(path: string) : unit = nativeOnly
 
             /// <summary>
@@ -86209,7 +86607,20 @@ module Node =
             /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
             /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
             /// </param>
-            [<Import("mkdirSync", "node:fs")>]
+            [<Import("mkdirSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member mkdirSync<'Overload>(path: string) : string option = nativeOnly
+
+            /// <summary>
+            /// Synchronous mkdir(2) - create a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+            /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+            /// </param>
+            [<Import("mkdirSync", "node:fs"); AllowOverloadOnReturnType>]
             static member mkdirSync(path: string, options: float) : unit = nativeOnly
 
             /// <summary>
@@ -86222,8 +86633,36 @@ module Node =
             /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
             /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
             /// </param>
-            [<Import("mkdirSync", "node:fs")>]
+            [<Import("mkdirSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member mkdirSync<'Overload>(path: string, options: float) : string option =
+                nativeOnly
+
+            /// <summary>
+            /// Synchronous mkdir(2) - create a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+            /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+            /// </param>
+            [<Import("mkdirSync", "node:fs"); AllowOverloadOnReturnType>]
             static member mkdirSync(path: string, options: string) : unit = nativeOnly
+
+            /// <summary>
+            /// Synchronous mkdir(2) - create a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+            /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+            /// </param>
+            [<Import("mkdirSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member mkdirSync<'Overload>(path: string, options: string) : string option =
+                nativeOnly
 
             /// <summary>
             /// Synchronous mkdir(2) - create a directory.
@@ -86252,7 +86691,7 @@ module Node =
             /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
             /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
             /// </param>
-            [<Import("mkdirSync", "node:fs")>]
+            [<Import("mkdirSync", "node:fs"); AllowOverloadOnReturnType>]
             static member mkdirSync(path: Node.Buffer) : unit = nativeOnly
 
             /// <summary>
@@ -86265,7 +86704,20 @@ module Node =
             /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
             /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
             /// </param>
-            [<Import("mkdirSync", "node:fs")>]
+            [<Import("mkdirSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member mkdirSync<'Overload>(path: Node.Buffer) : string option = nativeOnly
+
+            /// <summary>
+            /// Synchronous mkdir(2) - create a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+            /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+            /// </param>
+            [<Import("mkdirSync", "node:fs"); AllowOverloadOnReturnType>]
             static member mkdirSync(path: Node.Buffer, options: float) : unit = nativeOnly
 
             /// <summary>
@@ -86278,8 +86730,36 @@ module Node =
             /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
             /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
             /// </param>
-            [<Import("mkdirSync", "node:fs")>]
+            [<Import("mkdirSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member mkdirSync<'Overload>(path: Node.Buffer, options: float) : string option =
+                nativeOnly
+
+            /// <summary>
+            /// Synchronous mkdir(2) - create a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+            /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+            /// </param>
+            [<Import("mkdirSync", "node:fs"); AllowOverloadOnReturnType>]
             static member mkdirSync(path: Node.Buffer, options: string) : unit = nativeOnly
+
+            /// <summary>
+            /// Synchronous mkdir(2) - create a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+            /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+            /// </param>
+            [<Import("mkdirSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member mkdirSync<'Overload>(path: Node.Buffer, options: string) : string option =
+                nativeOnly
 
             /// <summary>
             /// Synchronous mkdir(2) - create a directory.
@@ -86308,7 +86788,7 @@ module Node =
             /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
             /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
             /// </param>
-            [<Import("mkdirSync", "node:fs")>]
+            [<Import("mkdirSync", "node:fs"); AllowOverloadOnReturnType>]
             static member mkdirSync(path: Node.url.URL) : unit = nativeOnly
 
             /// <summary>
@@ -86321,7 +86801,20 @@ module Node =
             /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
             /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
             /// </param>
-            [<Import("mkdirSync", "node:fs")>]
+            [<Import("mkdirSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member mkdirSync<'Overload>(path: Node.url.URL) : string option = nativeOnly
+
+            /// <summary>
+            /// Synchronous mkdir(2) - create a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+            /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+            /// </param>
+            [<Import("mkdirSync", "node:fs"); AllowOverloadOnReturnType>]
             static member mkdirSync(path: Node.url.URL, options: float) : unit = nativeOnly
 
             /// <summary>
@@ -86334,8 +86827,39 @@ module Node =
             /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
             /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
             /// </param>
-            [<Import("mkdirSync", "node:fs")>]
+            [<Import("mkdirSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member mkdirSync<'Overload>(path: Node.url.URL, options: float) : string option =
+                nativeOnly
+
+            /// <summary>
+            /// Synchronous mkdir(2) - create a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+            /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+            /// </param>
+            [<Import("mkdirSync", "node:fs"); AllowOverloadOnReturnType>]
             static member mkdirSync(path: Node.url.URL, options: string) : unit = nativeOnly
+
+            /// <summary>
+            /// Synchronous mkdir(2) - create a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+            /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+            /// </param>
+            [<Import("mkdirSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member mkdirSync<'Overload>
+                (path: Node.url.URL, options: string)
+                : string option
+                =
+                nativeOnly
 
             /// <summary>
             /// Synchronous mkdir(2) - create a directory.
@@ -86617,22 +87141,20 @@ module Node =
             /// The optional <c>options</c> argument can be a string specifying an encoding, or an
             /// object with an <c>encoding</c> property specifying the character encoding to use.
             /// </summary>
-            [<Import("mkdtempSync", "node:fs")>]
+            [<Import("mkdtempSync", "node:fs"); AllowOverloadOnReturnType>]
             static member mkdtempSync(prefix: string) : string = nativeOnly
 
             /// <summary>
-            /// Returns the created directory path.
-            ///
-            /// For detailed information, see the documentation of the asynchronous version of
-            /// this API: <see href="mkdtemp">mkdtemp</see>.
-            ///
-            /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-            /// object with an <c>encoding</c> property specifying the character encoding to use.
+            /// Synchronously creates a unique temporary directory.
+            /// Generates six random characters to be appended behind a required prefix to create a unique temporary directory.
             /// </summary>
-            [<Import("mkdtempSync", "node:fs")>]
-            static member mkdtempSync
-                (prefix: string, options: Node.fs.ObjectEncodingOptions)
-                : string
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("mkdtempSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member mkdtempSync<'Overload>
+                (prefix: string)
+                : U2<string, Node.NonSharedBuffer>
                 =
                 nativeOnly
 
@@ -86645,8 +87167,52 @@ module Node =
             /// The optional <c>options</c> argument can be a string specifying an encoding, or an
             /// object with an <c>encoding</c> property specifying the character encoding to use.
             /// </summary>
-            [<Import("mkdtempSync", "node:fs")>]
+            [<Import("mkdtempSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member mkdtempSync
+                (prefix: string, options: Node.fs.ObjectEncodingOptions)
+                : string
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Synchronously creates a unique temporary directory.
+            /// Generates six random characters to be appended behind a required prefix to create a unique temporary directory.
+            /// </summary>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("mkdtempSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member mkdtempSync<'Overload>
+                (prefix: string, options: Node.fs.ObjectEncodingOptions)
+                : U2<string, Node.NonSharedBuffer>
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Returns the created directory path.
+            ///
+            /// For detailed information, see the documentation of the asynchronous version of
+            /// this API: <see href="mkdtemp">mkdtemp</see>.
+            ///
+            /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+            /// object with an <c>encoding</c> property specifying the character encoding to use.
+            /// </summary>
+            [<Import("mkdtempSync", "node:fs"); AllowOverloadOnReturnType>]
             static member mkdtempSync(prefix: string, options: Node.BufferEncoding) : string =
+                nativeOnly
+
+            /// <summary>
+            /// Synchronously creates a unique temporary directory.
+            /// Generates six random characters to be appended behind a required prefix to create a unique temporary directory.
+            /// </summary>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("mkdtempSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member mkdtempSync<'Overload>
+                (prefix: string, options: Node.BufferEncoding)
+                : U2<string, Node.NonSharedBuffer>
+                =
                 nativeOnly
 
             /// <summary>
@@ -87221,8 +87787,24 @@ module Node =
             ///
             /// If <c>options.withFileTypes</c> is set to <c>true</c>, the result will contain <c>fs.Dirent</c> objects.
             /// </summary>
-            [<Import("readdirSync", "node:fs")>]
+            [<Import("readdirSync", "node:fs"); AllowOverloadOnReturnType>]
             static member readdirSync(path: string) : ResizeArray<string> = nativeOnly
+
+            /// <summary>
+            /// Synchronous readdir(3) - read a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("readdirSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readdirSync<'Overload>
+                (path: string)
+                : U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>
+                =
+                nativeOnly
 
             /// <summary>
             /// Reads the contents of the directory.
@@ -87255,10 +87837,26 @@ module Node =
             ///
             /// If <c>options.withFileTypes</c> is set to <c>true</c>, the result will contain <c>fs.Dirent</c> objects.
             /// </summary>
-            [<Import("readdirSync", "node:fs")>]
+            [<Import("readdirSync", "node:fs"); AllowOverloadOnReturnType>]
             static member readdirSync
                 (path: string, options: Node.BufferEncoding)
                 : ResizeArray<string>
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Synchronous readdir(3) - read a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("readdirSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readdirSync<'Overload>
+                (path: string, options: Node.BufferEncoding)
+                : U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>
                 =
                 nativeOnly
 
@@ -87274,8 +87872,24 @@ module Node =
             ///
             /// If <c>options.withFileTypes</c> is set to <c>true</c>, the result will contain <c>fs.Dirent</c> objects.
             /// </summary>
-            [<Import("readdirSync", "node:fs")>]
+            [<Import("readdirSync", "node:fs"); AllowOverloadOnReturnType>]
             static member readdirSync(path: Node.Buffer) : ResizeArray<string> = nativeOnly
+
+            /// <summary>
+            /// Synchronous readdir(3) - read a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("readdirSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readdirSync<'Overload>
+                (path: Node.Buffer)
+                : U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>
+                =
+                nativeOnly
 
             /// <summary>
             /// Reads the contents of the directory.
@@ -87308,10 +87922,26 @@ module Node =
             ///
             /// If <c>options.withFileTypes</c> is set to <c>true</c>, the result will contain <c>fs.Dirent</c> objects.
             /// </summary>
-            [<Import("readdirSync", "node:fs")>]
+            [<Import("readdirSync", "node:fs"); AllowOverloadOnReturnType>]
             static member readdirSync
                 (path: Node.Buffer, options: Node.BufferEncoding)
                 : ResizeArray<string>
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Synchronous readdir(3) - read a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("readdirSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readdirSync<'Overload>
+                (path: Node.Buffer, options: Node.BufferEncoding)
+                : U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>
                 =
                 nativeOnly
 
@@ -87327,8 +87957,24 @@ module Node =
             ///
             /// If <c>options.withFileTypes</c> is set to <c>true</c>, the result will contain <c>fs.Dirent</c> objects.
             /// </summary>
-            [<Import("readdirSync", "node:fs")>]
+            [<Import("readdirSync", "node:fs"); AllowOverloadOnReturnType>]
             static member readdirSync(path: Node.url.URL) : ResizeArray<string> = nativeOnly
+
+            /// <summary>
+            /// Synchronous readdir(3) - read a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("readdirSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readdirSync<'Overload>
+                (path: Node.url.URL)
+                : U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>
+                =
+                nativeOnly
 
             /// <summary>
             /// Reads the contents of the directory.
@@ -87361,10 +88007,26 @@ module Node =
             ///
             /// If <c>options.withFileTypes</c> is set to <c>true</c>, the result will contain <c>fs.Dirent</c> objects.
             /// </summary>
-            [<Import("readdirSync", "node:fs")>]
+            [<Import("readdirSync", "node:fs"); AllowOverloadOnReturnType>]
             static member readdirSync
                 (path: Node.url.URL, options: Node.BufferEncoding)
                 : ResizeArray<string>
+                =
+                nativeOnly
+
+            /// <summary>
+            /// Synchronous readdir(3) - read a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<Import("readdirSync", "node:fs"); AllowOverloadOnReturnType>]
+            static member readdirSync<'Overload>
+                (path: Node.url.URL, options: Node.BufferEncoding)
+                : U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>
                 =
                 nativeOnly
 
@@ -106573,7 +107235,7 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__: path: string -> JS.Promise<string>
 
                 /// <summary>
@@ -106585,7 +107247,20 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: string -> JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: string * options: Node.fs.ObjectEncodingOptions -> JS.Promise<string>
 
@@ -106598,7 +107273,21 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: string * options: Node.fs.ObjectEncodingOptions ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: string * options: Node.BufferEncoding -> JS.Promise<string>
 
@@ -106611,7 +107300,21 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: string * options: Node.BufferEncoding ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__: path: Node.Buffer -> JS.Promise<string>
 
                 /// <summary>
@@ -106623,7 +107326,20 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.Buffer -> JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: Node.Buffer * options: Node.fs.ObjectEncodingOptions -> JS.Promise<string>
 
@@ -106636,7 +107352,21 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.Buffer * options: Node.fs.ObjectEncodingOptions ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: Node.Buffer * options: Node.BufferEncoding -> JS.Promise<string>
 
@@ -106649,7 +107379,21 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.Buffer * options: Node.BufferEncoding ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__: path: Node.url.URL -> JS.Promise<string>
 
                 /// <summary>
@@ -106661,7 +107405,20 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.url.URL -> JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: Node.url.URL * options: Node.fs.ObjectEncodingOptions ->
                         JS.Promise<string>
@@ -106675,9 +107432,37 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.url.URL * options: Node.fs.ObjectEncodingOptions ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: Node.url.URL * options: Node.BufferEncoding -> JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.url.URL * options: Node.BufferEncoding ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
 
                 /// <summary>
                 /// Asynchronous readlink(2) - read value of a symbolic link.
@@ -106735,7 +107520,7 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__: path: string -> JS.Promise<string>
 
                 /// <summary>
@@ -106747,7 +107532,20 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: string -> JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: string * options: Node.fs.ObjectEncodingOptions -> JS.Promise<string>
 
@@ -106760,7 +107558,21 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: string * options: Node.fs.ObjectEncodingOptions ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: string * options: Node.BufferEncoding -> JS.Promise<string>
 
@@ -106773,7 +107585,21 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: string * options: Node.BufferEncoding ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__: path: Node.Buffer -> JS.Promise<string>
 
                 /// <summary>
@@ -106785,7 +107611,20 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.Buffer -> JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: Node.Buffer * options: Node.fs.ObjectEncodingOptions -> JS.Promise<string>
 
@@ -106798,7 +107637,21 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.Buffer * options: Node.fs.ObjectEncodingOptions ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: Node.Buffer * options: Node.BufferEncoding -> JS.Promise<string>
 
@@ -106811,7 +107664,21 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.Buffer * options: Node.BufferEncoding ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__: path: Node.url.URL -> JS.Promise<string>
 
                 /// <summary>
@@ -106823,7 +107690,20 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.url.URL -> JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: Node.url.URL * options: Node.fs.ObjectEncodingOptions ->
                         JS.Promise<string>
@@ -106837,9 +107717,37 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.url.URL * options: Node.fs.ObjectEncodingOptions ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: Node.url.URL * options: Node.BufferEncoding -> JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.url.URL * options: Node.BufferEncoding ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
 
                 /// <summary>
                 /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
@@ -107121,35 +108029,75 @@ module Node =
             [<AbstractClass>]
             [<Erase>]
             type Exports =
-                [<Emit("$0.native($1...)")>]
+                [<Emit("$0.native($1...)"); AllowOverloadOnReturnType>]
                 abstract member native: path: string -> string
 
-                [<Emit("$0.native($1...)")>]
+                [<Emit("$0.native($1...)"); AllowOverloadOnReturnType>]
+                abstract member native<'Overload> : path: string -> U2<string, Node.NonSharedBuffer>
+
+                [<Emit("$0.native($1...)"); AllowOverloadOnReturnType>]
                 abstract member native:
                     path: string * options: Node.fs.ObjectEncodingOptions -> string
 
-                [<Emit("$0.native($1...)")>]
+                [<Emit("$0.native($1...)"); AllowOverloadOnReturnType>]
+                abstract member native<'Overload> :
+                    path: string * options: Node.fs.ObjectEncodingOptions ->
+                        U2<string, Node.NonSharedBuffer>
+
+                [<Emit("$0.native($1...)"); AllowOverloadOnReturnType>]
                 abstract member native: path: string * options: Node.BufferEncoding -> string
 
-                [<Emit("$0.native($1...)")>]
+                [<Emit("$0.native($1...)"); AllowOverloadOnReturnType>]
+                abstract member native<'Overload> :
+                    path: string * options: Node.BufferEncoding -> U2<string, Node.NonSharedBuffer>
+
+                [<Emit("$0.native($1...)"); AllowOverloadOnReturnType>]
                 abstract member native: path: Node.Buffer -> string
 
-                [<Emit("$0.native($1...)")>]
+                [<Emit("$0.native($1...)"); AllowOverloadOnReturnType>]
+                abstract member native<'Overload> :
+                    path: Node.Buffer -> U2<string, Node.NonSharedBuffer>
+
+                [<Emit("$0.native($1...)"); AllowOverloadOnReturnType>]
                 abstract member native:
                     path: Node.Buffer * options: Node.fs.ObjectEncodingOptions -> string
 
-                [<Emit("$0.native($1...)")>]
+                [<Emit("$0.native($1...)"); AllowOverloadOnReturnType>]
+                abstract member native<'Overload> :
+                    path: Node.Buffer * options: Node.fs.ObjectEncodingOptions ->
+                        U2<string, Node.NonSharedBuffer>
+
+                [<Emit("$0.native($1...)"); AllowOverloadOnReturnType>]
                 abstract member native: path: Node.Buffer * options: Node.BufferEncoding -> string
 
-                [<Emit("$0.native($1...)")>]
+                [<Emit("$0.native($1...)"); AllowOverloadOnReturnType>]
+                abstract member native<'Overload> :
+                    path: Node.Buffer * options: Node.BufferEncoding ->
+                        U2<string, Node.NonSharedBuffer>
+
+                [<Emit("$0.native($1...)"); AllowOverloadOnReturnType>]
                 abstract member native: path: Node.url.URL -> string
 
-                [<Emit("$0.native($1...)")>]
+                [<Emit("$0.native($1...)"); AllowOverloadOnReturnType>]
+                abstract member native<'Overload> :
+                    path: Node.url.URL -> U2<string, Node.NonSharedBuffer>
+
+                [<Emit("$0.native($1...)"); AllowOverloadOnReturnType>]
                 abstract member native:
                     path: Node.url.URL * options: Node.fs.ObjectEncodingOptions -> string
 
-                [<Emit("$0.native($1...)")>]
+                [<Emit("$0.native($1...)"); AllowOverloadOnReturnType>]
+                abstract member native<'Overload> :
+                    path: Node.url.URL * options: Node.fs.ObjectEncodingOptions ->
+                        U2<string, Node.NonSharedBuffer>
+
+                [<Emit("$0.native($1...)"); AllowOverloadOnReturnType>]
                 abstract member native: path: Node.url.URL * options: Node.BufferEncoding -> string
+
+                [<Emit("$0.native($1...)"); AllowOverloadOnReturnType>]
+                abstract member native<'Overload> :
+                    path: Node.url.URL * options: Node.BufferEncoding ->
+                        U2<string, Node.NonSharedBuffer>
 
                 [<Emit("$0.native($1...)")>]
                 abstract member native:
@@ -107370,7 +108318,7 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__: path: string -> JS.Promise<unit>
 
                 /// <summary>
@@ -107383,7 +108331,20 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> : path: string -> JS.Promise<string option>
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__: path: string * options: float -> JS.Promise<unit>
 
                 /// <summary>
@@ -107396,8 +108357,36 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: string * options: float -> JS.Promise<string option>
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__: path: string * options: string -> JS.Promise<unit>
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: string * options: string -> JS.Promise<string option>
 
                 /// <summary>
                 /// Asynchronous mkdir(2) - create a directory.
@@ -107424,7 +108413,7 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__: path: Node.Buffer -> JS.Promise<unit>
 
                 /// <summary>
@@ -107437,7 +108426,21 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.Buffer -> JS.Promise<string option>
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: Node.Buffer * options: float -> JS.Promise<unit>
 
@@ -107451,9 +108454,37 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.Buffer * options: float -> JS.Promise<string option>
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: Node.Buffer * options: string -> JS.Promise<unit>
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.Buffer * options: string -> JS.Promise<string option>
 
                 /// <summary>
                 /// Asynchronous mkdir(2) - create a directory.
@@ -107480,7 +108511,7 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__: path: Node.url.URL -> JS.Promise<unit>
 
                 /// <summary>
@@ -107493,7 +108524,21 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.url.URL -> JS.Promise<string option>
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: Node.url.URL * options: float -> JS.Promise<unit>
 
@@ -107507,9 +108552,37 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.url.URL * options: float -> JS.Promise<string option>
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: Node.url.URL * options: string -> JS.Promise<unit>
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.url.URL * options: string -> JS.Promise<string option>
 
                 /// <summary>
                 /// Asynchronous mkdir(2) - create a directory.
@@ -107616,7 +108689,7 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__: prefix: string -> JS.Promise<string>
 
                 /// <summary>
@@ -107626,7 +108699,18 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    prefix: string -> JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Asynchronously creates a unique temporary directory.
+                /// Generates six random characters to be appended behind a required prefix to create a unique temporary directory.
+                /// </summary>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     prefix: string * options: Node.fs.ObjectEncodingOptions -> JS.Promise<string>
 
@@ -107637,9 +108721,33 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    prefix: string * options: Node.fs.ObjectEncodingOptions ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Asynchronously creates a unique temporary directory.
+                /// Generates six random characters to be appended behind a required prefix to create a unique temporary directory.
+                /// </summary>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     prefix: string * options: Node.BufferEncoding -> JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronously creates a unique temporary directory.
+                /// Generates six random characters to be appended behind a required prefix to create a unique temporary directory.
+                /// </summary>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    prefix: string * options: Node.BufferEncoding ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
 
                 /// <summary>
                 /// Asynchronously creates a unique temporary directory.
@@ -107685,8 +108793,22 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__: path: string -> JS.Promise<ResizeArray<string>>
+
+                /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: string ->
+                        JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
 
                 /// <summary>
                 /// Asynchronous readdir(3) - read a directory.
@@ -107711,7 +108833,7 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: string * options: Node.BufferEncoding -> JS.Promise<ResizeArray<string>>
 
@@ -107724,8 +108846,36 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: string * options: Node.BufferEncoding ->
+                        JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
+
+                /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__: path: Node.Buffer -> JS.Promise<ResizeArray<string>>
+
+                /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.Buffer ->
+                        JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
 
                 /// <summary>
                 /// Asynchronous readdir(3) - read a directory.
@@ -107750,7 +108900,7 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: Node.Buffer * options: Node.BufferEncoding ->
                         JS.Promise<ResizeArray<string>>
@@ -107764,8 +108914,36 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.Buffer * options: Node.BufferEncoding ->
+                        JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
+
+                /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__: path: Node.url.URL -> JS.Promise<ResizeArray<string>>
+
+                /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.url.URL ->
+                        JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
 
                 /// <summary>
                 /// Asynchronous readdir(3) - read a directory.
@@ -107790,10 +108968,24 @@ module Node =
                 /// <param name="options">
                 /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: Node.url.URL * options: Node.BufferEncoding ->
                         JS.Promise<ResizeArray<string>>
+
+                /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.url.URL * options: Node.BufferEncoding ->
+                        JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
 
                 /// <summary>
                 /// Asynchronous readdir(3) - read a directory.
@@ -108900,9 +110092,26 @@ module Node =
                 /// Either the encoding for the result, or an object that contains the encoding and an optional flag.
                 /// If a flag is not provided, it defaults to <c>'r'</c>.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: string * options: Node.BufferEncoding -> JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronously reads the entire contents of a file.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// URL support is _experimental_.
+                /// If a file descriptor is provided, the underlying file will _not_ be closed automatically.
+                /// </param>
+                /// <param name="options">
+                /// Either the encoding for the result, or an object that contains the encoding and an optional flag.
+                /// If a flag is not provided, it defaults to <c>'r'</c>.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: string * options: Node.BufferEncoding ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
 
                 /// <summary>
                 /// Asynchronously reads the entire contents of a file.
@@ -108933,9 +110142,26 @@ module Node =
                 /// Either the encoding for the result, or an object that contains the encoding and an optional flag.
                 /// If a flag is not provided, it defaults to <c>'r'</c>.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: Node.Buffer * options: Node.BufferEncoding -> JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronously reads the entire contents of a file.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// URL support is _experimental_.
+                /// If a file descriptor is provided, the underlying file will _not_ be closed automatically.
+                /// </param>
+                /// <param name="options">
+                /// Either the encoding for the result, or an object that contains the encoding and an optional flag.
+                /// If a flag is not provided, it defaults to <c>'r'</c>.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.Buffer * options: Node.BufferEncoding ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
 
                 /// <summary>
                 /// Asynchronously reads the entire contents of a file.
@@ -108966,9 +110192,26 @@ module Node =
                 /// Either the encoding for the result, or an object that contains the encoding and an optional flag.
                 /// If a flag is not provided, it defaults to <c>'r'</c>.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: Node.url.URL * options: Node.BufferEncoding -> JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronously reads the entire contents of a file.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// URL support is _experimental_.
+                /// If a file descriptor is provided, the underlying file will _not_ be closed automatically.
+                /// </param>
+                /// <param name="options">
+                /// Either the encoding for the result, or an object that contains the encoding and an optional flag.
+                /// If a flag is not provided, it defaults to <c>'r'</c>.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: Node.url.URL * options: Node.BufferEncoding ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
 
                 /// <summary>
                 /// Asynchronously reads the entire contents of a file.
@@ -108999,9 +110242,26 @@ module Node =
                 /// Either the encoding for the result, or an object that contains the encoding and an optional flag.
                 /// If a flag is not provided, it defaults to <c>'r'</c>.
                 /// </param>
-                [<Emit("$0.__promisify__($1...)")>]
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
                 abstract member __promisify__:
                     path: float * options: Node.BufferEncoding -> JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronously reads the entire contents of a file.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// URL support is _experimental_.
+                /// If a file descriptor is provided, the underlying file will _not_ be closed automatically.
+                /// </param>
+                /// <param name="options">
+                /// Either the encoding for the result, or an object that contains the encoding and an optional flag.
+                /// If a flag is not provided, it defaults to <c>'r'</c>.
+                /// </param>
+                [<Emit("$0.__promisify__($1...)"); AllowOverloadOnReturnType>]
+                abstract member __promisify__<'Overload> :
+                    path: float * options: Node.BufferEncoding ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
 
                 /// <summary>
                 /// Asynchronously reads the entire contents of a file.
@@ -112023,7 +113283,7 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
-                [<Import("mkdir", "node:fs/promises")>]
+                [<Import("mkdir", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member mkdir(path: string) : JS.Promise<unit> = nativeOnly
 
                 /// <summary>
@@ -112036,7 +113296,21 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
-                [<Import("mkdir", "node:fs/promises")>]
+                [<Import("mkdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member mkdir<'Overload>(path: string) : JS.Promise<string option> =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<Import("mkdir", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member mkdir(path: string, options: float) : JS.Promise<unit> = nativeOnly
 
                 /// <summary>
@@ -112049,8 +113323,42 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
-                [<Import("mkdir", "node:fs/promises")>]
+                [<Import("mkdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member mkdir<'Overload>
+                    (path: string, options: float)
+                    : JS.Promise<string option>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<Import("mkdir", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member mkdir(path: string, options: string) : JS.Promise<unit> = nativeOnly
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<Import("mkdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member mkdir<'Overload>
+                    (path: string, options: string)
+                    : JS.Promise<string option>
+                    =
+                    nativeOnly
 
                 /// <summary>
                 /// Asynchronous mkdir(2) - create a directory.
@@ -112079,7 +113387,7 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
-                [<Import("mkdir", "node:fs/promises")>]
+                [<Import("mkdir", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member mkdir(path: Node.Buffer) : JS.Promise<unit> = nativeOnly
 
                 /// <summary>
@@ -112092,7 +113400,21 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
-                [<Import("mkdir", "node:fs/promises")>]
+                [<Import("mkdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member mkdir<'Overload>(path: Node.Buffer) : JS.Promise<string option> =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<Import("mkdir", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member mkdir(path: Node.Buffer, options: float) : JS.Promise<unit> =
                     nativeOnly
 
@@ -112106,8 +113428,42 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
-                [<Import("mkdir", "node:fs/promises")>]
+                [<Import("mkdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member mkdir<'Overload>
+                    (path: Node.Buffer, options: float)
+                    : JS.Promise<string option>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<Import("mkdir", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member mkdir(path: Node.Buffer, options: string) : JS.Promise<unit> =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<Import("mkdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member mkdir<'Overload>
+                    (path: Node.Buffer, options: string)
+                    : JS.Promise<string option>
+                    =
                     nativeOnly
 
                 /// <summary>
@@ -112137,7 +113493,7 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
-                [<Import("mkdir", "node:fs/promises")>]
+                [<Import("mkdir", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member mkdir(path: Node.url.URL) : JS.Promise<unit> = nativeOnly
 
                 /// <summary>
@@ -112150,7 +113506,21 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
-                [<Import("mkdir", "node:fs/promises")>]
+                [<Import("mkdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member mkdir<'Overload>(path: Node.url.URL) : JS.Promise<string option> =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<Import("mkdir", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member mkdir(path: Node.url.URL, options: float) : JS.Promise<unit> =
                     nativeOnly
 
@@ -112164,8 +113534,42 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
-                [<Import("mkdir", "node:fs/promises")>]
+                [<Import("mkdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member mkdir<'Overload>
+                    (path: Node.url.URL, options: float)
+                    : JS.Promise<string option>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<Import("mkdir", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member mkdir(path: Node.url.URL, options: string) : JS.Promise<unit> =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<Import("mkdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member mkdir<'Overload>
+                    (path: Node.url.URL, options: string)
+                    : JS.Promise<string option>
+                    =
                     nativeOnly
 
                 /// <summary>
@@ -112261,8 +113665,24 @@ module Node =
                 /// <returns>
                 /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
                 /// </returns>
-                [<Import("readdir", "node:fs/promises")>]
+                [<Import("readdir", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member readdir(path: string) : JS.Promise<ResizeArray<string>> = nativeOnly
+
+                /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("readdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member readdir<'Overload>
+                    (path: string)
+                    : JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
+                    =
+                    nativeOnly
 
                 /// <summary>
                 /// Reads the contents of a directory.
@@ -112289,7 +113709,7 @@ module Node =
                 /// <returns>
                 /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
                 /// </returns>
-                [<Import("readdir", "node:fs/promises")>]
+                [<Import("readdir", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member readdir
                     (path: string, options: Node.fs.promises.Exports.readdir__.options)
                     : JS.Promise<ResizeArray<string>>
@@ -112297,6 +113717,22 @@ module Node =
                     nativeOnly
 
                 /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("readdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member readdir<'Overload>
+                    (path: string, options: Node.fs.promises.Exports.readdir__.options)
+                    : JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
+                    =
+                    nativeOnly
+
+                /// <summary>
                 /// Reads the contents of a directory.
                 ///
                 /// The optional <c>options</c> argument can be a string specifying an encoding, or an
@@ -112321,7 +113757,7 @@ module Node =
                 /// <returns>
                 /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
                 /// </returns>
-                [<Import("readdir", "node:fs/promises")>]
+                [<Import("readdir", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member readdir
                     (path: string, options: Node.BufferEncoding)
                     : JS.Promise<ResizeArray<string>>
@@ -112329,32 +113765,19 @@ module Node =
                     nativeOnly
 
                 /// <summary>
-                /// Reads the contents of a directory.
-                ///
-                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-                /// object with an <c>encoding</c> property specifying the character encoding to use for
-                /// the filenames. If the <c>encoding</c> is set to <c>'buffer'</c>, the filenames returned
-                /// will be passed as <c>Buffer</c> objects.
-                ///
-                /// If <c>options.withFileTypes</c> is set to <c>true</c>, the returned array will contain <c>fs.Dirent</c> objects.
-                ///
-                /// <code lang="js">
-                /// import { readdir } from 'node:fs/promises';
-                ///
-                /// try {
-                ///   const files = await readdir(path);
-                ///   for (const file of files)
-                ///     console.log(file);
-                /// } catch (err) {
-                ///   console.error(err);
-                /// }
-                /// </code>
+                /// Asynchronous readdir(3) - read a directory.
                 /// </summary>
-                /// <returns>
-                /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
-                /// </returns>
-                [<Import("readdir", "node:fs/promises")>]
-                static member readdir(path: Node.Buffer) : JS.Promise<ResizeArray<string>> =
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("readdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member readdir<'Overload>
+                    (path: string, options: Node.BufferEncoding)
+                    : JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
+                    =
                     nativeOnly
 
                 /// <summary>
@@ -112382,7 +113805,52 @@ module Node =
                 /// <returns>
                 /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
                 /// </returns>
-                [<Import("readdir", "node:fs/promises")>]
+                [<Import("readdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member readdir(path: Node.Buffer) : JS.Promise<ResizeArray<string>> =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("readdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member readdir<'Overload>
+                    (path: Node.Buffer)
+                    : JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Reads the contents of a directory.
+                ///
+                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+                /// object with an <c>encoding</c> property specifying the character encoding to use for
+                /// the filenames. If the <c>encoding</c> is set to <c>'buffer'</c>, the filenames returned
+                /// will be passed as <c>Buffer</c> objects.
+                ///
+                /// If <c>options.withFileTypes</c> is set to <c>true</c>, the returned array will contain <c>fs.Dirent</c> objects.
+                ///
+                /// <code lang="js">
+                /// import { readdir } from 'node:fs/promises';
+                ///
+                /// try {
+                ///   const files = await readdir(path);
+                ///   for (const file of files)
+                ///     console.log(file);
+                /// } catch (err) {
+                ///   console.error(err);
+                /// }
+                /// </code>
+                /// </summary>
+                /// <returns>
+                /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
+                /// </returns>
+                [<Import("readdir", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member readdir
                     (path: Node.Buffer, options: Node.fs.promises.Exports.readdir__.options)
                     : JS.Promise<ResizeArray<string>>
@@ -112390,6 +113858,22 @@ module Node =
                     nativeOnly
 
                 /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("readdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member readdir<'Overload>
+                    (path: Node.Buffer, options: Node.fs.promises.Exports.readdir__.options)
+                    : JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
+                    =
+                    nativeOnly
+
+                /// <summary>
                 /// Reads the contents of a directory.
                 ///
                 /// The optional <c>options</c> argument can be a string specifying an encoding, or an
@@ -112414,7 +113898,7 @@ module Node =
                 /// <returns>
                 /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
                 /// </returns>
-                [<Import("readdir", "node:fs/promises")>]
+                [<Import("readdir", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member readdir
                     (path: Node.Buffer, options: Node.BufferEncoding)
                     : JS.Promise<ResizeArray<string>>
@@ -112422,63 +113906,18 @@ module Node =
                     nativeOnly
 
                 /// <summary>
-                /// Reads the contents of a directory.
-                ///
-                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-                /// object with an <c>encoding</c> property specifying the character encoding to use for
-                /// the filenames. If the <c>encoding</c> is set to <c>'buffer'</c>, the filenames returned
-                /// will be passed as <c>Buffer</c> objects.
-                ///
-                /// If <c>options.withFileTypes</c> is set to <c>true</c>, the returned array will contain <c>fs.Dirent</c> objects.
-                ///
-                /// <code lang="js">
-                /// import { readdir } from 'node:fs/promises';
-                ///
-                /// try {
-                ///   const files = await readdir(path);
-                ///   for (const file of files)
-                ///     console.log(file);
-                /// } catch (err) {
-                ///   console.error(err);
-                /// }
-                /// </code>
+                /// Asynchronous readdir(3) - read a directory.
                 /// </summary>
-                /// <returns>
-                /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
-                /// </returns>
-                [<Import("readdir", "node:fs/promises")>]
-                static member readdir(path: Node.url.URL) : JS.Promise<ResizeArray<string>> =
-                    nativeOnly
-
-                /// <summary>
-                /// Reads the contents of a directory.
-                ///
-                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-                /// object with an <c>encoding</c> property specifying the character encoding to use for
-                /// the filenames. If the <c>encoding</c> is set to <c>'buffer'</c>, the filenames returned
-                /// will be passed as <c>Buffer</c> objects.
-                ///
-                /// If <c>options.withFileTypes</c> is set to <c>true</c>, the returned array will contain <c>fs.Dirent</c> objects.
-                ///
-                /// <code lang="js">
-                /// import { readdir } from 'node:fs/promises';
-                ///
-                /// try {
-                ///   const files = await readdir(path);
-                ///   for (const file of files)
-                ///     console.log(file);
-                /// } catch (err) {
-                ///   console.error(err);
-                /// }
-                /// </code>
-                /// </summary>
-                /// <returns>
-                /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
-                /// </returns>
-                [<Import("readdir", "node:fs/promises")>]
-                static member readdir
-                    (path: Node.url.URL, options: Node.fs.promises.Exports.readdir__.options)
-                    : JS.Promise<ResizeArray<string>>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("readdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member readdir<'Overload>
+                    (path: Node.Buffer, options: Node.BufferEncoding)
+                    : JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
                     =
                     nativeOnly
 
@@ -112507,10 +113946,119 @@ module Node =
                 /// <returns>
                 /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
                 /// </returns>
-                [<Import("readdir", "node:fs/promises")>]
+                [<Import("readdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member readdir(path: Node.url.URL) : JS.Promise<ResizeArray<string>> =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("readdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member readdir<'Overload>
+                    (path: Node.url.URL)
+                    : JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Reads the contents of a directory.
+                ///
+                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+                /// object with an <c>encoding</c> property specifying the character encoding to use for
+                /// the filenames. If the <c>encoding</c> is set to <c>'buffer'</c>, the filenames returned
+                /// will be passed as <c>Buffer</c> objects.
+                ///
+                /// If <c>options.withFileTypes</c> is set to <c>true</c>, the returned array will contain <c>fs.Dirent</c> objects.
+                ///
+                /// <code lang="js">
+                /// import { readdir } from 'node:fs/promises';
+                ///
+                /// try {
+                ///   const files = await readdir(path);
+                ///   for (const file of files)
+                ///     console.log(file);
+                /// } catch (err) {
+                ///   console.error(err);
+                /// }
+                /// </code>
+                /// </summary>
+                /// <returns>
+                /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
+                /// </returns>
+                [<Import("readdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member readdir
+                    (path: Node.url.URL, options: Node.fs.promises.Exports.readdir__.options)
+                    : JS.Promise<ResizeArray<string>>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("readdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member readdir<'Overload>
+                    (path: Node.url.URL, options: Node.fs.promises.Exports.readdir__.options)
+                    : JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Reads the contents of a directory.
+                ///
+                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+                /// object with an <c>encoding</c> property specifying the character encoding to use for
+                /// the filenames. If the <c>encoding</c> is set to <c>'buffer'</c>, the filenames returned
+                /// will be passed as <c>Buffer</c> objects.
+                ///
+                /// If <c>options.withFileTypes</c> is set to <c>true</c>, the returned array will contain <c>fs.Dirent</c> objects.
+                ///
+                /// <code lang="js">
+                /// import { readdir } from 'node:fs/promises';
+                ///
+                /// try {
+                ///   const files = await readdir(path);
+                ///   for (const file of files)
+                ///     console.log(file);
+                /// } catch (err) {
+                ///   console.error(err);
+                /// }
+                /// </code>
+                /// </summary>
+                /// <returns>
+                /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
+                /// </returns>
+                [<Import("readdir", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member readdir
                     (path: Node.url.URL, options: Node.BufferEncoding)
                     : JS.Promise<ResizeArray<string>>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("readdir", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member readdir<'Overload>
+                    (path: Node.url.URL, options: Node.BufferEncoding)
+                    : JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
                     =
                     nativeOnly
 
@@ -112670,8 +114218,24 @@ module Node =
                 /// <returns>
                 /// Fulfills with the <c>linkString</c> upon success.
                 /// </returns>
-                [<Import("readlink", "node:fs/promises")>]
+                [<Import("readlink", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member readlink(path: string) : JS.Promise<string> = nativeOnly
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("readlink", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member readlink<'Overload>
+                    (path: string)
+                    : JS.Promise<U2<string, Node.NonSharedBuffer>>
+                    =
+                    nativeOnly
 
                 /// <summary>
                 /// Reads the contents of the symbolic link referred to by <c>path</c>. See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more detail. The promise is
@@ -112685,10 +114249,26 @@ module Node =
                 /// <returns>
                 /// Fulfills with the <c>linkString</c> upon success.
                 /// </returns>
-                [<Import("readlink", "node:fs/promises")>]
+                [<Import("readlink", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member readlink
                     (path: string, options: Node.fs.ObjectEncodingOptions)
                     : JS.Promise<string>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("readlink", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member readlink<'Overload>
+                    (path: string, options: Node.fs.ObjectEncodingOptions)
+                    : JS.Promise<U2<string, Node.NonSharedBuffer>>
                     =
                     nativeOnly
 
@@ -112723,8 +114303,24 @@ module Node =
                 /// <returns>
                 /// Fulfills with the <c>linkString</c> upon success.
                 /// </returns>
-                [<Import("readlink", "node:fs/promises")>]
+                [<Import("readlink", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member readlink(path: Node.Buffer) : JS.Promise<string> = nativeOnly
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("readlink", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member readlink<'Overload>
+                    (path: Node.Buffer)
+                    : JS.Promise<U2<string, Node.NonSharedBuffer>>
+                    =
+                    nativeOnly
 
                 /// <summary>
                 /// Reads the contents of the symbolic link referred to by <c>path</c>. See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more detail. The promise is
@@ -112738,10 +114334,26 @@ module Node =
                 /// <returns>
                 /// Fulfills with the <c>linkString</c> upon success.
                 /// </returns>
-                [<Import("readlink", "node:fs/promises")>]
+                [<Import("readlink", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member readlink
                     (path: Node.Buffer, options: Node.fs.ObjectEncodingOptions)
                     : JS.Promise<string>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("readlink", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member readlink<'Overload>
+                    (path: Node.Buffer, options: Node.fs.ObjectEncodingOptions)
+                    : JS.Promise<U2<string, Node.NonSharedBuffer>>
                     =
                     nativeOnly
 
@@ -112776,8 +114388,24 @@ module Node =
                 /// <returns>
                 /// Fulfills with the <c>linkString</c> upon success.
                 /// </returns>
-                [<Import("readlink", "node:fs/promises")>]
+                [<Import("readlink", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member readlink(path: Node.url.URL) : JS.Promise<string> = nativeOnly
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("readlink", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member readlink<'Overload>
+                    (path: Node.url.URL)
+                    : JS.Promise<U2<string, Node.NonSharedBuffer>>
+                    =
+                    nativeOnly
 
                 /// <summary>
                 /// Reads the contents of the symbolic link referred to by <c>path</c>. See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more detail. The promise is
@@ -112791,10 +114419,26 @@ module Node =
                 /// <returns>
                 /// Fulfills with the <c>linkString</c> upon success.
                 /// </returns>
-                [<Import("readlink", "node:fs/promises")>]
+                [<Import("readlink", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member readlink
                     (path: Node.url.URL, options: Node.fs.ObjectEncodingOptions)
                     : JS.Promise<string>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("readlink", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member readlink<'Overload>
+                    (path: Node.url.URL, options: Node.fs.ObjectEncodingOptions)
+                    : JS.Promise<U2<string, Node.NonSharedBuffer>>
                     =
                     nativeOnly
 
@@ -114050,8 +115694,24 @@ module Node =
                 /// <returns>
                 /// Fulfills with the resolved path upon success.
                 /// </returns>
-                [<Import("realpath", "node:fs/promises")>]
+                [<Import("realpath", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member realpath(path: string) : JS.Promise<string> = nativeOnly
+
+                /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("realpath", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member realpath<'Overload>
+                    (path: string)
+                    : JS.Promise<U2<string, Node.NonSharedBuffer>>
+                    =
+                    nativeOnly
 
                 /// <summary>
                 /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
@@ -114070,7 +115730,7 @@ module Node =
                 /// <returns>
                 /// Fulfills with the resolved path upon success.
                 /// </returns>
-                [<Import("realpath", "node:fs/promises")>]
+                [<Import("realpath", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member realpath
                     (path: string, options: Node.fs.ObjectEncodingOptions)
                     : JS.Promise<string>
@@ -114078,6 +115738,22 @@ module Node =
                     nativeOnly
 
                 /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("realpath", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member realpath<'Overload>
+                    (path: string, options: Node.fs.ObjectEncodingOptions)
+                    : JS.Promise<U2<string, Node.NonSharedBuffer>>
+                    =
+                    nativeOnly
+
+                /// <summary>
                 /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
                 ///
                 /// Only paths that can be converted to UTF8 strings are supported.
@@ -114094,7 +115770,7 @@ module Node =
                 /// <returns>
                 /// Fulfills with the resolved path upon success.
                 /// </returns>
-                [<Import("realpath", "node:fs/promises")>]
+                [<Import("realpath", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member realpath
                     (path: string, options: Node.BufferEncoding)
                     : JS.Promise<string>
@@ -114102,24 +115778,20 @@ module Node =
                     nativeOnly
 
                 /// <summary>
-                /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
-                ///
-                /// Only paths that can be converted to UTF8 strings are supported.
-                ///
-                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-                /// object with an <c>encoding</c> property specifying the character encoding to use for
-                /// the path. If the <c>encoding</c> is set to <c>'buffer'</c>, the path returned will be
-                /// passed as a <c>Buffer</c> object.
-                ///
-                /// On Linux, when Node.js is linked against musl libc, the procfs file system must
-                /// be mounted on <c>/proc</c> in order for this function to work. Glibc does not have
-                /// this restriction.
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
                 /// </summary>
-                /// <returns>
-                /// Fulfills with the resolved path upon success.
-                /// </returns>
-                [<Import("realpath", "node:fs/promises")>]
-                static member realpath(path: Node.Buffer) : JS.Promise<string> = nativeOnly
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("realpath", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member realpath<'Overload>
+                    (path: string, options: Node.BufferEncoding)
+                    : JS.Promise<U2<string, Node.NonSharedBuffer>>
+                    =
+                    nativeOnly
 
                 /// <summary>
                 /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
@@ -114138,7 +115810,43 @@ module Node =
                 /// <returns>
                 /// Fulfills with the resolved path upon success.
                 /// </returns>
-                [<Import("realpath", "node:fs/promises")>]
+                [<Import("realpath", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member realpath(path: Node.Buffer) : JS.Promise<string> = nativeOnly
+
+                /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("realpath", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member realpath<'Overload>
+                    (path: Node.Buffer)
+                    : JS.Promise<U2<string, Node.NonSharedBuffer>>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
+                ///
+                /// Only paths that can be converted to UTF8 strings are supported.
+                ///
+                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+                /// object with an <c>encoding</c> property specifying the character encoding to use for
+                /// the path. If the <c>encoding</c> is set to <c>'buffer'</c>, the path returned will be
+                /// passed as a <c>Buffer</c> object.
+                ///
+                /// On Linux, when Node.js is linked against musl libc, the procfs file system must
+                /// be mounted on <c>/proc</c> in order for this function to work. Glibc does not have
+                /// this restriction.
+                /// </summary>
+                /// <returns>
+                /// Fulfills with the resolved path upon success.
+                /// </returns>
+                [<Import("realpath", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member realpath
                     (path: Node.Buffer, options: Node.fs.ObjectEncodingOptions)
                     : JS.Promise<string>
@@ -114146,6 +115854,22 @@ module Node =
                     nativeOnly
 
                 /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("realpath", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member realpath<'Overload>
+                    (path: Node.Buffer, options: Node.fs.ObjectEncodingOptions)
+                    : JS.Promise<U2<string, Node.NonSharedBuffer>>
+                    =
+                    nativeOnly
+
+                /// <summary>
                 /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
                 ///
                 /// Only paths that can be converted to UTF8 strings are supported.
@@ -114162,7 +115886,7 @@ module Node =
                 /// <returns>
                 /// Fulfills with the resolved path upon success.
                 /// </returns>
-                [<Import("realpath", "node:fs/promises")>]
+                [<Import("realpath", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member realpath
                     (path: Node.Buffer, options: Node.BufferEncoding)
                     : JS.Promise<string>
@@ -114170,46 +115894,18 @@ module Node =
                     nativeOnly
 
                 /// <summary>
-                /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
-                ///
-                /// Only paths that can be converted to UTF8 strings are supported.
-                ///
-                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-                /// object with an <c>encoding</c> property specifying the character encoding to use for
-                /// the path. If the <c>encoding</c> is set to <c>'buffer'</c>, the path returned will be
-                /// passed as a <c>Buffer</c> object.
-                ///
-                /// On Linux, when Node.js is linked against musl libc, the procfs file system must
-                /// be mounted on <c>/proc</c> in order for this function to work. Glibc does not have
-                /// this restriction.
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
                 /// </summary>
-                /// <returns>
-                /// Fulfills with the resolved path upon success.
-                /// </returns>
-                [<Import("realpath", "node:fs/promises")>]
-                static member realpath(path: Node.url.URL) : JS.Promise<string> = nativeOnly
-
-                /// <summary>
-                /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
-                ///
-                /// Only paths that can be converted to UTF8 strings are supported.
-                ///
-                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-                /// object with an <c>encoding</c> property specifying the character encoding to use for
-                /// the path. If the <c>encoding</c> is set to <c>'buffer'</c>, the path returned will be
-                /// passed as a <c>Buffer</c> object.
-                ///
-                /// On Linux, when Node.js is linked against musl libc, the procfs file system must
-                /// be mounted on <c>/proc</c> in order for this function to work. Glibc does not have
-                /// this restriction.
-                /// </summary>
-                /// <returns>
-                /// Fulfills with the resolved path upon success.
-                /// </returns>
-                [<Import("realpath", "node:fs/promises")>]
-                static member realpath
-                    (path: Node.url.URL, options: Node.fs.ObjectEncodingOptions)
-                    : JS.Promise<string>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("realpath", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member realpath<'Overload>
+                    (path: Node.Buffer, options: Node.BufferEncoding)
+                    : JS.Promise<U2<string, Node.NonSharedBuffer>>
                     =
                     nativeOnly
 
@@ -114230,10 +115926,102 @@ module Node =
                 /// <returns>
                 /// Fulfills with the resolved path upon success.
                 /// </returns>
-                [<Import("realpath", "node:fs/promises")>]
+                [<Import("realpath", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member realpath(path: Node.url.URL) : JS.Promise<string> = nativeOnly
+
+                /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("realpath", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member realpath<'Overload>
+                    (path: Node.url.URL)
+                    : JS.Promise<U2<string, Node.NonSharedBuffer>>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
+                ///
+                /// Only paths that can be converted to UTF8 strings are supported.
+                ///
+                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+                /// object with an <c>encoding</c> property specifying the character encoding to use for
+                /// the path. If the <c>encoding</c> is set to <c>'buffer'</c>, the path returned will be
+                /// passed as a <c>Buffer</c> object.
+                ///
+                /// On Linux, when Node.js is linked against musl libc, the procfs file system must
+                /// be mounted on <c>/proc</c> in order for this function to work. Glibc does not have
+                /// this restriction.
+                /// </summary>
+                /// <returns>
+                /// Fulfills with the resolved path upon success.
+                /// </returns>
+                [<Import("realpath", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member realpath
+                    (path: Node.url.URL, options: Node.fs.ObjectEncodingOptions)
+                    : JS.Promise<string>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("realpath", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member realpath<'Overload>
+                    (path: Node.url.URL, options: Node.fs.ObjectEncodingOptions)
+                    : JS.Promise<U2<string, Node.NonSharedBuffer>>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
+                ///
+                /// Only paths that can be converted to UTF8 strings are supported.
+                ///
+                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+                /// object with an <c>encoding</c> property specifying the character encoding to use for
+                /// the path. If the <c>encoding</c> is set to <c>'buffer'</c>, the path returned will be
+                /// passed as a <c>Buffer</c> object.
+                ///
+                /// On Linux, when Node.js is linked against musl libc, the procfs file system must
+                /// be mounted on <c>/proc</c> in order for this function to work. Glibc does not have
+                /// this restriction.
+                /// </summary>
+                /// <returns>
+                /// Fulfills with the resolved path upon success.
+                /// </returns>
+                [<Import("realpath", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member realpath
                     (path: Node.url.URL, options: Node.BufferEncoding)
                     : JS.Promise<string>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("realpath", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member realpath<'Overload>
+                    (path: Node.url.URL, options: Node.BufferEncoding)
+                    : JS.Promise<U2<string, Node.NonSharedBuffer>>
                     =
                     nativeOnly
 
@@ -114315,43 +116103,20 @@ module Node =
                 /// <returns>
                 /// Fulfills with a string containing the file system path of the newly created temporary directory.
                 /// </returns>
-                [<Import("mkdtemp", "node:fs/promises")>]
+                [<Import("mkdtemp", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member mkdtemp(prefix: string) : JS.Promise<string> = nativeOnly
 
                 /// <summary>
-                /// Creates a unique temporary directory. A unique directory name is generated by
-                /// appending six random characters to the end of the provided <c>prefix</c>. Due to
-                /// platform inconsistencies, avoid trailing <c>X</c> characters in <c>prefix</c>. Some
-                /// platforms, notably the BSDs, can return more than six random characters, and
-                /// replace trailing <c>X</c> characters in <c>prefix</c> with random characters.
-                ///
-                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-                /// object with an <c>encoding</c> property specifying the character encoding to use.
-                ///
-                /// <code lang="js">
-                /// import { mkdtemp } from 'node:fs/promises';
-                /// import { join } from 'node:path';
-                /// import { tmpdir } from 'node:os';
-                ///
-                /// try {
-                ///   await mkdtemp(join(tmpdir(), 'foo-'));
-                /// } catch (err) {
-                ///   console.error(err);
-                /// }
-                /// </code>
-                ///
-                /// The <c>fsPromises.mkdtemp()</c> method will append the six randomly selected
-                /// characters directly to the <c>prefix</c> string. For instance, given a directory <c>/tmp</c>, if the intention is to create a temporary directory _within_ <c>/tmp</c>, the <c>prefix</c> must end with a trailing
-                /// platform-specific path separator
-                /// (<c>import { sep } from 'node:path'</c>).
+                /// Asynchronously creates a unique temporary directory.
+                /// Generates six random characters to be appended behind a required <c>prefix</c> to create a unique temporary directory.
                 /// </summary>
-                /// <returns>
-                /// Fulfills with a string containing the file system path of the newly created temporary directory.
-                /// </returns>
-                [<Import("mkdtemp", "node:fs/promises")>]
-                static member mkdtemp
-                    (prefix: string, options: Node.fs.ObjectEncodingOptions)
-                    : JS.Promise<string>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("mkdtemp", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member mkdtemp<'Overload>
+                    (prefix: string)
+                    : JS.Promise<U2<string, Node.NonSharedBuffer>>
                     =
                     nativeOnly
 
@@ -114385,10 +116150,75 @@ module Node =
                 /// <returns>
                 /// Fulfills with a string containing the file system path of the newly created temporary directory.
                 /// </returns>
-                [<Import("mkdtemp", "node:fs/promises")>]
+                [<Import("mkdtemp", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member mkdtemp
+                    (prefix: string, options: Node.fs.ObjectEncodingOptions)
+                    : JS.Promise<string>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronously creates a unique temporary directory.
+                /// Generates six random characters to be appended behind a required <c>prefix</c> to create a unique temporary directory.
+                /// </summary>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("mkdtemp", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member mkdtemp<'Overload>
+                    (prefix: string, options: Node.fs.ObjectEncodingOptions)
+                    : JS.Promise<U2<string, Node.NonSharedBuffer>>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Creates a unique temporary directory. A unique directory name is generated by
+                /// appending six random characters to the end of the provided <c>prefix</c>. Due to
+                /// platform inconsistencies, avoid trailing <c>X</c> characters in <c>prefix</c>. Some
+                /// platforms, notably the BSDs, can return more than six random characters, and
+                /// replace trailing <c>X</c> characters in <c>prefix</c> with random characters.
+                ///
+                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+                /// object with an <c>encoding</c> property specifying the character encoding to use.
+                ///
+                /// <code lang="js">
+                /// import { mkdtemp } from 'node:fs/promises';
+                /// import { join } from 'node:path';
+                /// import { tmpdir } from 'node:os';
+                ///
+                /// try {
+                ///   await mkdtemp(join(tmpdir(), 'foo-'));
+                /// } catch (err) {
+                ///   console.error(err);
+                /// }
+                /// </code>
+                ///
+                /// The <c>fsPromises.mkdtemp()</c> method will append the six randomly selected
+                /// characters directly to the <c>prefix</c> string. For instance, given a directory <c>/tmp</c>, if the intention is to create a temporary directory _within_ <c>/tmp</c>, the <c>prefix</c> must end with a trailing
+                /// platform-specific path separator
+                /// (<c>import { sep } from 'node:path'</c>).
+                /// </summary>
+                /// <returns>
+                /// Fulfills with a string containing the file system path of the newly created temporary directory.
+                /// </returns>
+                [<Import("mkdtemp", "node:fs/promises"); AllowOverloadOnReturnType>]
                 static member mkdtemp
                     (prefix: string, options: Node.BufferEncoding)
                     : JS.Promise<string>
+                    =
+                    nativeOnly
+
+                /// <summary>
+                /// Asynchronously creates a unique temporary directory.
+                /// Generates six random characters to be appended behind a required <c>prefix</c> to create a unique temporary directory.
+                /// </summary>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<Import("mkdtemp", "node:fs/promises"); AllowOverloadOnReturnType>]
+                static member mkdtemp<'Overload>
+                    (prefix: string, options: Node.BufferEncoding)
+                    : JS.Promise<U2<string, Node.NonSharedBuffer>>
                     =
                     nativeOnly
 
@@ -237631,6 +239461,7 @@ module Node =
             /// The latest <c>Finished</c> message that has been sent to the socket as part of a SSL/TLS handshake, or <c>undefined</c> if no <c>Finished</c> message has been sent yet.
             /// </returns>
             abstract member getFinished: unit -> Node.NonSharedBuffer option
+
             /// <summary>
             /// Returns an object representing the peer's certificate. If the peer does not
             /// provide a certificate, an empty object will be returned. If the socket has been
@@ -237639,7 +239470,48 @@ module Node =
             /// If the full certificate chain was requested, each certificate will include an<c>issuerCertificate</c> property containing an object representing its issuer's
             /// certificate.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member getPeerCertificate: ?detailed: bool -> Node.tls.PeerCertificate
+
+            /// <summary>
+            /// Returns an object representing the peer's certificate. If the peer does not
+            /// provide a certificate, an empty object will be returned. If the socket has been
+            /// destroyed, <c>null</c> will be returned.
+            ///
+            /// If the full certificate chain was requested, each certificate will include an<c>issuerCertificate</c> property containing an object representing its issuer's
+            /// certificate.
+            /// </summary>
+            /// <param name="detailed">
+            /// Include the full certificate chain if <c>true</c>, otherwise include just the peer's certificate.
+            /// </param>
+            /// <returns>
+            /// A certificate object.
+            /// </returns>
+            [<AllowOverloadOnReturnType>]
+            abstract member getPeerCertificate<'Overload> :
+                detailed: bool -> Node.tls.DetailedPeerCertificate
+
+            /// <summary>
+            /// Returns an object representing the peer's certificate. If the peer does not
+            /// provide a certificate, an empty object will be returned. If the socket has been
+            /// destroyed, <c>null</c> will be returned.
+            ///
+            /// If the full certificate chain was requested, each certificate will include an<c>issuerCertificate</c> property containing an object representing its issuer's
+            /// certificate.
+            /// </summary>
+            [<AllowOverloadOnReturnType>]
+            abstract member getPeerCertificate<'Overload> :
+                ?detailed: bool -> U2<Node.tls.PeerCertificate, Node.tls.DetailedPeerCertificate>
+
+            /// <summary>
+            /// Returns an object representing the peer's certificate. If the peer does not
+            /// provide a certificate, an empty object will be returned. If the socket has been
+            /// destroyed, <c>null</c> will be returned.
+            ///
+            /// If the full certificate chain was requested, each certificate will include an<c>issuerCertificate</c> property containing an object representing its issuer's
+            /// certificate.
+            /// </summary>
+            abstract member getPeerCertificate: unit -> Node.tls.PeerCertificate
             /// <summary>
             /// As the <c>Finished</c> messages are message digests of the complete handshake
             /// (with a total of 192 bits for TLS 1.0 and more for SSL 3.0), they can
@@ -249023,10 +250895,122 @@ module Node =
             /// <c>{host: 'foo', pathname: '/bar'}</c> rather than <c>{pathname: '//foo/bar'}</c>.
             /// **Default:** <c>false</c>.
             /// </param>
-            [<Import("parse", "node:url"); Obsolete("Use the WHATWG URL API instead.")>]
+            [<Import("parse", "node:url");
+              Obsolete("Use the WHATWG URL API instead.");
+              AllowOverloadOnReturnType>]
             static member parse
                 (urlString: string, ?parseQueryString: bool, ?slashesDenoteHost: bool)
                 : Node.url.UrlWithStringQuery
+                =
+                nativeOnly
+
+            /// <summary>
+            /// The <c>url.parse()</c> method takes a URL string, parses it, and returns a URL
+            /// object.
+            ///
+            /// A <c>TypeError</c> is thrown if <c>urlString</c> is not a string.
+            ///
+            /// A <c>URIError</c> is thrown if the <c>auth</c> property is present but cannot be decoded.
+            ///
+            /// <c>url.parse()</c> uses a lenient, non-standard algorithm for parsing URL
+            /// strings. It is prone to security issues such as [host name spoofing](https://hackerone.com/reports/678487)
+            /// and incorrect handling of usernames and passwords. Do not use with untrusted
+            /// input. CVEs are not issued for <c>url.parse()</c> vulnerabilities. Use the
+            /// [WHATWG URL](https://nodejs.org/docs/latest-v26.x/api/url.html#the-whatwg-url-api) API instead, for example:
+            ///
+            /// <c></c><c>js
+            /// function getURL(req) {
+            ///   const proto = req.headers['x-forwarded-proto'] || 'https';
+            ///   const host = req.headers['x-forwarded-host'] || req.headers.host || 'example.com';
+            ///   return new URL(req.url || '/', </c>${proto}://${host}<c>);
+            /// }
+            /// <code>
+            ///
+            /// The example above assumes well-formed headers are forwarded from a reverse
+            /// proxy to your Node.js server. If you are not using a reverse proxy, you should
+            /// use the example below:
+            ///
+            /// </code>js
+            /// function getURL(req) {
+            ///   return new URL(req.url || '/', 'https://example.com');
+            /// }
+            /// </c><c></c>
+            /// </summary>
+            /// <param name="urlString">
+            /// The URL string to parse.
+            /// </param>
+            /// <param name="parseQueryString">
+            /// If <c>true</c>, the <c>query</c> property will always
+            /// be set to an object returned by the [<c>querystring</c>](https://nodejs.org/docs/latest-v26.x/api/querystring.html) module's <c>parse()</c>
+            /// method. If <c>false</c>, the <c>query</c> property on the returned URL object will be an
+            /// unparsed, undecoded string. **Default:** <c>false</c>.
+            /// </param>
+            /// <param name="slashesDenoteHost">
+            /// If <c>true</c>, the first token after the literal
+            /// string <c>//</c> and preceding the next <c>/</c> will be interpreted as the <c>host</c>.
+            /// For instance, given <c>//foo/bar</c>, the result would be
+            /// <c>{host: 'foo', pathname: '/bar'}</c> rather than <c>{pathname: '//foo/bar'}</c>.
+            /// **Default:** <c>false</c>.
+            /// </param>
+            [<Import("parse", "node:url"); AllowOverloadOnReturnType>]
+            static member parse<'Overload>
+                (urlString: string, parseQueryString: bool, ?slashesDenoteHost: bool)
+                : Node.url.UrlWithParsedQuery
+                =
+                nativeOnly
+
+            /// <summary>
+            /// The <c>url.parse()</c> method takes a URL string, parses it, and returns a URL
+            /// object.
+            ///
+            /// A <c>TypeError</c> is thrown if <c>urlString</c> is not a string.
+            ///
+            /// A <c>URIError</c> is thrown if the <c>auth</c> property is present but cannot be decoded.
+            ///
+            /// <c>url.parse()</c> uses a lenient, non-standard algorithm for parsing URL
+            /// strings. It is prone to security issues such as [host name spoofing](https://hackerone.com/reports/678487)
+            /// and incorrect handling of usernames and passwords. Do not use with untrusted
+            /// input. CVEs are not issued for <c>url.parse()</c> vulnerabilities. Use the
+            /// [WHATWG URL](https://nodejs.org/docs/latest-v26.x/api/url.html#the-whatwg-url-api) API instead, for example:
+            ///
+            /// <c></c><c>js
+            /// function getURL(req) {
+            ///   const proto = req.headers['x-forwarded-proto'] || 'https';
+            ///   const host = req.headers['x-forwarded-host'] || req.headers.host || 'example.com';
+            ///   return new URL(req.url || '/', </c>${proto}://${host}<c>);
+            /// }
+            /// <code>
+            ///
+            /// The example above assumes well-formed headers are forwarded from a reverse
+            /// proxy to your Node.js server. If you are not using a reverse proxy, you should
+            /// use the example below:
+            ///
+            /// </code>js
+            /// function getURL(req) {
+            ///   return new URL(req.url || '/', 'https://example.com');
+            /// }
+            /// </c><c></c>
+            /// </summary>
+            /// <param name="urlString">
+            /// The URL string to parse.
+            /// </param>
+            /// <param name="parseQueryString">
+            /// If <c>true</c>, the <c>query</c> property will always
+            /// be set to an object returned by the [<c>querystring</c>](https://nodejs.org/docs/latest-v26.x/api/querystring.html) module's <c>parse()</c>
+            /// method. If <c>false</c>, the <c>query</c> property on the returned URL object will be an
+            /// unparsed, undecoded string. **Default:** <c>false</c>.
+            /// </param>
+            /// <param name="slashesDenoteHost">
+            /// If <c>true</c>, the first token after the literal
+            /// string <c>//</c> and preceding the next <c>/</c> will be interpreted as the <c>host</c>.
+            /// For instance, given <c>//foo/bar</c>, the result would be
+            /// <c>{host: 'foo', pathname: '/bar'}</c> rather than <c>{pathname: '//foo/bar'}</c>.
+            /// **Default:** <c>false</c>.
+            /// </param>
+            [<Import("parse", "node:url"); AllowOverloadOnReturnType>]
+            static member parse<'Overload>
+                (urlString: string, parseQueryString: bool, ?slashesDenoteHost: bool)
+                : Node.url.Url
                 =
                 nativeOnly
 
@@ -256292,7 +258276,21 @@ module Node =
             /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
             /// the link path returned will be passed as a <c>Buffer</c> object.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member readlinkSync: path: string -> string
+
+            /// <summary>
+            /// Synchronous readlink(2) - read value of a symbolic link.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member readlinkSync<'Overload> :
+                path: string -> U2<string, Node.NonSharedBuffer>
 
             /// <summary>
             /// Returns the symbolic link's string value.
@@ -256304,31 +258302,23 @@ module Node =
             /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
             /// the link path returned will be passed as a <c>Buffer</c> object.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member readlinkSync:
                 path: string * options: Node.fs.ObjectEncodingOptions -> string
 
             /// <summary>
-            /// Returns the symbolic link's string value.
-            ///
-            /// See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more details.
-            ///
-            /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-            /// object with an <c>encoding</c> property specifying the character encoding to use for
-            /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
-            /// the link path returned will be passed as a <c>Buffer</c> object.
+            /// Synchronous readlink(2) - read value of a symbolic link.
             /// </summary>
-            abstract member readlinkSync: path: string * options: Node.BufferEncoding -> string
-            /// <summary>
-            /// Returns the symbolic link's string value.
-            ///
-            /// See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more details.
-            ///
-            /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-            /// object with an <c>encoding</c> property specifying the character encoding to use for
-            /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
-            /// the link path returned will be passed as a <c>Buffer</c> object.
-            /// </summary>
-            abstract member readlinkSync: path: Node.Buffer -> string
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member readlinkSync<'Overload> :
+                path: string * options: Node.fs.ObjectEncodingOptions ->
+                    U2<string, Node.NonSharedBuffer>
 
             /// <summary>
             /// Returns the symbolic link's string value.
@@ -256340,31 +258330,75 @@ module Node =
             /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
             /// the link path returned will be passed as a <c>Buffer</c> object.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
+            abstract member readlinkSync: path: string * options: Node.BufferEncoding -> string
+
+            /// <summary>
+            /// Synchronous readlink(2) - read value of a symbolic link.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member readlinkSync<'Overload> :
+                path: string * options: Node.BufferEncoding -> U2<string, Node.NonSharedBuffer>
+
+            /// <summary>
+            /// Returns the symbolic link's string value.
+            ///
+            /// See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more details.
+            ///
+            /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+            /// object with an <c>encoding</c> property specifying the character encoding to use for
+            /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
+            /// the link path returned will be passed as a <c>Buffer</c> object.
+            /// </summary>
+            [<AllowOverloadOnReturnType>]
+            abstract member readlinkSync: path: Node.Buffer -> string
+
+            /// <summary>
+            /// Synchronous readlink(2) - read value of a symbolic link.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member readlinkSync<'Overload> :
+                path: Node.Buffer -> U2<string, Node.NonSharedBuffer>
+
+            /// <summary>
+            /// Returns the symbolic link's string value.
+            ///
+            /// See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more details.
+            ///
+            /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+            /// object with an <c>encoding</c> property specifying the character encoding to use for
+            /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
+            /// the link path returned will be passed as a <c>Buffer</c> object.
+            /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member readlinkSync:
                 path: Node.Buffer * options: Node.fs.ObjectEncodingOptions -> string
 
             /// <summary>
-            /// Returns the symbolic link's string value.
-            ///
-            /// See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more details.
-            ///
-            /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-            /// object with an <c>encoding</c> property specifying the character encoding to use for
-            /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
-            /// the link path returned will be passed as a <c>Buffer</c> object.
+            /// Synchronous readlink(2) - read value of a symbolic link.
             /// </summary>
-            abstract member readlinkSync: path: Node.Buffer * options: Node.BufferEncoding -> string
-            /// <summary>
-            /// Returns the symbolic link's string value.
-            ///
-            /// See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more details.
-            ///
-            /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-            /// object with an <c>encoding</c> property specifying the character encoding to use for
-            /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
-            /// the link path returned will be passed as a <c>Buffer</c> object.
-            /// </summary>
-            abstract member readlinkSync: path: Node.url.URL -> string
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member readlinkSync<'Overload> :
+                path: Node.Buffer * options: Node.fs.ObjectEncodingOptions ->
+                    U2<string, Node.NonSharedBuffer>
 
             /// <summary>
             /// Returns the symbolic link's string value.
@@ -256376,10 +258410,77 @@ module Node =
             /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
             /// the link path returned will be passed as a <c>Buffer</c> object.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
+            abstract member readlinkSync: path: Node.Buffer * options: Node.BufferEncoding -> string
+
+            /// <summary>
+            /// Synchronous readlink(2) - read value of a symbolic link.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member readlinkSync<'Overload> :
+                path: Node.Buffer * options: Node.BufferEncoding -> U2<string, Node.NonSharedBuffer>
+
+            /// <summary>
+            /// Returns the symbolic link's string value.
+            ///
+            /// See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more details.
+            ///
+            /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+            /// object with an <c>encoding</c> property specifying the character encoding to use for
+            /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
+            /// the link path returned will be passed as a <c>Buffer</c> object.
+            /// </summary>
+            [<AllowOverloadOnReturnType>]
+            abstract member readlinkSync: path: Node.url.URL -> string
+
+            /// <summary>
+            /// Synchronous readlink(2) - read value of a symbolic link.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member readlinkSync<'Overload> :
+                path: Node.url.URL -> U2<string, Node.NonSharedBuffer>
+
+            /// <summary>
+            /// Returns the symbolic link's string value.
+            ///
+            /// See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more details.
+            ///
+            /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+            /// object with an <c>encoding</c> property specifying the character encoding to use for
+            /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
+            /// the link path returned will be passed as a <c>Buffer</c> object.
+            /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member readlinkSync:
                 path: Node.url.URL * options: Node.fs.ObjectEncodingOptions -> string
 
             /// <summary>
+            /// Synchronous readlink(2) - read value of a symbolic link.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member readlinkSync<'Overload> :
+                path: Node.url.URL * options: Node.fs.ObjectEncodingOptions ->
+                    U2<string, Node.NonSharedBuffer>
+
+            /// <summary>
             /// Returns the symbolic link's string value.
             ///
             /// See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more details.
@@ -256389,8 +258490,23 @@ module Node =
             /// the link path returned. If the <c>encoding</c> is set to <c>'buffer'</c>,
             /// the link path returned will be passed as a <c>Buffer</c> object.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member readlinkSync:
                 path: Node.url.URL * options: Node.BufferEncoding -> string
+
+            /// <summary>
+            /// Synchronous readlink(2) - read value of a symbolic link.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member readlinkSync<'Overload> :
+                path: Node.url.URL * options: Node.BufferEncoding ->
+                    U2<string, Node.NonSharedBuffer>
 
             /// <summary>
             /// Synchronous readlink(2) - read value of a symbolic link.
@@ -256434,7 +258550,21 @@ module Node =
             /// For detailed information, see the documentation of the asynchronous version of
             /// this API: <see href="realpath">realpath</see>.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member realpathSync: path: string -> string
+
+            /// <summary>
+            /// Synchronous realpath(3) - return the canonicalized absolute pathname.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member realpathSync<'Overload> :
+                path: string -> U2<string, Node.NonSharedBuffer>
 
             /// <summary>
             /// Returns the resolved pathname.
@@ -256442,23 +258572,23 @@ module Node =
             /// For detailed information, see the documentation of the asynchronous version of
             /// this API: <see href="realpath">realpath</see>.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member realpathSync:
                 path: string * options: Node.fs.ObjectEncodingOptions -> string
 
             /// <summary>
-            /// Returns the resolved pathname.
-            ///
-            /// For detailed information, see the documentation of the asynchronous version of
-            /// this API: <see href="realpath">realpath</see>.
+            /// Synchronous realpath(3) - return the canonicalized absolute pathname.
             /// </summary>
-            abstract member realpathSync: path: string * options: Node.BufferEncoding -> string
-            /// <summary>
-            /// Returns the resolved pathname.
-            ///
-            /// For detailed information, see the documentation of the asynchronous version of
-            /// this API: <see href="realpath">realpath</see>.
-            /// </summary>
-            abstract member realpathSync: path: Node.Buffer -> string
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member realpathSync<'Overload> :
+                path: string * options: Node.fs.ObjectEncodingOptions ->
+                    U2<string, Node.NonSharedBuffer>
 
             /// <summary>
             /// Returns the resolved pathname.
@@ -256466,23 +258596,67 @@ module Node =
             /// For detailed information, see the documentation of the asynchronous version of
             /// this API: <see href="realpath">realpath</see>.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
+            abstract member realpathSync: path: string * options: Node.BufferEncoding -> string
+
+            /// <summary>
+            /// Synchronous realpath(3) - return the canonicalized absolute pathname.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member realpathSync<'Overload> :
+                path: string * options: Node.BufferEncoding -> U2<string, Node.NonSharedBuffer>
+
+            /// <summary>
+            /// Returns the resolved pathname.
+            ///
+            /// For detailed information, see the documentation of the asynchronous version of
+            /// this API: <see href="realpath">realpath</see>.
+            /// </summary>
+            [<AllowOverloadOnReturnType>]
+            abstract member realpathSync: path: Node.Buffer -> string
+
+            /// <summary>
+            /// Synchronous realpath(3) - return the canonicalized absolute pathname.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member realpathSync<'Overload> :
+                path: Node.Buffer -> U2<string, Node.NonSharedBuffer>
+
+            /// <summary>
+            /// Returns the resolved pathname.
+            ///
+            /// For detailed information, see the documentation of the asynchronous version of
+            /// this API: <see href="realpath">realpath</see>.
+            /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member realpathSync:
                 path: Node.Buffer * options: Node.fs.ObjectEncodingOptions -> string
 
             /// <summary>
-            /// Returns the resolved pathname.
-            ///
-            /// For detailed information, see the documentation of the asynchronous version of
-            /// this API: <see href="realpath">realpath</see>.
+            /// Synchronous realpath(3) - return the canonicalized absolute pathname.
             /// </summary>
-            abstract member realpathSync: path: Node.Buffer * options: Node.BufferEncoding -> string
-            /// <summary>
-            /// Returns the resolved pathname.
-            ///
-            /// For detailed information, see the documentation of the asynchronous version of
-            /// this API: <see href="realpath">realpath</see>.
-            /// </summary>
-            abstract member realpathSync: path: Node.url.URL -> string
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member realpathSync<'Overload> :
+                path: Node.Buffer * options: Node.fs.ObjectEncodingOptions ->
+                    U2<string, Node.NonSharedBuffer>
 
             /// <summary>
             /// Returns the resolved pathname.
@@ -256490,17 +258664,91 @@ module Node =
             /// For detailed information, see the documentation of the asynchronous version of
             /// this API: <see href="realpath">realpath</see>.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
+            abstract member realpathSync: path: Node.Buffer * options: Node.BufferEncoding -> string
+
+            /// <summary>
+            /// Synchronous realpath(3) - return the canonicalized absolute pathname.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member realpathSync<'Overload> :
+                path: Node.Buffer * options: Node.BufferEncoding -> U2<string, Node.NonSharedBuffer>
+
+            /// <summary>
+            /// Returns the resolved pathname.
+            ///
+            /// For detailed information, see the documentation of the asynchronous version of
+            /// this API: <see href="realpath">realpath</see>.
+            /// </summary>
+            [<AllowOverloadOnReturnType>]
+            abstract member realpathSync: path: Node.url.URL -> string
+
+            /// <summary>
+            /// Synchronous realpath(3) - return the canonicalized absolute pathname.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member realpathSync<'Overload> :
+                path: Node.url.URL -> U2<string, Node.NonSharedBuffer>
+
+            /// <summary>
+            /// Returns the resolved pathname.
+            ///
+            /// For detailed information, see the documentation of the asynchronous version of
+            /// this API: <see href="realpath">realpath</see>.
+            /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member realpathSync:
                 path: Node.url.URL * options: Node.fs.ObjectEncodingOptions -> string
 
             /// <summary>
+            /// Synchronous realpath(3) - return the canonicalized absolute pathname.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member realpathSync<'Overload> :
+                path: Node.url.URL * options: Node.fs.ObjectEncodingOptions ->
+                    U2<string, Node.NonSharedBuffer>
+
+            /// <summary>
             /// Returns the resolved pathname.
             ///
             /// For detailed information, see the documentation of the asynchronous version of
             /// this API: <see href="realpath">realpath</see>.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member realpathSync:
                 path: Node.url.URL * options: Node.BufferEncoding -> string
+
+            /// <summary>
+            /// Synchronous realpath(3) - return the canonicalized absolute pathname.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member realpathSync<'Overload> :
+                path: Node.url.URL * options: Node.BufferEncoding ->
+                    U2<string, Node.NonSharedBuffer>
 
             /// <summary>
             /// Synchronous realpath(3) - return the canonicalized absolute pathname.
@@ -256630,7 +258878,9 @@ module Node =
             /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
             /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
             /// </param>
+            [<AllowOverloadOnReturnType>]
             abstract member mkdirSync: path: string -> unit
+
             /// <summary>
             /// Synchronous mkdir(2) - create a directory.
             /// </summary>
@@ -256641,7 +258891,22 @@ module Node =
             /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
             /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
             /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member mkdirSync<'Overload> : path: string -> string option
+
+            /// <summary>
+            /// Synchronous mkdir(2) - create a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+            /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
             abstract member mkdirSync: path: string * options: float -> unit
+
             /// <summary>
             /// Synchronous mkdir(2) - create a directory.
             /// </summary>
@@ -256652,7 +258917,34 @@ module Node =
             /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
             /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
             /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member mkdirSync<'Overload> : path: string * options: float -> string option
+
+            /// <summary>
+            /// Synchronous mkdir(2) - create a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+            /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
             abstract member mkdirSync: path: string * options: string -> unit
+
+            /// <summary>
+            /// Synchronous mkdir(2) - create a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+            /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member mkdirSync<'Overload> : path: string * options: string -> string option
 
             /// <summary>
             /// Synchronous mkdir(2) - create a directory.
@@ -256677,7 +258969,9 @@ module Node =
             /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
             /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
             /// </param>
+            [<AllowOverloadOnReturnType>]
             abstract member mkdirSync: path: Node.Buffer -> unit
+
             /// <summary>
             /// Synchronous mkdir(2) - create a directory.
             /// </summary>
@@ -256688,7 +258982,22 @@ module Node =
             /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
             /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
             /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member mkdirSync<'Overload> : path: Node.Buffer -> string option
+
+            /// <summary>
+            /// Synchronous mkdir(2) - create a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+            /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
             abstract member mkdirSync: path: Node.Buffer * options: float -> unit
+
             /// <summary>
             /// Synchronous mkdir(2) - create a directory.
             /// </summary>
@@ -256699,7 +259008,36 @@ module Node =
             /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
             /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
             /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member mkdirSync<'Overload> :
+                path: Node.Buffer * options: float -> string option
+
+            /// <summary>
+            /// Synchronous mkdir(2) - create a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+            /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
             abstract member mkdirSync: path: Node.Buffer * options: string -> unit
+
+            /// <summary>
+            /// Synchronous mkdir(2) - create a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+            /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member mkdirSync<'Overload> :
+                path: Node.Buffer * options: string -> string option
 
             /// <summary>
             /// Synchronous mkdir(2) - create a directory.
@@ -256724,7 +259062,9 @@ module Node =
             /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
             /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
             /// </param>
+            [<AllowOverloadOnReturnType>]
             abstract member mkdirSync: path: Node.url.URL -> unit
+
             /// <summary>
             /// Synchronous mkdir(2) - create a directory.
             /// </summary>
@@ -256735,7 +259075,22 @@ module Node =
             /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
             /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
             /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member mkdirSync<'Overload> : path: Node.url.URL -> string option
+
+            /// <summary>
+            /// Synchronous mkdir(2) - create a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+            /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
             abstract member mkdirSync: path: Node.url.URL * options: float -> unit
+
             /// <summary>
             /// Synchronous mkdir(2) - create a directory.
             /// </summary>
@@ -256746,7 +259101,36 @@ module Node =
             /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
             /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
             /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member mkdirSync<'Overload> :
+                path: Node.url.URL * options: float -> string option
+
+            /// <summary>
+            /// Synchronous mkdir(2) - create a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+            /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
             abstract member mkdirSync: path: Node.url.URL * options: string -> unit
+
+            /// <summary>
+            /// Synchronous mkdir(2) - create a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+            /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member mkdirSync<'Overload> :
+                path: Node.url.URL * options: string -> string option
 
             /// <summary>
             /// Synchronous mkdir(2) - create a directory.
@@ -256809,7 +259193,19 @@ module Node =
             /// The optional <c>options</c> argument can be a string specifying an encoding, or an
             /// object with an <c>encoding</c> property specifying the character encoding to use.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member mkdtempSync: prefix: string -> string
+
+            /// <summary>
+            /// Synchronously creates a unique temporary directory.
+            /// Generates six random characters to be appended behind a required prefix to create a unique temporary directory.
+            /// </summary>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member mkdtempSync<'Overload> :
+                prefix: string -> U2<string, Node.NonSharedBuffer>
 
             /// <summary>
             /// Returns the created directory path.
@@ -256820,10 +259216,23 @@ module Node =
             /// The optional <c>options</c> argument can be a string specifying an encoding, or an
             /// object with an <c>encoding</c> property specifying the character encoding to use.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member mkdtempSync:
                 prefix: string * options: Node.fs.ObjectEncodingOptions -> string
 
             /// <summary>
+            /// Synchronously creates a unique temporary directory.
+            /// Generates six random characters to be appended behind a required prefix to create a unique temporary directory.
+            /// </summary>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member mkdtempSync<'Overload> :
+                prefix: string * options: Node.fs.ObjectEncodingOptions ->
+                    U2<string, Node.NonSharedBuffer>
+
+            /// <summary>
             /// Returns the created directory path.
             ///
             /// For detailed information, see the documentation of the asynchronous version of
@@ -256832,7 +259241,19 @@ module Node =
             /// The optional <c>options</c> argument can be a string specifying an encoding, or an
             /// object with an <c>encoding</c> property specifying the character encoding to use.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member mkdtempSync: prefix: string * options: Node.BufferEncoding -> string
+
+            /// <summary>
+            /// Synchronously creates a unique temporary directory.
+            /// Generates six random characters to be appended behind a required prefix to create a unique temporary directory.
+            /// </summary>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member mkdtempSync<'Overload> :
+                prefix: string * options: Node.BufferEncoding -> U2<string, Node.NonSharedBuffer>
 
             /// <summary>
             /// Synchronously creates a unique temporary directory.
@@ -256856,7 +259277,21 @@ module Node =
             ///
             /// If <c>options.withFileTypes</c> is set to <c>true</c>, the result will contain <c>fs.Dirent</c> objects.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member readdirSync: path: string -> ResizeArray<string>
+
+            /// <summary>
+            /// Synchronous readdir(3) - read a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member readdirSync<'Overload> :
+                path: string -> U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>
 
             /// <summary>
             /// Reads the contents of the directory.
@@ -256886,8 +259321,23 @@ module Node =
             ///
             /// If <c>options.withFileTypes</c> is set to <c>true</c>, the result will contain <c>fs.Dirent</c> objects.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member readdirSync:
                 path: string * options: Node.BufferEncoding -> ResizeArray<string>
+
+            /// <summary>
+            /// Synchronous readdir(3) - read a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member readdirSync<'Overload> :
+                path: string * options: Node.BufferEncoding ->
+                    U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>
 
             /// <summary>
             /// Reads the contents of the directory.
@@ -256901,7 +259351,21 @@ module Node =
             ///
             /// If <c>options.withFileTypes</c> is set to <c>true</c>, the result will contain <c>fs.Dirent</c> objects.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member readdirSync: path: Node.Buffer -> ResizeArray<string>
+
+            /// <summary>
+            /// Synchronous readdir(3) - read a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member readdirSync<'Overload> :
+                path: Node.Buffer -> U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>
 
             /// <summary>
             /// Reads the contents of the directory.
@@ -256931,8 +259395,23 @@ module Node =
             ///
             /// If <c>options.withFileTypes</c> is set to <c>true</c>, the result will contain <c>fs.Dirent</c> objects.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member readdirSync:
                 path: Node.Buffer * options: Node.BufferEncoding -> ResizeArray<string>
+
+            /// <summary>
+            /// Synchronous readdir(3) - read a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member readdirSync<'Overload> :
+                path: Node.Buffer * options: Node.BufferEncoding ->
+                    U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>
 
             /// <summary>
             /// Reads the contents of the directory.
@@ -256946,7 +259425,21 @@ module Node =
             ///
             /// If <c>options.withFileTypes</c> is set to <c>true</c>, the result will contain <c>fs.Dirent</c> objects.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member readdirSync: path: Node.url.URL -> ResizeArray<string>
+
+            /// <summary>
+            /// Synchronous readdir(3) - read a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member readdirSync<'Overload> :
+                path: Node.url.URL -> U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>
 
             /// <summary>
             /// Reads the contents of the directory.
@@ -256976,8 +259469,23 @@ module Node =
             ///
             /// If <c>options.withFileTypes</c> is set to <c>true</c>, the result will contain <c>fs.Dirent</c> objects.
             /// </summary>
+            [<AllowOverloadOnReturnType>]
             abstract member readdirSync:
                 path: Node.url.URL * options: Node.BufferEncoding -> ResizeArray<string>
+
+            /// <summary>
+            /// Synchronous readdir(3) - read a directory.
+            /// </summary>
+            /// <param name="path">
+            /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+            /// </param>
+            /// <param name="options">
+            /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+            /// </param>
+            [<AllowOverloadOnReturnType>]
+            abstract member readdirSync<'Overload> :
+                path: Node.url.URL * options: Node.BufferEncoding ->
+                    U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>
 
             /// <summary>
             /// Synchronous readdir(3) - read a directory.
@@ -267005,7 +269513,22 @@ module Node =
                 /// <returns>
                 /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member readdir: path: string -> JS.Promise<ResizeArray<string>>
+
+                /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member readdir<'Overload> :
+                    path: string ->
+                        JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
 
                 /// <summary>
                 /// Reads the contents of a directory.
@@ -267032,11 +269555,26 @@ module Node =
                 /// <returns>
                 /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member readdir:
                     path: string * options: Node.vfs.VirtualFileSystem.promises.readdir.options ->
                         JS.Promise<ResizeArray<string>>
 
                 /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member readdir<'Overload> :
+                    path: string * options: Node.vfs.VirtualFileSystem.promises.readdir.options ->
+                        JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
+
+                /// <summary>
                 /// Reads the contents of a directory.
                 ///
                 /// The optional <c>options</c> argument can be a string specifying an encoding, or an
@@ -267061,35 +269599,23 @@ module Node =
                 /// <returns>
                 /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member readdir:
                     path: string * options: Node.BufferEncoding -> JS.Promise<ResizeArray<string>>
 
                 /// <summary>
-                /// Reads the contents of a directory.
-                ///
-                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-                /// object with an <c>encoding</c> property specifying the character encoding to use for
-                /// the filenames. If the <c>encoding</c> is set to <c>'buffer'</c>, the filenames returned
-                /// will be passed as <c>Buffer</c> objects.
-                ///
-                /// If <c>options.withFileTypes</c> is set to <c>true</c>, the returned array will contain <c>fs.Dirent</c> objects.
-                ///
-                /// <code lang="js">
-                /// import { readdir } from 'node:fs/promises';
-                ///
-                /// try {
-                ///   const files = await readdir(path);
-                ///   for (const file of files)
-                ///     console.log(file);
-                /// } catch (err) {
-                ///   console.error(err);
-                /// }
-                /// </code>
+                /// Asynchronous readdir(3) - read a directory.
                 /// </summary>
-                /// <returns>
-                /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
-                /// </returns>
-                abstract member readdir: path: Node.Buffer -> JS.Promise<ResizeArray<string>>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member readdir<'Overload> :
+                    path: string * options: Node.BufferEncoding ->
+                        JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
 
                 /// <summary>
                 /// Reads the contents of a directory.
@@ -267116,11 +269642,68 @@ module Node =
                 /// <returns>
                 /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
+                abstract member readdir: path: Node.Buffer -> JS.Promise<ResizeArray<string>>
+
+                /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member readdir<'Overload> :
+                    path: Node.Buffer ->
+                        JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
+
+                /// <summary>
+                /// Reads the contents of a directory.
+                ///
+                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+                /// object with an <c>encoding</c> property specifying the character encoding to use for
+                /// the filenames. If the <c>encoding</c> is set to <c>'buffer'</c>, the filenames returned
+                /// will be passed as <c>Buffer</c> objects.
+                ///
+                /// If <c>options.withFileTypes</c> is set to <c>true</c>, the returned array will contain <c>fs.Dirent</c> objects.
+                ///
+                /// <code lang="js">
+                /// import { readdir } from 'node:fs/promises';
+                ///
+                /// try {
+                ///   const files = await readdir(path);
+                ///   for (const file of files)
+                ///     console.log(file);
+                /// } catch (err) {
+                ///   console.error(err);
+                /// }
+                /// </code>
+                /// </summary>
+                /// <returns>
+                /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
+                /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member readdir:
                     path: Node.Buffer * options: Node.vfs.VirtualFileSystem.promises.readdir.options ->
                         JS.Promise<ResizeArray<string>>
 
                 /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member readdir<'Overload> :
+                    path: Node.Buffer * options: Node.vfs.VirtualFileSystem.promises.readdir.options ->
+                        JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
+
+                /// <summary>
                 /// Reads the contents of a directory.
                 ///
                 /// The optional <c>options</c> argument can be a string specifying an encoding, or an
@@ -267145,36 +269728,24 @@ module Node =
                 /// <returns>
                 /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member readdir:
                     path: Node.Buffer * options: Node.BufferEncoding ->
                         JS.Promise<ResizeArray<string>>
 
                 /// <summary>
-                /// Reads the contents of a directory.
-                ///
-                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-                /// object with an <c>encoding</c> property specifying the character encoding to use for
-                /// the filenames. If the <c>encoding</c> is set to <c>'buffer'</c>, the filenames returned
-                /// will be passed as <c>Buffer</c> objects.
-                ///
-                /// If <c>options.withFileTypes</c> is set to <c>true</c>, the returned array will contain <c>fs.Dirent</c> objects.
-                ///
-                /// <code lang="js">
-                /// import { readdir } from 'node:fs/promises';
-                ///
-                /// try {
-                ///   const files = await readdir(path);
-                ///   for (const file of files)
-                ///     console.log(file);
-                /// } catch (err) {
-                ///   console.error(err);
-                /// }
-                /// </code>
+                /// Asynchronous readdir(3) - read a directory.
                 /// </summary>
-                /// <returns>
-                /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
-                /// </returns>
-                abstract member readdir: path: Node.url.URL -> JS.Promise<ResizeArray<string>>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member readdir<'Overload> :
+                    path: Node.Buffer * options: Node.BufferEncoding ->
+                        JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
 
                 /// <summary>
                 /// Reads the contents of a directory.
@@ -267201,12 +269772,70 @@ module Node =
                 /// <returns>
                 /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
+                abstract member readdir: path: Node.url.URL -> JS.Promise<ResizeArray<string>>
+
+                /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member readdir<'Overload> :
+                    path: Node.url.URL ->
+                        JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
+
+                /// <summary>
+                /// Reads the contents of a directory.
+                ///
+                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+                /// object with an <c>encoding</c> property specifying the character encoding to use for
+                /// the filenames. If the <c>encoding</c> is set to <c>'buffer'</c>, the filenames returned
+                /// will be passed as <c>Buffer</c> objects.
+                ///
+                /// If <c>options.withFileTypes</c> is set to <c>true</c>, the returned array will contain <c>fs.Dirent</c> objects.
+                ///
+                /// <code lang="js">
+                /// import { readdir } from 'node:fs/promises';
+                ///
+                /// try {
+                ///   const files = await readdir(path);
+                ///   for (const file of files)
+                ///     console.log(file);
+                /// } catch (err) {
+                ///   console.error(err);
+                /// }
+                /// </code>
+                /// </summary>
+                /// <returns>
+                /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
+                /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member readdir:
                     path: Node.url.URL *
                     options: Node.vfs.VirtualFileSystem.promises.readdir.options ->
                         JS.Promise<ResizeArray<string>>
 
                 /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member readdir<'Overload> :
+                    path: Node.url.URL *
+                    options: Node.vfs.VirtualFileSystem.promises.readdir.options ->
+                        JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
+
+                /// <summary>
                 /// Reads the contents of a directory.
                 ///
                 /// The optional <c>options</c> argument can be a string specifying an encoding, or an
@@ -267231,9 +269860,24 @@ module Node =
                 /// <returns>
                 /// Fulfills with an array of the names of the files in the directory excluding <c>'.'</c> and <c>'..'</c>.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member readdir:
                     path: Node.url.URL * options: Node.BufferEncoding ->
                         JS.Promise<ResizeArray<string>>
+
+                /// <summary>
+                /// Asynchronous readdir(3) - read a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member readdir<'Overload> :
+                    path: Node.url.URL * options: Node.BufferEncoding ->
+                        JS.Promise<U2<ResizeArray<string>, ResizeArray<Node.NonSharedBuffer>>>
 
                 /// <summary>
                 /// Asynchronous readdir(3) - read a directory.
@@ -267375,7 +270019,21 @@ module Node =
                 /// <returns>
                 /// Fulfills with the resolved path upon success.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member realpath: path: string -> JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member realpath<'Overload> :
+                    path: string -> JS.Promise<U2<string, Node.NonSharedBuffer>>
 
                 /// <summary>
                 /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
@@ -267394,10 +270052,25 @@ module Node =
                 /// <returns>
                 /// Fulfills with the resolved path upon success.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member realpath:
                     path: string * options: Node.fs.ObjectEncodingOptions -> JS.Promise<string>
 
                 /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member realpath<'Overload> :
+                    path: string * options: Node.fs.ObjectEncodingOptions ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
                 /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
                 ///
                 /// Only paths that can be converted to UTF8 strings are supported.
@@ -267414,27 +270087,23 @@ module Node =
                 /// <returns>
                 /// Fulfills with the resolved path upon success.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member realpath:
                     path: string * options: Node.BufferEncoding -> JS.Promise<string>
 
                 /// <summary>
-                /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
-                ///
-                /// Only paths that can be converted to UTF8 strings are supported.
-                ///
-                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-                /// object with an <c>encoding</c> property specifying the character encoding to use for
-                /// the path. If the <c>encoding</c> is set to <c>'buffer'</c>, the path returned will be
-                /// passed as a <c>Buffer</c> object.
-                ///
-                /// On Linux, when Node.js is linked against musl libc, the procfs file system must
-                /// be mounted on <c>/proc</c> in order for this function to work. Glibc does not have
-                /// this restriction.
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
                 /// </summary>
-                /// <returns>
-                /// Fulfills with the resolved path upon success.
-                /// </returns>
-                abstract member realpath: path: Node.Buffer -> JS.Promise<string>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member realpath<'Overload> :
+                    path: string * options: Node.BufferEncoding ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
 
                 /// <summary>
                 /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
@@ -267453,10 +270122,58 @@ module Node =
                 /// <returns>
                 /// Fulfills with the resolved path upon success.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
+                abstract member realpath: path: Node.Buffer -> JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member realpath<'Overload> :
+                    path: Node.Buffer -> JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
+                ///
+                /// Only paths that can be converted to UTF8 strings are supported.
+                ///
+                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+                /// object with an <c>encoding</c> property specifying the character encoding to use for
+                /// the path. If the <c>encoding</c> is set to <c>'buffer'</c>, the path returned will be
+                /// passed as a <c>Buffer</c> object.
+                ///
+                /// On Linux, when Node.js is linked against musl libc, the procfs file system must
+                /// be mounted on <c>/proc</c> in order for this function to work. Glibc does not have
+                /// this restriction.
+                /// </summary>
+                /// <returns>
+                /// Fulfills with the resolved path upon success.
+                /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member realpath:
                     path: Node.Buffer * options: Node.fs.ObjectEncodingOptions -> JS.Promise<string>
 
                 /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member realpath<'Overload> :
+                    path: Node.Buffer * options: Node.fs.ObjectEncodingOptions ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
                 /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
                 ///
                 /// Only paths that can be converted to UTF8 strings are supported.
@@ -267473,27 +270190,23 @@ module Node =
                 /// <returns>
                 /// Fulfills with the resolved path upon success.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member realpath:
                     path: Node.Buffer * options: Node.BufferEncoding -> JS.Promise<string>
 
                 /// <summary>
-                /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
-                ///
-                /// Only paths that can be converted to UTF8 strings are supported.
-                ///
-                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-                /// object with an <c>encoding</c> property specifying the character encoding to use for
-                /// the path. If the <c>encoding</c> is set to <c>'buffer'</c>, the path returned will be
-                /// passed as a <c>Buffer</c> object.
-                ///
-                /// On Linux, when Node.js is linked against musl libc, the procfs file system must
-                /// be mounted on <c>/proc</c> in order for this function to work. Glibc does not have
-                /// this restriction.
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
                 /// </summary>
-                /// <returns>
-                /// Fulfills with the resolved path upon success.
-                /// </returns>
-                abstract member realpath: path: Node.url.URL -> JS.Promise<string>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member realpath<'Overload> :
+                    path: Node.Buffer * options: Node.BufferEncoding ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
 
                 /// <summary>
                 /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
@@ -267512,11 +270225,59 @@ module Node =
                 /// <returns>
                 /// Fulfills with the resolved path upon success.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
+                abstract member realpath: path: Node.url.URL -> JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member realpath<'Overload> :
+                    path: Node.url.URL -> JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
+                ///
+                /// Only paths that can be converted to UTF8 strings are supported.
+                ///
+                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+                /// object with an <c>encoding</c> property specifying the character encoding to use for
+                /// the path. If the <c>encoding</c> is set to <c>'buffer'</c>, the path returned will be
+                /// passed as a <c>Buffer</c> object.
+                ///
+                /// On Linux, when Node.js is linked against musl libc, the procfs file system must
+                /// be mounted on <c>/proc</c> in order for this function to work. Glibc does not have
+                /// this restriction.
+                /// </summary>
+                /// <returns>
+                /// Fulfills with the resolved path upon success.
+                /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member realpath:
                     path: Node.url.URL * options: Node.fs.ObjectEncodingOptions ->
                         JS.Promise<string>
 
                 /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member realpath<'Overload> :
+                    path: Node.url.URL * options: Node.fs.ObjectEncodingOptions ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
                 /// Determines the actual location of <c>path</c> using the same semantics as the <c>fs.realpath.native()</c> function.
                 ///
                 /// Only paths that can be converted to UTF8 strings are supported.
@@ -267533,8 +270294,23 @@ module Node =
                 /// <returns>
                 /// Fulfills with the resolved path upon success.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member realpath:
                     path: Node.url.URL * options: Node.BufferEncoding -> JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member realpath<'Overload> :
+                    path: Node.url.URL * options: Node.BufferEncoding ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
 
                 /// <summary>
                 /// Asynchronous realpath(3) - return the canonicalized absolute pathname.
@@ -267587,7 +270363,21 @@ module Node =
                 /// <returns>
                 /// Fulfills with the <c>linkString</c> upon success.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member readlink: path: string -> JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member readlink<'Overload> :
+                    path: string -> JS.Promise<U2<string, Node.NonSharedBuffer>>
 
                 /// <summary>
                 /// Reads the contents of the symbolic link referred to by <c>path</c>. See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more detail. The promise is
@@ -267601,8 +270391,23 @@ module Node =
                 /// <returns>
                 /// Fulfills with the <c>linkString</c> upon success.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member readlink:
                     path: string * options: Node.fs.ObjectEncodingOptions -> JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member readlink<'Overload> :
+                    path: string * options: Node.fs.ObjectEncodingOptions ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
 
                 /// <summary>
                 /// Reads the contents of the symbolic link referred to by <c>path</c>. See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more detail. The promise is
@@ -267631,7 +270436,21 @@ module Node =
                 /// <returns>
                 /// Fulfills with the <c>linkString</c> upon success.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member readlink: path: Node.Buffer -> JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member readlink<'Overload> :
+                    path: Node.Buffer -> JS.Promise<U2<string, Node.NonSharedBuffer>>
 
                 /// <summary>
                 /// Reads the contents of the symbolic link referred to by <c>path</c>. See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more detail. The promise is
@@ -267645,8 +270464,23 @@ module Node =
                 /// <returns>
                 /// Fulfills with the <c>linkString</c> upon success.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member readlink:
                     path: Node.Buffer * options: Node.fs.ObjectEncodingOptions -> JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member readlink<'Overload> :
+                    path: Node.Buffer * options: Node.fs.ObjectEncodingOptions ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
 
                 /// <summary>
                 /// Reads the contents of the symbolic link referred to by <c>path</c>. See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more detail. The promise is
@@ -267675,7 +270509,21 @@ module Node =
                 /// <returns>
                 /// Fulfills with the <c>linkString</c> upon success.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member readlink: path: Node.url.URL -> JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member readlink<'Overload> :
+                    path: Node.url.URL -> JS.Promise<U2<string, Node.NonSharedBuffer>>
 
                 /// <summary>
                 /// Reads the contents of the symbolic link referred to by <c>path</c>. See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more detail. The promise is
@@ -267689,9 +270537,24 @@ module Node =
                 /// <returns>
                 /// Fulfills with the <c>linkString</c> upon success.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member readlink:
                     path: Node.url.URL * options: Node.fs.ObjectEncodingOptions ->
                         JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronous readlink(2) - read value of a symbolic link.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member readlink<'Overload> :
+                    path: Node.url.URL * options: Node.fs.ObjectEncodingOptions ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
 
                 /// <summary>
                 /// Reads the contents of the symbolic link referred to by <c>path</c>. See the POSIX [<c>readlink(2)</c>](http://man7.org/linux/man-pages/man2/readlink.2.html) documentation for more detail. The promise is
@@ -268143,37 +271006,6 @@ module Node =
                 /// Fulfills with <c>undefined</c> upon success.
                 /// </returns>
                 abstract member truncate: path: Node.url.URL * ?len: float -> JS.Promise<unit>
-                /// <summary>
-                /// Creates a unique temporary directory. A unique directory name is generated by
-                /// appending six random characters to the end of the provided <c>prefix</c>. Due to
-                /// platform inconsistencies, avoid trailing <c>X</c> characters in <c>prefix</c>. Some
-                /// platforms, notably the BSDs, can return more than six random characters, and
-                /// replace trailing <c>X</c> characters in <c>prefix</c> with random characters.
-                ///
-                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
-                /// object with an <c>encoding</c> property specifying the character encoding to use.
-                ///
-                /// <code lang="js">
-                /// import { mkdtemp } from 'node:fs/promises';
-                /// import { join } from 'node:path';
-                /// import { tmpdir } from 'node:os';
-                ///
-                /// try {
-                ///   await mkdtemp(join(tmpdir(), 'foo-'));
-                /// } catch (err) {
-                ///   console.error(err);
-                /// }
-                /// </code>
-                ///
-                /// The <c>fsPromises.mkdtemp()</c> method will append the six randomly selected
-                /// characters directly to the <c>prefix</c> string. For instance, given a directory <c>/tmp</c>, if the intention is to create a temporary directory _within_ <c>/tmp</c>, the <c>prefix</c> must end with a trailing
-                /// platform-specific path separator
-                /// (<c>import { sep } from 'node:path'</c>).
-                /// </summary>
-                /// <returns>
-                /// Fulfills with a string containing the file system path of the newly created temporary directory.
-                /// </returns>
-                abstract member mkdtemp: prefix: string -> JS.Promise<string>
 
                 /// <summary>
                 /// Creates a unique temporary directory. A unique directory name is generated by
@@ -268205,10 +271037,67 @@ module Node =
                 /// <returns>
                 /// Fulfills with a string containing the file system path of the newly created temporary directory.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
+                abstract member mkdtemp: prefix: string -> JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronously creates a unique temporary directory.
+                /// Generates six random characters to be appended behind a required <c>prefix</c> to create a unique temporary directory.
+                /// </summary>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member mkdtemp<'Overload> :
+                    prefix: string -> JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
+                /// Creates a unique temporary directory. A unique directory name is generated by
+                /// appending six random characters to the end of the provided <c>prefix</c>. Due to
+                /// platform inconsistencies, avoid trailing <c>X</c> characters in <c>prefix</c>. Some
+                /// platforms, notably the BSDs, can return more than six random characters, and
+                /// replace trailing <c>X</c> characters in <c>prefix</c> with random characters.
+                ///
+                /// The optional <c>options</c> argument can be a string specifying an encoding, or an
+                /// object with an <c>encoding</c> property specifying the character encoding to use.
+                ///
+                /// <code lang="js">
+                /// import { mkdtemp } from 'node:fs/promises';
+                /// import { join } from 'node:path';
+                /// import { tmpdir } from 'node:os';
+                ///
+                /// try {
+                ///   await mkdtemp(join(tmpdir(), 'foo-'));
+                /// } catch (err) {
+                ///   console.error(err);
+                /// }
+                /// </code>
+                ///
+                /// The <c>fsPromises.mkdtemp()</c> method will append the six randomly selected
+                /// characters directly to the <c>prefix</c> string. For instance, given a directory <c>/tmp</c>, if the intention is to create a temporary directory _within_ <c>/tmp</c>, the <c>prefix</c> must end with a trailing
+                /// platform-specific path separator
+                /// (<c>import { sep } from 'node:path'</c>).
+                /// </summary>
+                /// <returns>
+                /// Fulfills with a string containing the file system path of the newly created temporary directory.
+                /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member mkdtemp:
                     prefix: string * options: Node.fs.ObjectEncodingOptions -> JS.Promise<string>
 
                 /// <summary>
+                /// Asynchronously creates a unique temporary directory.
+                /// Generates six random characters to be appended behind a required <c>prefix</c> to create a unique temporary directory.
+                /// </summary>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member mkdtemp<'Overload> :
+                    prefix: string * options: Node.fs.ObjectEncodingOptions ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
+
+                /// <summary>
                 /// Creates a unique temporary directory. A unique directory name is generated by
                 /// appending six random characters to the end of the provided <c>prefix</c>. Due to
                 /// platform inconsistencies, avoid trailing <c>X</c> characters in <c>prefix</c>. Some
@@ -268238,8 +271127,21 @@ module Node =
                 /// <returns>
                 /// Fulfills with a string containing the file system path of the newly created temporary directory.
                 /// </returns>
+                [<AllowOverloadOnReturnType>]
                 abstract member mkdtemp:
                     prefix: string * options: Node.BufferEncoding -> JS.Promise<string>
+
+                /// <summary>
+                /// Asynchronously creates a unique temporary directory.
+                /// Generates six random characters to be appended behind a required <c>prefix</c> to create a unique temporary directory.
+                /// </summary>
+                /// <param name="options">
+                /// The encoding (or an object specifying the encoding), used as the encoding of the result. If not provided, <c>'utf8'</c> is used.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member mkdtemp<'Overload> :
+                    prefix: string * options: Node.BufferEncoding ->
+                        JS.Promise<U2<string, Node.NonSharedBuffer>>
 
                 /// <summary>
                 /// Asynchronously creates a unique temporary directory.
@@ -268778,7 +271680,9 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
+                [<AllowOverloadOnReturnType>]
                 abstract member mkdir: path: string -> JS.Promise<unit>
+
                 /// <summary>
                 /// Asynchronous mkdir(2) - create a directory.
                 /// </summary>
@@ -268789,7 +271693,22 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member mkdir<'Overload> : path: string -> JS.Promise<string option>
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
                 abstract member mkdir: path: string * options: float -> JS.Promise<unit>
+
                 /// <summary>
                 /// Asynchronous mkdir(2) - create a directory.
                 /// </summary>
@@ -268800,7 +271719,36 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member mkdir<'Overload> :
+                    path: string * options: float -> JS.Promise<string option>
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
                 abstract member mkdir: path: string * options: string -> JS.Promise<unit>
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member mkdir<'Overload> :
+                    path: string * options: string -> JS.Promise<string option>
 
                 /// <summary>
                 /// Asynchronous mkdir(2) - create a directory.
@@ -268826,7 +271774,9 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
+                [<AllowOverloadOnReturnType>]
                 abstract member mkdir: path: Node.Buffer -> JS.Promise<unit>
+
                 /// <summary>
                 /// Asynchronous mkdir(2) - create a directory.
                 /// </summary>
@@ -268837,7 +271787,22 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member mkdir<'Overload> : path: Node.Buffer -> JS.Promise<string option>
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
                 abstract member mkdir: path: Node.Buffer * options: float -> JS.Promise<unit>
+
                 /// <summary>
                 /// Asynchronous mkdir(2) - create a directory.
                 /// </summary>
@@ -268848,7 +271813,36 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member mkdir<'Overload> :
+                    path: Node.Buffer * options: float -> JS.Promise<string option>
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
                 abstract member mkdir: path: Node.Buffer * options: string -> JS.Promise<unit>
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member mkdir<'Overload> :
+                    path: Node.Buffer * options: string -> JS.Promise<string option>
 
                 /// <summary>
                 /// Asynchronous mkdir(2) - create a directory.
@@ -268874,7 +271868,9 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
+                [<AllowOverloadOnReturnType>]
                 abstract member mkdir: path: Node.url.URL -> JS.Promise<unit>
+
                 /// <summary>
                 /// Asynchronous mkdir(2) - create a directory.
                 /// </summary>
@@ -268885,7 +271881,22 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member mkdir<'Overload> : path: Node.url.URL -> JS.Promise<string option>
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
                 abstract member mkdir: path: Node.url.URL * options: float -> JS.Promise<unit>
+
                 /// <summary>
                 /// Asynchronous mkdir(2) - create a directory.
                 /// </summary>
@@ -268896,7 +271907,36 @@ module Node =
                 /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
                 /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
                 /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member mkdir<'Overload> :
+                    path: Node.url.URL * options: float -> JS.Promise<string option>
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
                 abstract member mkdir: path: Node.url.URL * options: string -> JS.Promise<unit>
+
+                /// <summary>
+                /// Asynchronous mkdir(2) - create a directory.
+                /// </summary>
+                /// <param name="path">
+                /// A path to a file. If a URL is provided, it must use the <c>file:</c> protocol.
+                /// </param>
+                /// <param name="options">
+                /// Either the file mode, or an object optionally specifying the file mode and whether parent folders
+                /// should be created. If a string is passed, it is parsed as an octal integer. If not specified, defaults to <c>0o777</c>.
+                /// </param>
+                [<AllowOverloadOnReturnType>]
+                abstract member mkdir<'Overload> :
+                    path: Node.url.URL * options: string -> JS.Promise<string option>
 
                 /// <summary>
                 /// Asynchronous mkdir(2) - create a directory.

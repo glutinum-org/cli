@@ -37,6 +37,30 @@ type DateFns = Glutinum.DateFns.Exports
 DateFns.format (today, "yyyy-MM-dd")
 ```
 
+## Overloads that differ by their result
+
+Overloads that take the same F# arguments and return different types are kept, marked `AllowOverloadOnReturnType`. A conditional return type that no argument decides gives one such overload per branch without `infer`.
+
+```fsharp
+[<Import("resolve", "node:dns/promises"); AllowOverloadOnReturnType>]
+static member resolve (hostname: string, rrtype: string) : JS.Promise<ResizeArray<AnyRecord>> = nativeOnly
+
+[<Import("resolve", "node:dns/promises"); AllowOverloadOnReturnType>]
+static member resolve<'Overload> (hostname: string, rrtype: string) : JS.Promise<SoaRecord> = nativeOnly
+```
+
+The overload without `'Overload` is the default. A call resolves to it when no type is expected.
+
+Give the expected type to call another overload:
+
+```fsharp
+let soa: JS.Promise<SoaRecord> = resolve ("example.com", "SOA")
+```
+
+A type annotation in a pattern, `let! (soa: SoaRecord) = ...`, does not select an overload. Annotate the call instead.
+
+These overloads need Fable 6 and FSharp.Core 11.
+
 ## Interfaces and classes
 
 Both become an F# interface with abstract members. A property is `with get, set`, a method is a member with named parameters.

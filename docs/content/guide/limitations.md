@@ -8,7 +8,7 @@ Some TypeScript types have no F# equivalent. Glutinum generates `obj` for them r
 
 ### Conditional types the arguments do not decide
 
-`T extends string ? A : B` is resolved when `T` is known, when its default decides it, or when both branches are the same type. A conditional whose result depends on a type parameter of the caller is `obj`.
+`T extends string ? A : B` is resolved when `T` is known, when its default decides it, or when both branches are the same type. A conditional whose result depends on a type parameter of the caller is `obj`. When the conditional is the return type, each branch without `infer` is also an [overload chosen by the expected type](reading-the-output.md#overloads-that-differ-by-their-result).
 
 ### Mapped types over a type parameter
 

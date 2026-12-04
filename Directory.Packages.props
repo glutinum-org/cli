@@ -21,7 +21,7 @@
     <PackageVersion Include="Fable.Promise" Version="3.2.1" />
     <PackageVersion Include="Feliz" Version="3.3.3" />
     <PackageVersion Include="Feliz.Bulma" Version="5.0.0" />
-    <PackageVersion Include="FSharp.Core" Version="10.1.301" />
+    <PackageVersion Include="FSharp.Core" Version="11.0.101" />
     <PackageVersion Include="FsToolkit.ErrorHandling" Version="5.2.0" />
     <PackageVersion Include="Glutinum.Chalk" Version="1.0.0" />
     <PackageVersion Include="Scriptorium.Nib" Version="0.4.1" />

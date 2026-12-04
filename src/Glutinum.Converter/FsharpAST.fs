@@ -162,6 +162,7 @@ type FSharpAttribute =
     | TypeScriptTaggedUnion of tagName: string * caseRules: Fable.Core.CaseRules
     | AbstractClass
     | AllowNullLiteral
+    | AllowOverloadOnReturnType
     | Obsolete of string option
     | StringEnum of Fable.Core.CaseRules
     | CompiledName of string

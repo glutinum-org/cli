@@ -517,8 +517,166 @@ let private withUnderscoreSuffix (name: string) =
     else
         name + "_"
 
+let rec private typeParameterNames (typ: FSharpType) : string list =
+    match typ with
+    | FSharpType.TypeParameter name -> [ name ]
+    | FSharpType.Mapped mapped when mapped.Name.StartsWith "'" -> [ mapped.Name.Substring 1 ]
+    | typ -> FSharpType.children typ |> List.collect typeParameterNames
+
+/// `resolve(hostname, rrtype: "MX"): Promise<MxRecord[]>` next to
+/// `resolve(hostname, rrtype: "SOA"): Promise<SoaRecord>`, the same call once the literals are erased.
+/// With no expected type F# prefers the non-generic overload, the unused type parameter makes the
+/// kept member that one
+let private withReturnTypeOverloads (kept: FSharpMember) (group: FSharpMember list) =
+    let callOf (fsharpMember: FSharpMember) =
+        match fsharpMember with
+        | FSharpMember.Method info -> Some(info.TypeParameters, info.Parameters, info.Type)
+        | FSharpMember.StaticMember info -> Some(info.TypeParameters, info.Parameters, info.Type)
+        | FSharpMember.Property _ -> None
+
+    let parameterTypes (parameters: FSharpParameter list) = parameters |> List.map _.Type
+
+    match callOf kept with
+    | Some([], keptParameters, keptType) ->
+        let others =
+            group
+            |> List.choose (fun fsharpMember ->
+                match callOf fsharpMember with
+                | Some(_, parameters, returnType) when
+                    returnType <> keptType
+                    && parameterTypes parameters = parameterTypes keptParameters
+                    ->
+                    Some(returnType, fsharpMember)
+                | _ -> None
+            )
+            |> List.distinctBy fst
+
+        if others.IsEmpty then
+            [ kept ]
+        else
+            let used =
+                keptType :: (others |> List.map fst) @ (keptParameters |> List.map _.Type)
+                |> List.collect typeParameterNames
+                |> set
+
+            let typeParameter =
+                Seq.initInfinite (fun index ->
+                    if index = 0 then
+                        "Overload"
+                    else
+                        $"Overload{index}"
+                )
+                |> Seq.find (used.Contains >> not)
+                |> FSharpTypeParameterInfo.Create
+                |> FSharpTypeParameter.FSharpTypeParameter
+
+            let overload (isDefault: bool) (fsharpMember: FSharpMember) =
+                let typeParameters (own: FSharpTypeParameter list) =
+                    if isDefault || not own.IsEmpty then
+                        own
+                    else
+                        [ typeParameter ]
+
+                match fsharpMember with
+                | FSharpMember.Method info ->
+                    FSharpMember.Method
+                        { info with
+                            Attributes =
+                                info.Attributes @ [ FSharpAttribute.AllowOverloadOnReturnType ]
+                            TypeParameters = typeParameters info.TypeParameters
+                        }
+                | FSharpMember.StaticMember info ->
+                    FSharpMember.StaticMember
+                        { info with
+                            Attributes =
+                                info.Attributes @ [ FSharpAttribute.AllowOverloadOnReturnType ]
+                            TypeParameters = typeParameters info.TypeParameters
+                        }
+                | fsharpMember -> fsharpMember
+
+            overload true kept :: (others |> List.map (snd >> overload false))
+    | _ -> [ kept ]
+
+/// `distinctBySignature` runs again on members it already returned
+let private withoutReturnTypeOverload (fsharpMember: FSharpMember) =
+    let isReturnTypeOverload = List.contains FSharpAttribute.AllowOverloadOnReturnType
+
+    let attributes = List.filter ((<>) FSharpAttribute.AllowOverloadOnReturnType)
+
+    let mentioned
+        (typeParameters: FSharpTypeParameter list)
+        (parameters: FSharpParameter list)
+        (returnType: FSharpType)
+        =
+        let names =
+            returnType :: (parameters |> List.map _.Type)
+            |> List.collect typeParameterNames
+            |> set
+
+        typeParameters
+        |> List.filter (
+            function
+            | FSharpTypeParameter.FSharpTypeParameter info -> names.Contains info.Name
+            | FSharpTypeParameter.FSharpType _ -> true
+        )
+
+    match fsharpMember with
+    | FSharpMember.Method info when isReturnTypeOverload info.Attributes ->
+        FSharpMember.Method
+            { info with
+                Attributes = attributes info.Attributes
+                TypeParameters = mentioned info.TypeParameters info.Parameters info.Type
+            }
+    | FSharpMember.StaticMember info when isReturnTypeOverload info.Attributes ->
+        FSharpMember.StaticMember
+            { info with
+                Attributes = attributes info.Attributes
+                TypeParameters = mentioned info.TypeParameters info.Parameters info.Type
+            }
+    | fsharpMember -> fsharpMember
+
+/// `string<'T>(): ZodString<'T>` next to `string<'Overload>(): ZodString<string>`: F# rejects
+/// two members of the same name, parameters and type parameter count (FS0438)
+let private withoutShadowedReturnTypeOverloads (members: FSharpMember list) =
+    let keyOf (fsharpMember: FSharpMember) =
+        match fsharpMember with
+        | FSharpMember.Method info ->
+            Some(
+                (info.Name,
+                 info.IsStatic,
+                 info.TypeParameters.Length,
+                 info.Parameters |> List.map _.Type),
+                info.Attributes
+            )
+        | FSharpMember.StaticMember info ->
+            Some(
+                (info.Name, true, info.TypeParameters.Length, info.Parameters |> List.map _.Type),
+                info.Attributes
+            )
+        | FSharpMember.Property _ -> None
+
+    let isReturnTypeOverload = List.contains FSharpAttribute.AllowOverloadOnReturnType
+
+    let declared =
+        members
+        |> List.choose keyOf
+        |> List.filter (snd >> isReturnTypeOverload >> not)
+        |> List.map fst
+        |> set
+
+    members
+    |> List.filter (fun fsharpMember ->
+        match keyOf fsharpMember with
+        | Some(key, attributes) when isReturnTypeOverload attributes -> not (declared.Contains key)
+        | _ -> true
+    )
+
 let distinctBySignature (aliases: Aliases) (members: FSharpMember list) : FSharpMember list =
-    let members = withoutSubsumedOverloads aliases members |> withParameterlessOverloads
+    let members =
+        members
+        |> List.map withoutReturnTypeOverload
+        |> withoutSubsumedOverloads aliases
+        |> withParameterlessOverloads
 
     let methodNames =
         members
@@ -573,7 +731,7 @@ let distinctBySignature (aliases: Aliases) (members: FSharpMember list) : FSharp
             let arity, signature = signatureKey aliases info.TypeParameters info.Parameters
             Choice3Of3(info.Name, arity, signature)
     )
-    |> List.map (fun (_, group) ->
+    |> List.collect (fun (_, group) ->
         // `defineConfig<'T>(config: Config<'T>)` takes the calls of `defineConfig(config: Config)`
         let rec appliedTypeParameters (typ: FSharpType) =
             match typ with
@@ -610,15 +768,19 @@ let distinctBySignature (aliases: Aliases) (members: FSharpMember list) : FSharp
                 | FSharpMember.StaticMember info -> rank info.Parameters
             )
 
-        match kept, documentation with
-        | FSharpMember.Method info, Some documentation when info.XmlDoc.IsEmpty ->
-            FSharpMember.Method { info with XmlDoc = documentation }
-        | FSharpMember.Property info, Some documentation when info.XmlDoc.IsEmpty ->
-            FSharpMember.Property { info with XmlDoc = documentation }
-        | FSharpMember.StaticMember info, Some documentation when info.XmlDoc.IsEmpty ->
-            FSharpMember.StaticMember { info with XmlDoc = documentation }
-        | kept, _ -> kept
+        let documented (fsharpMember: FSharpMember) =
+            match fsharpMember, documentation with
+            | FSharpMember.Method info, Some documentation when info.XmlDoc.IsEmpty ->
+                FSharpMember.Method { info with XmlDoc = documentation }
+            | FSharpMember.Property info, Some documentation when info.XmlDoc.IsEmpty ->
+                FSharpMember.Property { info with XmlDoc = documentation }
+            | FSharpMember.StaticMember info, Some documentation when info.XmlDoc.IsEmpty ->
+                FSharpMember.StaticMember { info with XmlDoc = documentation }
+            | fsharpMember, _ -> fsharpMember
+
+        withReturnTypeOverloads kept group |> List.map documented
     )
+    |> withoutShadowedReturnTypeOverloads
 
 let private mergeTypes (aliases: Aliases) (path: string list) (types: FSharpType list) =
     let indexes = Dictionary<string, int>()
@@ -774,6 +936,8 @@ let rec disambiguateOverloads (aliases: Aliases) (types: FSharpType list) : FSha
             (isStatic: bool)
             (typeParameters: FSharpTypeParameter list)
             (parameters: FSharpParameter list)
+            (attributes: FSharpAttribute list)
+            (returnType: FSharpType)
             =
             if parameters.IsEmpty then
                 None
@@ -784,13 +948,24 @@ let rec disambiguateOverloads (aliases: Aliases) (types: FSharpType list) : FSha
                     typeParameters,
                     parameters
                     |> List.filter (fun parameter -> not parameter.IsOptional)
-                    |> parametersSignature aliases
+                    |> parametersSignature aliases,
+                    if List.contains FSharpAttribute.AllowOverloadOnReturnType attributes then
+                        Some returnType
+                    else
+                        None
                 )
 
         match fsharpMember with
         | FSharpMember.Method info ->
-            key info.Name info.IsStatic info.TypeParameters info.Parameters
-        | FSharpMember.StaticMember info -> key info.Name true info.TypeParameters info.Parameters
+            key
+                info.Name
+                info.IsStatic
+                info.TypeParameters
+                info.Parameters
+                info.Attributes
+                info.Type
+        | FSharpMember.StaticMember info ->
+            key info.Name true info.TypeParameters info.Parameters info.Attributes info.Type
         | FSharpMember.Property _ -> None
 
     let promoteLeadingOptional (fsharpMember: FSharpMember) =
@@ -822,7 +997,13 @@ let rec disambiguateOverloads (aliases: Aliases) (types: FSharpType list) : FSha
 
     let disambiguate (members: FSharpMember list) =
         let taken =
-            HashSet<string * bool * FSharpTypeParameter list * (FSharpType * bool) list>()
+            HashSet<
+                string *
+                bool *
+                FSharpTypeParameter list *
+                (FSharpType * bool) list *
+                FSharpType option
+             >()
 
         members
         |> List.choose (fun fsharpMember ->

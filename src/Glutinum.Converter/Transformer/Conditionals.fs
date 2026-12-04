@@ -556,7 +556,48 @@ let private expandSignature (state: State) (signature: Signature) : Signature li
             else
                 signature
 
-        overloads @ [ asWritten ] |> List.distinct
+        let inParameters =
+            signature.Parameters
+            |> List.exists (fun parameter ->
+                (tryFindConditional state own Set.empty parameter.Type).IsSome
+            )
+
+        // `parse<Raw extends boolean>(text, raw?: Raw): Raw extends true ? string : number`: no
+        // parameter tells the branch, the expected type of the result does
+        let returnOverloads =
+            if isTold || inParameters then
+                []
+            else
+                // A generic overload is ambiguous with a generic signature as written (FS0041)
+                (branches
+                 |> List.filter (fun (_, _, inferred) -> inferred.IsEmpty)
+                 |> List.map (fun (extends, result, _) ->
+                     if
+                         List.contains
+                             checkedName
+                             (GlueSubstitution.mentionedTypeParameters extends)
+                     then
+                         Map.empty, result
+                     else
+                         Map.ofList [ checkedName, extends ], result
+                 ))
+                @ [ Map.empty, elseType ]
+                |> List.choose (fun (substitutions, result) ->
+                    if
+                        result = GlueType.Primitive GluePrimitive.Never
+                        || mentionsConditional state result
+                    then
+                        None
+                    else
+                        Some
+                            { signature with
+                                ReturnType =
+                                    (signatureWith state checkedName result substitutions signature)
+                                        .ReturnType
+                            }
+                )
+
+        overloads @ [ asWritten ] @ returnOverloads |> List.distinct
 
 /// `...args: AnyRest` where `type AnyRest = [...args: any[]]` is a rest parameter of `any`
 let private restArray (state: State) (glueType: GlueType) =

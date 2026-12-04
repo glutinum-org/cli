@@ -61,6 +61,8 @@ type FSharpASTViewer =
             ]
 
         | FSharpAttribute.AllowNullLiteral -> ASTViewer.renderValueOnly "AllowNullLiteral"
+        | FSharpAttribute.AllowOverloadOnReturnType ->
+            ASTViewer.renderValueOnly "AllowOverloadOnReturnType"
         | FSharpAttribute.AutoOpen -> ASTViewer.renderValueOnly "AutoOpen"
         | FSharpAttribute.CompiledValue value ->
             ASTViewer.renderNode "CompiledValue" [

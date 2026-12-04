@@ -77,6 +77,7 @@ let private attributeToText (fsharpAttribute: FSharpAttribute) =
     | FSharpAttribute.Import(name, module_) -> $"[<Import(\"{name}\", \"{module_}\")>]"
     | FSharpAttribute.Erase -> "[<Erase>]"
     | FSharpAttribute.AllowNullLiteral -> "[<AllowNullLiteral>]"
+    | FSharpAttribute.AllowOverloadOnReturnType -> "[<AllowOverloadOnReturnType>]"
     | FSharpAttribute.StringEnum caseRules -> $"[<StringEnum({caseRulesToText caseRules})>]"
     | FSharpAttribute.EraseWithCaseRules caseRules -> $"[<Erase({caseRulesToText caseRules})>]"
     | FSharpAttribute.TypeScriptTaggedUnion(tagName, caseRules) ->

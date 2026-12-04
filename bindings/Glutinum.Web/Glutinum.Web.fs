@@ -71047,8 +71047,36 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/getEntriesByName)
         /// </summary>
+        [<AllowOverloadOnReturnType>]
         abstract member getEntriesByName:
             name: string * ?``type``: string -> Web.PerformanceEntryList
+
+        /// <summary>
+        /// The **<c>getEntriesByName()</c>** method returns an array of PerformanceEntry objects currently present in the performance timeline with the given name and type.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/getEntriesByName)
+        /// </summary>
+        [<AllowOverloadOnReturnType>]
+        abstract member getEntriesByName<'Overload> :
+            name: string * ``type``: string -> ResizeArray<Web.PerformanceMark>
+
+        /// <summary>
+        /// The **<c>getEntriesByName()</c>** method returns an array of PerformanceEntry objects currently present in the performance timeline with the given name and type.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/getEntriesByName)
+        /// </summary>
+        [<AllowOverloadOnReturnType>]
+        abstract member getEntriesByName<'Overload> :
+            name: string * ``type``: string -> ResizeArray<Web.PerformanceMeasure>
+
+        /// <summary>
+        /// The **<c>getEntriesByName()</c>** method returns an array of PerformanceEntry objects currently present in the performance timeline with the given name and type.
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Performance/getEntriesByName)
+        /// </summary>
+        [<AllowOverloadOnReturnType>]
+        abstract member getEntriesByName<'Overload> :
+            name: string * ``type``: string -> ResizeArray<Web.PerformanceResourceTiming>
 
         /// <summary>
         /// The **<c>getEntriesByType()</c>** method returns an array of PerformanceEntry objects currently present in the performance timeline for a given type.
@@ -71570,8 +71598,36 @@ module Web =
         ///
         /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserverEntryList/getEntriesByName)
         /// </summary>
+        [<AllowOverloadOnReturnType>]
         abstract member getEntriesByName:
             name: string * ?``type``: string -> Web.PerformanceEntryList
+
+        /// <summary>
+        /// The **<c>getEntriesByName()</c>** method of the PerformanceObserverEntryList interface returns a list of explicitly observed PerformanceEntry objects for a given name and entryType. The list's members are determined by the set of entry types specified in the call to the observe() method. The list is available in the observer's callback function (as the first parameter in the callback).
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserverEntryList/getEntriesByName)
+        /// </summary>
+        [<AllowOverloadOnReturnType>]
+        abstract member getEntriesByName<'Overload> :
+            name: string * ``type``: string -> ResizeArray<Web.PerformanceMark>
+
+        /// <summary>
+        /// The **<c>getEntriesByName()</c>** method of the PerformanceObserverEntryList interface returns a list of explicitly observed PerformanceEntry objects for a given name and entryType. The list's members are determined by the set of entry types specified in the call to the observe() method. The list is available in the observer's callback function (as the first parameter in the callback).
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserverEntryList/getEntriesByName)
+        /// </summary>
+        [<AllowOverloadOnReturnType>]
+        abstract member getEntriesByName<'Overload> :
+            name: string * ``type``: string -> ResizeArray<Web.PerformanceMeasure>
+
+        /// <summary>
+        /// The **<c>getEntriesByName()</c>** method of the PerformanceObserverEntryList interface returns a list of explicitly observed PerformanceEntry objects for a given name and entryType. The list's members are determined by the set of entry types specified in the call to the observe() method. The list is available in the observer's callback function (as the first parameter in the callback).
+        ///
+        /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/PerformanceObserverEntryList/getEntriesByName)
+        /// </summary>
+        [<AllowOverloadOnReturnType>]
+        abstract member getEntriesByName<'Overload> :
+            name: string * ``type``: string -> ResizeArray<Web.PerformanceResourceTiming>
 
         /// <summary>
         /// The **<c>getEntriesByType()</c>** method of the PerformanceObserverEntryList returns a list of explicitly observed performance entry objects for a given performance entry type. The list's members are determined by the set of entry types specified in the call to the observe() method. The list is available in the observer's callback function (as the first parameter in the callback).
