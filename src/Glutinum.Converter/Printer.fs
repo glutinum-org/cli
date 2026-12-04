@@ -996,6 +996,7 @@ let private printUnion (printer: Printer) (unionInfo: FSharpUnion) =
     |> List.iter (fun constant ->
         printer.Write(
             $"static member inline {constant.Name}: {unionInfo.Name} = {unionInfo.Name}.{constant.Case} {constant.Value}"
+                .TrimEnd()
         )
 
         printer.NewLine

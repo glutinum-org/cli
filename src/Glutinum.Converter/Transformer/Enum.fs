@@ -47,11 +47,28 @@ let transformEnum (glueEnum: GlueEnum) : FSharpType =
         |> FSharpType.Enum
 
     | [], stringValues ->
+        let valueOf (glueMember: GlueEnumMember) =
+            match glueMember.Value with
+            | GlueLiteral.String value -> value
+            | _ -> failwith "Should not happen"
+
+        // `Latest = "esnext"` next to `ESNext = "esnext"`: Fable rejects two cases compiled to the
+        // same string (FABLE0121), the later one is an alias of the first
+        let cases, aliases =
+            stringValues
+            |> List.distinctBy (fun glueMember -> glueMember.Name)
+            |> List.fold
+                (fun (cases: GlueEnumMember list, aliases) glueMember ->
+                    match
+                        cases |> List.tryFind (fun case -> valueOf case = valueOf glueMember)
+                    with
+                    | Some case -> cases, aliases @ [ glueMember, case ]
+                    | None -> cases @ [ glueMember ], aliases
+                )
+                ([], [])
+
         let transformMembers (glueMember: GlueEnumMember) : FSharpUnionCase =
-            let caseValue =
-                match glueMember.Value with
-                | GlueLiteral.String value -> value
-                | _ -> failwith "Should not happen"
+            let caseValue = valueOf glueMember
 
             let caseName = Naming.sanitizeTypeName glueMember.Name
 
@@ -74,10 +91,18 @@ let transformEnum (glueEnum: GlueEnum) : FSharpType =
                     FSharpAttribute.StringEnum CaseRules.None
                 ]
             Name = Naming.sanitizeTypeName glueEnum.Name
-            Cases = stringValues |> List.map transformMembers |> List.distinct
+            Cases = cases |> List.map transformMembers |> List.distinct
             IsOptional = false
             TypeParameters = []
-            Constants = []
+            Constants =
+                aliases
+                |> List.map (fun (alias, case) ->
+                    {
+                        Name = Naming.sanitizeTypeName alias.Name
+                        Case = Naming.sanitizeTypeName case.Name
+                        Value = ""
+                    }
+                )
             Conversions = []
         }
         |> FSharpType.Union

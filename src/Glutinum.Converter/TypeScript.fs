@@ -6891,11 +6891,11 @@ module Ts =
             type ModuleResolutionKind =
                 | [<CompiledName("classic")>] Classic
                 | [<CompiledName("node")>] Node
-                | [<CompiledName("node")>] NodeJs
                 | [<CompiledName("node10")>] Node10
                 | [<CompiledName("node16")>] Node16
                 | [<CompiledName("nodenext")>] NodeNext
                 | [<CompiledName("bundler")>] Bundler
+                static member inline NodeJs: ModuleResolutionKind = ModuleResolutionKind.Node
 
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
@@ -6922,8 +6922,8 @@ module Ts =
                 | [<CompiledName("es2025")>] ES2025
                 | [<CompiledName("esnext")>] ESNext
                 | [<CompiledName("json")>] JSON
-                | [<CompiledName("esnext")>] Latest
-                | [<CompiledName("es2025")>] LatestStandard
+                static member inline Latest: ScriptTarget = ScriptTarget.ESNext
+                static member inline LatestStandard: ScriptTarget = ScriptTarget.ES2025
 
             module Message =
 
