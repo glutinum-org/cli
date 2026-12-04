@@ -306,6 +306,21 @@ let private readTypeReference (reader: ITypeScriptReader) (typeNode: Ts.TypeNode
                 | glueType -> glueType
 
             reader.ReadTypeNode typeReferenceNode.typeArguments.Value.[0] |> awaited
+        | "NonNullable" when typeReferenceNode.typeArguments.IsSome ->
+            match reader.ReadTypeNode typeReferenceNode.typeArguments.Value.[0] with
+            | GlueType.Union(GlueTypeUnion cases) ->
+                match
+                    cases
+                    |> List.filter (
+                        function
+                        | GlueType.Primitive(GluePrimitive.Null | GluePrimitive.Undefined)
+                        | GlueType.Literal GlueLiteral.Null -> false
+                        | _ -> true
+                    )
+                with
+                | [ single ] -> single
+                | cases -> GlueType.Union(GlueTypeUnion cases)
+            | glueType -> glueType
         | _ -> readTypeReference true
     else
         readTypeReference (isFromEsLib symbolOpt)
