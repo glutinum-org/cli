@@ -13,9 +13,9 @@
       },
       "FSharp.Core": {
         "type": "Direct",
-        "requested": "[10.1.400, )",
-        "resolved": "10.1.400",
-        "contentHash": "H9wlZ/tWgNp+Q4WQ5aUSi3XOBXrL6z+UkR0PNeyDFyoZR3c3PbtA21B9FqlthrhEwQ6f5AtQV0JLhBBDqjjscw=="
+        "requested": "[11.0.101, )",
+        "resolved": "11.0.101",
+        "contentHash": "XL1wfb0gujXAtnJfO7rYfxKgwufCiT8aOKqGoqKB83oxRAZ9+yiNWXinHO4x9StYuunTl/AH8eERc0hv7UXJVQ=="
       },
       "Nacara.Core": {
         "type": "Direct",
@@ -63,12 +63,12 @@
       },
       "Nacara.Plugin.FSharpApi": {
         "type": "Direct",
-        "requested": "[1.0.0-beta.6, )",
-        "resolved": "1.0.0-beta.6",
-        "contentHash": "h1w/bkr5CCsr8a7QzMaamOJpBagCNgHd7khHLCczSNldXb+AB3QUmLNH2BWCOiZUSDkIB4wSh7+iuJDPBqnaOA==",
+        "requested": "[1.0.0-beta.7, )",
+        "resolved": "1.0.0-beta.7",
+        "contentHash": "mcrxRF+uWmyJdhsDAu2YwSG0V8na0bc8zbZV5U82XGFrAtiSAQVUBJnO5OBkM+xD+CHMF4Tn3Kpn4Vf3iccesg==",
         "dependencies": {
-          "FSharp.Compiler.Service": "43.12.400",
-          "FSharp.Core": "10.1.400",
+          "FSharp.Compiler.Service": "43.13.101",
+          "FSharp.Core": "11.0.101",
           "Nacara.Core": "2.0.0-beta.7"
         }
       },
@@ -135,10 +135,10 @@
       },
       "FSharp.Compiler.Service": {
         "type": "Transitive",
-        "resolved": "43.12.400",
-        "contentHash": "Ydo8HRHMewaGL6N1jFwFunI6aqyrv0Ndy1en3tT2jq3rGEDX53H2xqihD6mvbuIODB9TtLZi5hB2BZa2nVDnXg==",
+        "resolved": "43.13.101",
+        "contentHash": "3lOIwtUG85qbGzTBht8Ui2DJaGaGwzPDi4Mb7OVPQsQBG1EZ0yZo+Lz9iwBsZyo1dTTxYYi8JcE0ZmBrK/6qRw==",
         "dependencies": {
-          "FSharp.Core": "[10.1.400]"
+          "FSharp.Core": "[11.0.101]"
         }
       },
       "Markdig": {
