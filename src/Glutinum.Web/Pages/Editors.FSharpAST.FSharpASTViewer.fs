@@ -61,6 +61,11 @@ type FSharpASTViewer =
             ]
 
         | FSharpAttribute.AllowNullLiteral -> ASTViewer.renderValueOnly "AllowNullLiteral"
+        | FSharpAttribute.AutoOpen -> ASTViewer.renderValueOnly "AutoOpen"
+        | FSharpAttribute.CompiledValue value ->
+            ASTViewer.renderNode "CompiledValue" [
+                ASTViewer.renderKeyValue "Value" (sprintf "%A" value)
+            ]
 
         | FSharpAttribute.StringEnum caseRules ->
             ASTViewer.renderNode "StringEnum" [
