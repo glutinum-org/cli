@@ -515,6 +515,21 @@ type GlueASTViewer =
                 ]
                 context
 
+        | GlueType.Specialization specialization ->
+            ASTViewer.renderNode
+                "Specialization"
+                [
+                    ASTViewer.renderKeyValue "Id" specialization.Id
+                    ASTViewer.renderKeyValue "Name" (specialization.Name |> Option.defaultValue "")
+                    specialization.References
+                    |> List.map GlueASTViewer.GlueType
+                    |> ASTViewer.renderNode "References"
+                    specialization.Members
+                    |> List.map GlueASTViewer.GlueMember
+                    |> ASTViewer.renderNode "Members"
+                ]
+                context
+
         | GlueType.ConditionalType conditionalType ->
             ASTViewer.renderNode
                 "ConditionalType"

@@ -32,6 +32,7 @@
     <Compile Include="Reader/Deferred.fs" />
     <Compile Include="Reader/UtilityType.fs" />
     <Compile Include="Reader/IntersectionTypeNode.fs" />
+    <Compile Include="Reader/Specialization.fs" />
     <Compile Include="Reader/ExpressionWithTypeArguments.fs" />
     <Compile Include="Reader/ConditionalTypeNode.fs" />
     <Compile Include="Reader/TypeNode.fs" />

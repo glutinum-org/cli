@@ -210056,9 +210056,98 @@ module Node =
             /// Called when the pipeline is fully done.
             /// </param>
             [<ImportDefault("node:stream"); Emit("$0.pipeline($1...)")>]
+            static member pipeline<'S>
+                (
+                    source: 'S,
+                    destination: Node.NodeJS.WritableStream,
+                    callback: Node.stream.Stream_.PipelineCallback<Node.NodeJS.WritableStream>
+                )
+                : Node.NodeJS.WritableStream
+                =
+                nativeOnly
+
+            /// <summary>
+            /// A module method to pipe between streams and generators forwarding errors and
+            /// properly cleaning up and provide a callback when the pipeline is complete.
+            ///
+            /// <code lang="js">
+            /// import { pipeline } from 'node:stream';
+            /// import fs from 'node:fs';
+            /// import zlib from 'node:zlib';
+            ///
+            /// // Use the pipeline API to easily pipe a series of streams
+            /// // together and get notified when the pipeline is fully done.
+            ///
+            /// // A pipeline to gzip a potentially huge tar file efficiently:
+            ///
+            /// pipeline(
+            ///   fs.createReadStream('archive.tar'),
+            ///   zlib.createGzip(),
+            ///   fs.createWriteStream('archive.tar.gz'),
+            ///   (err) => {
+            ///     if (err) {
+            ///       console.error('Pipeline failed.', err);
+            ///     } else {
+            ///       console.log('Pipeline succeeded.');
+            ///     }
+            ///   },
+            /// );
+            /// </code>
+            ///
+            /// The <c>pipeline</c> API provides a [<c>promise version</c>](https://nodejs.org/docs/latest-v26.x/api/stream.html#streampipelinesource-transforms-destination-options).
+            ///
+            /// <c>stream.pipeline()</c> will call <c>stream.destroy(err)</c> on all streams except:
+            ///
+            /// * <c>Readable</c> streams which have emitted <c>'end'</c> or <c>'close'</c>.
+            /// * <c>Writable</c> streams which have emitted <c>'finish'</c> or <c>'close'</c>.
+            ///
+            /// <c>stream.pipeline()</c> leaves dangling event listeners on the streams
+            /// after the <c>callback</c> has been invoked. In the case of reuse of streams after
+            /// failure, this can cause event listener leaks and swallowed errors. If the last
+            /// stream is readable, dangling event listeners will be removed so that the last
+            /// stream can be consumed later.
+            ///
+            /// <c>stream.pipeline()</c> closes all the streams when an error is raised.
+            /// The <c>IncomingRequest</c> usage with <c>pipeline</c> could lead to an unexpected behavior
+            /// once it would destroy the socket without sending the expected response.
+            /// See the example below:
+            ///
+            /// <c></c><c>js
+            /// import fs from 'node:fs';
+            /// import http from 'node:http';
+            /// import { pipeline } from 'node:stream';
+            ///
+            /// const server = http.createServer((req, res) => {
+            ///   const fileStream = fs.createReadStream('./fileNotExist.txt');
+            ///   pipeline(fileStream, res, (err) => {
+            ///     if (err) {
+            ///       console.log(err); // No such file
+            ///       // this message can't be sent once </c>pipeline<c> already destroyed the socket
+            ///       return res.end('error!!!');
+            ///     }
+            ///   });
+            /// });
+            /// </c><c></c>
+            /// </summary>
+            /// <param name="callback">
+            /// Called when the pipeline is fully done.
+            /// </param>
+            [<ImportDefault("node:stream"); Emit("$0.pipeline($1...)")>]
             static member pipeline<'S, 'D>
                 (source: 'S, destination: 'D, callback: Node.stream.Stream_.PipelineCallback<'D>)
                 : obj
+                =
+                nativeOnly
+
+            [<ImportDefault("node:stream"); Emit("$0.pipeline($1...)")>]
+            static member pipeline<'S, 'T>
+                (
+                    source: 'S,
+                    transform: 'T,
+                    destination: Node.NodeJS.WritableStream,
+                    callback: Node.stream.Stream_.PipelineCallback<Node.NodeJS.WritableStream>
+                )
+                : Node.NodeJS.WritableStream
                 =
                 nativeOnly
 
@@ -210071,6 +210160,19 @@ module Node =
                     callback: Node.stream.Stream_.PipelineCallback<'D>
                 )
                 : obj
+                =
+                nativeOnly
+
+            [<ImportDefault("node:stream"); Emit("$0.pipeline($1...)")>]
+            static member pipeline<'S, 'T1, 'T2>
+                (
+                    source: 'S,
+                    transform1: 'T1,
+                    transform2: 'T2,
+                    destination: Node.NodeJS.WritableStream,
+                    callback: Node.stream.Stream_.PipelineCallback<Node.NodeJS.WritableStream>
+                )
+                : Node.NodeJS.WritableStream
                 =
                 nativeOnly
 
@@ -210088,6 +210190,20 @@ module Node =
                 nativeOnly
 
             [<ImportDefault("node:stream"); Emit("$0.pipeline($1...)")>]
+            static member pipeline<'S, 'T1, 'T2, 'T3>
+                (
+                    source: 'S,
+                    transform1: 'T1,
+                    transform2: 'T2,
+                    transform3: 'T3,
+                    destination: Node.NodeJS.WritableStream,
+                    callback: Node.stream.Stream_.PipelineCallback<Node.NodeJS.WritableStream>
+                )
+                : Node.NodeJS.WritableStream
+                =
+                nativeOnly
+
+            [<ImportDefault("node:stream"); Emit("$0.pipeline($1...)")>]
             static member pipeline<'S, 'T1, 'T2, 'T3, 'D>
                 (
                     source: 'S,
@@ -210098,6 +210214,21 @@ module Node =
                     callback: Node.stream.Stream_.PipelineCallback<'D>
                 )
                 : obj
+                =
+                nativeOnly
+
+            [<ImportDefault("node:stream"); Emit("$0.pipeline($1...)")>]
+            static member pipeline<'S, 'T1, 'T2, 'T3, 'T4>
+                (
+                    source: 'S,
+                    transform1: 'T1,
+                    transform2: 'T2,
+                    transform3: 'T3,
+                    transform4: 'T4,
+                    destination: Node.NodeJS.WritableStream,
+                    callback: Node.stream.Stream_.PipelineCallback<Node.NodeJS.WritableStream>
+                )
+                : Node.NodeJS.WritableStream
                 =
                 nativeOnly
 
@@ -210888,11 +211019,92 @@ module Node =
                 /// Called when the pipeline is fully done.
                 /// </param>
                 [<Emit("$0.pipeline($1...)")>]
+                abstract member pipeline<'S> :
+                    source: 'S *
+                    destination: Node.NodeJS.WritableStream *
+                    callback: Node.stream.Stream_.PipelineCallback<Node.NodeJS.WritableStream> ->
+                        Node.NodeJS.WritableStream
+
+                /// <summary>
+                /// A module method to pipe between streams and generators forwarding errors and
+                /// properly cleaning up and provide a callback when the pipeline is complete.
+                ///
+                /// <code lang="js">
+                /// import { pipeline } from 'node:stream';
+                /// import fs from 'node:fs';
+                /// import zlib from 'node:zlib';
+                ///
+                /// // Use the pipeline API to easily pipe a series of streams
+                /// // together and get notified when the pipeline is fully done.
+                ///
+                /// // A pipeline to gzip a potentially huge tar file efficiently:
+                ///
+                /// pipeline(
+                ///   fs.createReadStream('archive.tar'),
+                ///   zlib.createGzip(),
+                ///   fs.createWriteStream('archive.tar.gz'),
+                ///   (err) => {
+                ///     if (err) {
+                ///       console.error('Pipeline failed.', err);
+                ///     } else {
+                ///       console.log('Pipeline succeeded.');
+                ///     }
+                ///   },
+                /// );
+                /// </code>
+                ///
+                /// The <c>pipeline</c> API provides a [<c>promise version</c>](https://nodejs.org/docs/latest-v26.x/api/stream.html#streampipelinesource-transforms-destination-options).
+                ///
+                /// <c>stream.pipeline()</c> will call <c>stream.destroy(err)</c> on all streams except:
+                ///
+                /// * <c>Readable</c> streams which have emitted <c>'end'</c> or <c>'close'</c>.
+                /// * <c>Writable</c> streams which have emitted <c>'finish'</c> or <c>'close'</c>.
+                ///
+                /// <c>stream.pipeline()</c> leaves dangling event listeners on the streams
+                /// after the <c>callback</c> has been invoked. In the case of reuse of streams after
+                /// failure, this can cause event listener leaks and swallowed errors. If the last
+                /// stream is readable, dangling event listeners will be removed so that the last
+                /// stream can be consumed later.
+                ///
+                /// <c>stream.pipeline()</c> closes all the streams when an error is raised.
+                /// The <c>IncomingRequest</c> usage with <c>pipeline</c> could lead to an unexpected behavior
+                /// once it would destroy the socket without sending the expected response.
+                /// See the example below:
+                ///
+                /// <c></c><c>js
+                /// import fs from 'node:fs';
+                /// import http from 'node:http';
+                /// import { pipeline } from 'node:stream';
+                ///
+                /// const server = http.createServer((req, res) => {
+                ///   const fileStream = fs.createReadStream('./fileNotExist.txt');
+                ///   pipeline(fileStream, res, (err) => {
+                ///     if (err) {
+                ///       console.log(err); // No such file
+                ///       // this message can't be sent once </c>pipeline<c> already destroyed the socket
+                ///       return res.end('error!!!');
+                ///     }
+                ///   });
+                /// });
+                /// </c><c></c>
+                /// </summary>
+                /// <param name="callback">
+                /// Called when the pipeline is fully done.
+                /// </param>
+                [<Emit("$0.pipeline($1...)")>]
                 abstract member pipeline<'S, 'D> :
                     source: 'S *
                     destination: 'D *
                     callback: Node.stream.Stream_.PipelineCallback<'D> ->
                         obj
+
+                [<Emit("$0.pipeline($1...)")>]
+                abstract member pipeline<'S, 'T> :
+                    source: 'S *
+                    transform: 'T *
+                    destination: Node.NodeJS.WritableStream *
+                    callback: Node.stream.Stream_.PipelineCallback<Node.NodeJS.WritableStream> ->
+                        Node.NodeJS.WritableStream
 
                 [<Emit("$0.pipeline($1...)")>]
                 abstract member pipeline<'S, 'T, 'D> :
@@ -210901,6 +211113,15 @@ module Node =
                     destination: 'D *
                     callback: Node.stream.Stream_.PipelineCallback<'D> ->
                         obj
+
+                [<Emit("$0.pipeline($1...)")>]
+                abstract member pipeline<'S, 'T1, 'T2> :
+                    source: 'S *
+                    transform1: 'T1 *
+                    transform2: 'T2 *
+                    destination: Node.NodeJS.WritableStream *
+                    callback: Node.stream.Stream_.PipelineCallback<Node.NodeJS.WritableStream> ->
+                        Node.NodeJS.WritableStream
 
                 [<Emit("$0.pipeline($1...)")>]
                 abstract member pipeline<'S, 'T1, 'T2, 'D> :
@@ -210912,6 +211133,16 @@ module Node =
                         obj
 
                 [<Emit("$0.pipeline($1...)")>]
+                abstract member pipeline<'S, 'T1, 'T2, 'T3> :
+                    source: 'S *
+                    transform1: 'T1 *
+                    transform2: 'T2 *
+                    transform3: 'T3 *
+                    destination: Node.NodeJS.WritableStream *
+                    callback: Node.stream.Stream_.PipelineCallback<Node.NodeJS.WritableStream> ->
+                        Node.NodeJS.WritableStream
+
+                [<Emit("$0.pipeline($1...)")>]
                 abstract member pipeline<'S, 'T1, 'T2, 'T3, 'D> :
                     source: 'S *
                     transform1: 'T1 *
@@ -210920,6 +211151,17 @@ module Node =
                     destination: 'D *
                     callback: Node.stream.Stream_.PipelineCallback<'D> ->
                         obj
+
+                [<Emit("$0.pipeline($1...)")>]
+                abstract member pipeline<'S, 'T1, 'T2, 'T3, 'T4> :
+                    source: 'S *
+                    transform1: 'T1 *
+                    transform2: 'T2 *
+                    transform3: 'T3 *
+                    transform4: 'T4 *
+                    destination: Node.NodeJS.WritableStream *
+                    callback: Node.stream.Stream_.PipelineCallback<Node.NodeJS.WritableStream> ->
+                        Node.NodeJS.WritableStream
 
                 [<Emit("$0.pipeline($1...)")>]
                 abstract member pipeline<'S, 'T1, 'T2, 'T3, 'T4, 'D> :

@@ -61,6 +61,35 @@ A type annotation in a pattern, `let! (soa: SoaRecord) = ...`, does not select a
 
 These overloads need Fable 6 and FSharp.Core 11.
 
+## Overloads per argument type
+
+A generic function whose return type is a conditional type on the type of a parameter gets one overload per type the conditional tests, and a generic overload for the other types.
+
+```ts
+type Matchers<T> = T extends Page ? PageAssertions : T extends Locator ? LocatorAssertions : GenericAssertions;
+
+declare function expect<T>(actual: T): Matchers<T>;
+```
+
+```fsharp
+static member expect (actual: Page) : PageAssertions = nativeOnly
+static member expect (actual: Locator) : LocatorAssertions = nativeOnly
+static member expect<'T> (actual: 'T) : GenericAssertions = nativeOnly
+```
+
+F# calls the overload of the argument type. Other arguments call the generic overload.
+
+A tested type that comes after one of its base types is never taken, and it gets no overload.
+
+When the result is not a single interface, it is a type named after the conditional type and the tested type, such as `MakeMatchersOfLocator`. A member of the result that is the same conditional type, such as `not`, refers back to that type:
+
+```fsharp
+expect.Invoke(locator).not.toBeVisible ()
+expect.Invoke(promise).resolves.not.toBe 0
+```
+
+The parameter must be required and must not be a rest parameter.
+
 ## Interfaces and classes
 
 Both become an F# interface with abstract members. A property is `with get, set`, a method is a member with named parameters.

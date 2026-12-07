@@ -887,6 +887,43 @@ let private transformIntersectionOfReferences
 
         mappedReference context name typeParameterNames
 
+let private transformSpecialization
+    (context: TransformContext)
+    (specialization: GlueSpecialization)
+    : FSharpType
+    =
+    let reference (name: string) =
+        ({ Name = name; TypeParameters = [] }: FSharpMapped) |> FSharpType.Mapped
+
+    match context.TypeLiteralsMemory.TryReference(specialization.Id, context.Root) with
+    | Some name -> reference name
+    | None ->
+        let scope =
+            match specialization.Name with
+            | Some name -> context.PushScope name
+            | None -> context
+
+        let name = scope.NewTypeName()
+
+        context.TypeLiteralsMemory.Remember(
+            specialization.Id,
+            context.Root,
+            scope.ReferenceName name
+        )
+
+        let bases = inheritableBases scope specialization.References
+
+        anonymousInterface
+            scope
+            name
+            []
+            (TransformMembers.toFSharpMember scope specialization.Members)
+            (bases |> List.map (transformType scope))
+        |> FSharpType.Interface
+        |> scope.ExposeType
+
+        reference (scope.ReferenceName name)
+
 let private transformIntersectionType
     (context: TransformContext)
     (members: GlueMember list)
@@ -1225,6 +1262,8 @@ let rec private transformType (context: TransformContext) (glueType: GlueType) :
 
     | GlueType.IntersectionOfReferences(references, members) ->
         transformIntersectionOfReferences context references members
+
+    | GlueType.Specialization specialization -> transformSpecialization context specialization
 
     | GlueType.IntersectionType members -> transformIntersectionType context members
 
@@ -4493,7 +4532,8 @@ let private transformTypeAliasDeclaration
             | GlueType.ConstructorType constructSignature ->
                 aliasOfConstructorType scope constructSignature
 
-            | GlueType.ClassConstructor _ -> transformType context aliasType |> aliasOf scope
+            | GlueType.ClassConstructor _
+            | GlueType.Specialization _ -> transformType context aliasType |> aliasOf scope
 
             | GlueType.ReadOnly(GlueType.Array _ as glueType) ->
                 transformReadOnlyModifier context glueType |> aliasOf scope
@@ -5080,6 +5120,7 @@ let private transformToFsharp
         | GlueType.ReadOnly _
         | GlueType.ConditionalType _
         | GlueType.IntersectionOfReferences _
+        | GlueType.Specialization _
         | GlueType.ThisType _ -> FSharpType.Discard |> List.singleton
     )
 

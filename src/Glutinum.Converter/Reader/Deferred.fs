@@ -191,7 +191,7 @@ let rec private mentionsBoundTypeParameter
 /// The type node with the bound type parameters replaced by their binding. The nodes rebuilt
 /// are made parse tree nodes of the same place: the checker resolves a synthesized node to the
 /// node it was made from, and the names keep their own scope.
-let rec private substituteBoundTypeParameters
+let rec substituteBoundTypeParameters
     (bindings: Map<string, Ts.TypeNode>)
     (typeNode: Ts.TypeNode)
     : Ts.TypeNode

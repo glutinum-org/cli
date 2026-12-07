@@ -67,7 +67,7 @@ let readModuleDeclaration
 
                             namedExports.elements |> Seq.toList |> List.map reader.ReadNode
                         | _ -> []
-                    | _ -> [ reader.ReadNode statement ]
+                    | _ -> reader.ReadStatement statement
                 )
                 |> Some
 

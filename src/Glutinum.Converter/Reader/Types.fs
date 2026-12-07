@@ -449,6 +449,10 @@ type ITypeScriptReader =
 
     abstract ReadDeclaration: declaration: Ts.Declaration -> GlueMember
 
+    abstract ReadMembers: declarations: Ts.Declaration list -> GlueMember list
+
+    abstract ReadStatement: statement: Ts.Node -> GlueType list
+
     abstract ReadUnionTypeNode: unionType: Ts.UnionTypeNode -> GlueType
 
     abstract ReadTypeOperatorNode: node: Ts.TypeOperatorNode -> GlueType

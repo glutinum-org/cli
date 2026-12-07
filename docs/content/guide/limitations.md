@@ -8,7 +8,7 @@ Some TypeScript types have no F# equivalent. Glutinum generates `obj` for them r
 
 ### Conditional types the arguments do not decide
 
-`T extends string ? A : B` is resolved when `T` is known, when its default decides it, or when both branches are the same type. A conditional whose result depends on a type parameter of the caller is `obj`. When the conditional is the return type, each branch without `infer` is also an [overload chosen by the expected type](reading-the-output.md#overloads-that-differ-by-their-result).
+`T extends string ? A : B` is resolved when `T` is known, when its default decides it, or when both branches are the same type. A conditional whose result depends on a type parameter of the caller is `obj`. When the conditional is the return type, each branch without `infer` is also an [overload chosen by the expected type](reading-the-output.md#overloads-that-differ-by-their-result). When the type parameter is the type of a parameter, each tested type is an [overload chosen by the argument type](reading-the-output.md#overloads-per-argument-type).
 
 ### Mapped types over a type parameter
 
@@ -31,6 +31,10 @@ All four are `obj`.
 ### Partially generic overloads
 
 A method with a defaulted type parameter, `get<T = Element>(selector: string): T`, gets a non-generic overload with the default applied. A method whose type parameters are only partly defaulted gets no such overload, because F# cannot choose between two generic overloads when an optional argument is omitted.
+
+### Type parameters of the enclosing type in overloads per argument type
+
+An [overload per argument type](reading-the-output.md#overloads-per-argument-type) applies the defaults of the type parameters of its interface or class. Members that a type parameter adds are not in the result. For example, the matchers that `expect.extend` adds to Playwright's `Expect<ExtendedMatchers>` are not in `MakeMatchersOfLocator`. Use `unbox` to call them.
 
 ### `this` parameters
 

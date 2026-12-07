@@ -116,6 +116,32 @@ let private readIntersectionConstituents
                    && declaration.kind = Ts.SyntaxKind.MethodDeclaration
            )
 
+    // The signature of `IRouterHandler<this>` is the declared one with `T` substituted
+    let readSynthesizedSignature (signature: Ts.Signature) =
+        let flags = typeNodeBuilderFlags
+
+        let synthesized: Ts.Node option =
+            checker?signatureToSignatureDeclaration (
+                signature,
+                Ts.SyntaxKind.CallSignature,
+                typeNode,
+                flags
+            )
+
+        match synthesized with
+        | Some declaration ->
+            // The type parameters of the signature enclose the callbacks of its
+            // parameters, the intersection encloses the signature
+            declaration?parent <- typeNode
+            let previousContext = reader.SyntheticContext
+            reader.SyntheticContext <- Some declaration
+
+            try
+                Some(reader.ReadDeclaration(declaration :?> Ts.Declaration))
+            finally
+                reader.SyntheticContext <- previousContext
+        | None -> None
+
     // `IRouterHandler<T> & ((...handlers: Handler[]) => T)`: the intersection is callable
     let callSignatures =
         if unionOrIntersectionType.isUnion () then
@@ -123,31 +149,24 @@ let private readIntersectionConstituents
         else
             checker.getSignaturesOfType (unionOrIntersectionType, Ts.SignatureKind.Call)
             |> Seq.toList
-            |> List.choose (fun signature ->
-                // The signature of `IRouterHandler<this>` is the declared one with `T` substituted
-                let flags = typeNodeBuilderFlags
+            |> List.collect (fun signature ->
+                let original: Ts.Node = !!signature.declaration
 
-                let synthesized: Ts.Node option =
-                    checker?signatureToSignatureDeclaration (
-                        signature,
-                        Ts.SyntaxKind.CallSignature,
-                        typeNode,
-                        flags
-                    )
+                let specialized =
+                    if
+                        not (isNull original)
+                        && original.kind = Ts.SyntaxKind.CallSignature
+                        && original.pos >= 0
+                    then
+                        match reader.ReadMembers [ original :?> Ts.Declaration ] with
+                        | _ :: _ :: _ as overloads -> Some overloads
+                        | _ -> None
+                    else
+                        None
 
-                match synthesized with
-                | Some declaration ->
-                    // The type parameters of the signature enclose the callbacks of its
-                    // parameters, the intersection encloses the signature
-                    declaration?parent <- typeNode
-                    let previousContext = reader.SyntheticContext
-                    reader.SyntheticContext <- Some declaration
-
-                    try
-                        Some(reader.ReadDeclaration(declaration :?> Ts.Declaration))
-                    finally
-                        reader.SyntheticContext <- previousContext
-                | None -> None
+                match specialized with
+                | Some overloads -> overloads
+                | None -> readSynthesizedSignature signature |> Option.toList
             )
 
     if hasUnsupportedProperties then

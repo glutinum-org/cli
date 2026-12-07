@@ -230,7 +230,7 @@ let private readStatements (reader: ITypeScriptReader) (sourceFile: Ts.SourceFil
             match reader.ReadNode statement with
             | GlueType.ModuleDeclaration moduleDeclaration -> moduleDeclaration.Types
             | glueType -> [ glueType ]
-        | _ -> [ reader.ReadNode statement ]
+        | _ -> reader.ReadStatement statement
     )
     |> dropShadowedReExports
 
