@@ -1,5 +1,5 @@
 ---
-last_commit_released: da1032000dabd907a1e9c97e7fdd5fa822d18f4a
+last_commit_released: 84e625c1ef0f6eff8435c9fee4124ef1a1d4c7a5
 name: Glutinum.Converter.CLI
 exclude:
   - src/Glutinum.Types/
@@ -17,6 +17,30 @@ updaters:
 All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## 1.0.0-beta.19 - 2026-12-07
+
+### 🚀 Features
+
+* Generate an overload per type a conditional return type tests ([54ecddc](https://github.com/glutinum-org/cli/commit/54ecddcf3508c4b7c31051c945fa66b2007f672c))
+* Specialize copied members and re-exported functions ([402f0d4](https://github.com/glutinum-org/cli/commit/402f0d489357fff0843899967459d254e561a8e4))
+* Share the types of an alias instantiation under the alias module ([28e25ba](https://github.com/glutinum-org/cli/commit/28e25baa016e86e01643e26c35df75689aba16cc))
+* Share the generic alias parts of an alias instantiation ([677c48f](https://github.com/glutinum-org/cli/commit/677c48f39ed1b5e197021deb33c46e4c79d70969))
+* Expose the Error constructor in Glutinum.Types ([9e46229](https://github.com/glutinum-org/cli/commit/9e462292bb8ff280284061b3b46881be76e96efa))
+* Inherit declared alias parts and name utility parts by their type ([c702be0](https://github.com/glutinum-org/cli/commit/c702be02f69b7d84d28b384996829cc775c68470))
+* Specialize function-typed variables and namespace exports ([e119c7f](https://github.com/glutinum-org/cli/commit/e119c7f300b4c99a78784165330981b1faba4fc8))
+* Keep the overloads and type parameters of an optional method ([84e625c](https://github.com/glutinum-org/cli/commit/84e625c1ef0f6eff8435c9fee4124ef1a1d4c7a5))
+
+### 🐞 Bug Fixes
+
+* Name, type parameters and identity of specialized types ([f8c8d67](https://github.com/glutinum-org/cli/commit/f8c8d67d75cf8047259854147c0a663d48fc1c3d))
+* Inherit Fable.Core interfaces and test DOM types in overloads ([39222fa](https://github.com/glutinum-org/cli/commit/39222fa5147ac78437e8c7230efcad60c07b2cfc))
+* Keep independent tested types and external interface bases ([aeec978](https://github.com/glutinum-org/cli/commit/aeec9786d0b28e134da856d79bb79399add53679))
+* Mapped type modifiers, imported interfaces and renamed exports ([0c3b98a](https://github.com/glutinum-org/cli/commit/0c3b98aa47cd284f6d51fec7a50721130836e7ed))
+* Read a Readonly union of tuples as the union ([95b45aa](https://github.com/glutinum-org/cli/commit/95b45aa1bca71fc7da960b76c92a69e94925008a))
+* Make the methods of Partial and optional class methods optional ([396c8cb](https://github.com/glutinum-org/cli/commit/396c8cb07c5a9e27fa987d0fcee92498e4ebd7a3))
+
+<strong><small>[View changes on Github](https://github.com/glutinum-org/cli/compare/da1032000dabd907a1e9c97e7fdd5fa822d18f4a..84e625c1ef0f6eff8435c9fee4124ef1a1d4c7a5)</small></strong>
 
 ## 1.0.0-beta.18 - 2026-12-07
 

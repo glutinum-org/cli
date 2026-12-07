@@ -1,5 +1,5 @@
 ---
-last_commit_released: da1032000dabd907a1e9c97e7fdd5fa822d18f4a
+last_commit_released: 84e625c1ef0f6eff8435c9fee4124ef1a1d4c7a5
 name: Glutinum.Node
 ---
 
@@ -12,6 +12,20 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 This changelog is generated using [EasyBuild.ShipIt](https://github.com/easybuild-org/EasyBuild.ShipIt).
 
 ⚠ Only edit the front matter metadata at the top of this file. All other changes will be overwritten when a new release is created.
+
+## 1.0.0-beta.15 - 2026-12-07
+
+### 🚀 Features
+
+* Generate an overload per type a conditional return type tests ([54ecddc](https://github.com/glutinum-org/cli/commit/54ecddcf3508c4b7c31051c945fa66b2007f672c))
+* Keep the overloads and type parameters of an optional method ([84e625c](https://github.com/glutinum-org/cli/commit/84e625c1ef0f6eff8435c9fee4124ef1a1d4c7a5))
+
+### 🐞 Bug Fixes
+
+* Mapped type modifiers, imported interfaces and renamed exports ([0c3b98a](https://github.com/glutinum-org/cli/commit/0c3b98aa47cd284f6d51fec7a50721130836e7ed))
+* Make the methods of Partial and optional class methods optional ([396c8cb](https://github.com/glutinum-org/cli/commit/396c8cb07c5a9e27fa987d0fcee92498e4ebd7a3))
+
+<strong><small>[View changes on Github](https://github.com/glutinum-org/cli/compare/da1032000dabd907a1e9c97e7fdd5fa822d18f4a..84e625c1ef0f6eff8435c9fee4124ef1a1d4c7a5)</small></strong>
 
 ## 1.0.0-beta.14 - 2026-12-07
 
