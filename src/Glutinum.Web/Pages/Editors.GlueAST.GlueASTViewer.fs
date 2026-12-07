@@ -504,14 +504,18 @@ type GlueASTViewer =
                 ]
                 context
 
-        | GlueType.IntersectionOfReferences(references, members) ->
+        | GlueType.IntersectionOfReferences intersection ->
             ASTViewer.renderNode
                 "IntersectionOfReferences"
                 [
-                    references
+                    ASTViewer.renderKeyValueOption "Id" id intersection.Id
+                    ASTViewer.renderKeyValueOption "Name" id intersection.Name
+                    intersection.References
                     |> List.map GlueASTViewer.GlueType
                     |> ASTViewer.renderNode "References"
-                    members |> List.map GlueASTViewer.GlueMember |> ASTViewer.renderNode "Members"
+                    intersection.Members
+                    |> List.map GlueASTViewer.GlueMember
+                    |> ASTViewer.renderNode "Members"
                 ]
                 context
 
@@ -519,21 +523,6 @@ type GlueASTViewer =
             ASTViewer.renderNode
                 "SpecializationReference"
                 [ ASTViewer.renderKeyValue "Id" id ]
-                context
-
-        | GlueType.Specialization specialization ->
-            ASTViewer.renderNode
-                "Specialization"
-                [
-                    ASTViewer.renderKeyValue "Id" specialization.Id
-                    ASTViewer.renderKeyValueOption "Name" id specialization.Name
-                    specialization.References
-                    |> List.map GlueASTViewer.GlueType
-                    |> ASTViewer.renderNode "References"
-                    specialization.Members
-                    |> List.map GlueASTViewer.GlueMember
-                    |> ASTViewer.renderNode "Members"
-                ]
                 context
 
         | GlueType.ConditionalType conditionalType ->

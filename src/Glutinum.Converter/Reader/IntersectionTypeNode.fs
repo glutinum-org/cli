@@ -257,7 +257,13 @@ let private readIntersectionConstituents
             references |> List.filter (fun reference -> not (reference = GlueType.Discard))
 
         if not inheritable.IsEmpty && inheritable |> List.forall isReference then
-            GlueType.IntersectionOfReferences(inheritable, literalMembers)
+            GlueType.IntersectionOfReferences
+                {
+                    Id = None
+                    Name = None
+                    References = inheritable
+                    Members = literalMembers
+                }
         else
             GlueType.Primitive GluePrimitive.Any
     else

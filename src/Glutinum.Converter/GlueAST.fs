@@ -362,11 +362,11 @@ type GlueIndexedAccessType =
         ObjectType: GlueType
     }
 
-/// One instantiation of a generic type the checker resolved, a `SpecializationReference` inside
-/// its members refers back to it through `Id`
-type GlueSpecialization =
+/// `Id` is set for one instantiation of a generic type the checker resolved, a
+/// `SpecializationReference` inside its members refers back to it through `Id`
+type GlueIntersectionOfReferences =
     {
-        Id: string
+        Id: string option
         Name: string option
         References: GlueType list
         Members: GlueMember list
@@ -402,8 +402,7 @@ type GlueType =
     | NamedTupleType of NamedTupleType
     | IntersectionType of GlueMember list
     /// An intersection F# can only express by inheriting each of its constituents
-    | IntersectionOfReferences of references: GlueType list * members: GlueMember list
-    | Specialization of GlueSpecialization
+    | IntersectionOfReferences of GlueIntersectionOfReferences
     | SpecializationReference of id: string
     | TypeLiteral of GlueTypeLiteral
     | OptionalType of GlueType
@@ -463,7 +462,6 @@ type GlueType =
         | TypeLiteral _
         | IntersectionType _
         | IntersectionOfReferences _
-        | Specialization _
         | SpecializationReference _
         | IndexedAccessType _
         | FunctionType _
@@ -516,7 +514,7 @@ type GlueType =
         | ReadOnly info -> info.TypeParameters
         | IntersectionType members ->
             members |> List.collect (fun memberInfo -> memberInfo.TypeParameters)
-        | IntersectionOfReferences(references, _) ->
+        | IntersectionOfReferences { Id = None; References = references } ->
             references |> List.collect (fun reference -> reference.TypeParameters)
         | UtilityType info -> info.TypeParameters
         | Unknown
@@ -533,7 +531,7 @@ type GlueType =
         | FileModule _
         | ReExport _
         | ConditionalType _
-        | Specialization _
+        | IntersectionOfReferences { Id = Some _ }
         | SpecializationReference _
         | ClassConstructor _
         | ConstructorType _ -> []
@@ -665,8 +663,11 @@ module GlueSubstitution =
                 }
         | GlueType.IntersectionType members ->
             GlueType.IntersectionType(members |> List.map (substituteMember substitutions))
-        | GlueType.IntersectionOfReferences(references, members) ->
-            GlueType.IntersectionOfReferences(references |> List.map substitute, members)
+        | GlueType.IntersectionOfReferences({ Id = None } as intersection) ->
+            GlueType.IntersectionOfReferences
+                { intersection with
+                    References = intersection.References |> List.map substitute
+                }
         | GlueType.TypeLiteral typeLiteral ->
             GlueType.TypeLiteral
                 { typeLiteral with

@@ -859,72 +859,48 @@ let private transformTypeLiteral
 
 let private transformIntersectionOfReferences
     (context: TransformContext)
-    (references: GlueType list)
-    (members: GlueMember list)
-    : FSharpType
-    =
-    // An interface can only inherit another interface, a reference to anything else
-    // would not compile
-    let bases = inheritableBases context references
-
-    match bases, references with
-    | [], first :: _ -> transformType context first
-    | [], [] -> FSharpType.Object
-    | _ ->
-        let typeParameterNames =
-            references |> List.collect typeParameterNames |> List.distinct
-
-        let name = context.NewTypeName()
-
-        anonymousInterface
-            context
-            name
-            typeParameterNames
-            (TransformMembers.toFSharpMember context members)
-            (bases |> List.map (transformType context))
-        |> FSharpType.Interface
-        |> context.ExposeType
-
-        mappedReference context name typeParameterNames
-
-let private transformSpecialization
-    (context: TransformContext)
-    (specialization: GlueSpecialization)
+    (intersection: GlueIntersectionOfReferences)
     : FSharpType
     =
     let memory = context.TypeLiteralsMemory
 
-    match
-        memory.TryGenericReference(specialization.Id, context.Root),
-        inheritableBases context specialization.References,
-        specialization.Members,
-        specialization.References
-    with
-    | Some(name, typeParameterNames), _, _, _ ->
+    let remembered =
+        intersection.Id
+        |> Option.bind (fun id -> memory.TryGenericReference(id, context.Root))
+
+    // An interface can only inherit another interface, a reference to anything else
+    // would not compile
+    let bases = inheritableBases context intersection.References
+
+    match remembered, intersection.Id, bases, intersection.Members, intersection.References with
+    | Some(name, typeParameterNames), _, _, _, _ ->
         ({
             Name = name
             TypeParameters = typeArguments typeParameterNames
         }
         : FSharpMapped)
         |> FSharpType.Mapped
-    | None, [], [], first :: _ -> transformType context first
-    | None, bases, members, _ ->
+    | None, None, [], _, first :: _
+    | None, Some _, [], [], first :: _ -> transformType context first
+    | None, None, [], _, [] -> FSharpType.Object
+    | None, _, bases, members, _ ->
         let scope =
-            match specialization.Name with
+            match intersection.Name with
             | Some name -> context.PushScope name
             | None -> context
 
         let typeParameterNames =
-            typeParameterNames (GlueType.Specialization specialization) |> List.distinct
+            match intersection.Id with
+            | Some _ -> typeParameterNames (GlueType.IntersectionOfReferences intersection)
+            | None -> intersection.References |> List.collect typeParameterNames
+            |> List.distinct
 
         let name = scope.NewTypeName()
 
         let remember () =
-            memory.Remember(
-                specialization.Id,
-                context.Root,
-                scope.ReferenceName name,
-                typeParameterNames
+            intersection.Id
+            |> Option.iter (fun id ->
+                memory.Remember(id, context.Root, scope.ReferenceName name, typeParameterNames)
             )
 
         remember ()
@@ -1279,10 +1255,8 @@ let rec private transformType (context: TransformContext) (glueType: GlueType) :
         : FSharpFunctionType)
         |> FSharpType.Function
 
-    | GlueType.IntersectionOfReferences(references, members) ->
-        transformIntersectionOfReferences context references members
-
-    | GlueType.Specialization specialization -> transformSpecialization context specialization
+    | GlueType.IntersectionOfReferences intersection ->
+        transformIntersectionOfReferences context intersection
 
     | GlueType.SpecializationReference id ->
         context.TypeLiteralsMemory.TryGenericReference(id, context.Root)
@@ -4538,12 +4512,12 @@ let private transformTypeAliasDeclaration
             | GlueType.IntersectionType members ->
                 aliasInterface (TransformMembers.toFSharpMember context members) []
 
-            | GlueType.IntersectionOfReferences(references, members) ->
-                match inheritableBases context references with
+            | GlueType.IntersectionOfReferences({ Id = None } as intersection) ->
+                match inheritableBases context intersection.References with
                 | [] -> aliasOf scope FSharpType.Object
                 | bases ->
                     aliasInterface
-                        (TransformMembers.toFSharpMember context members)
+                        (TransformMembers.toFSharpMember context intersection.Members)
                         (bases |> List.map (transformType context))
 
             | GlueType.TypeLiteral typeLiteralInfo -> aliasOfTypeLiteral scope typeLiteralInfo
@@ -4564,7 +4538,7 @@ let private transformTypeAliasDeclaration
                 aliasOfConstructorType scope constructSignature
 
             | GlueType.ClassConstructor _
-            | GlueType.Specialization _
+            | GlueType.IntersectionOfReferences { Id = Some _ }
             | GlueType.SpecializationReference _ -> transformType context aliasType |> aliasOf scope
 
             | GlueType.ReadOnly(GlueType.Array _ as glueType) ->
@@ -5152,7 +5126,6 @@ let private transformToFsharp
         | GlueType.ReadOnly _
         | GlueType.ConditionalType _
         | GlueType.IntersectionOfReferences _
-        | GlueType.Specialization _
         | GlueType.SpecializationReference _
         | GlueType.ThisType _ -> FSharpType.Discard |> List.singleton
     )

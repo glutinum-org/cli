@@ -353,13 +353,13 @@ and private readObject
     | [ single ], [] -> single
     | _ ->
         ({
-            Id = id
+            Id = Some id
             Name = name
             References = references
             Members = members
         }
-        : GlueSpecialization)
-        |> GlueType.Specialization
+        : GlueIntersectionOfReferences)
+        |> GlueType.IntersectionOfReferences
 
 type private SignatureParts =
     {
