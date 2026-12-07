@@ -892,33 +892,56 @@ let private transformSpecialization
     (specialization: GlueSpecialization)
     : FSharpType
     =
-    match context.TypeLiteralsMemory.TryReference(specialization.Id, context.Root) with
-    | Some name -> ({ Name = name; TypeParameters = [] }: FSharpMapped) |> FSharpType.Mapped
-    | None ->
+    let memory = context.TypeLiteralsMemory
+
+    match
+        memory.TryGenericReference(specialization.Id, context.Root),
+        inheritableBases context specialization.References,
+        specialization.Members,
+        specialization.References
+    with
+    | Some(name, typeParameterNames), _, _, _ ->
+        ({
+            Name = name
+            TypeParameters = typeArguments typeParameterNames
+        }
+        : FSharpMapped)
+        |> FSharpType.Mapped
+    | None, [], [], first :: _ -> transformType context first
+    | None, bases, members, _ ->
         let scope =
             match specialization.Name with
             | Some name -> context.PushScope name
             | None -> context
 
+        let typeParameterNames =
+            typeParameterNames (GlueType.Specialization specialization) |> List.distinct
+
         let name = scope.NewTypeName()
 
-        context.TypeLiteralsMemory.Remember(
-            specialization.Id,
-            context.Root,
-            scope.ReferenceName name
-        )
+        let remember () =
+            memory.Remember(
+                specialization.Id,
+                context.Root,
+                scope.ReferenceName name,
+                typeParameterNames
+            )
+
+        remember ()
 
         anonymousInterface
             scope
             name
-            []
-            (TransformMembers.toFSharpMember scope specialization.Members)
-            (inheritableBases scope specialization.References
-             |> List.map (transformType scope))
+            typeParameterNames
+            (TransformMembers.toFSharpMember scope members)
+            (bases |> List.map (transformType scope))
         |> FSharpType.Interface
         |> scope.ExposeType
 
-        mappedReference scope name []
+        // A type identical to an exposed one took its name
+        remember ()
+
+        mappedReference scope name typeParameterNames
 
 let private transformIntersectionType
     (context: TransformContext)
@@ -1260,6 +1283,18 @@ let rec private transformType (context: TransformContext) (glueType: GlueType) :
         transformIntersectionOfReferences context references members
 
     | GlueType.Specialization specialization -> transformSpecialization context specialization
+
+    | GlueType.SpecializationReference id ->
+        context.TypeLiteralsMemory.TryGenericReference(id, context.Root)
+        |> Option.map (fun (name, typeParameterNames) ->
+            ({
+                Name = name
+                TypeParameters = typeArguments typeParameterNames
+            }
+            : FSharpMapped)
+            |> FSharpType.Mapped
+        )
+        |> Option.defaultValue FSharpType.Object
 
     | GlueType.IntersectionType members -> transformIntersectionType context members
 
@@ -4529,7 +4564,8 @@ let private transformTypeAliasDeclaration
                 aliasOfConstructorType scope constructSignature
 
             | GlueType.ClassConstructor _
-            | GlueType.Specialization _ -> transformType context aliasType |> aliasOf scope
+            | GlueType.Specialization _
+            | GlueType.SpecializationReference _ -> transformType context aliasType |> aliasOf scope
 
             | GlueType.ReadOnly(GlueType.Array _ as glueType) ->
                 transformReadOnlyModifier context glueType |> aliasOf scope
@@ -5117,6 +5153,7 @@ let private transformToFsharp
         | GlueType.ConditionalType _
         | GlueType.IntersectionOfReferences _
         | GlueType.Specialization _
+        | GlueType.SpecializationReference _
         | GlueType.ThisType _ -> FSharpType.Discard |> List.singleton
     )
 

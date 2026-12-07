@@ -128,7 +128,7 @@ type TypeLiteralsMemory() =
 
     let assigned = Dictionary<string, string * int>()
     let pending = Dictionary<string, string>()
-    let byDeclaration = Dictionary<string, obj * string>()
+    let byDeclaration = Dictionary<string, obj * string * string list>()
     let modulePath = ResizeArray<string>()
 
     // A name is qualified inside its F# module, modules merged later share the count
@@ -215,10 +215,19 @@ type TypeLiteralsMemory() =
     /// reachable from `root`: it qualifies the type inside one generated module only
     member _.TryReference(id: string, root: obj) =
         match byDeclaration.TryGetValue id with
-        | true, (candidateRoot, name) when obj.ReferenceEquals(candidateRoot, root) -> Some name
+        | true, (candidateRoot, name, _) when obj.ReferenceEquals(candidateRoot, root) -> Some name
         | _ -> None
 
-    member _.Remember(id: string, root: obj, name: string) = byDeclaration.[id] <- (root, name)
+    member _.TryGenericReference(id: string, root: obj) =
+        match byDeclaration.TryGetValue id with
+        | true, (candidateRoot, name, typeParameterNames) when
+            obj.ReferenceEquals(candidateRoot, root)
+            ->
+            Some(name, typeParameterNames)
+        | _ -> None
+
+    member _.Remember(id: string, root: obj, name: string, ?typeParameterNames: string list) =
+        byDeclaration.[id] <- (root, name, defaultArg typeParameterNames [])
 
     /// The qualified name to reference the type named `name` by `GetTypeName` in `fullName`
     member _.ReferenceName(fullName: string, name: string) =

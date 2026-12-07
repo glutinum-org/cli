@@ -362,8 +362,8 @@ type GlueIndexedAccessType =
         ObjectType: GlueType
     }
 
-/// One instantiation of a generic type the checker resolved, a member of the same instantiation
-/// refers to the type itself through `Id`
+/// One instantiation of a generic type the checker resolved, a `SpecializationReference` inside
+/// its members refers back to it through `Id`
 type GlueSpecialization =
     {
         Id: string
@@ -404,6 +404,7 @@ type GlueType =
     /// An intersection F# can only express by inheriting each of its constituents
     | IntersectionOfReferences of references: GlueType list * members: GlueMember list
     | Specialization of GlueSpecialization
+    | SpecializationReference of id: string
     | TypeLiteral of GlueTypeLiteral
     | OptionalType of GlueType
     | Unknown
@@ -463,6 +464,7 @@ type GlueType =
         | IntersectionType _
         | IntersectionOfReferences _
         | Specialization _
+        | SpecializationReference _
         | IndexedAccessType _
         | FunctionType _
         | TupleType _
@@ -532,6 +534,7 @@ type GlueType =
         | ReExport _
         | ConditionalType _
         | Specialization _
+        | SpecializationReference _
         | ClassConstructor _
         | ConstructorType _ -> []
 

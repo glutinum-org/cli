@@ -214,8 +214,9 @@ type private Walk =
         Depth: int
     }
 
-let private instantiationKey (checker: Ts.TypeChecker) (walk: Walk) (typ: Ts.Type) =
-    $"{walk.Root}|{checker.typeToString typ}"
+let private typeId (typ: Ts.Type) : int = typ?id
+
+let private instantiationKey (walk: Walk) (typ: Ts.Type) = $"{walk.Root}|{typeId typ}"
 
 let private readTypeAt (reader: ITypeScriptReader) (contextNode: Ts.Node) (typ: Ts.Type) =
     reader.checker.typeToTypeNode (
@@ -261,7 +262,7 @@ and private readObject
     : GlueType
     =
     let checker = reader.checker
-    let id = instantiationKey checker walk typ
+    let id = instantiationKey walk typ
 
     let walk =
         { walk with
@@ -313,20 +314,12 @@ and private readObject
 
             match read with
             | Some(GlueMember.Property info) when isSelf selfAlias propertyType ->
-                let propertyId = instantiationKey checker walk propertyType
+                let propertyId = instantiationKey walk propertyType
 
                 if walk.Visiting.Contains propertyId then
-                    let cycle: GlueSpecialization =
-                        {
-                            Id = propertyId
-                            Name = None
-                            References = []
-                            Members = []
-                        }
-
                     GlueMember.Property
                         { info with
-                            Type = GlueType.Specialization cycle
+                            Type = GlueType.SpecializationReference propertyId
                         }
                     |> Some
                 elif walk.Depth + 1 < maxDepth then
@@ -495,15 +488,17 @@ let private overloadsOf
         let argumentType = checker.getTypeFromTypeNode argument
 
         let argumentName =
-            if isNull (box argumentType.symbol) then
-                checker.typeToString argumentType
-            else
-                argumentType.symbol.name
-            |> Naming.sanitizeTypeName
+            argumentType.aliasSymbol
+            |> Option.orElse (Option.ofObj argumentType.symbol)
+            |> Option.map _.name
+            |> Option.filter (fun name -> not (name.StartsWith "__"))
+            |> Option.map Naming.sanitizeTypeName
+            |> Option.defaultValue "Unknown"
 
         let walk =
             {
-                Root = $"{declaration.getSourceFile().fileName}:{declaration.pos}:{argumentName}"
+                Root =
+                    $"{declaration.getSourceFile().fileName}:{declaration.pos}:{typeId argumentType}"
                 Visiting = Set.empty
                 Depth = 0
             }

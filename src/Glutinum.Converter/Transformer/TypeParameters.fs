@@ -41,6 +41,9 @@ let rec typeParameterNames (glueType: GlueType) : string list =
         |> List.filter (fun name -> not (List.contains name functionType.OwnTypeParameterNames))
     | GlueType.TypeLiteral typeLiteral ->
         typeLiteral.Members |> List.collect memberTypeParameterNames
+    | GlueType.Specialization specialization ->
+        (specialization.References |> List.collect typeParameterNames)
+        @ (specialization.Members |> List.collect memberTypeParameterNames)
     | _ -> []
 
 and memberTypeParameterNames (glueMember: GlueMember) : string list =

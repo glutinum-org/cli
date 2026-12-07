@@ -212,12 +212,18 @@ let tryGetFullName (checker: Ts.TypeChecker) (node: Ts.Node) =
     // Naive way to check if the node has a symbol
     // The others solutions is to redo a pattern matching on the node.type
     // but it's more complex (can be changed if this solution is too permissive)
-    if isNull node?symbol then
+    let carried: Ts.Symbol =
+        if isNull node?symbol && node.kind = Ts.SyntaxKind.QualifiedName then
+            (node :?> Ts.QualifiedName).right?symbol
+        else
+            node?symbol
+
+    if isNull carried then
         match checker.getSymbolAtLocation node with
         | None -> None
         | Some symbol -> checker.getFullyQualifiedName (followAlias checker symbol) |> Some
     else
-        checker.getFullyQualifiedName (followAlias checker node?symbol) |> Some
+        checker.getFullyQualifiedName (followAlias checker carried) |> Some
 
 let getFullNameOrEmpty (checker: Ts.TypeChecker) (node: Ts.Node) =
     tryGetFullName checker node |> Option.defaultValue ""
