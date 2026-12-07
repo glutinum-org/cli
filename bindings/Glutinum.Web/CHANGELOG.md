@@ -1,5 +1,5 @@
 ---
-last_commit_released: 695e2062b08988a7ae43013aea3e34fb863dd56f
+last_commit_released: da1032000dabd907a1e9c97e7fdd5fa822d18f4a
 name: Glutinum.Web
 ---
 
@@ -12,6 +12,14 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 This changelog is generated using [EasyBuild.ShipIt](https://github.com/easybuild-org/EasyBuild.ShipIt).
 
 ⚠ Only edit the front matter metadata at the top of this file. All other changes will be overwritten when a new release is created.
+
+## 1.0.0-beta.14 - 2026-12-07
+
+### 🐞 Bug Fixes
+
+* Rename only the union cases that shadow an enum ([da10320](https://github.com/glutinum-org/cli/commit/da1032000dabd907a1e9c97e7fdd5fa822d18f4a))
+
+<strong><small>[View changes on Github](https://github.com/glutinum-org/cli/compare/695e2062b08988a7ae43013aea3e34fb863dd56f..da1032000dabd907a1e9c97e7fdd5fa822d18f4a)</small></strong>
 
 ## 1.0.0-beta.13 - 2026-12-04
 
