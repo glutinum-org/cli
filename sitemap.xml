@@ -139,6 +139,30 @@
     <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/assert-module/assertstrict/</loc>
   </url>
   <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/assert-module/assertstrict/doesnotreject/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/assert-module/assertstrict/doesnotreject/error/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/assert-module/assertstrict/doesnotthrow/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/assert-module/assertstrict/doesnotthrow/error/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/assert-module/assertstrict/rejects/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/assert-module/assertstrict/rejects/error/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/assert-module/assertstrict/throws/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/assert-module/assertstrict/throws/error/</loc>
+  </url>
+  <url>
     <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/assert-module/exports/</loc>
   </url>
   <url>
@@ -298,7 +322,55 @@
     <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/strict/strict/assertstrict/</loc>
   </url>
   <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/strict/strict/assertstrict/doesnotreject/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/strict/strict/assertstrict/doesnotreject/error/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/strict/strict/assertstrict/doesnotthrow/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/strict/strict/assertstrict/doesnotthrow/error/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/strict/strict/assertstrict/rejects/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/strict/strict/assertstrict/rejects/error/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/strict/strict/assertstrict/throws/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/strict/strict/assertstrict/throws/error/</loc>
+  </url>
+  <url>
     <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/strict/strict/exports/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/strict/strict/exports/doesnotreject/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/strict/strict/exports/doesnotreject/error/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/strict/strict/exports/doesnotthrow/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/strict/strict/exports/doesnotthrow/error/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/strict/strict/exports/rejects/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/strict/strict/exports/rejects/error/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/strict/strict/exports/throws/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/assert/strict/strict/exports/throws/error/</loc>
   </url>
   <url>
     <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/async-hooks/</loc>
@@ -4396,6 +4468,9 @@
     <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/http/clientrequest/fromweb/options/</loc>
   </url>
   <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/http/clientrequest/writev/</loc>
+  </url>
+  <url>
     <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/http/clientrequestargs/</loc>
   </url>
   <url>
@@ -4697,6 +4772,9 @@
   </url>
   <url>
     <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/http2/clienthttp2stream/some/options/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/http2/clienthttp2stream/writev/</loc>
   </url>
   <url>
     <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/http2/clienthttp2streameventmap/</loc>
@@ -6463,24 +6541,6 @@
     <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/nodejs/process/finalization/registerbeforeexit/callback/</loc>
   </url>
   <url>
-    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/nodejs/process/send-1/</loc>
-  </url>
-  <url>
-    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/nodejs/process/send-2/</loc>
-  </url>
-  <url>
-    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/nodejs/process/send-3/</loc>
-  </url>
-  <url>
-    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/nodejs/process/send-4/</loc>
-  </url>
-  <url>
-    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/nodejs/process/send-5/</loc>
-  </url>
-  <url>
-    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/nodejs/process/send-6/</loc>
-  </url>
-  <url>
     <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/nodejs/process/send/</loc>
   </url>
   <url>
@@ -7646,6 +7706,15 @@
   </url>
   <url>
     <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/stream/iter/partialwriter/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/stream/iter/partialwriter/writer/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/stream/iter/partialwriter/writer/write/</loc>
+  </url>
+  <url>
+    <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/stream/iter/partialwriter/writer/writev/</loc>
   </url>
   <url>
     <loc>https://glutinum.net/reference/glutinum-node/glutinum/node/stream/iter/pipetooptions/</loc>
@@ -11227,9 +11296,6 @@
     <loc>https://glutinum.net/reference/glutinum-node/glutinum/undicitypes/agent-module/agent-module/options/</loc>
   </url>
   <url>
-    <loc>https://glutinum.net/reference/glutinum-node/glutinum/undicitypes/agent-module/agent-module/options/factory-1/</loc>
-  </url>
-  <url>
     <loc>https://glutinum.net/reference/glutinum-node/glutinum/undicitypes/agent-module/agent-module/options/factory/</loc>
   </url>
   <url>
@@ -11993,9 +12059,6 @@
   </url>
   <url>
     <loc>https://glutinum.net/reference/glutinum-node/glutinum/undicitypes/env-http-proxy-agent/envhttpproxyagent-module/options/connect/u2/case1/</loc>
-  </url>
-  <url>
-    <loc>https://glutinum.net/reference/glutinum-node/glutinum/undicitypes/env-http-proxy-agent/envhttpproxyagent-module/options/factory-1/</loc>
   </url>
   <url>
     <loc>https://glutinum.net/reference/glutinum-node/glutinum/undicitypes/env-http-proxy-agent/envhttpproxyagent-module/options/factory/</loc>
@@ -13222,6 +13285,9 @@
     <loc>https://glutinum.net/reference/glutinum-types/glutinum-types/typescript/dateconstructor/</loc>
   </url>
   <url>
+    <loc>https://glutinum.net/reference/glutinum-types/glutinum-types/typescript/errorconstructor/</loc>
+  </url>
+  <url>
     <loc>https://glutinum.net/reference/glutinum-types/glutinum-types/typescript/erroroptions/</loc>
   </url>
   <url>
@@ -13315,37 +13381,19 @@
     <loc>https://glutinum.net/reference/glutinum-types/glutinum-types/typescript/proxyhandler/construct/</loc>
   </url>
   <url>
-    <loc>https://glutinum.net/reference/glutinum-types/glutinum-types/typescript/proxyhandler/defineproperty-1/</loc>
-  </url>
-  <url>
     <loc>https://glutinum.net/reference/glutinum-types/glutinum-types/typescript/proxyhandler/defineproperty/</loc>
-  </url>
-  <url>
-    <loc>https://glutinum.net/reference/glutinum-types/glutinum-types/typescript/proxyhandler/deleteproperty-1/</loc>
   </url>
   <url>
     <loc>https://glutinum.net/reference/glutinum-types/glutinum-types/typescript/proxyhandler/deleteproperty/</loc>
   </url>
   <url>
-    <loc>https://glutinum.net/reference/glutinum-types/glutinum-types/typescript/proxyhandler/get-1/</loc>
-  </url>
-  <url>
     <loc>https://glutinum.net/reference/glutinum-types/glutinum-types/typescript/proxyhandler/get/</loc>
-  </url>
-  <url>
-    <loc>https://glutinum.net/reference/glutinum-types/glutinum-types/typescript/proxyhandler/getownpropertydescriptor-1/</loc>
   </url>
   <url>
     <loc>https://glutinum.net/reference/glutinum-types/glutinum-types/typescript/proxyhandler/getownpropertydescriptor/</loc>
   </url>
   <url>
-    <loc>https://glutinum.net/reference/glutinum-types/glutinum-types/typescript/proxyhandler/has-1/</loc>
-  </url>
-  <url>
     <loc>https://glutinum.net/reference/glutinum-types/glutinum-types/typescript/proxyhandler/has/</loc>
-  </url>
-  <url>
-    <loc>https://glutinum.net/reference/glutinum-types/glutinum-types/typescript/proxyhandler/set-1/</loc>
   </url>
   <url>
     <loc>https://glutinum.net/reference/glutinum-types/glutinum-types/typescript/proxyhandler/set/</loc>
