@@ -9,14 +9,8 @@ open Glutinum.Converter.Reader.MemberTypes
 
 let private maxDepth = 2
 
-let rec private unparenthesized (node: Ts.TypeNode) =
-    if node.kind = Ts.SyntaxKind.ParenthesizedType then
-        unparenthesized (node :?> Ts.ParenthesizedTypeNode).``type``
-    else
-        node
-
 let private referencedName (node: Ts.TypeNode) =
-    let node = unparenthesized node
+    let node = removeParenthesizedType node
 
     if node.kind = Ts.SyntaxKind.TypeReference then
         let typeReferenceNode = node :?> Ts.TypeReferenceNode
@@ -37,6 +31,19 @@ let private isLibraryFile (fileName: string) =
     let baseName = fileName.Substring(fileName.LastIndexOf '/' + 1)
     baseName.StartsWith "lib." && baseName.EndsWith ".d.ts"
 
+let private referencedSymbol (checker: Ts.TypeChecker) (node: Ts.TypeNode) =
+    let node = removeParenthesizedType node
+
+    if node.kind = Ts.SyntaxKind.TypeReference then
+        symbolAtLocation checker !!(node :?> Ts.TypeReferenceNode).typeName
+        |> Option.bind (resolveAlias checker)
+    else
+        None
+
+let private isInterfaceOrClassDeclaration (declaration: Ts.Declaration) =
+    declaration.kind = Ts.SyntaxKind.InterfaceDeclaration
+    || declaration.kind = Ts.SyntaxKind.ClassDeclaration
+
 let private testedTypes
     (checker: Ts.TypeChecker)
     (typeParameterName: string)
@@ -56,7 +63,7 @@ let private testedTypes
             nodes |> Seq.toList |> List.collect (walk visited names)
 
         match node.kind with
-        | Ts.SyntaxKind.ParenthesizedType -> walk visited names (unparenthesized node)
+        | Ts.SyntaxKind.ParenthesizedType -> walk visited names (removeParenthesizedType node)
         | Ts.SyntaxKind.UnionType -> walkAll (node :?> Ts.UnionTypeNode).types
         | Ts.SyntaxKind.IntersectionType -> walkAll (node :?> Ts.IntersectionTypeNode).types
         | Ts.SyntaxKind.ConditionalType ->
@@ -81,18 +88,17 @@ let private testedTypes
 
                 let fromArguments = typeArguments |> List.collect (walk visited names)
 
-                let aliasDeclaration =
-                    symbolAtLocation checker !!typeReferenceNode.typeName
-                    |> Option.bind (resolveAlias checker)
-                    |> Option.bind (fun symbol -> symbol.declarations)
-                    |> Option.bind (
-                        Seq.tryFind (fun declaration ->
-                            declaration.kind = Ts.SyntaxKind.TypeAliasDeclaration
+                let fromAlias () =
+                    let aliasDeclaration =
+                        referencedSymbol checker node
+                        |> Option.bind (fun symbol -> symbol.declarations)
+                        |> Option.bind (
+                            Seq.tryFind (fun declaration ->
+                                declaration.kind = Ts.SyntaxKind.TypeAliasDeclaration
+                            )
                         )
-                    )
-                    |> Option.map (fun declaration -> declaration :?> Ts.TypeAliasDeclaration)
+                        |> Option.map (fun declaration -> declaration :?> Ts.TypeAliasDeclaration)
 
-                let fromAlias =
                     match aliasDeclaration with
                     | Some aliasDeclaration ->
                         let aliasNames =
@@ -110,53 +116,56 @@ let private testedTypes
                                 |> set
                             | None -> Set.empty
 
-                        let key =
-                            $"{aliasDeclaration.pos}:{aliasDeclaration.getSourceFile().fileName}:%A{Set.toList aliasNames}"
-
-                        if aliasNames.IsEmpty || visited.Contains key then
+                        if aliasNames.IsEmpty then
                             []
                         else
-                            walk (visited.Add key) aliasNames aliasDeclaration.``type``
+                            let names = String.concat "," aliasNames
+
+                            let key =
+                                $"{aliasDeclaration.pos}:{aliasDeclaration.getSourceFile().fileName}:{names}"
+
+                            if visited.Contains key then
+                                []
+                            else
+                                walk (visited.Add key) aliasNames aliasDeclaration.``type``
                     | None -> []
 
-                fromArguments @ fromAlias
+                if typeArguments |> List.exists isTested then
+                    fromArguments @ fromAlias ()
+                else
+                    fromArguments
         | _ -> []
 
     let isSpecific (node: Ts.TypeNode) =
-        let node = unparenthesized node
-
         node.kind = Ts.SyntaxKind.TypeReference
         && (node :?> Ts.TypeReferenceNode).typeArguments.IsNone
-        && (symbolAtLocation checker !!(node :?> Ts.TypeReferenceNode).typeName
-            |> Option.bind (resolveAlias checker)
+        && (referencedSymbol checker node
             |> Option.bind (fun symbol -> symbol.declarations)
             |> Option.bind Seq.tryHead
             |> Option.exists (fun declaration ->
-                (declaration.kind = Ts.SyntaxKind.InterfaceDeclaration
-                 || declaration.kind = Ts.SyntaxKind.ClassDeclaration)
+                isInterfaceOrClassDeclaration declaration
                 && not (isLibraryFile (declaration.getSourceFile().fileName))
             ))
 
     walk Set.empty (Set.singleton typeParameterName) returnType
-    |> List.map unparenthesized
+    |> List.map removeParenthesizedType
     |> List.filter isSpecific
-    |> List.distinctBy (fun node -> checker.getTypeFromTypeNode node)
+    |> List.map (fun node -> node, checker.getTypeFromTypeNode node)
+    |> List.distinctBy snd
     // A branch tested after one of a base type is never taken
     |> List.fold
-        (fun (kept: Ts.TypeNode list) node ->
-            let typ = checker.getTypeFromTypeNode node
-
+        (fun (kept: (Ts.TypeNode * Ts.Type) list) (node, typ) ->
             if
                 kept
-                |> List.exists (fun earlier ->
-                    checker.isTypeAssignableTo (typ, checker.getTypeFromTypeNode earlier)
-                )
+                |> List.exists (fun (_, earlier) -> checker.isTypeAssignableTo (typ, earlier))
             then
                 kept
             else
-                kept @ [ node ]
+                (node, typ) :: kept
         )
         []
+    |> List.rev
+    |> List.map fst
 
 let private enclosingDefaults (signature: Ts.Node) : Map<string, Ts.TypeNode> =
     let rec collect (node: Ts.Node) (bound: Map<string, Ts.TypeNode>) =
@@ -194,13 +203,9 @@ let private isSelf (selfAlias: Ts.Symbol) (typ: Ts.Type) =
 let private isInterfaceOrClass (typ: Ts.Type) =
     typ.aliasSymbol.IsNone
     && not (isNull (box typ.symbol))
-    && (
-        match typ.symbol.declarations with
-        | Some declarations when declarations.Count > 0 ->
-            declarations.[0].kind = Ts.SyntaxKind.InterfaceDeclaration
-            || declarations.[0].kind = Ts.SyntaxKind.ClassDeclaration
-        | _ -> false
-    )
+    && (typ.symbol.declarations
+        |> Option.bind Seq.tryHead
+        |> Option.exists isInterfaceOrClassDeclaration)
 
 type private Walk =
     {
@@ -212,6 +217,22 @@ type private Walk =
 let private instantiationKey (checker: Ts.TypeChecker) (walk: Walk) (typ: Ts.Type) =
     $"{walk.Root}|{checker.typeToString typ}"
 
+let private readTypeAt (reader: ITypeScriptReader) (contextNode: Ts.Node) (typ: Ts.Type) =
+    reader.checker.typeToTypeNode (
+        typ,
+        enclosingDeclarationOf contextNode,
+        Some typeNodeBuilderFlags
+    )
+    |> Option.map (fun typeNode ->
+        let previousContext = reader.SyntheticContext
+        reader.SyntheticContext <- Some contextNode
+
+        try
+            reader.ReadTypeNode typeNode
+        finally
+            reader.SyntheticContext <- previousContext
+    )
+
 let rec private readResolved
     (reader: ITypeScriptReader)
     (contextNode: Ts.Node)
@@ -221,32 +242,14 @@ let rec private readResolved
     (typ: Ts.Type)
     : GlueType
     =
-    let checker = reader.checker
-
-    let readAsIs () =
-        match
-            checker.typeToTypeNode (
-                typ,
-                enclosingDeclarationOf contextNode,
-                Some typeNodeBuilderFlags
-            )
-        with
-        | Some typeNode ->
-            let previousContext = reader.SyntheticContext
-            reader.SyntheticContext <- Some contextNode
-
-            try
-                reader.ReadTypeNode typeNode
-            finally
-                reader.SyntheticContext <- previousContext
-        | None -> GlueType.Primitive GluePrimitive.Any
-
     match typ.flags with
     | HasTypeFlags Ts.TypeFlags.Intersection ->
         readObject reader contextNode selfAlias walk name typ
     | HasTypeFlags Ts.TypeFlags.Object when not (isInterfaceOrClass typ) ->
         readObject reader contextNode selfAlias walk name typ
-    | _ -> readAsIs ()
+    | _ ->
+        readTypeAt reader contextNode typ
+        |> Option.defaultValue (GlueType.Primitive GluePrimitive.Any)
 
 and private readObject
     (reader: ITypeScriptReader)
@@ -276,44 +279,24 @@ and private readObject
         && (checker.getSignaturesOfType (part, Ts.SignatureKind.Call)).Count = 0
 
     let readReference (part: Ts.Type) =
-        match
-            checker.typeToTypeNode (
-                part,
-                enclosingDeclarationOf contextNode,
-                Some typeNodeBuilderFlags
+        if isInterfaceOrClass part then
+            readTypeAt reader contextNode part
+            |> Option.filter (
+                function
+                | GlueType.TypeReference _ -> true
+                | _ -> false
             )
-        with
-        | Some typeNode ->
-            let previousContext = reader.SyntheticContext
-            reader.SyntheticContext <- Some contextNode
-
-            try
-                match reader.ReadTypeNode typeNode with
-                | GlueType.TypeReference _ as reference -> Some reference
-                | _ -> None
-            finally
-                reader.SyntheticContext <- previousContext
-        | None -> None
+        else
+            None
 
     let readParts =
         parts
         |> List.filter (not << isEmpty)
-        |> List.map (fun part ->
-            if isInterfaceOrClass part then
-                part, readReference part
-            else
-                part, None
-        )
+        |> List.map (fun part -> part, readReference part)
 
     let references = readParts |> List.choose snd
 
-    let flattened =
-        readParts
-        |> List.choose (fun (part, reference) ->
-            match reference with
-            | Some _ -> None
-            | None -> Some part
-        )
+    let flattened = readParts |> List.filter (snd >> Option.isNone) |> List.map fst
 
     let members =
         flattened
@@ -328,21 +311,26 @@ and private readObject
 
             let propertyType = checker.getTypeOfSymbol property
 
-            let specialized =
-                if isSelf selfAlias propertyType then
-                    let propertyId = instantiationKey checker walk propertyType
+            match read with
+            | Some(GlueMember.Property info) when isSelf selfAlias propertyType ->
+                let propertyId = instantiationKey checker walk propertyType
 
-                    if walk.Visiting.Contains propertyId then
-                        ({
+                if walk.Visiting.Contains propertyId then
+                    let cycle: GlueSpecialization =
+                        {
                             Id = propertyId
                             Name = None
                             References = []
                             Members = []
                         }
-                        : GlueSpecialization)
-                        |> GlueType.Specialization
-                        |> Some
-                    elif walk.Depth + 1 < maxDepth then
+
+                    GlueMember.Property
+                        { info with
+                            Type = GlueType.Specialization cycle
+                        }
+                    |> Some
+                elif walk.Depth + 1 < maxDepth then
+                    let specialized =
                         readResolved
                             reader
                             contextNode
@@ -350,16 +338,11 @@ and private readObject
                             { walk with Depth = walk.Depth + 1 }
                             None
                             propertyType
-                        |> Some
-                    else
-                        None
-                else
-                    None
 
-            match read, specialized with
-            | Some(GlueMember.Property info), Some specialized ->
-                GlueMember.Property { info with Type = specialized } |> Some
-            | read, _ -> read
+                    GlueMember.Property { info with Type = specialized } |> Some
+                else
+                    read
+            | read -> read
         )
 
     match references, members with
@@ -448,156 +431,157 @@ let private declaredSignature (glueMember: GlueMember) =
     | GlueMember.Method info -> info.TypeParameters, info.Parameters
     | _ -> [], []
 
-let private overloadsOf
-    (reader: ITypeScriptReader)
-    (declaration: Ts.Declaration)
-    (typeParameters: GlueTypeParameter list)
-    (parameters: GlueParameter list)
-    : (GlueTypeParameter list * GlueParameter list * GlueType) list option
-    =
-    let checker = reader.checker
+type private Plan =
+    {
+        Parts: SignatureParts
+        TypeParameter: Ts.TypeParameterDeclaration
+        Name: string
+        Tested: Ts.TypeNode list
+        ReturnAlias: Ts.Symbol
+    }
 
+let private planOf (checker: Ts.TypeChecker) (declaration: Ts.Declaration) : Plan option =
     signatureParts declaration
     |> Option.bind (fun parts ->
-        let returnAlias =
-            match (unparenthesized parts.ReturnType).kind with
-            | Ts.SyntaxKind.TypeReference ->
-                symbolAtLocation
-                    checker
-                    !!(unparenthesized parts.ReturnType :?> Ts.TypeReferenceNode).typeName
-                |> Option.bind (resolveAlias checker)
-            | _ -> None
+        referencedSymbol checker parts.ReturnType
+        |> Option.bind (fun returnAlias ->
+            parts.TypeParameters
+            |> List.tryPick (fun typeParameter ->
+                let name = identifierText typeParameter.name
 
-        parts.TypeParameters
-        |> List.tryPick (fun typeParameter ->
-            let name = identifierText typeParameter.name
+                let isParameterType =
+                    parts.Parameters
+                    |> List.exists (fun parameter ->
+                        parameter.questionToken.IsNone
+                        && parameter.dotDotDotToken.IsNone
+                        && parameter.``type`` |> Option.bind referencedName = Some name
+                    )
 
-            let isParameterType =
-                parts.Parameters
-                |> List.exists (fun parameter ->
-                    parameter.questionToken.IsNone
-                    && parameter.dotDotDotToken.IsNone
-                    && parameter.``type`` |> Option.bind referencedName = Some name
-                )
-
-            if not isParameterType then
-                None
-            else
-                match testedTypes checker name parts.ReturnType, returnAlias with
-                | [], _
-                | _, None -> None
-                | tested, Some returnAlias -> Some(typeParameter, name, tested, returnAlias)
-        )
-        |> Option.map (fun (typeParameter, name, tested, returnAlias) ->
-            let defaults = enclosingDefaults declaration
-
-            let otherTypeParameters =
-                typeParameters
-                |> List.filter (fun glueTypeParameter -> glueTypeParameter.Name <> name)
-
-            let returnTypeFor (argument: Ts.TypeNode) =
-                let bindings = defaults.Add(name, argument)
-
-                let substituted = Deferred.substituteBoundTypeParameters bindings parts.ReturnType
-
-                let argumentType = checker.getTypeFromTypeNode argument
-
-                let argumentName =
-                    if isNull (box argumentType.symbol) then
-                        checker.typeToString argumentType
-                    else
-                        argumentType.symbol.name
-                    |> Naming.sanitizeTypeName
-
-                let walk =
-                    {
-                        Root =
-                            $"{declaration.getSourceFile().fileName}:{declaration.pos}:{argumentName}"
-                        Visiting = Set.empty
-                        Depth = 0
-                    }
-
-                checker.getTypeFromTypeNode substituted
-                |> readResolved
-                    reader
-                    declaration
-                    returnAlias
-                    walk
-                    (Some $"{returnAlias.name}Of{String.capitalizeFirstLetter argumentName}")
-
-            let overloads =
-                tested
-                |> List.map (fun testedType ->
-                    let argument = reader.ReadTypeNode testedType
-
-                    let parameters =
-                        parameters
-                        |> List.map (
-                            GlueSubstitution.substituteParameter (Map.ofList [ name, argument ])
-                        )
-
-                    otherTypeParameters, parameters, returnTypeFor testedType
-                )
-
-            let fallbackArgument =
-                typeParameter.``constraint``
-                |> Option.defaultWith (fun () ->
-                    ts.factory.createKeywordTypeNode Ts.SyntaxKind.UnknownKeyword :> Ts.TypeNode
-                    |> adopt parts.ReturnType
-                )
-
-            overloads @ [ typeParameters, parameters, returnTypeFor fallbackArgument ]
+                if isParameterType then
+                    match testedTypes checker name parts.ReturnType with
+                    | [] -> None
+                    | tested ->
+                        Some
+                            {
+                                Parts = parts
+                                TypeParameter = typeParameter
+                                Name = name
+                                Tested = tested
+                                ReturnAlias = returnAlias
+                            }
+                else
+                    None
+            )
         )
     )
 
-let readSignature (reader: ITypeScriptReader) (declaration: Ts.Declaration) : GlueMember list =
-    let declared = reader.ReadDeclaration declaration
-    let typeParameters, parameters = declaredSignature declared
+let private overloadsOf
+    (reader: ITypeScriptReader)
+    (declaration: Ts.Declaration)
+    (plan: Plan)
+    (typeParameters: GlueTypeParameter list)
+    (parameters: GlueParameter list)
+    : (GlueTypeParameter list * GlueParameter list * GlueType) list
+    =
+    let checker = reader.checker
+    let defaults = enclosingDefaults declaration
 
-    match overloadsOf reader declaration typeParameters parameters with
-    | Some overloads ->
-        overloads
+    let returnTypeFor (argument: Ts.TypeNode) =
+        let substituted =
+            Deferred.substituteBoundTypeParameters
+                (defaults.Add(plan.Name, argument))
+                plan.Parts.ReturnType
+
+        let argumentType = checker.getTypeFromTypeNode argument
+
+        let argumentName =
+            if isNull (box argumentType.symbol) then
+                checker.typeToString argumentType
+            else
+                argumentType.symbol.name
+            |> Naming.sanitizeTypeName
+
+        let walk =
+            {
+                Root = $"{declaration.getSourceFile().fileName}:{declaration.pos}:{argumentName}"
+                Visiting = Set.empty
+                Depth = 0
+            }
+
+        checker.getTypeFromTypeNode substituted
+        |> readResolved
+            reader
+            declaration
+            plan.ReturnAlias
+            walk
+            (Some $"{plan.ReturnAlias.name}Of{String.capitalizeFirstLetter argumentName}")
+
+    let otherTypeParameters =
+        typeParameters
+        |> List.filter (fun glueTypeParameter -> glueTypeParameter.Name <> plan.Name)
+
+    let overloads =
+        plan.Tested
+        |> List.map (fun testedType ->
+            let argument = reader.ReadTypeNode testedType
+
+            let parameters =
+                parameters
+                |> List.map (
+                    GlueSubstitution.substituteParameter (Map.ofList [ plan.Name, argument ])
+                )
+
+            otherTypeParameters, parameters, returnTypeFor testedType
+        )
+
+    let fallbackArgument =
+        plan.TypeParameter.``constraint``
+        |> Option.defaultWith (fun () ->
+            ts.factory.createKeywordTypeNode Ts.SyntaxKind.UnknownKeyword :> Ts.TypeNode
+            |> adopt plan.Parts.ReturnType
+        )
+
+    overloads @ [ typeParameters, parameters, returnTypeFor fallbackArgument ]
+
+let trySpecialize
+    (reader: ITypeScriptReader)
+    (declaration: Ts.Declaration)
+    : GlueMember list option
+    =
+    planOf reader.checker declaration
+    |> Option.map (fun plan ->
+        let declared = reader.ReadDeclaration declaration
+        let typeParameters, parameters = declaredSignature declared
+
+        overloadsOf reader declaration plan typeParameters parameters
         |> List.map (fun (typeParameters, parameters, returnType) ->
             withSignature typeParameters parameters returnType declared
         )
-    | None -> [ declared ]
+    )
 
-let readFunctionDeclaration
-    (reader: ITypeScriptReader)
-    (declaration: Ts.FunctionDeclaration)
-    : GlueType list
-    =
-    let declared = reader.ReadNode declaration
-
-    let overloads (info: GlueFunctionDeclaration) =
-        overloadsOf reader declaration info.TypeParameters info.Parameters
-        |> Option.map (
-            List.map (fun (typeParameters, parameters, returnType) ->
-                { info with
-                    TypeParameters = typeParameters
-                    Parameters = parameters
-                    Type = returnType
-                }
-            )
-        )
-
-    match declared with
-    | GlueType.FunctionDeclaration info ->
-        match overloads info with
-        | Some overloads -> overloads |> List.map GlueType.FunctionDeclaration
-        | None -> [ declared ]
-    | GlueType.ExportDefault(GlueType.FunctionDeclaration info) ->
-        match overloads info with
-        | Some overloads ->
-            overloads |> List.map (GlueType.FunctionDeclaration >> GlueType.ExportDefault)
-        | None -> [ declared ]
-    | _ -> [ declared ]
-
-let readMembers (reader: ITypeScriptReader) (declarations: Ts.Declaration list) : GlueMember list =
-    declarations |> List.collect (readSignature reader)
+let readMember (reader: ITypeScriptReader) (declaration: Ts.Declaration) : GlueMember list =
+    trySpecialize reader declaration
+    |> Option.defaultWith (fun () -> [ reader.ReadDeclaration declaration ])
 
 let readStatement (reader: ITypeScriptReader) (statement: Ts.Node) : GlueType list =
-    if statement.kind = Ts.SyntaxKind.FunctionDeclaration then
-        readFunctionDeclaration reader (statement :?> Ts.FunctionDeclaration)
-    else
-        [ reader.ReadNode statement ]
+    let declaration = statement :?> Ts.Declaration
+
+    match planOf reader.checker declaration with
+    | None -> [ reader.ReadNode statement ]
+    | Some plan ->
+        let specialize (info: GlueFunctionDeclaration) wrap =
+            overloadsOf reader declaration plan info.TypeParameters info.Parameters
+            |> List.map (fun (typeParameters, parameters, returnType) ->
+                wrap
+                    { info with
+                        TypeParameters = typeParameters
+                        Parameters = parameters
+                        Type = returnType
+                    }
+            )
+
+        match reader.ReadNode statement with
+        | GlueType.FunctionDeclaration info -> specialize info GlueType.FunctionDeclaration
+        | GlueType.ExportDefault(GlueType.FunctionDeclaration info) ->
+            specialize info (GlueType.FunctionDeclaration >> GlueType.ExportDefault)
+        | declared -> [ declared ]

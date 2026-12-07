@@ -892,11 +892,8 @@ let private transformSpecialization
     (specialization: GlueSpecialization)
     : FSharpType
     =
-    let reference (name: string) =
-        ({ Name = name; TypeParameters = [] }: FSharpMapped) |> FSharpType.Mapped
-
     match context.TypeLiteralsMemory.TryReference(specialization.Id, context.Root) with
-    | Some name -> reference name
+    | Some name -> ({ Name = name; TypeParameters = [] }: FSharpMapped) |> FSharpType.Mapped
     | None ->
         let scope =
             match specialization.Name with
@@ -911,18 +908,17 @@ let private transformSpecialization
             scope.ReferenceName name
         )
 
-        let bases = inheritableBases scope specialization.References
-
         anonymousInterface
             scope
             name
             []
             (TransformMembers.toFSharpMember scope specialization.Members)
-            (bases |> List.map (transformType scope))
+            (inheritableBases scope specialization.References
+             |> List.map (transformType scope))
         |> FSharpType.Interface
         |> scope.ExposeType
 
-        reference (scope.ReferenceName name)
+        mappedReference scope name []
 
 let private transformIntersectionType
     (context: TransformContext)

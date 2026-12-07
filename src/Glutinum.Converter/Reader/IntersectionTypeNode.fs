@@ -118,14 +118,12 @@ let private readIntersectionConstituents
 
     // The signature of `IRouterHandler<this>` is the declared one with `T` substituted
     let readSynthesizedSignature (signature: Ts.Signature) =
-        let flags = typeNodeBuilderFlags
-
         let synthesized: Ts.Node option =
             checker?signatureToSignatureDeclaration (
                 signature,
                 Ts.SyntaxKind.CallSignature,
                 typeNode,
-                flags
+                typeNodeBuilderFlags
             )
 
         match synthesized with
@@ -158,9 +156,7 @@ let private readIntersectionConstituents
                         && original.kind = Ts.SyntaxKind.CallSignature
                         && original.pos >= 0
                     then
-                        match reader.ReadMembers [ original :?> Ts.Declaration ] with
-                        | _ :: _ :: _ as overloads -> Some overloads
-                        | _ -> None
+                        reader.TrySpecialize(original :?> Ts.Declaration)
                     else
                         None
 

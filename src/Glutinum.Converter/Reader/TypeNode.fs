@@ -613,7 +613,7 @@ let readTypeNode (reader: ITypeScriptReader) (typeNode: Ts.TypeNode) : GlueType 
         let typeLiteralNode = typeNode :?> Ts.TypeLiteralNode
 
         let members =
-            typeLiteralNode.members |> Seq.toList |> List.map unbox |> reader.ReadMembers
+            typeLiteralNode.members |> Seq.toList |> List.collect reader.ReadMember
 
         ({
             Members = members

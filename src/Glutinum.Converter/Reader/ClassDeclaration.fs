@@ -52,8 +52,7 @@ let readClassDeclaration
                 )
             )
         )
-        |> List.map unbox
-        |> reader.ReadMembers
+        |> List.collect reader.ReadMember
 
     let members =
         let declaredNames =
