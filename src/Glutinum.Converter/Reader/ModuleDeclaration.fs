@@ -65,7 +65,9 @@ let readModuleDeclaration
                             ->
                             let namedExports: Ts.NamedExports = !!exportClause
 
-                            namedExports.elements |> Seq.toList |> List.map reader.ReadNode
+                            namedExports.elements
+                            |> Seq.toList
+                            |> List.collect reader.ReadStatement
                         | _ -> []
                     | _ -> reader.ReadStatement statement
                 )

@@ -94,6 +94,26 @@ A member whose type arguments nest deeper than one level, such as `resolves.reso
 
 A member copied by `Pick`, `Omit`, an intersection or a re-export has the same overloads.
 
+An exported variable typed as such a function gets the same overloads. The type of the variable is a function type, or `typeof` such a function.
+
+```ts
+declare const check: <T>(actual: T) => Matchers<T>;
+
+declare const again: typeof expect;
+```
+
+```fsharp
+static member check (actual: Page) : PageAssertions = nativeOnly
+static member check (actual: Locator) : LocatorAssertions = nativeOnly
+static member check<'T> (actual: 'T) : GenericAssertions = nativeOnly
+```
+
+A variable typed by a type alias of a function type keeps the type alias.
+
+A function exported from a namespace under another name, such as `export { expect as check }`, has the same overloads under that name.
+
+A property typed as a function does not get these overloads. It keeps its function type.
+
 A part of the result that is an instantiation of another generic type alias is a type of its own. The results that contain it inherit it. It is named like the result, such as `Common.OfVoid`.
 
 A part that is a type alias of an object type without type parameters is inherited from the interface of the alias, such as `FunctionAssertions`. The alias must be declared in the generated files.
