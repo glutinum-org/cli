@@ -175,6 +175,32 @@ let enclosingDeclarationOf (node: Ts.Node) : Ts.Node option =
     else
         Some node
 
+let withSyntheticContext
+    (reader: ITypeScriptReader)
+    (contextNode: Ts.Node)
+    (read: unit -> 'T)
+    : 'T
+    =
+    let previousContext = reader.SyntheticContext
+    reader.SyntheticContext <- Some contextNode
+
+    try
+        read ()
+    finally
+        reader.SyntheticContext <- previousContext
+
+let tryReadSynthesizedType
+    (reader: ITypeScriptReader)
+    (enclosingDeclaration: Ts.Node option)
+    (contextNode: Ts.Node)
+    (typ: Ts.Type)
+    : GlueType option
+    =
+    reader.checker.typeToTypeNode (typ, enclosingDeclaration, Some typeNodeBuilderFlags)
+    |> Option.map (fun typeNode ->
+        withSyntheticContext reader contextNode (fun () -> reader.ReadTypeNode typeNode)
+    )
+
 /// Identity of an anonymous type, a node synthesized by `typeToTypeNode` has none
 let typeLiteralId (node: Ts.Node) : string option =
     enclosingDeclarationOf node

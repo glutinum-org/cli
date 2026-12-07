@@ -20,19 +20,8 @@ let readPropertyWithoutDeclaration
     =
     let typ = reader.checker.getTypeOfSymbol property
 
-    let flags = typeNodeBuilderFlags
-
-    match reader.checker.typeToTypeNode (typ, None, Some flags) with
-    | Some typeNode ->
-        let previousContext = reader.SyntheticContext
-        reader.SyntheticContext <- Some contextNode
-
-        let propertyType =
-            try
-                reader.ReadTypeNode typeNode
-            finally
-                reader.SyntheticContext <- previousContext
-
+    match tryReadSynthesizedType reader None contextNode typ with
+    | Some propertyType ->
         ({
             Name = property.name
             Documentation = []
@@ -79,38 +68,26 @@ let readInstantiatedMember
     if not isInstantiated then
         declaredMember
     else
-        let flags = typeNodeBuilderFlags
 
-        match
-            checker.typeToTypeNode (
-                instantiatedType,
-                enclosingDeclarationOf contextNode,
-                Some flags
-            )
-        with
-        | None -> declaredMember
-        | Some typeNode ->
-            let previousContext = reader.SyntheticContext
-            reader.SyntheticContext <- Some contextNode
+        let instantiatedMember =
+            tryReadSynthesizedType
+                reader
+                (enclosingDeclarationOf contextNode)
+                contextNode
+                instantiatedType
 
-            let instantiatedMember =
-                try
-                    reader.ReadTypeNode typeNode
-                finally
-                    reader.SyntheticContext <- previousContext
-
-            match declaredMember, instantiatedMember with
-            | GlueMember.Property info, typ -> GlueMember.Property { info with Type = typ }
-            | GlueMember.MethodSignature info, GlueType.FunctionType functionType ->
-                GlueMember.MethodSignature
-                    { info with
-                        Parameters = functionType.Parameters
-                        Type = functionType.Type
-                    }
-            | GlueMember.Method info, GlueType.FunctionType functionType ->
-                GlueMember.Method
-                    { info with
-                        Parameters = functionType.Parameters
-                        Type = functionType.Type
-                    }
-            | declaredMember, _ -> declaredMember
+        match declaredMember, instantiatedMember with
+        | GlueMember.Property info, Some typ -> GlueMember.Property { info with Type = typ }
+        | GlueMember.MethodSignature info, Some(GlueType.FunctionType functionType) ->
+            GlueMember.MethodSignature
+                { info with
+                    Parameters = functionType.Parameters
+                    Type = functionType.Type
+                }
+        | GlueMember.Method info, Some(GlueType.FunctionType functionType) ->
+            GlueMember.Method
+                { info with
+                    Parameters = functionType.Parameters
+                    Type = functionType.Type
+                }
+        | declaredMember, _ -> declaredMember

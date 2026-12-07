@@ -131,13 +131,11 @@ let private readIntersectionConstituents
             // The type parameters of the signature enclose the callbacks of its
             // parameters, the intersection encloses the signature
             declaration?parent <- typeNode
-            let previousContext = reader.SyntheticContext
-            reader.SyntheticContext <- Some declaration
 
-            try
-                Some(reader.ReadDeclaration(declaration :?> Ts.Declaration))
-            finally
-                reader.SyntheticContext <- previousContext
+            withSyntheticContext
+                reader
+                declaration
+                (fun () -> Some(reader.ReadDeclaration(declaration :?> Ts.Declaration)))
         | None -> None
 
     // `IRouterHandler<T> & ((...handlers: Handler[]) => T)`: the intersection is callable

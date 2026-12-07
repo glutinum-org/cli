@@ -188,6 +188,20 @@ let rec private mentionsBoundTypeParameter
     | Ts.SyntaxKind.UnionType -> (typeNode :?> Ts.UnionTypeNode).types |> Seq.exists mentions
     | _ -> false
 
+// The factory parenthesizes a union it is given, `(A | B)[K]`: the wrapper is adopted too
+let adopt (like: Ts.Node) (synthesized: Ts.TypeNode) : Ts.TypeNode =
+    emitJsExpr
+        (ts, synthesized, like, int Ts.NodeFlags.Synthesized)
+        """(function (ts, node, like, flag) {
+            Object.assign(node, { flags: node.flags & ~flag, pos: like.pos, end: like.end, parent: like.parent });
+            ts.forEachChild(node, function (child) {
+                if ((child.flags & flag) !== 0 && !child.parent) {
+                    Object.assign(child, { flags: child.flags & ~flag, pos: like.pos, end: like.end, parent: node });
+                }
+            });
+            return node;
+        })($0, $1, $2, $3)"""
+
 /// The type node with the bound type parameters replaced by their binding. The nodes rebuilt
 /// are made parse tree nodes of the same place: the checker resolves a synthesized node to the
 /// node it was made from, and the names keep their own scope.
@@ -197,20 +211,6 @@ let rec substituteBoundTypeParameters
     : Ts.TypeNode
     =
     let substitute = substituteBoundTypeParameters bindings
-
-    // The factory parenthesizes a union it is given, `(A | B)[K]`: the wrapper is adopted too
-    let adopt (synthesized: Ts.TypeNode) : Ts.TypeNode =
-        emitJsExpr
-            (ts, synthesized, typeNode, int Ts.NodeFlags.Synthesized)
-            """(function (ts, node, like, flag) {
-                Object.assign(node, { flags: node.flags & ~flag, pos: like.pos, end: like.end, parent: like.parent });
-                ts.forEachChild(node, function (child) {
-                    if ((child.flags & flag) !== 0 && !child.parent) {
-                        Object.assign(child, { flags: child.flags & ~flag, pos: like.pos, end: like.end, parent: node });
-                    }
-                });
-                return node;
-            })($0, $1, $2, $3)"""
 
     match typeNode.kind with
     | Ts.SyntaxKind.TypeReference ->
@@ -227,7 +227,7 @@ let rec substituteBoundTypeParameters
                 ResizeArray(typeArguments |> Seq.map substitute)
             )
             :> Ts.TypeNode
-            |> adopt
+            |> adopt typeNode
     | Ts.SyntaxKind.ConditionalType ->
         let conditionalTypeNode = typeNode :?> Ts.ConditionalTypeNode
 
@@ -238,7 +238,7 @@ let rec substituteBoundTypeParameters
             substitute conditionalTypeNode.falseType
         )
         :> Ts.TypeNode
-        |> adopt
+        |> adopt typeNode
     | Ts.SyntaxKind.IndexedAccessType ->
         let indexedAccessTypeNode = typeNode :?> Ts.IndexedAccessTypeNode
 
@@ -247,17 +247,17 @@ let rec substituteBoundTypeParameters
             substitute indexedAccessTypeNode.indexType
         )
         :> Ts.TypeNode
-        |> adopt
+        |> adopt typeNode
     | Ts.SyntaxKind.ArrayType ->
         ts.factory.createArrayTypeNode (substitute (typeNode :?> Ts.ArrayTypeNode).elementType)
         :> Ts.TypeNode
-        |> adopt
+        |> adopt typeNode
     | Ts.SyntaxKind.UnionType ->
         ts.factory.createUnionTypeNode (
             ResizeArray((typeNode :?> Ts.UnionTypeNode).types |> Seq.map substitute)
         )
         :> Ts.TypeNode
-        |> adopt
+        |> adopt typeNode
     | _ -> typeNode
 
 /// The conditionals the checker has not resolved in the type: the type itself, or one it
@@ -463,21 +463,8 @@ let tryResolveDeferred (reader: ITypeScriptReader) (typeNode: Ts.TypeNode) : Glu
             None
         else
             resolveWithBindings checker typeNode bindings Map.empty typ
-            |> Option.bind (fun resolved ->
-                checker.typeToTypeNode (
-                    resolved,
-                    enclosingDeclarationOf typeNode,
-                    Some typeNodeBuilderFlags
-                )
-            )
-            |> Option.map (fun resolvedNode ->
-                let previousContext = reader.SyntheticContext
-                reader.SyntheticContext <- Some(typeNode :> Ts.Node)
-
-                try
-                    reader.ReadTypeNode resolvedNode
-                finally
-                    reader.SyntheticContext <- previousContext
+            |> Option.bind (
+                tryReadSynthesizedType reader (enclosingDeclarationOf typeNode) typeNode
             )
 
 let inferTypeNodes (node: Ts.Node) : Ts.InferTypeNode list =
