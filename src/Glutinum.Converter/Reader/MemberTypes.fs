@@ -94,3 +94,52 @@ let readInstantiatedMember
                     }
             ]
         | declaredMember, _ -> [ declaredMember ]
+
+let private readSynthesizedDeclaration
+    (reader: ITypeScriptReader)
+    (parent: Ts.Node)
+    (synthesized: Ts.Node option)
+    : GlueMember option
+    =
+    synthesized
+    |> Option.map (fun declaration ->
+        // The type parameters of the signature enclose the callbacks of its
+        // parameters, the parent encloses the signature
+        declaration?parent <- parent
+
+        withSyntheticContext
+            reader
+            declaration
+            (fun () -> reader.ReadDeclaration(declaration :?> Ts.Declaration))
+    )
+
+// The signature of `IRouterHandler<this>` is the declared one with `T` substituted
+let readSynthesizedCallSignature
+    (reader: ITypeScriptReader)
+    (enclosingDeclaration: Ts.Node option)
+    (parent: Ts.Node)
+    (signature: Ts.Signature)
+    : GlueMember option
+    =
+    reader.checker?signatureToSignatureDeclaration (
+        signature,
+        Ts.SyntaxKind.CallSignature,
+        enclosingDeclaration,
+        typeNodeBuilderFlags
+    )
+    |> readSynthesizedDeclaration reader parent
+
+let readSynthesizedIndexSignature
+    (reader: ITypeScriptReader)
+    (enclosingDeclaration: Ts.Node option)
+    (parent: Ts.Node)
+    (indexInfo: Ts.IndexInfo)
+    : GlueMember option
+    =
+    reader.checker.indexInfoToIndexSignatureDeclaration (
+        indexInfo,
+        enclosingDeclaration,
+        Some typeNodeBuilderFlags
+    )
+    |> Option.map (fun declaration -> declaration :> Ts.Node)
+    |> readSynthesizedDeclaration reader parent

@@ -82,70 +82,6 @@ let private aliasParametersBoundToTested
         |> set
     | None -> Set.empty
 
-let rec private walkTested
-    (checker: Ts.TypeChecker)
-    (visited: Set<string>)
-    (names: Set<string>)
-    (node: Ts.TypeNode)
-    : Ts.TypeNode list
-    =
-    let walk = walkTested checker visited names
-
-    match node.kind with
-    | Ts.SyntaxKind.ParenthesizedType -> walk (removeParenthesizedType node)
-    | Ts.SyntaxKind.UnionType ->
-        (node :?> Ts.UnionTypeNode).types |> Seq.toList |> List.collect walk
-    | Ts.SyntaxKind.IntersectionType ->
-        (node :?> Ts.IntersectionTypeNode).types |> Seq.toList |> List.collect walk
-    | Ts.SyntaxKind.ConditionalType ->
-        let conditionalTypeNode = node :?> Ts.ConditionalTypeNode
-
-        let tested =
-            if isTested names conditionalTypeNode.checkType then
-                [ conditionalTypeNode.extendsType ]
-            else
-                []
-
-        tested @ walk conditionalTypeNode.trueType @ walk conditionalTypeNode.falseType
-    | Ts.SyntaxKind.TypeReference ->
-        match (node :?> Ts.TypeReferenceNode).typeArguments with
-        | None -> []
-        | Some typeArguments ->
-            let typeArguments = Seq.toList typeArguments
-            let fromArguments = typeArguments |> List.collect walk
-
-            if typeArguments |> List.exists (isTested names) then
-                fromArguments @ walkTestedAlias checker visited names node typeArguments
-            else
-                fromArguments
-    | _ -> []
-
-and private walkTestedAlias
-    (checker: Ts.TypeChecker)
-    (visited: Set<string>)
-    (names: Set<string>)
-    (node: Ts.TypeNode)
-    (typeArguments: Ts.TypeNode list)
-    : Ts.TypeNode list
-    =
-    match typeAliasDeclarationOf checker node with
-    | None -> []
-    | Some aliasDeclaration ->
-        let aliasNames = aliasParametersBoundToTested names aliasDeclaration typeArguments
-
-        if aliasNames.IsEmpty then
-            []
-        else
-            let names = String.concat "," aliasNames
-
-            let key =
-                $"{aliasDeclaration.pos}:{aliasDeclaration.getSourceFile().fileName}:{names}"
-
-            if visited.Contains key then
-                []
-            else
-                walkTested checker (visited.Add key) aliasNames aliasDeclaration.``type``
-
 let private isSpecific (checker: Ts.TypeChecker) (node: Ts.TypeNode) =
     node.kind = Ts.SyntaxKind.TypeReference
     && (node :?> Ts.TypeReferenceNode).typeArguments.IsNone
@@ -157,25 +93,102 @@ let private isSpecific (checker: Ts.TypeChecker) (node: Ts.TypeNode) =
             && not (isLanguageLibraryFile (declaration.getSourceFile().fileName))
         ))
 
-// A branch tested after one of a base type is never taken
-let private withoutUnreachable
+type private TestedWalk =
+    {
+        Visited: Set<string>
+        Names: Set<string>
+        TestedBefore: Ts.Type list
+    }
+
+let rec private walkTested
     (checker: Ts.TypeChecker)
-    (tested: (Ts.TypeNode * Ts.Type) list)
-    : (Ts.TypeNode * Ts.Type) list
+    (state: TestedWalk)
+    (node: Ts.TypeNode)
+    : Ts.TypeNode list
     =
-    tested
-    |> List.fold
-        (fun (kept: (Ts.TypeNode * Ts.Type) list) (node, typ) ->
-            if
-                kept
-                |> List.exists (fun (_, earlier) -> checker.isTypeAssignableTo (typ, earlier))
-            then
-                kept
+    let walk = walkTested checker state
+
+    match node.kind with
+    | Ts.SyntaxKind.ParenthesizedType -> walk (removeParenthesizedType node)
+    | Ts.SyntaxKind.UnionType ->
+        (node :?> Ts.UnionTypeNode).types |> Seq.toList |> List.collect walk
+    | Ts.SyntaxKind.IntersectionType ->
+        (node :?> Ts.IntersectionTypeNode).types |> Seq.toList |> List.collect walk
+    | Ts.SyntaxKind.ConditionalType ->
+        let conditionalTypeNode = node :?> Ts.ConditionalTypeNode
+        let extendsType = removeParenthesizedType conditionalTypeNode.extendsType
+
+        if
+            isTested state.Names conditionalTypeNode.checkType
+            && isSpecific checker extendsType
+        then
+            let testedType = checker.getTypeFromTypeNode extendsType
+
+            // A branch tested after one of a base type is never taken
+            let isUnreachable =
+                state.TestedBefore
+                |> List.exists (fun earlier -> checker.isTypeAssignableTo (testedType, earlier))
+
+            let tested =
+                if isUnreachable then
+                    []
+                else
+                    [ extendsType ]
+
+            tested
+            @ walk conditionalTypeNode.trueType
+            @ walkTested
+                checker
+                { state with
+                    TestedBefore = testedType :: state.TestedBefore
+                }
+                conditionalTypeNode.falseType
+        else
+            walk conditionalTypeNode.trueType @ walk conditionalTypeNode.falseType
+    | Ts.SyntaxKind.TypeReference ->
+        match (node :?> Ts.TypeReferenceNode).typeArguments with
+        | None -> []
+        | Some typeArguments ->
+            let typeArguments = Seq.toList typeArguments
+            let fromArguments = typeArguments |> List.collect walk
+
+            if typeArguments |> List.exists (isTested state.Names) then
+                fromArguments @ walkTestedAlias checker state node typeArguments
             else
-                (node, typ) :: kept
-        )
-        []
-    |> List.rev
+                fromArguments
+    | _ -> []
+
+and private walkTestedAlias
+    (checker: Ts.TypeChecker)
+    (state: TestedWalk)
+    (node: Ts.TypeNode)
+    (typeArguments: Ts.TypeNode list)
+    : Ts.TypeNode list
+    =
+    match typeAliasDeclarationOf checker node with
+    | None -> []
+    | Some aliasDeclaration ->
+        let aliasNames =
+            aliasParametersBoundToTested state.Names aliasDeclaration typeArguments
+
+        if aliasNames.IsEmpty then
+            []
+        else
+            let names = String.concat "," aliasNames
+
+            let key =
+                $"{aliasDeclaration.pos}:{aliasDeclaration.getSourceFile().fileName}:{names}"
+
+            if state.Visited.Contains key then
+                []
+            else
+                walkTested
+                    checker
+                    { state with
+                        Visited = state.Visited.Add key
+                        Names = aliasNames
+                    }
+                    aliasDeclaration.``type``
 
 let private testedTypes
     (checker: Ts.TypeChecker)
@@ -183,13 +196,15 @@ let private testedTypes
     (returnType: Ts.TypeNode)
     : Ts.TypeNode list
     =
-    walkTested checker Set.empty (Set.singleton typeParameterName) returnType
-    |> List.map removeParenthesizedType
-    |> List.filter (isSpecific checker)
-    |> List.map (fun node -> node, checker.getTypeFromTypeNode node)
-    |> List.distinctBy snd
-    |> withoutUnreachable checker
-    |> List.map fst
+    walkTested
+        checker
+        {
+            Visited = Set.empty
+            Names = Set.singleton typeParameterName
+            TestedBefore = []
+        }
+        returnType
+    |> List.distinctBy checker.getTypeFromTypeNode
 
 let private enclosingDefaults (signature: Ts.Node) : Map<string, Ts.TypeNode> =
     let rec collect (node: Ts.Node) (bound: Map<string, Ts.TypeNode>) =
@@ -408,6 +423,7 @@ and private readObject
     let isEmpty (part: Ts.Type) =
         (checker.getPropertiesOfType part).Count = 0
         && (checker.getSignaturesOfType (part, Ts.SignatureKind.Call)).Count = 0
+        && (checker.getIndexInfosOfType part).Count = 0
 
     let readReference (part: Ts.Type) =
         if isInterfaceOrClass part then
@@ -462,6 +478,26 @@ and private readObject
                 | None -> read
             | read -> read
         )
+
+    let enclosingDeclaration = enclosingDeclarationOf context.ContextNode
+
+    let callSignatures =
+        flattened
+        |> List.collect (fun part ->
+            checker.getSignaturesOfType (part, Ts.SignatureKind.Call) |> Seq.toList
+        )
+        |> List.choose (
+            readSynthesizedCallSignature reader enclosingDeclaration context.ContextNode
+        )
+
+    let indexSignatures =
+        flattened
+        |> List.collect (checker.getIndexInfosOfType >> Seq.toList)
+        |> List.choose (
+            readSynthesizedIndexSignature reader enclosingDeclaration context.ContextNode
+        )
+
+    let members = members @ callSignatures @ indexSignatures
 
     match references, members with
     | [ single ], [] -> single

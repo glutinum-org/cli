@@ -399,6 +399,7 @@ let private inheritableBases (context: TransformContext) (references: GlueType l
         | GlueType.TypeReference reference ->
             Conditionals.isInterfaceDeclaration context.State.Conditionals reference.FullName
             || (reference.IsStandardLibrary && fableCoreInterfaces.Contains reference.Name)
+            || reference.IsExternalInterface
         | _ -> false
     )
 
@@ -1038,6 +1039,7 @@ let private exposeClassConstructor (classContext: TransformContext) (info: GlueC
                 info.TypeParameters
                 |> List.map (fun typeParameter -> GlueType.TypeParameter typeParameter.Name)
             IsStandardLibrary = false
+            IsExternalInterface = false
         }
         : GlueTypeReference)
         |> GlueType.TypeReference
@@ -4861,6 +4863,7 @@ let private transformClassDeclaration
                     ModulePath = []
                     TypeArguments = []
                     IsStandardLibrary = true
+                    IsExternalInterface = false
                 }
                 |> GlueType.TypeReference
 

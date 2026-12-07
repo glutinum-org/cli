@@ -51,6 +51,7 @@ const fixtures = [
     "umdGlobalOfDependency",
     "typesOnlySubpath",
     "specializedFunctionReExport",
+    "externalInterfaceIntersection",
 ]
 
 const footer = `

@@ -84,6 +84,7 @@ let tryResolveMembers (typeMemory: GlueType list) (info: GlueInterface) =
                                                 |> GlueSubstitution.substitute substitutions
                                             )
                                         IsStandardLibrary = false
+                                        IsExternalInterface = false
                                     }
                             | GlueType.TypeReference reference when
                                 reference.FullName = baseInterface.FullName

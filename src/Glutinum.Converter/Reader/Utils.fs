@@ -950,6 +950,62 @@ let isExternalToPackages
             | None -> true
     | _ -> false
 
+let rec private inheritsError (checker: Ts.TypeChecker) (symbol: Ts.Symbol) =
+    match symbol.flags with
+    | HasSymbolFlags Ts.SymbolFlags.Class
+    | HasSymbolFlags Ts.SymbolFlags.Interface ->
+        checker.getBaseTypes (checker.getDeclaredTypeOfSymbol symbol :?> Ts.InterfaceType)
+        |> Seq.exists (fun baseType ->
+            let baseSymbol = (unbox<Ts.Type> baseType).symbol
+
+            not (isNull (box baseSymbol))
+            && ((baseSymbol.name = "Error" && isFromEsLib (Some baseSymbol))
+                || inheritsError checker baseSymbol)
+        )
+    | _ -> false
+
+// An interface holding one call signature is printed as a function type
+let private isCallbackInterface (declarations: Ts.Declaration list) =
+    match declarations with
+    | [ declaration ] ->
+        let interfaceDeclaration = declaration :?> Ts.InterfaceDeclaration
+
+        interfaceDeclaration.heritageClauses.IsNone
+        && interfaceDeclaration.members.Count = 1
+        && interfaceDeclaration.members.[0].kind = Ts.SyntaxKind.CallSignature
+        && (interfaceDeclaration.members.[0] :?> Ts.CallSignatureDeclaration).typeParameters.IsNone
+    | _ -> false
+
+let isExternalInterface
+    (checker: Ts.TypeChecker)
+    (packageContext: PackageContext option)
+    (symbolOpt: Ts.Symbol option)
+    : bool
+    =
+    match packageContext, symbolOpt |> Option.bind (resolveAlias checker) with
+    | Some packageContext, Some symbol ->
+        let isOfAnotherBinding =
+            declarationFile (Some packageContext) symbol
+            |> Option.exists (fun fileName ->
+                (packageContext.TryFindExternalModulePath fileName).IsSome
+            )
+
+        let declarationsOfKind (kind: Ts.SyntaxKind) =
+            symbol.declarations
+            |> Option.map Seq.toList
+            |> Option.defaultValue []
+            |> List.filter (fun declaration -> declaration.kind = kind)
+
+        if not isOfAnotherBinding then
+            false
+        elif not (declarationsOfKind Ts.SyntaxKind.ClassDeclaration).IsEmpty then
+            not (inheritsError checker symbol)
+        else
+            match declarationsOfKind Ts.SyntaxKind.InterfaceDeclaration with
+            | [] -> false
+            | interfaceDeclarations -> not (isCallbackInterface interfaceDeclarations)
+    | _ -> false
+
 /// <summary>
 /// The ambient module (<c>declare module "os" { ... }</c>) a file is made of: its members are
 /// the members of the file and its types are not nested in a module named after it.

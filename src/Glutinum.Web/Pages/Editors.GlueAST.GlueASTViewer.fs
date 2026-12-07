@@ -496,6 +496,9 @@ type GlueASTViewer =
                         "ModulePath"
                         (String.concat "." typeReference.ModulePath)
                     GlueASTViewer.IsStandardLibrary typeReference.IsStandardLibrary
+                    ASTViewer.renderKeyValue
+                        "IsExternalInterface"
+                        (string typeReference.IsExternalInterface)
 
                     typeReference.TypeArguments
                     |> List.map GlueASTViewer.GlueType

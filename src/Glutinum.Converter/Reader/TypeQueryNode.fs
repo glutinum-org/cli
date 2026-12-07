@@ -147,6 +147,7 @@ let readTypeQueryNode (reader: ITypeScriptReader) (typeQueryNode: Ts.TypeQueryNo
                                     (Some symbol)
                             TypeArguments = []
                             IsStandardLibrary = false
+                            IsExternalInterface = false
                         }
 
                     // `Request extends typeof IncomingMessage` is read back through `InstanceType<Request>`
@@ -203,6 +204,7 @@ let readTypeQueryNode (reader: ITypeScriptReader) (typeQueryNode: Ts.TypeQueryNo
                                 @ [ moduleName ]
                             TypeArguments = []
                             IsStandardLibrary = false
+                            IsExternalInterface = false
                         }
                         : GlueTypeReference)
                         |> GlueType.TypeReference
@@ -235,6 +237,7 @@ let readTypeQueryNode (reader: ITypeScriptReader) (typeQueryNode: Ts.TypeQueryNo
                             ModulePath = packageContext.ModulePath sourceFile.fileName
                             TypeArguments = []
                             IsStandardLibrary = false
+                            IsExternalInterface = false
                         }
                         : GlueTypeReference)
                         |> GlueType.TypeReference

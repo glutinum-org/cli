@@ -167,28 +167,6 @@ let private readIntersectionConstituents
                    && declaration.kind = Ts.SyntaxKind.MethodDeclaration
            )
 
-    // The signature of `IRouterHandler<this>` is the declared one with `T` substituted
-    let readSynthesizedSignature (signature: Ts.Signature) =
-        let synthesized: Ts.Node option =
-            checker?signatureToSignatureDeclaration (
-                signature,
-                Ts.SyntaxKind.CallSignature,
-                typeNode,
-                typeNodeBuilderFlags
-            )
-
-        match synthesized with
-        | Some declaration ->
-            // The type parameters of the signature enclose the callbacks of its
-            // parameters, the intersection encloses the signature
-            declaration?parent <- typeNode
-
-            withSyntheticContext
-                reader
-                declaration
-                (fun () -> Some(reader.ReadDeclaration(declaration :?> Ts.Declaration)))
-        | None -> None
-
     // `IRouterHandler<T> & ((...handlers: Handler[]) => T)`: the intersection is callable
     let callSignatures =
         if unionOrIntersectionType.isUnion () then
@@ -221,7 +199,9 @@ let private readIntersectionConstituents
 
                 match specialized with
                 | Some overloads -> overloads
-                | None -> readSynthesizedSignature signature |> Option.toList
+                | None ->
+                    readSynthesizedCallSignature reader (Some typeNode) typeNode signature
+                    |> Option.toList
             )
 
     if hasUnsupportedProperties then

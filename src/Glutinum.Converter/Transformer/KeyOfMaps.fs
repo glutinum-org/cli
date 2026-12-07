@@ -103,6 +103,7 @@ let private keyReference (map: GlueTypeReference) (typeArgument: GlueType) =
         ModulePath = map.ModulePath @ [ Naming.sanitizeTypeName map.Name ]
         TypeArguments = [ typeArgument ]
         IsStandardLibrary = false
+        IsExternalInterface = false
     }
     : GlueTypeReference)
     |> GlueType.TypeReference

@@ -297,6 +297,7 @@ type GlueTypeReference =
         // this is how the isStandardLibrary is determined
         // so we can perhaps revisit the FullName reader logic with this new knowledge
         IsStandardLibrary: bool
+        IsExternalInterface: bool
     }
 
 type GlueTypeUnion = GlueTypeUnion of GlueType list

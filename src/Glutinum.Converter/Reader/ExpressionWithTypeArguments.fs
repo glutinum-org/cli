@@ -133,5 +133,6 @@ let readExpressionWithTypeArguments (reader: ITypeScriptReader) (typeNode: Ts.Ty
                         )
                     | typeArguments -> typeArguments
                 IsStandardLibrary = isFromEs5 || isExternal || isLibraryName reader name
+                IsExternalInterface = isExternalInterface checker reader.PackageContext symbolOpt
             })
             |> GlueType.TypeReference

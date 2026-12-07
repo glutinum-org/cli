@@ -79,7 +79,7 @@ static member expect<'T> (actual: 'T) : GenericAssertions = nativeOnly
 
 F# calls the overload of the argument type. Other arguments call the generic overload.
 
-A tested type that comes after one of its base types is never taken, and it gets no overload.
+A type tested in the false branch of a conditional on one of its base types is never matched, and it gets no overload.
 
 When the result is not a single interface, it is a type in a module named after the type alias of the return type. The type is named after the type arguments of the alias, such as `MakeMatchers.OfLocator`. `void` and `{}` arguments are left out of the name. The generic overload returns the type of the constraint, `MakeMatchers.OfUnknown` without one. Signatures that return the same type arguments share the type. A member of the result that is the same type alias, such as `not`, refers back to that type:
 
