@@ -1,5 +1,5 @@
 ---
-last_commit_released: 695e2062b08988a7ae43013aea3e34fb863dd56f
+last_commit_released: 84e625c1ef0f6eff8435c9fee4124ef1a1d4c7a5
 ---
 
 # Changelog
@@ -7,6 +7,18 @@ last_commit_released: 695e2062b08988a7ae43013aea3e34fb863dd56f
 All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## 1.0.0-beta.13 - 2026-12-07
+
+### 🚀 Features
+
+* Expose the Error constructor in Glutinum.Types ([9e46229](https://github.com/glutinum-org/cli/commit/9e462292bb8ff280284061b3b46881be76e96efa))
+
+### 🐞 Bug Fixes
+
+* Make the methods of Partial and optional class methods optional ([396c8cb](https://github.com/glutinum-org/cli/commit/396c8cb07c5a9e27fa987d0fcee92498e4ebd7a3))
+
+<strong><small>[View changes on Github](https://github.com/glutinum-org/cli/compare/695e2062b08988a7ae43013aea3e34fb863dd56f..84e625c1ef0f6eff8435c9fee4124ef1a1d4c7a5)</small></strong>
 
 ## 1.0.0-beta.12 - 2026-12-04
 
