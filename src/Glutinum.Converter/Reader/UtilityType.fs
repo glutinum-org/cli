@@ -157,7 +157,8 @@ let private readPropertyMembers
             match declarations with
             | [] -> readPropertyWithoutDeclaration reader contextNode property |> Option.toList
             | declarations ->
-                declarations |> List.map (readInstantiatedMember reader contextNode property)
+                declarations
+                |> List.collect (readInstantiatedMember reader contextNode property)
         )
 
 let private readMembers (reader: ITypeScriptReader) (contextNode: Ts.Node) (typ: Ts.Type) =

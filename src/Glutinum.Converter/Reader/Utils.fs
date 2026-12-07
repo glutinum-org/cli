@@ -497,7 +497,7 @@ let private tryModuleExports
                     declaration.kind = Ts.SyntaxKind.FunctionDeclaration
                     || declaration.kind = Ts.SyntaxKind.VariableDeclaration
                 )
-                |> List.map reader.ReadDeclaration
+                |> List.collect reader.ReadMember
             )
             |> Some
         | _ -> None
@@ -726,7 +726,7 @@ let readInheritedNestedThisMethods
             ||> List.fold (fun visited declaration -> Collections.Set.add (key declaration) visited)
 
         (ownMethods
-         |> List.map (fun element -> reader.ReadDeclaration(element :?> Ts.Declaration)))
+         |> List.collect (fun element -> reader.ReadMember(element :?> Ts.Declaration)))
         @ (bases
            |> List.collect (fun declaration -> collect visited taken declaration?heritageClauses))
 

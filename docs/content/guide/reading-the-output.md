@@ -81,7 +81,7 @@ F# calls the overload of the argument type. Other arguments call the generic ove
 
 A tested type that comes after one of its base types is never taken, and it gets no overload.
 
-When the result is not a single interface, it is a type named after the conditional type and the tested type, such as `MakeMatchersOfLocator`. A member of the result that is the same conditional type, such as `not`, refers back to that type:
+When the result is not a single interface, it is a type named after the type alias of the return type and the tested type, such as `MakeMatchersOfLocator`. The generic overload returns the `OfUnknown` type. The types are in a module named after the member, such as `Expect.Invoke`. A member of the result that is the same type alias, such as `not`, refers back to that type:
 
 ```fsharp
 expect.Invoke(locator).not.toBeVisible ()
@@ -89,6 +89,8 @@ expect.Invoke(promise).resolves.not.toBe 0
 ```
 
 The parameter must be required and must not be a rest parameter.
+
+A member copied by `Pick`, `Omit`, an intersection or a re-export has the same overloads.
 
 ## Interfaces and classes
 

@@ -113,8 +113,11 @@ type TypeScriptReader(checker: Ts.TypeChecker, ?packageContext: PackageContext) 
         member this.ReadMember(declaration: Ts.Declaration) : GlueMember list =
             Specialization.readMember this declaration
 
-        member this.TrySpecialize(declaration: Ts.Declaration) : GlueMember list option =
-            Specialization.trySpecialize this declaration
+        member this.TrySpecialize
+            (declaration: Ts.Declaration, outerArguments: Map<string, Ts.TypeNode>)
+            : GlueMember list option
+            =
+            Specialization.trySpecialize this outerArguments declaration
 
         member this.ReadStatement(statement: Ts.Node) : GlueType list =
             Specialization.readStatement this statement

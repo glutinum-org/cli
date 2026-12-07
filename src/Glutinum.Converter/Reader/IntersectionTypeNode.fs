@@ -7,6 +7,57 @@ open Fable.Core.JsInterop
 open Glutinum.Converter.Reader.Utils
 open Glutinum.Converter.Reader.MemberTypes
 
+let rec private isWithin (ancestor: Ts.Node) (node: Ts.Node) =
+    not (isNull node)
+    && (obj.ReferenceEquals(node, ancestor) || isWithin ancestor node.parent)
+
+let private typeArgumentsByName
+    (declaration: Ts.Declaration)
+    (reference: Ts.TypeReferenceNode)
+    : Map<string, Ts.TypeNode>
+    =
+    let typeParameters: Ts.NodeArray<Ts.TypeParameterDeclaration> option =
+        declaration?typeParameters
+
+    let typeArguments =
+        reference.typeArguments |> Option.map Seq.toList |> Option.defaultValue []
+
+    typeParameters
+    |> Option.map Seq.toList
+    |> Option.defaultValue []
+    |> List.indexed
+    |> List.choose (fun (index, typeParameter) ->
+        List.tryItem index typeArguments
+        |> Option.map (fun argument -> identifierText typeParameter.name, argument)
+    )
+    |> Map.ofList
+
+let private outerArgumentsOf
+    (checker: Ts.TypeChecker)
+    (intersectionTypeNode: Ts.IntersectionTypeNode)
+    (signatureDeclaration: Ts.Node)
+    : Map<string, Ts.TypeNode> option
+    =
+    intersectionTypeNode.types
+    |> Seq.toList
+    |> List.tryPick (fun constituent ->
+        if
+            constituent.kind = Ts.SyntaxKind.TypeReference
+            && (unbox<Ts.Node> constituent).pos >= 0
+        then
+            let reference = constituent :?> Ts.TypeReferenceNode
+
+            symbolAtLocation checker !!reference.typeName
+            |> Option.bind (resolveAlias checker)
+            |> Option.bind (fun symbol -> symbol.declarations)
+            |> Option.bind (
+                Seq.tryFind (fun declaration -> isWithin declaration signatureDeclaration)
+            )
+            |> Option.map (fun declaration -> typeArgumentsByName declaration reference)
+        else
+            None
+    )
+
 let private readIntersectionConstituents
     (reader: ITypeScriptReader)
     (typeNode: Ts.TypeNode)
@@ -154,7 +205,17 @@ let private readIntersectionConstituents
                         && original.kind = Ts.SyntaxKind.CallSignature
                         && original.pos >= 0
                     then
-                        reader.TrySpecialize(original :?> Ts.Declaration)
+                        let isInstantiated =
+                            checker.getSignatureFromDeclaration (unbox original)
+                            |> Option.forall (fun declared ->
+                                not (obj.ReferenceEquals(declared, signature))
+                            )
+
+                        match outerArgumentsOf checker intersectionTypeNode original with
+                        | Some outerArguments ->
+                            reader.TrySpecialize(original :?> Ts.Declaration, outerArguments)
+                        | None when isInstantiated -> None
+                        | None -> reader.TrySpecialize(original :?> Ts.Declaration, Map.empty)
                     else
                         None
 
@@ -206,12 +267,13 @@ let private readIntersectionConstituents
                 (typeNode :> Ts.Node)
                 (fun () ->
                     properties
-                    |> List.choose (
+                    |> List.collect (
                         function
                         | Single(property, declaration) ->
-                            Some(readInstantiatedMember reader typeNode property declaration)
+                            readInstantiatedMember reader typeNode property declaration
                         | WithoutDeclaration property ->
                             readPropertyWithoutDeclaration reader typeNode property
+                            |> Option.toList
                         | ForceAny -> failwith "Should not happen here"
                     )
                 )

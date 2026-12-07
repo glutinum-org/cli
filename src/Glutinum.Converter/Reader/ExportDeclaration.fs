@@ -27,7 +27,7 @@ let private readReExport
             else
                 declarations
                 |> Seq.toList
-                |> List.choose (fun declaration ->
+                |> List.collect (fun declaration ->
                     let declarationToRead: Ts.Node option =
                         match declaration.kind with
                         | Ts.SyntaxKind.InterfaceDeclaration
@@ -40,16 +40,19 @@ let private readReExport
                             Some(declaration.parent.parent)
                         | _ -> None
 
-                    declarationToRead
-                    |> Option.map (fun declaration ->
-                        ({
-                            Name = exportedName
-                            Declaration = reader.ReadNode declaration
-                            ModulePath = modulePathForDeclaration packageContext declaration
-                        }
-                        : GlueReExport)
-                        |> GlueType.ReExport
-                    )
+                    match declarationToRead with
+                    | None -> []
+                    | Some declaration ->
+                        reader.ReadStatement declaration
+                        |> List.map (fun read ->
+                            ({
+                                Name = exportedName
+                                Declaration = read
+                                ModulePath = modulePathForDeclaration packageContext declaration
+                            }
+                            : GlueReExport)
+                            |> GlueType.ReExport
+                        )
                 )
                 // Merged interfaces are declared several times, one alias is enough
                 |> List.fold

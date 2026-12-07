@@ -50,6 +50,7 @@ const fixtures = [
     "hiddenModuleHeritage",
     "umdGlobalOfDependency",
     "typesOnlySubpath",
+    "specializedFunctionReExport",
 ]
 
 const footer = `

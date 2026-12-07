@@ -451,7 +451,9 @@ type ITypeScriptReader =
 
     abstract ReadMember: declaration: Ts.Declaration -> GlueMember list
 
-    abstract TrySpecialize: declaration: Ts.Declaration -> GlueMember list option
+    abstract TrySpecialize:
+        declaration: Ts.Declaration * outerArguments: Map<string, Ts.TypeNode> ->
+            GlueMember list option
 
     abstract ReadStatement: statement: Ts.Node -> GlueType list
 

@@ -54,7 +54,7 @@ let readInstantiatedMember
     (contextNode: Ts.Node)
     (property: Ts.Symbol)
     (declaration: Ts.Declaration)
-    : GlueMember
+    : GlueMember list
     =
     let checker = reader.checker
     let instantiatedType = checker.getTypeOfSymbol property
@@ -63,11 +63,10 @@ let readInstantiatedMember
         not (isNull declaration?symbol)
         && not (obj.ReferenceEquals(instantiatedType, checker.getTypeOfSymbol declaration?symbol))
 
-    let declaredMember = reader.ReadDeclaration declaration
-
     if not isInstantiated then
-        declaredMember
+        reader.ReadMember declaration
     else
+        let declaredMember = reader.ReadDeclaration declaration
 
         let instantiatedMember =
             tryReadSynthesizedType
@@ -77,17 +76,21 @@ let readInstantiatedMember
                 instantiatedType
 
         match declaredMember, instantiatedMember with
-        | GlueMember.Property info, Some typ -> GlueMember.Property { info with Type = typ }
+        | GlueMember.Property info, Some typ -> [ GlueMember.Property { info with Type = typ } ]
         | GlueMember.MethodSignature info, Some(GlueType.FunctionType functionType) ->
-            GlueMember.MethodSignature
-                { info with
-                    Parameters = functionType.Parameters
-                    Type = functionType.Type
-                }
+            [
+                GlueMember.MethodSignature
+                    { info with
+                        Parameters = functionType.Parameters
+                        Type = functionType.Type
+                    }
+            ]
         | GlueMember.Method info, Some(GlueType.FunctionType functionType) ->
-            GlueMember.Method
-                { info with
-                    Parameters = functionType.Parameters
-                    Type = functionType.Type
-                }
-        | declaredMember, _ -> declaredMember
+            [
+                GlueMember.Method
+                    { info with
+                        Parameters = functionType.Parameters
+                        Type = functionType.Type
+                    }
+            ]
+        | declaredMember, _ -> [ declaredMember ]

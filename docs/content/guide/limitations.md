@@ -34,7 +34,7 @@ A method with a defaulted type parameter, `get<T = Element>(selector: string): T
 
 ### Type parameters of the enclosing type in overloads per argument type
 
-An [overload per argument type](reading-the-output.md#overloads-per-argument-type) applies the defaults of the type parameters of its interface or class. Members that a type parameter adds are not in the result. For example, the matchers that `expect.extend` adds to Playwright's `Expect<ExtendedMatchers>` are not in `MakeMatchersOfLocator`. Use `unbox` to call them.
+An [overload per argument type](reading-the-output.md#overloads-per-argument-type) applies the defaults of the type parameters of its interface or class. A type parameter without a default stays a type parameter of the result. Members that a type parameter adds are not in the result. For example, the matchers that `expect.extend` adds to Playwright's `Expect<ExtendedMatchers>` are not in `MakeMatchersOfLocator`. Use `unbox` to call them.
 
 ### `this` parameters
 

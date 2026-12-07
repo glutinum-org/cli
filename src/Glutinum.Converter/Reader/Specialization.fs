@@ -321,7 +321,7 @@ and private readObject
             let read =
                 match property.declarations with
                 | Some declarations when declarations.Count = 1 ->
-                    [ readInstantiatedMember reader context.ContextNode property declarations.[0] ]
+                    readInstantiatedMember reader context.ContextNode property declarations.[0]
                 | _ ->
                     readPropertyWithoutDeclaration reader context.ContextNode property
                     |> Option.toList
@@ -475,6 +475,7 @@ let private declaredSignature (glueMember: GlueMember) =
 
 let private overloadsOf
     (reader: ITypeScriptReader)
+    (outerArguments: Map<string, Ts.TypeNode>)
     (declaration: Ts.Declaration)
     (plan: Plan)
     (typeParameters: GlueTypeParameter list)
@@ -483,7 +484,9 @@ let private overloadsOf
     =
     let checker = reader.checker
 
-    let defaults = enclosingDefaults declaration
+    let defaults =
+        (enclosingDefaults declaration, outerArguments)
+        ||> Map.fold (fun bound name argument -> bound.Add(name, argument))
 
     let typeParameterName = identifierText plan.TypeParameter.name
 
@@ -566,6 +569,7 @@ let private overloadsOf
 
 let trySpecialize
     (reader: ITypeScriptReader)
+    (outerArguments: Map<string, Ts.TypeNode>)
     (declaration: Ts.Declaration)
     : GlueMember list option
     =
@@ -574,12 +578,12 @@ let trySpecialize
         let declared = reader.ReadDeclaration declaration
         let typeParameters, parameters = declaredSignature declared
 
-        overloadsOf reader declaration plan typeParameters parameters
+        overloadsOf reader outerArguments declaration plan typeParameters parameters
         |> List.map (fun overload -> withSignature overload declared)
     )
 
 let readMember (reader: ITypeScriptReader) (declaration: Ts.Declaration) : GlueMember list =
-    trySpecialize reader declaration
+    trySpecialize reader Map.empty declaration
     |> Option.defaultWith (fun () -> [ reader.ReadDeclaration declaration ])
 
 let private specializeFunction
@@ -589,7 +593,7 @@ let private specializeFunction
     (info: GlueFunctionDeclaration)
     : GlueFunctionDeclaration list
     =
-    overloadsOf reader declaration plan info.TypeParameters info.Parameters
+    overloadsOf reader Map.empty declaration plan info.TypeParameters info.Parameters
     |> List.map (fun overload ->
         { info with
             TypeParameters = overload.TypeParameters
