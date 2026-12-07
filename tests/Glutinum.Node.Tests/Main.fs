@@ -162,6 +162,24 @@ let main _ =
                 "Glutinum.Types",
                 [
                     test (
+                        "Error: the constructor gives a JavaScript Error",
+                        fun _ ->
+                            let error = Error.Create "boom"
+                            assertThat error.Message (isEqualTo "boom")
+
+                            assertThat
+                                (Fable.Core.JsInterop.emitJsExpr<bool> error "$0 instanceof Error")
+                                isTrue
+
+                            let caught =
+                                try
+                                    raise error
+                                with Failure message ->
+                                    message
+
+                            assertThat caught (isEqualTo "boom")
+                    )
+                    test (
                         "Date: constructed from parts, a timestamp or a string",
                         fun _ ->
                             let date = Date.Create(2026, 8, 17, 12, 30)

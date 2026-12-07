@@ -320,6 +320,7 @@ let glutinumTypesNames =
             "StringConstructor"
             "ObjectConstructor"
             "SymbolConstructor"
+            "ErrorConstructor"
         ]
 
 type TransformContext

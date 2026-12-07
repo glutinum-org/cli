@@ -33,6 +33,8 @@ let esLibraryTypes =
         "ObjectConstructor"
         "value:Symbol"
         "SymbolConstructor"
+        "value:Error"
+        "ErrorConstructor"
         // `JSON` and `Math` are complete in Fable.Core
         "Reflect"
         "PropertyDescriptor"

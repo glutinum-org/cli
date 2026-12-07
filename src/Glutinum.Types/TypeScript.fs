@@ -41,6 +41,9 @@ module TypeScript =
         [<Global("Date")>]
         static member inline Date: TypeScript.DateConstructor = nativeOnly
 
+        [<Global("Error")>]
+        static member inline Error: TypeScript.ErrorConstructor = nativeOnly
+
         [<Global("Reflect")>]
         static member Reflect: Reflect.Exports = nativeOnly
 
@@ -4314,6 +4317,21 @@ module TypeScript =
 
         [<ParamObject; Emit("$0")>]
         static member Create(?cause: obj) : ErrorOptions = nativeOnly
+
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type ErrorConstructor =
+        [<EmitConstructor>]
+        abstract member Create: ?message: string * ?options: TypeScript.ErrorOptions -> Exception
+
+        [<Emit("$0($1...)")>]
+        abstract member Invoke: ?message: string * ?options: TypeScript.ErrorOptions -> Exception
+
+        abstract member prototype: Exception with get
+        /// <summary>
+        /// Indicates whether the argument provided is a built-in Error instance or not.
+        /// </summary>
+        abstract member isError: error: obj -> bool
 
     [<AllowNullLiteral>]
     [<Interface>]
