@@ -10507,7 +10507,7 @@ module Node =
             /// <param name="options">
             /// used to parameterize the sending of certain types of handles. <c>options</c> supports the following properties:
             /// </param>
-            abstract member send: (obj -> bool) option with get, set
+            abstract member send: Node.NodeJS.Process.Send option with get, set
             /// <summary>
             /// If the Node.js process is spawned with an IPC channel (see the <c>Child Process</c> and <c>Cluster</c> documentation), the <c>process.disconnect()</c> method will close the
             /// IPC channel to the parent process, allowing the child process to exit gracefully
@@ -13005,7 +13005,7 @@ module Node =
             type Send =
                 delegate of
                     message: obj *
-                    sendHandle: Node.net.Socket *
+                    ?sendHandle: Node.child_process.SendHandle *
                     ?options: Node.child_process.MessageOptions *
                     ?callback: (Exception option -> unit) ->
                         bool
@@ -13013,41 +13013,11 @@ module Node =
             type Send_1 =
                 delegate of
                     message: obj *
-                    sendHandle: Node.net.Server *
-                    ?options: Node.child_process.MessageOptions *
+                    sendHandle: Node.child_process.SendHandle *
                     ?callback: (Exception option -> unit) ->
                         bool
 
-            type Send_2 =
-                delegate of
-                    message: obj *
-                    sendHandle: Node.dgram.Socket *
-                    ?options: Node.child_process.MessageOptions *
-                    ?callback: (Exception option -> unit) ->
-                        bool
-
-            type Send_3 =
-                delegate of
-                    message: obj *
-                    sendHandle: Node.net.Socket option *
-                    ?callback: (Exception option -> unit) ->
-                        bool
-
-            type Send_4 =
-                delegate of
-                    message: obj *
-                    sendHandle: Node.net.Server option *
-                    ?callback: (Exception option -> unit) ->
-                        bool
-
-            type Send_5 =
-                delegate of
-                    message: obj *
-                    sendHandle: Node.dgram.Socket option *
-                    ?callback: (Exception option -> unit) ->
-                        bool
-
-            type Send_6 = delegate of message: obj * callback: (Exception option -> unit) -> bool
+            type Send_2 = delegate of message: obj * callback: (Exception option -> unit) -> bool
 
             type Execve =
                 delegate of
@@ -103379,7 +103349,7 @@ module Node =
             /// Returns error if the stream has been destroyed with an error.
             /// </summary>
             abstract member errored: Exception option with get
-            abstract member _construct: callback: (Exception option -> unit) -> unit
+            abstract member _construct: ((Exception option -> unit) -> unit) option with get, set
             abstract member _read: size: float -> unit
             /// <summary>
             /// The <c>readable.read()</c> method reads data out of the internal buffer and
@@ -106643,12 +106613,8 @@ module Node =
                 chunk: obj * encoding: Node.BufferEncoding * callback: (Exception option -> unit) ->
                     unit
 
-            abstract member _writev:
-                chunks: ResizeArray<Node.fs.WriteStream._writev.Chunks.Item> *
-                callback: (Exception option -> unit) ->
-                    unit
-
-            abstract member _construct: callback: (Exception option -> unit) -> unit
+            abstract member _writev: Node.fs.WriteStream._writev option with get, set
+            abstract member _construct: ((Exception option -> unit) -> unit) option with get, set
 
             abstract member _destroy:
                 error: Exception option * callback: (Exception option -> unit) -> unit
@@ -122504,6 +122470,12 @@ module Node =
 
         module WriteStream =
 
+            type _writev =
+                delegate of
+                    chunks: ResizeArray<Node.fs.WriteStream._writev.Chunks.Item> *
+                    callback: (Exception option -> unit) ->
+                        unit
+
             module FromWeb =
 
                 [<AllowNullLiteral>]
@@ -130217,12 +130189,8 @@ module Node =
                 chunk: obj * encoding: Node.BufferEncoding * callback: (Exception option -> unit) ->
                     unit
 
-            abstract member _writev:
-                chunks: ResizeArray<Node.http.OutgoingMessage._writev.Chunks.Item> *
-                callback: (Exception option -> unit) ->
-                    unit
-
-            abstract member _construct: callback: (Exception option -> unit) -> unit
+            abstract member _writev: Node.http.OutgoingMessage._writev option with get, set
+            abstract member _construct: ((Exception option -> unit) -> unit) option with get, set
 
             abstract member _destroy:
                 error: Exception option * callback: (Exception option -> unit) -> unit
@@ -133706,12 +133674,8 @@ module Node =
                 chunk: obj * encoding: Node.BufferEncoding * callback: (Exception option -> unit) ->
                     unit
 
-            abstract member _writev:
-                chunks: ResizeArray<Node.http.OutgoingMessage._writev.Chunks.Item> *
-                callback: (Exception option -> unit) ->
-                    unit
-
-            abstract member _construct: callback: (Exception option -> unit) -> unit
+            abstract member _writev: Node.http.ClientRequest._writev option with get, set
+            abstract member _construct: ((Exception option -> unit) -> unit) option with get, set
 
             abstract member _destroy:
                 error: Exception option * callback: (Exception option -> unit) -> unit
@@ -136571,7 +136535,7 @@ module Node =
             /// Returns error if the stream has been destroyed with an error.
             /// </summary>
             abstract member errored: Exception option with get
-            abstract member _construct: callback: (Exception option -> unit) -> unit
+            abstract member _construct: ((Exception option -> unit) -> unit) option with get, set
             abstract member _read: size: float -> unit
             /// <summary>
             /// The <c>readable.read()</c> method reads data out of the internal buffer and
@@ -137600,6 +137564,12 @@ module Node =
 
         module OutgoingMessage =
 
+            type _writev =
+                delegate of
+                    chunks: ResizeArray<Node.http.OutgoingMessage._writev.Chunks.Item> *
+                    callback: (Exception option -> unit) ->
+                        unit
+
             module FromWeb =
 
                 [<AllowNullLiteral>]
@@ -137647,6 +137617,12 @@ module Node =
                     abstract member Item: key: string -> U2<string, ResizeArray<string>> with get, set
 
         module ClientRequest =
+
+            type _writev =
+                delegate of
+                    chunks: ResizeArray<Node.http.OutgoingMessage._writev.Chunks.Item> *
+                    callback: (Exception option -> unit) ->
+                        unit
 
             module FromWeb =
 
@@ -140929,7 +140905,7 @@ module Node =
             /// Returns error if the stream has been destroyed with an error.
             /// </summary>
             abstract member errored: Exception option with get
-            abstract member _construct: callback: (Exception option -> unit) -> unit
+            abstract member _construct: ((Exception option -> unit) -> unit) option with get, set
             abstract member _read: size: float -> unit
             /// <summary>
             /// The <c>readable.read()</c> method reads data out of the internal buffer and
@@ -141640,11 +141616,7 @@ module Node =
                 chunk: obj * encoding: Node.BufferEncoding * callback: (Exception option -> unit) ->
                     unit
 
-            abstract member _writev:
-                chunks: ResizeArray<Node.http2.Http2Stream._writev.Chunks.Item> *
-                callback: (Exception option -> unit) ->
-                    unit
-
+            abstract member _writev: Node.http2.Http2Stream._writev option with get, set
             abstract member _final: callback: (Exception option -> unit) -> unit
             /// <summary>
             /// The <c>writable.write()</c> method writes some data to the stream, and calls the
@@ -144748,7 +144720,7 @@ module Node =
             /// Returns error if the stream has been destroyed with an error.
             /// </summary>
             abstract member errored: Exception option with get
-            abstract member _construct: callback: (Exception option -> unit) -> unit
+            abstract member _construct: ((Exception option -> unit) -> unit) option with get, set
             abstract member _read: size: float -> unit
             /// <summary>
             /// The <c>readable.read()</c> method reads data out of the internal buffer and
@@ -145464,11 +145436,7 @@ module Node =
                 chunk: obj * encoding: Node.BufferEncoding * callback: (Exception option -> unit) ->
                     unit
 
-            abstract member _writev:
-                chunks: ResizeArray<Node.http2.Http2Stream._writev.Chunks.Item> *
-                callback: (Exception option -> unit) ->
-                    unit
-
+            abstract member _writev: Node.http2.ClientHttp2Stream._writev option with get, set
             abstract member _final: callback: (Exception option -> unit) -> unit
             /// <summary>
             /// The <c>writable.write()</c> method writes some data to the stream, and calls the
@@ -159743,7 +159711,7 @@ module Node =
             /// Returns error if the stream has been destroyed with an error.
             /// </summary>
             abstract member errored: Exception option with get
-            abstract member _construct: callback: (Exception option -> unit) -> unit
+            abstract member _construct: ((Exception option -> unit) -> unit) option with get, set
             abstract member _read: size: float -> unit
             /// <summary>
             /// The <c>readable.setEncoding()</c> method sets the character encoding for
@@ -162162,6 +162130,12 @@ module Node =
 
         module Http2Stream =
 
+            type _writev =
+                delegate of
+                    chunks: ResizeArray<Node.http2.Http2Stream._writev.Chunks.Item> *
+                    callback: (Exception option -> unit) ->
+                        unit
+
             module From =
 
                 [<RequireQualifiedAccess>]
@@ -162479,6 +162453,12 @@ module Node =
                             nativeOnly
 
         module ClientHttp2Stream =
+
+            type _writev =
+                delegate of
+                    chunks: ResizeArray<Node.http2.Http2Stream._writev.Chunks.Item> *
+                    callback: (Exception option -> unit) ->
+                        unit
 
             module From =
 
@@ -197005,7 +196985,7 @@ module Node =
             /// Returns error if the stream has been destroyed with an error.
             /// </summary>
             abstract member errored: Exception option with get
-            abstract member _construct: callback: (Exception option -> unit) -> unit
+            abstract member _construct: ((Exception option -> unit) -> unit) option with get, set
             abstract member _read: size: float -> unit
             /// <summary>
             /// The <c>readable.read()</c> method reads data out of the internal buffer and
@@ -197648,11 +197628,7 @@ module Node =
                 chunk: obj * encoding: Node.BufferEncoding * callback: (Exception option -> unit) ->
                     unit
 
-            abstract member _writev:
-                chunks: ResizeArray<Node.net.Socket._writev.Chunks.Item> *
-                callback: (Exception option -> unit) ->
-                    unit
-
+            abstract member _writev: Node.net.Socket._writev option with get, set
             abstract member _final: callback: (Exception option -> unit) -> unit
             /// <summary>
             /// The <c>writable.setDefaultEncoding()</c> method sets the default <c>encoding</c> for a <c>Writable</c> stream.
@@ -198839,6 +198815,12 @@ module Node =
             type Callback = delegate of bytesWritten: float * buffer: JS.Uint8Array -> bool
 
         module Socket =
+
+            type _writev =
+                delegate of
+                    chunks: ResizeArray<Node.net.Socket._writev.Chunks.Item> *
+                    callback: (Exception option -> unit) ->
+                        unit
 
             module From =
 
@@ -214019,7 +214001,7 @@ module Node =
                 /// Returns error if the stream has been destroyed with an error.
                 /// </summary>
                 abstract member errored: Exception option with get
-                abstract member _construct: callback: (Exception option -> unit) -> unit
+                abstract member _construct: ((Exception option -> unit) -> unit) option with get, set
                 abstract member _read: size: float -> unit
                 /// <summary>
                 /// The <c>readable.read()</c> method reads data out of the internal buffer and
@@ -217011,12 +216993,8 @@ module Node =
                     callback: (Exception option -> unit) ->
                         unit
 
-                abstract member _writev:
-                    chunks: ResizeArray<Node.stream.Stream_.Writable._writev.Chunks.Item> *
-                    callback: (Exception option -> unit) ->
-                        unit
-
-                abstract member _construct: callback: (Exception option -> unit) -> unit
+                abstract member _writev: Node.stream.Stream_.Writable._writev option with get, set
+                abstract member _construct: ((Exception option -> unit) -> unit) option with get, set
 
                 abstract member _destroy:
                     error: Exception option * callback: (Exception option -> unit) -> unit
@@ -223053,6 +223031,12 @@ module Node =
 
             module Writable =
 
+                type _writev =
+                    delegate of
+                        chunks: ResizeArray<Node.stream.Stream_.Writable._writev.Chunks.Item> *
+                        callback: (Exception option -> unit) ->
+                            unit
+
                 module FromWeb =
 
                     [<AllowNullLiteral>]
@@ -226134,21 +226118,15 @@ module Node =
                     chunk: string * ?options: Node.stream.iter.WriteOptions -> JS.Promise<unit>
 
                 abstract member canWrite: bool option with get
-
-                abstract member writev:
-                    chunks: ResizeArray<U2<JS.Uint8Array, string>> *
-                    ?options: Node.stream.iter.WriteOptions ->
-                        JS.Promise<unit>
-
-                abstract member writeSync: chunk: JS.Uint8Array -> bool
-                abstract member writeSync: chunk: string -> bool
-                abstract member writevSync: chunks: ResizeArray<U2<JS.Uint8Array, string>> -> bool
+                abstract member writev: Node.stream.iter.PartialWriter.Writer.Writev option with get, set
+                abstract member writeSync: (U2<JS.Uint8Array, string> -> bool) option with get, set
+                abstract member writevSync: (ResizeArray<U2<JS.Uint8Array, string>> -> bool) option with get, set
 
                 abstract member ``end``:
-                    ?options: Node.stream.iter.WriteOptions -> JS.Promise<float>
+                    (Node.stream.iter.WriteOptions option -> JS.Promise<float>) option with get, set
 
-                abstract member endSync: unit -> float
-                abstract member fail: ?reason: obj -> unit
+                abstract member endSync: (unit -> float) option with get, set
+                abstract member fail: (obj option -> unit) option with get, set
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -226166,9 +226144,9 @@ module Node =
                 abstract member writeSync: chunk: JS.Uint8Array -> float
                 abstract member writeSync: chunk: string -> float
                 abstract member canWrite: bool option with get
-                abstract member writevSync: chunks: ResizeArray<U2<JS.Uint8Array, string>> -> float
-                abstract member endSync: unit -> float
-                abstract member fail: ?reason: obj -> unit
+                abstract member writevSync: (ResizeArray<U2<JS.Uint8Array, string>> -> float) option with get, set
+                abstract member endSync: (unit -> float) option with get, set
+                abstract member fail: (obj option -> unit) option with get, set
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -227165,6 +227143,22 @@ module Node =
 
                     [<Emit("$0.toStreamable")>]
                     abstract member toStreamable: obj
+
+            module PartialWriter =
+
+                module Writer =
+
+                    type Write =
+                        delegate of
+                            chunk: U2<JS.Uint8Array, string> *
+                            ?options: Node.stream.iter.WriteOptions ->
+                                JS.Promise<unit>
+
+                    type Writev =
+                        delegate of
+                            chunks: ResizeArray<U2<JS.Uint8Array, string>> *
+                            ?options: Node.stream.iter.WriteOptions ->
+                                JS.Promise<unit>
 
         module promises =
 
@@ -232964,7 +232958,7 @@ module Node =
                 /// Returns error if the stream has been destroyed with an error.
                 /// </summary>
                 abstract member errored: Exception option with get
-                abstract member _construct: callback: (Exception option -> unit) -> unit
+                abstract member _construct: ((Exception option -> unit) -> unit) option with get, set
                 abstract member _read: size: float -> unit
                 /// <summary>
                 /// The <c>readable.read()</c> method reads data out of the internal buffer and
@@ -244464,7 +244458,7 @@ module Node =
             /// Returns error if the stream has been destroyed with an error.
             /// </summary>
             abstract member errored: Exception option with get
-            abstract member _construct: callback: (Exception option -> unit) -> unit
+            abstract member _construct: ((Exception option -> unit) -> unit) option with get, set
             abstract member _read: size: float -> unit
             /// <summary>
             /// The <c>readable.read()</c> method reads data out of the internal buffer and
@@ -245108,11 +245102,7 @@ module Node =
                 chunk: obj * encoding: Node.BufferEncoding * callback: (Exception option -> unit) ->
                     unit
 
-            abstract member _writev:
-                chunks: ResizeArray<Node.tls.TLSSocket._writev.Chunks.Item> *
-                callback: (Exception option -> unit) ->
-                    unit
-
+            abstract member _writev: Node.tls.TLSSocket._writev option with get, set
             abstract member _final: callback: (Exception option -> unit) -> unit
             /// <summary>
             /// The <c>writable.setDefaultEncoding()</c> method sets the default <c>encoding</c> for a <c>Writable</c> stream.
@@ -248095,6 +248085,12 @@ module Node =
                 type Cb = delegate of err: Exception option * ?ctx: Node.tls.SecureContext -> unit
 
         module TLSSocket =
+
+            type _writev =
+                delegate of
+                    chunks: ResizeArray<Node.tls.TLSSocket._writev.Chunks.Item> *
+                    callback: (Exception option -> unit) ->
+                        unit
 
             module Renegotiate =
 
@@ -251759,7 +251755,7 @@ module Node =
             /// Returns error if the stream has been destroyed with an error.
             /// </summary>
             abstract member errored: Exception option with get
-            abstract member _construct: callback: (Exception option -> unit) -> unit
+            abstract member _construct: ((Exception option -> unit) -> unit) option with get, set
             abstract member _read: size: float -> unit
             /// <summary>
             /// The <c>readable.read()</c> method reads data out of the internal buffer and
@@ -252403,11 +252399,7 @@ module Node =
                 chunk: obj * encoding: Node.BufferEncoding * callback: (Exception option -> unit) ->
                     unit
 
-            abstract member _writev:
-                chunks: ResizeArray<Node.tty.WriteStream._writev.Chunks.Item> *
-                callback: (Exception option -> unit) ->
-                    unit
-
+            abstract member _writev: Node.tty.WriteStream._writev option with get, set
             abstract member _final: callback: (Exception option -> unit) -> unit
             /// <summary>
             /// The <c>writable.setDefaultEncoding()</c> method sets the default <c>encoding</c> for a <c>Writable</c> stream.
@@ -252500,6 +252492,12 @@ module Node =
             abstract member setMaxListeners: n: float -> WriteStream
 
         module WriteStream =
+
+            type _writev =
+                delegate of
+                    chunks: ResizeArray<Node.tty.WriteStream._writev.Chunks.Item> *
+                    callback: (Exception option -> unit) ->
+                        unit
 
             module From =
 
@@ -285796,11 +285794,9 @@ module UndiciTypes =
             module Options =
 
                 type Factory =
-                    delegate of origin: string * opts: obj -> UndiciTypes.dispatcher.Dispatcher
-
-                type Factory_1 =
                     delegate of
-                        origin: Node.url.URL * opts: obj -> UndiciTypes.dispatcher.Dispatcher
+                        origin: U2<string, Node.url.URL> * opts: obj ->
+                            UndiciTypes.dispatcher.Dispatcher
 
         type Options = Agent_.Options
 
@@ -290759,11 +290755,9 @@ module UndiciTypes =
                     delegate of origin: Node.URL * opts: obj -> UndiciTypes.dispatcher.Dispatcher
 
                 type Factory =
-                    delegate of origin: string * opts: obj -> UndiciTypes.dispatcher.Dispatcher
-
-                type Factory_1 =
                     delegate of
-                        origin: Node.url.URL * opts: obj -> UndiciTypes.dispatcher.Dispatcher
+                        origin: U2<string, Node.url.URL> * opts: obj ->
+                            UndiciTypes.dispatcher.Dispatcher
 
                 module Connect =
 

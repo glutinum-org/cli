@@ -2144,10 +2144,28 @@ module private TransformMembers =
             | fsharpMember -> fsharpMember
         )
 
+    let private optionalMethodsAsSignatures (members: GlueMember list) =
+        members
+        |> List.map (
+            function
+            | GlueMember.Method info when info.IsOptional && not info.IsStatic ->
+                GlueMember.MethodSignature
+                    {
+                        Name = info.Name
+                        Documentation = info.Documentation
+                        TypeParameters = info.TypeParameters
+                        Parameters = info.Parameters
+                        Type = info.Type
+                        IsOptional = true
+                    }
+            | glueMember -> glueMember
+        )
+
     let toFSharpMember (context: TransformContext) (members: GlueMember list) : FSharpMember list =
         members
         // The iterator information is stored in the Iterable<T> inheritance
         |> withoutComputedNames
+        |> optionalMethodsAsSignatures
         |> (if context.ImportSource = ImportSource.NoRuntime then
                 withoutStaticMembers
             else
@@ -2840,7 +2858,13 @@ let private transformInterface (context: TransformContext) (info: GlueInterface)
                         match glueType with
                         | GlueType.Interface glueInterface ->
                             if glueInterface.FullName = fullName then
-                                transformInterface context glueInterface
+                                transformInterface
+                                    context
+                                    { glueInterface with
+                                        Members =
+                                            glueInterface.Members
+                                            |> List.map (GlueModifiers.apply true None)
+                                    }
                                 |> Interface.makePartial "FakeName"
                                 |> _.Members
                                 |> Some

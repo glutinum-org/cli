@@ -221,6 +221,8 @@ let expandMembers
     members
     |> List.collect (fun glueMember ->
         match glueMember with
+        // An optional method is a function-typed property, a single one
+        | GlueMember.MethodSignature info when info.IsOptional -> [ glueMember ]
         | GlueMember.MethodSignature info ->
             expandParameters maxOverloads typeMemory info.Parameters
             |> List.map (fun parameters ->

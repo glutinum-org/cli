@@ -26729,10 +26729,7 @@ module Ts =
     module CompilerHost =
 
         type GetSourceFileByPath =
-            delegate of fileName: string * path: Path * languageVersionOrOptions: ScriptTarget * ?onError: (string -> unit) * ?shouldCreateNewSourceFile: bool -> SourceFile option
-
-        type GetSourceFileByPath_1 =
-            delegate of fileName: string * path: Path * languageVersionOrOptions: CreateSourceFileOptions * ?onError: (string -> unit) * ?shouldCreateNewSourceFile: bool -> SourceFile option
+            delegate of fileName: string * path: Path * languageVersionOrOptions: U2<ScriptTarget, CreateSourceFileOptions> * ?onError: (string -> unit) * ?shouldCreateNewSourceFile: bool -> SourceFile option
 
         type ReadDirectory =
             delegate of rootDir: string * extensions: ResizeArray<string> * excludes: ResizeArray<string> option * includes: ResizeArray<string> * ?depth: float -> ResizeArray<string>
@@ -26741,10 +26738,7 @@ module Ts =
             delegate of moduleNames: ResizeArray<string> * containingFile: string * reusedNames: ResizeArray<string> option * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingSourceFile: SourceFile -> ResizeArray<ResolvedModule option>
 
         type ResolveTypeReferenceDirectives =
-            delegate of typeReferenceDirectiveNames: ResizeArray<string> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingFileMode: ResolutionMode -> ResizeArray<ResolvedTypeReferenceDirective option>
-
-        type ResolveTypeReferenceDirectives_1 =
-            delegate of typeReferenceDirectiveNames: ResizeArray<FileReference> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingFileMode: ResolutionMode -> ResizeArray<ResolvedTypeReferenceDirective option>
+            delegate of typeReferenceDirectiveNames: U2<ResizeArray<string>, ResizeArray<FileReference>> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingFileMode: ResolutionMode -> ResizeArray<ResolvedTypeReferenceDirective option>
 
         type ResolveModuleNameLiterals =
             delegate of moduleLiterals: ResizeArray<StringLiteralLike> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * containingSourceFile: SourceFile * reusedNames: ResizeArray<StringLiteralLike> option -> ResizeArray<ResolvedModuleWithFailedLookupLocations>
@@ -26907,10 +26901,7 @@ module Ts =
             delegate of moduleNames: ResizeArray<string> * containingFile: string * reusedNames: ResizeArray<string> option * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingSourceFile: SourceFile -> ResizeArray<ResolvedModule option>
 
         type ResolveTypeReferenceDirectives =
-            delegate of typeReferenceDirectiveNames: ResizeArray<string> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingFileMode: ResolutionMode -> ResizeArray<ResolvedTypeReferenceDirective option>
-
-        type ResolveTypeReferenceDirectives_1 =
-            delegate of typeReferenceDirectiveNames: ResizeArray<FileReference> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingFileMode: ResolutionMode -> ResizeArray<ResolvedTypeReferenceDirective option>
+            delegate of typeReferenceDirectiveNames: U2<ResizeArray<string>, ResizeArray<FileReference>> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingFileMode: ResolutionMode -> ResizeArray<ResolvedTypeReferenceDirective option>
 
         type ResolveModuleNameLiterals =
             delegate of moduleLiterals: ResizeArray<StringLiteralLike> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * containingSourceFile: SourceFile * reusedNames: ResizeArray<StringLiteralLike> option -> ResizeArray<ResolvedModuleWithFailedLookupLocations>
@@ -26943,10 +26934,7 @@ module Ts =
             delegate of modulename: string * containingFile: string * ?resolutionMode: ResolutionMode -> ResolvedModuleWithFailedLookupLocations option
 
         type ResolveTypeReferenceDirectives =
-            delegate of typeDirectiveNames: ResizeArray<string> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingFileMode: ResolutionMode -> ResizeArray<ResolvedTypeReferenceDirective option>
-
-        type ResolveTypeReferenceDirectives_1 =
-            delegate of typeDirectiveNames: ResizeArray<FileReference> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingFileMode: ResolutionMode -> ResizeArray<ResolvedTypeReferenceDirective option>
+            delegate of typeDirectiveNames: U2<ResizeArray<string>, ResizeArray<FileReference>> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * ?containingFileMode: ResolutionMode -> ResizeArray<ResolvedTypeReferenceDirective option>
 
         type ResolveModuleNameLiterals =
             delegate of moduleLiterals: ResizeArray<StringLiteralLike> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * containingSourceFile: SourceFile * reusedNames: ResizeArray<StringLiteralLike> option -> ResizeArray<ResolvedModuleWithFailedLookupLocations>

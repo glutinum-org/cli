@@ -522,6 +522,7 @@ let readPartial (reader: ITypeScriptReader) (typeReferenceNode: Ts.TypeReference
                                 withoutForeignTypeParameters reader defaults members
                             else
                                 members
+                        |> List.map (GlueModifiers.apply true None)
 
                     ({
                         Documentation = []

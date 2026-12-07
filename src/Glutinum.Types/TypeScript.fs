@@ -5130,33 +5130,20 @@ module TypeScript =
 
         type DefineProperty =
             delegate of
-                target: obj * property: string * attributes: TypeScript.PropertyDescriptor -> bool
+                target: obj * property: U2<string, obj> * attributes: TypeScript.PropertyDescriptor ->
+                    bool
 
-        type DefineProperty_1 =
-            delegate of
-                target: obj * property: obj * attributes: TypeScript.PropertyDescriptor -> bool
+        type DeleteProperty = delegate of target: obj * p: U2<string, obj> -> bool
 
-        type DeleteProperty = delegate of target: obj * p: string -> bool
-
-        type DeleteProperty_1 = delegate of target: obj * p: obj -> bool
-
-        type Get = delegate of target: obj * p: string * receiver: obj -> unit
-
-        type Get_1 = delegate of target: obj * p: obj * receiver: obj -> unit
+        type Get = delegate of target: obj * p: U2<string, obj> * receiver: obj -> unit
 
         type GetOwnPropertyDescriptor =
-            delegate of target: obj * p: string -> TypeScript.PropertyDescriptor option
+            delegate of target: obj * p: U2<string, obj> -> TypeScript.PropertyDescriptor option
 
-        type GetOwnPropertyDescriptor_1 =
-            delegate of target: obj * p: obj -> TypeScript.PropertyDescriptor option
+        type Has = delegate of target: obj * p: U2<string, obj> -> bool
 
-        type Has = delegate of target: obj * p: string -> bool
-
-        type Has_1 = delegate of target: obj * p: obj -> bool
-
-        type Set = delegate of target: obj * p: string * newValue: obj * receiver: obj -> bool
-
-        type Set_1 = delegate of target: obj * p: obj * newValue: obj * receiver: obj -> bool
+        type Set =
+            delegate of target: obj * p: U2<string, obj> * newValue: obj * receiver: obj -> bool
 
         type SetPrototypeOf = delegate of target: obj * v: obj option -> bool
 

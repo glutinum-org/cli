@@ -573,6 +573,47 @@ and GlueReExport =
         ModulePath: string list
     }
 
+module GlueModifiers =
+
+    let apply
+        (isOptional: bool)
+        (accessor: GlueAccessor option)
+        (glueMember: GlueMember)
+        : GlueMember
+        =
+        match glueMember with
+        | GlueMember.Property info ->
+            GlueMember.Property
+                { info with
+                    IsOptional = isOptional
+                    Accessor = accessor |> Option.defaultValue info.Accessor
+                }
+        | GlueMember.MethodSignature info ->
+            match accessor with
+            | Some GlueAccessor.ReadOnly when isOptional ->
+                ({
+                    Name = info.Name
+                    Documentation = info.Documentation
+                    Type =
+                        GlueType.FunctionType
+                            {
+                                Documentation = info.Documentation
+                                Type = info.Type
+                                TypeParameters = info.TypeParameters
+                                OwnTypeParameterNames = info.TypeParameters |> List.map _.Name
+                                Parameters = info.Parameters
+                            }
+                    IsOptional = true
+                    IsStatic = false
+                    Accessor = GlueAccessor.ReadOnly
+                    IsPrivate = false
+                }
+                : GlueProperty)
+                |> GlueMember.Property
+            | _ -> GlueMember.MethodSignature { info with IsOptional = isOptional }
+        | GlueMember.Method info -> GlueMember.Method { info with IsOptional = isOptional }
+        | glueMember -> glueMember
+
 /// Replace the type parameters of a declaration by type arguments
 module GlueSubstitution =
 

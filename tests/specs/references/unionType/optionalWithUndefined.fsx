@@ -36,9 +36,7 @@ type Settings =
 type PartialSettings =
     abstract member optional: U2<string, ResizeArray<string>> option with get, set
     abstract member required: U2<string, ResizeArray<string>> option with get, set
-    abstract member update: unit -> unit
-    abstract member update: value: string -> unit
-    abstract member update: value: ResizeArray<string> -> unit
+    abstract member update: (U2<string, ResizeArray<string>> option -> unit) option with get, set
 
 [<AllowNullLiteral>]
 [<Interface>]

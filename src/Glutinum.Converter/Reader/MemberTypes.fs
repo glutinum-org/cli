@@ -43,38 +43,7 @@ let private withSymbolModifiers
         | Ts.SyntaxKind.MethodSignature -> mappedAccessor property
         | _ -> None
 
-    match glueMember with
-    | GlueMember.Property info ->
-        GlueMember.Property
-            { info with
-                IsOptional = isOptional
-                Accessor = accessor |> Option.defaultValue info.Accessor
-            }
-    | GlueMember.MethodSignature info ->
-        match accessor with
-        | Some GlueAccessor.ReadOnly when isOptional ->
-            ({
-                Name = info.Name
-                Documentation = info.Documentation
-                Type =
-                    GlueType.FunctionType
-                        {
-                            Documentation = info.Documentation
-                            Type = info.Type
-                            TypeParameters = info.TypeParameters
-                            OwnTypeParameterNames = info.TypeParameters |> List.map _.Name
-                            Parameters = info.Parameters
-                        }
-                IsOptional = true
-                IsStatic = false
-                Accessor = GlueAccessor.ReadOnly
-                IsPrivate = false
-            }
-            : GlueProperty)
-            |> GlueMember.Property
-        | _ -> GlueMember.MethodSignature { info with IsOptional = isOptional }
-    | GlueMember.Method info -> GlueMember.Method { info with IsOptional = isOptional }
-    | glueMember -> glueMember
+    GlueModifiers.apply isOptional accessor glueMember
 
 let readPropertyWithoutDeclaration
     (reader: ITypeScriptReader)

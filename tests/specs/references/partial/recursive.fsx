@@ -16,7 +16,7 @@ module BrowserPage =
         [<AllowNullLiteral>]
         [<Interface>]
         type Methods =
-            abstract member extend: methods: obj -> BrowserPage
+            abstract member extend: (obj -> BrowserPage) option with get, set
 
 (***)
 #r "nuget: Fable.Core"

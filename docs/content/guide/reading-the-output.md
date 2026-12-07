@@ -156,6 +156,14 @@ abstract member timeout: float option with get, set
 abstract member connect: host: string * ?port: float -> unit
 ```
 
+An optional method is a property of an optional function. This applies to an interface, a class, and the methods of `Partial<T>`:
+
+```fsharp
+abstract member close: (unit -> unit) option with get, set
+```
+
+An optional method with overloads keeps its first signature. A type parameter of an optional method is `obj`.
+
 ## Unions
 
 A union of string literals is a string enum you match on:
