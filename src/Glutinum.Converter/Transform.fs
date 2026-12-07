@@ -5439,13 +5439,28 @@ let rec private withoutShadowingCases (types: FSharpType list) : FSharpType list
                    | _ -> false
                )
             ->
+            let taken =
+                unionInfo.Cases
+                |> List.choose (
+                    function
+                    | FSharpUnionCase.Field(name, _) -> Some name
+                    | _ -> None
+                )
+                |> set
+
+            let rec free (name: string) =
+                if taken.Contains name || matchable.Contains name then
+                    free (name + "Case")
+                else
+                    name
+
             { unionInfo with
                 Cases =
                     unionInfo.Cases
-                    |> List.mapi (fun index case ->
-                        match case with
-                        | FSharpUnionCase.Field(_, caseType) ->
-                            FSharpUnionCase.Field($"Case%i{index + 1}", caseType)
+                    |> List.map (
+                        function
+                        | FSharpUnionCase.Field(name, caseType) when matchable.Contains name ->
+                            FSharpUnionCase.Field(free (name + "Case"), caseType)
                         | case -> case
                     )
             }

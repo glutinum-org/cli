@@ -116193,8 +116193,8 @@ module Web =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type LineAndPositionSetting =
-        | Case1 of float
-        | Case2 of Web.AutoKeyword
+        | Number of float
+        | AutoKeywordCase of Web.AutoKeyword
 
         [<Emit("$0")>]
         static member op_Implicit(value: float) : LineAndPositionSetting = nativeOnly
@@ -116208,13 +116208,13 @@ module Web =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Web.AutoKeyword) : LineAndPositionSetting = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>Number</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: float = nativeOnly
+        member _.AsNumber: float = nativeOnly
 
-        /// Unchecked, the value as <c>Case2</c> whatever case it holds
+        /// Unchecked, the value as <c>AutoKeywordCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase2: Web.AutoKeyword = nativeOnly
+        member _.AsAutoKeywordCase: Web.AutoKeyword = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]

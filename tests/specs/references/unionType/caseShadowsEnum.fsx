@@ -23,9 +23,9 @@ type CompoundAssignmentOperator =
 [<RequireQualifiedAccess>]
 [<Erase>]
 type AssignmentOperator =
-    | Case1 of SyntaxKind
-    | Case2 of CompoundAssignmentOperator
-    | Case3 of string
+    | SyntaxKindCase of SyntaxKind
+    | CompoundAssignmentOperator of CompoundAssignmentOperator
+    | String of string
 
     [<Emit("$0")>]
     static member op_Implicit(value: SyntaxKind) : AssignmentOperator = nativeOnly
@@ -39,17 +39,17 @@ type AssignmentOperator =
     [<Emit("$0")>]
     static member op_ErasedCast(value: string) : AssignmentOperator = nativeOnly
 
-    /// Unchecked, the value as <c>Case1</c> whatever case it holds
+    /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
     [<Emit("$0")>]
-    member _.AsCase1: SyntaxKind = nativeOnly
+    member _.AsSyntaxKindCase: SyntaxKind = nativeOnly
 
-    /// Unchecked, the value as <c>Case2</c> whatever case it holds
+    /// Unchecked, the value as <c>CompoundAssignmentOperator</c> whatever case it holds
     [<Emit("$0")>]
-    member _.AsCase2: CompoundAssignmentOperator = nativeOnly
+    member _.AsCompoundAssignmentOperator: CompoundAssignmentOperator = nativeOnly
 
-    /// Unchecked, the value as <c>Case3</c> whatever case it holds
+    /// Unchecked, the value as <c>String</c> whatever case it holds
     [<Emit("$0")>]
-    member _.AsCase3: string = nativeOnly
+    member _.AsString: string = nativeOnly
 
 (***)
 #r "nuget: Fable.Core"

@@ -9736,7 +9736,7 @@ module Ts =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type TriviaSyntaxKind =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : TriviaSyntaxKind = nativeOnly
@@ -9744,14 +9744,14 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : TriviaSyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
     type LiteralSyntaxKind =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : LiteralSyntaxKind = nativeOnly
@@ -9759,14 +9759,14 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : LiteralSyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
     type PseudoLiteralSyntaxKind =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : PseudoLiteralSyntaxKind = nativeOnly
@@ -9774,14 +9774,14 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : PseudoLiteralSyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
     type PunctuationSyntaxKind =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : PunctuationSyntaxKind = nativeOnly
@@ -9789,14 +9789,14 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : PunctuationSyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
     type KeywordSyntaxKind =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : KeywordSyntaxKind = nativeOnly
@@ -9804,14 +9804,14 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : KeywordSyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
     type ModifierSyntaxKind =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : ModifierSyntaxKind = nativeOnly
@@ -9819,14 +9819,14 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : ModifierSyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
     type KeywordTypeSyntaxKind =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : KeywordTypeSyntaxKind = nativeOnly
@@ -9834,19 +9834,19 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : KeywordTypeSyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
     type TokenSyntaxKind =
-        | Case1 of Ts.SyntaxKind
-        | Case2 of TriviaSyntaxKind
-        | Case3 of LiteralSyntaxKind
-        | Case4 of PseudoLiteralSyntaxKind
-        | Case5 of PunctuationSyntaxKind
-        | Case6 of KeywordSyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
+        | TriviaSyntaxKind of TriviaSyntaxKind
+        | LiteralSyntaxKind of LiteralSyntaxKind
+        | PseudoLiteralSyntaxKind of PseudoLiteralSyntaxKind
+        | PunctuationSyntaxKind of PunctuationSyntaxKind
+        | KeywordSyntaxKind of KeywordSyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : TokenSyntaxKind = nativeOnly
@@ -9884,34 +9884,34 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: KeywordSyntaxKind) : TokenSyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case2</c> whatever case it holds
+        /// Unchecked, the value as <c>TriviaSyntaxKind</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase2: TriviaSyntaxKind = nativeOnly
+        member _.AsTriviaSyntaxKind: TriviaSyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case3</c> whatever case it holds
+        /// Unchecked, the value as <c>LiteralSyntaxKind</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase3: LiteralSyntaxKind = nativeOnly
+        member _.AsLiteralSyntaxKind: LiteralSyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case4</c> whatever case it holds
+        /// Unchecked, the value as <c>PseudoLiteralSyntaxKind</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase4: PseudoLiteralSyntaxKind = nativeOnly
+        member _.AsPseudoLiteralSyntaxKind: PseudoLiteralSyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case5</c> whatever case it holds
+        /// Unchecked, the value as <c>PunctuationSyntaxKind</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase5: PunctuationSyntaxKind = nativeOnly
+        member _.AsPunctuationSyntaxKind: PunctuationSyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case6</c> whatever case it holds
+        /// Unchecked, the value as <c>KeywordSyntaxKind</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase6: KeywordSyntaxKind = nativeOnly
+        member _.AsKeywordSyntaxKind: KeywordSyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
     type JsxTokenSyntaxKind =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : JsxTokenSyntaxKind = nativeOnly
@@ -9919,15 +9919,15 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : JsxTokenSyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
     type JSDocSyntaxKind =
-        | Case1 of Ts.SyntaxKind
-        | Case2 of KeywordSyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
+        | KeywordSyntaxKind of KeywordSyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : JSDocSyntaxKind = nativeOnly
@@ -9941,13 +9941,13 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: KeywordSyntaxKind) : JSDocSyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case2</c> whatever case it holds
+        /// Unchecked, the value as <c>KeywordSyntaxKind</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase2: KeywordSyntaxKind = nativeOnly
+        member _.AsKeywordSyntaxKind: KeywordSyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     type NodeFlags =
@@ -13914,7 +13914,7 @@ module Ts =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type PrefixUnaryOperator =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : PrefixUnaryOperator = nativeOnly
@@ -13922,9 +13922,9 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : PrefixUnaryOperator = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -13939,7 +13939,7 @@ module Ts =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type PostfixUnaryOperator =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : PostfixUnaryOperator = nativeOnly
@@ -13947,9 +13947,9 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : PostfixUnaryOperator = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -14128,7 +14128,7 @@ module Ts =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type MultiplicativeOperator =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : MultiplicativeOperator = nativeOnly
@@ -14136,9 +14136,9 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : MultiplicativeOperator = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -14169,7 +14169,7 @@ module Ts =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type AdditiveOperator =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : AdditiveOperator = nativeOnly
@@ -14177,9 +14177,9 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : AdditiveOperator = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -14210,7 +14210,7 @@ module Ts =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type ShiftOperator =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : ShiftOperator = nativeOnly
@@ -14218,9 +14218,9 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : ShiftOperator = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -14251,7 +14251,7 @@ module Ts =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type RelationalOperator =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : RelationalOperator = nativeOnly
@@ -14259,9 +14259,9 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : RelationalOperator = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -14292,7 +14292,7 @@ module Ts =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type EqualityOperator =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : EqualityOperator = nativeOnly
@@ -14300,9 +14300,9 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : EqualityOperator = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -14333,7 +14333,7 @@ module Ts =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type BitwiseOperator =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : BitwiseOperator = nativeOnly
@@ -14341,9 +14341,9 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : BitwiseOperator = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -14374,7 +14374,7 @@ module Ts =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type LogicalOperator =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : LogicalOperator = nativeOnly
@@ -14382,9 +14382,9 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : LogicalOperator = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
@@ -14415,7 +14415,7 @@ module Ts =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type CompoundAssignmentOperator =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : CompoundAssignmentOperator = nativeOnly
@@ -14423,15 +14423,15 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : CompoundAssignmentOperator = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
     type AssignmentOperator =
-        | Case1 of Ts.SyntaxKind
-        | Case2 of CompoundAssignmentOperator
+        | SyntaxKindCase of Ts.SyntaxKind
+        | CompoundAssignmentOperator of CompoundAssignmentOperator
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : AssignmentOperator = nativeOnly
@@ -14445,20 +14445,20 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: CompoundAssignmentOperator) : AssignmentOperator = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case2</c> whatever case it holds
+        /// Unchecked, the value as <c>CompoundAssignmentOperator</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase2: CompoundAssignmentOperator = nativeOnly
+        member _.AsCompoundAssignmentOperator: CompoundAssignmentOperator = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
     type AssignmentOperatorOrHigher =
-        | Case1 of Ts.SyntaxKind
-        | Case2 of LogicalOperatorOrHigher
-        | Case3 of AssignmentOperator
+        | SyntaxKindCase of Ts.SyntaxKind
+        | LogicalOperatorOrHigher of LogicalOperatorOrHigher
+        | AssignmentOperator of AssignmentOperator
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : AssignmentOperatorOrHigher = nativeOnly
@@ -14478,23 +14478,23 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: AssignmentOperator) : AssignmentOperatorOrHigher = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case2</c> whatever case it holds
+        /// Unchecked, the value as <c>LogicalOperatorOrHigher</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase2: LogicalOperatorOrHigher = nativeOnly
+        member _.AsLogicalOperatorOrHigher: LogicalOperatorOrHigher = nativeOnly
 
-        /// Unchecked, the value as <c>Case3</c> whatever case it holds
+        /// Unchecked, the value as <c>AssignmentOperator</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase3: AssignmentOperator = nativeOnly
+        member _.AsAssignmentOperator: AssignmentOperator = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
     type BinaryOperator =
-        | Case1 of AssignmentOperatorOrHigher
-        | Case2 of Ts.SyntaxKind
+        | AssignmentOperatorOrHigher of AssignmentOperatorOrHigher
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: AssignmentOperatorOrHigher) : BinaryOperator = nativeOnly
@@ -14508,18 +14508,18 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : BinaryOperator = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>AssignmentOperatorOrHigher</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: AssignmentOperatorOrHigher = nativeOnly
+        member _.AsAssignmentOperatorOrHigher: AssignmentOperatorOrHigher = nativeOnly
 
-        /// Unchecked, the value as <c>Case2</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase2: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<RequireQualifiedAccess>]
     [<Erase>]
     type LogicalOrCoalescingAssignmentOperator =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : LogicalOrCoalescingAssignmentOperator = nativeOnly
@@ -14527,9 +14527,9 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : LogicalOrCoalescingAssignmentOperator = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     type BinaryOperatorToken =
         Token<SyntaxKind>
@@ -17536,7 +17536,7 @@ module Ts =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type ImportPhaseModifierSyntaxKind =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : ImportPhaseModifierSyntaxKind = nativeOnly
@@ -17544,9 +17544,9 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : ImportPhaseModifierSyntaxKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<Obsolete>]
     type AssertionKey =
@@ -18042,7 +18042,7 @@ module Ts =
     [<RequireQualifiedAccess>]
     [<Erase>]
     type CommentKind =
-        | Case1 of Ts.SyntaxKind
+        | SyntaxKindCase of Ts.SyntaxKind
 
         [<Emit("$0")>]
         static member op_Implicit(value: Ts.SyntaxKind) : CommentKind = nativeOnly
@@ -18050,9 +18050,9 @@ module Ts =
         [<Emit("$0")>]
         static member op_ErasedCast(value: Ts.SyntaxKind) : CommentKind = nativeOnly
 
-        /// Unchecked, the value as <c>Case1</c> whatever case it holds
+        /// Unchecked, the value as <c>SyntaxKindCase</c> whatever case it holds
         [<Emit("$0")>]
-        member _.AsCase1: Ts.SyntaxKind = nativeOnly
+        member _.AsSyntaxKindCase: Ts.SyntaxKind = nativeOnly
 
     [<AllowNullLiteral>]
     [<Interface>]
