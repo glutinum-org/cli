@@ -28,7 +28,8 @@ let readFunctionDeclaration
 
     let name =
         match declaration.name with
-        | Some name -> name.getText ()
+        | Some name when isDefaultExport -> name.getText ()
+        | Some name -> Utils.exportedDeclarationName declaration (name.getText ())
         | None when isDefaultExport -> "defaultExport"
         | None ->
             Report.readerError ("function declaration", "Missing name", declaration)

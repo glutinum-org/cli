@@ -80,11 +80,17 @@ let readClassDeclaration
         ModifierUtil.HasModifier(classDeclaration.modifiers, Ts.SyntaxKind.DefaultKeyword)
         || Utils.isDefaultInExportList classDeclaration (name.getText ())
 
+    let exportedName =
+        if isDefaultExport then
+            name.getText ()
+        else
+            Utils.exportedDeclarationName classDeclaration (name.getText ())
+
     let classDeclaration =
         {
             Documentation = reader.ReadDocumentationFromNode classDeclaration
             FullName = Utils.getFullNameOrEmpty reader.checker classDeclaration
-            Name = name.getText ()
+            Name = exportedName
             Constructors = constructors
             Members = members
             TypeParameters = reader.ReadTypeParameters classDeclaration.typeParameters

@@ -18861,6 +18861,10 @@ module Node =
                 =
                 nativeOnly
 
+            [<ImportDefault("node:assert"); Emit("$0.strict($1...)")>]
+            static member strict(value: obj, message: string, [<ParamArray>] args: obj[]) : unit =
+                nativeOnly
+
         module assert_ =
 
             [<AbstractClass>]
@@ -21934,6 +21938,10 @@ module Node =
                 abstract member strict:
                     value: obj * message: Node.``assert``.assert_.AssertMessageFunction -> unit
 
+                [<Emit("$0.strict($1...)")>]
+                abstract member strict:
+                    value: obj * message: string * [<ParamArray>] args: obj[] -> unit
+
             [<RequireQualifiedAccess>]
             [<StringEnum(CaseRules.None)>]
             type AssertMethodNames =
@@ -24925,6 +24933,46 @@ module Node =
                     message: Node.``assert``.assert_.AssertMessageFunction ->
                         unit
 
+                abstract member deepStrictEqual<'T> :
+                    actual: obj * expected: 'T * message: string * [<ParamArray>] args: obj[] ->
+                        unit
+
+                /// <summary>
+                /// Tests for deep equality between the <c>actual</c> and <c>expected</c> parameters.
+                /// "Deep" equality means that the enumerable "own" properties of child objects
+                /// are recursively evaluated also by the following rules.
+                /// </summary>
+                abstract member deepEqual<'T> : actual: obj * expected: 'T -> unit
+                /// <summary>
+                /// Tests for deep equality between the <c>actual</c> and <c>expected</c> parameters.
+                /// "Deep" equality means that the enumerable "own" properties of child objects
+                /// are recursively evaluated also by the following rules.
+                /// </summary>
+                abstract member deepEqual<'T> : actual: obj * expected: 'T * message: string -> unit
+
+                /// <summary>
+                /// Tests for deep equality between the <c>actual</c> and <c>expected</c> parameters.
+                /// "Deep" equality means that the enumerable "own" properties of child objects
+                /// are recursively evaluated also by the following rules.
+                /// </summary>
+                abstract member deepEqual<'T> :
+                    actual: obj * expected: 'T * message: Exception -> unit
+
+                /// <summary>
+                /// Tests for deep equality between the <c>actual</c> and <c>expected</c> parameters.
+                /// "Deep" equality means that the enumerable "own" properties of child objects
+                /// are recursively evaluated also by the following rules.
+                /// </summary>
+                abstract member deepEqual<'T> :
+                    actual: obj *
+                    expected: 'T *
+                    message: Node.``assert``.assert_.AssertMessageFunction ->
+                        unit
+
+                abstract member deepEqual<'T> :
+                    actual: obj * expected: 'T * message: string * [<ParamArray>] args: obj[] ->
+                        unit
+
                 /// <summary>
                 /// Expects the <c>string</c> input not to match the regular expression.
                 ///
@@ -25021,6 +25069,10 @@ module Node =
                     value: string *
                     regExp: RegExp *
                     message: Node.``assert``.assert_.AssertMessageFunction ->
+                        unit
+
+                abstract member doesNotMatch:
+                    value: string * regExp: RegExp * message: string * [<ParamArray>] args: obj[] ->
                         unit
 
                 /// <summary>
@@ -25151,50 +25203,6 @@ module Node =
                 ///   });
                 /// </code>
                 /// </summary>
-                abstract member doesNotReject:
-                    block: (unit -> JS.Promise<obj>) * message: Exception -> JS.Promise<unit>
-
-                /// <summary>
-                /// Awaits the <c>asyncFn</c> promise or, if <c>asyncFn</c> is a function, immediately
-                /// calls the function and awaits the returned promise to complete. It will then
-                /// check that the promise is not rejected.
-                ///
-                /// If <c>asyncFn</c> is a function and it throws an error synchronously, <c>assert.doesNotReject()</c> will return a rejected <c>Promise</c> with that error. If
-                /// the function does not return a promise, <c>assert.doesNotReject()</c> will return a
-                /// rejected <c>Promise</c> with an [ERR_INVALID_RETURN_VALUE](https://nodejs.org/docs/latest-v26.x/api/errors.html#err_invalid_return_value) error. In both cases
-                /// the error handler is skipped.
-                ///
-                /// Using <c>assert.doesNotReject()</c> is actually not useful because there is little
-                /// benefit in catching a rejection and then rejecting it again. Instead, consider
-                /// adding a comment next to the specific code path that should not reject and keep
-                /// error messages as expressive as possible.
-                ///
-                /// If specified, <c>error</c> can be a [<c>Class</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes),
-                /// [<c>RegExp</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), or a validation
-                /// function. See <see href="throws">throws</see> for more details.
-                ///
-                /// Besides the async nature to await the completion behaves identically to <see href="doesNotThrow">doesNotThrow</see>.
-                ///
-                /// <code lang="js">
-                /// import assert from 'node:assert/strict';
-                ///
-                /// await assert.doesNotReject(
-                ///   async () => {
-                ///     throw new TypeError('Wrong value');
-                ///   },
-                ///   SyntaxError,
-                /// );
-                /// </code>
-                ///
-                /// <code lang="js">
-                /// import assert from 'node:assert/strict';
-                ///
-                /// assert.doesNotReject(Promise.reject(new TypeError('Wrong value')))
-                ///   .then(() => {
-                ///     // ...
-                ///   });
-                /// </code>
-                /// </summary>
                 abstract member doesNotReject: block: JS.Promise<obj> -> JS.Promise<unit>
 
                 /// <summary>
@@ -25241,49 +25249,55 @@ module Node =
                 abstract member doesNotReject:
                     block: JS.Promise<obj> * message: string -> JS.Promise<unit>
 
-                /// <summary>
-                /// Awaits the <c>asyncFn</c> promise or, if <c>asyncFn</c> is a function, immediately
-                /// calls the function and awaits the returned promise to complete. It will then
-                /// check that the promise is not rejected.
-                ///
-                /// If <c>asyncFn</c> is a function and it throws an error synchronously, <c>assert.doesNotReject()</c> will return a rejected <c>Promise</c> with that error. If
-                /// the function does not return a promise, <c>assert.doesNotReject()</c> will return a
-                /// rejected <c>Promise</c> with an [ERR_INVALID_RETURN_VALUE](https://nodejs.org/docs/latest-v26.x/api/errors.html#err_invalid_return_value) error. In both cases
-                /// the error handler is skipped.
-                ///
-                /// Using <c>assert.doesNotReject()</c> is actually not useful because there is little
-                /// benefit in catching a rejection and then rejecting it again. Instead, consider
-                /// adding a comment next to the specific code path that should not reject and keep
-                /// error messages as expressive as possible.
-                ///
-                /// If specified, <c>error</c> can be a [<c>Class</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes),
-                /// [<c>RegExp</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), or a validation
-                /// function. See <see href="throws">throws</see> for more details.
-                ///
-                /// Besides the async nature to await the completion behaves identically to <see href="doesNotThrow">doesNotThrow</see>.
-                ///
-                /// <code lang="js">
-                /// import assert from 'node:assert/strict';
-                ///
-                /// await assert.doesNotReject(
-                ///   async () => {
-                ///     throw new TypeError('Wrong value');
-                ///   },
-                ///   SyntaxError,
-                /// );
-                /// </code>
-                ///
-                /// <code lang="js">
-                /// import assert from 'node:assert/strict';
-                ///
-                /// assert.doesNotReject(Promise.reject(new TypeError('Wrong value')))
-                ///   .then(() => {
-                ///     // ...
-                ///   });
-                /// </code>
-                /// </summary>
                 abstract member doesNotReject:
-                    block: JS.Promise<obj> * message: Exception -> JS.Promise<unit>
+                    block: (unit -> JS.Promise<obj>) *
+                    error: RegExp *
+                    ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
+
+                abstract member doesNotReject:
+                    block: (unit -> JS.Promise<obj>) *
+                    error: Node.``assert``.assert_.AssertStrict.DoesNotReject.Error *
+                    ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
+
+                abstract member doesNotReject:
+                    block: (unit -> JS.Promise<obj>) *
+                    error: (obj -> bool) *
+                    ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
+
+                abstract member doesNotReject:
+                    block: (unit -> JS.Promise<obj>) * error: obj * ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
+
+                abstract member doesNotReject:
+                    block: (unit -> JS.Promise<obj>) *
+                    error: Exception *
+                    ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
+
+                abstract member doesNotReject:
+                    block: JS.Promise<obj> * error: RegExp * ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
+
+                abstract member doesNotReject:
+                    block: JS.Promise<obj> *
+                    error: Node.``assert``.assert_.AssertStrict.DoesNotReject.Error *
+                    ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
+
+                abstract member doesNotReject:
+                    block: JS.Promise<obj> * error: (obj -> bool) * ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
+
+                abstract member doesNotReject:
+                    block: JS.Promise<obj> * error: obj * ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
+
+                abstract member doesNotReject:
+                    block: JS.Promise<obj> * error: Exception * ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
 
                 /// <summary>
                 /// Asserts that the function <c>fn</c> does not throw an error.
@@ -25471,6 +25485,53 @@ module Node =
                 /// </code>
                 /// </summary>
                 abstract member doesNotThrow: block: (unit -> unit) * message: Exception -> unit
+                abstract member doesNotThrow: block: (unit -> unit) * error: RegExp -> unit
+
+                abstract member doesNotThrow:
+                    block: (unit -> unit) * error: RegExp * message: string -> unit
+
+                abstract member doesNotThrow:
+                    block: (unit -> unit) * error: RegExp * message: Exception -> unit
+
+                abstract member doesNotThrow:
+                    block: (unit -> unit) *
+                    error: Node.``assert``.assert_.AssertStrict.DoesNotThrow.Error ->
+                        unit
+
+                abstract member doesNotThrow:
+                    block: (unit -> unit) *
+                    error: Node.``assert``.assert_.AssertStrict.DoesNotThrow.Error *
+                    message: string ->
+                        unit
+
+                abstract member doesNotThrow:
+                    block: (unit -> unit) *
+                    error: Node.``assert``.assert_.AssertStrict.DoesNotThrow.Error *
+                    message: Exception ->
+                        unit
+
+                abstract member doesNotThrow: block: (unit -> unit) * error: (obj -> bool) -> unit
+
+                abstract member doesNotThrow:
+                    block: (unit -> unit) * error: (obj -> bool) * message: string -> unit
+
+                abstract member doesNotThrow:
+                    block: (unit -> unit) * error: (obj -> bool) * message: Exception -> unit
+
+                abstract member doesNotThrow: block: (unit -> unit) * error: obj -> unit
+
+                abstract member doesNotThrow:
+                    block: (unit -> unit) * error: obj * message: string -> unit
+
+                abstract member doesNotThrow:
+                    block: (unit -> unit) * error: obj * message: Exception -> unit
+
+                abstract member doesNotThrow:
+                    block: (unit -> unit) * error: Exception * message: string -> unit
+
+                abstract member doesNotThrow:
+                    block: (unit -> unit) * error: Exception * message: Exception -> unit
+
                 /// <summary>
                 /// Throws an <c>AssertionError</c> with the provided error message or a default
                 /// error message. If the <c>message</c> parameter is an instance of an <c>Error</c> then
@@ -25665,6 +25726,10 @@ module Node =
                     message: Node.``assert``.assert_.AssertMessageFunction ->
                         unit
 
+                abstract member ``match``:
+                    value: string * regExp: RegExp * message: string * [<ParamArray>] args: obj[] ->
+                        unit
+
                 /// <summary>
                 /// Tests for deep strict inequality. Opposite of <see href="deepStrictEqual">deepStrictEqual</see>.
                 ///
@@ -25741,6 +25806,90 @@ module Node =
                     actual: obj *
                     expected: obj *
                     message: Node.``assert``.assert_.AssertMessageFunction ->
+                        unit
+
+                abstract member notDeepStrictEqual:
+                    actual: obj * expected: obj * message: string * [<ParamArray>] args: obj[] ->
+                        unit
+
+                /// <summary>
+                /// Tests for deep strict inequality. Opposite of <see href="deepStrictEqual">deepStrictEqual</see>.
+                ///
+                /// <code lang="js">
+                /// import assert from 'node:assert/strict';
+                ///
+                /// assert.notDeepStrictEqual({ a: 1 }, { a: '1' });
+                /// // OK
+                /// </code>
+                ///
+                /// If the values are deeply and strictly equal, an <c>AssertionError</c> is thrown
+                /// with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If
+                /// the <c>message</c> parameter is undefined, a default error message is assigned. If
+                /// the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                /// instead of the <c>AssertionError</c>.
+                /// </summary>
+                abstract member notDeepEqual: actual: obj * expected: obj -> unit
+                /// <summary>
+                /// Tests for deep strict inequality. Opposite of <see href="deepStrictEqual">deepStrictEqual</see>.
+                ///
+                /// <code lang="js">
+                /// import assert from 'node:assert/strict';
+                ///
+                /// assert.notDeepStrictEqual({ a: 1 }, { a: '1' });
+                /// // OK
+                /// </code>
+                ///
+                /// If the values are deeply and strictly equal, an <c>AssertionError</c> is thrown
+                /// with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If
+                /// the <c>message</c> parameter is undefined, a default error message is assigned. If
+                /// the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                /// instead of the <c>AssertionError</c>.
+                /// </summary>
+                abstract member notDeepEqual: actual: obj * expected: obj * message: string -> unit
+
+                /// <summary>
+                /// Tests for deep strict inequality. Opposite of <see href="deepStrictEqual">deepStrictEqual</see>.
+                ///
+                /// <code lang="js">
+                /// import assert from 'node:assert/strict';
+                ///
+                /// assert.notDeepStrictEqual({ a: 1 }, { a: '1' });
+                /// // OK
+                /// </code>
+                ///
+                /// If the values are deeply and strictly equal, an <c>AssertionError</c> is thrown
+                /// with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If
+                /// the <c>message</c> parameter is undefined, a default error message is assigned. If
+                /// the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                /// instead of the <c>AssertionError</c>.
+                /// </summary>
+                abstract member notDeepEqual:
+                    actual: obj * expected: obj * message: Exception -> unit
+
+                /// <summary>
+                /// Tests for deep strict inequality. Opposite of <see href="deepStrictEqual">deepStrictEqual</see>.
+                ///
+                /// <code lang="js">
+                /// import assert from 'node:assert/strict';
+                ///
+                /// assert.notDeepStrictEqual({ a: 1 }, { a: '1' });
+                /// // OK
+                /// </code>
+                ///
+                /// If the values are deeply and strictly equal, an <c>AssertionError</c> is thrown
+                /// with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If
+                /// the <c>message</c> parameter is undefined, a default error message is assigned. If
+                /// the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                /// instead of the <c>AssertionError</c>.
+                /// </summary>
+                abstract member notDeepEqual:
+                    actual: obj *
+                    expected: obj *
+                    message: Node.``assert``.assert_.AssertMessageFunction ->
+                        unit
+
+                abstract member notDeepEqual:
+                    actual: obj * expected: obj * message: string * [<ParamArray>] args: obj[] ->
                         unit
 
                 /// <summary>
@@ -25847,6 +25996,116 @@ module Node =
                     actual: obj *
                     expected: obj *
                     message: Node.``assert``.assert_.AssertMessageFunction ->
+                        unit
+
+                abstract member notStrictEqual:
+                    actual: obj * expected: obj * message: string * [<ParamArray>] args: obj[] ->
+                        unit
+
+                /// <summary>
+                /// Tests strict inequality between the <c>actual</c> and <c>expected</c> parameters as
+                /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
+                ///
+                /// <code lang="js">
+                /// import assert from 'node:assert/strict';
+                ///
+                /// assert.notStrictEqual(1, 2);
+                /// // OK
+                ///
+                /// assert.notStrictEqual(1, 1);
+                /// // AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+                /// //
+                /// // 1
+                ///
+                /// assert.notStrictEqual(1, '1');
+                /// // OK
+                /// </code>
+                ///
+                /// If the values are strictly equal, an <c>AssertionError</c> is thrown with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If the <c>message</c> parameter is undefined, a
+                /// default error message is assigned. If the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                /// instead of the <c>AssertionError</c>.
+                /// </summary>
+                abstract member notEqual: actual: obj * expected: obj -> unit
+                /// <summary>
+                /// Tests strict inequality between the <c>actual</c> and <c>expected</c> parameters as
+                /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
+                ///
+                /// <code lang="js">
+                /// import assert from 'node:assert/strict';
+                ///
+                /// assert.notStrictEqual(1, 2);
+                /// // OK
+                ///
+                /// assert.notStrictEqual(1, 1);
+                /// // AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+                /// //
+                /// // 1
+                ///
+                /// assert.notStrictEqual(1, '1');
+                /// // OK
+                /// </code>
+                ///
+                /// If the values are strictly equal, an <c>AssertionError</c> is thrown with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If the <c>message</c> parameter is undefined, a
+                /// default error message is assigned. If the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                /// instead of the <c>AssertionError</c>.
+                /// </summary>
+                abstract member notEqual: actual: obj * expected: obj * message: string -> unit
+                /// <summary>
+                /// Tests strict inequality between the <c>actual</c> and <c>expected</c> parameters as
+                /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
+                ///
+                /// <code lang="js">
+                /// import assert from 'node:assert/strict';
+                ///
+                /// assert.notStrictEqual(1, 2);
+                /// // OK
+                ///
+                /// assert.notStrictEqual(1, 1);
+                /// // AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+                /// //
+                /// // 1
+                ///
+                /// assert.notStrictEqual(1, '1');
+                /// // OK
+                /// </code>
+                ///
+                /// If the values are strictly equal, an <c>AssertionError</c> is thrown with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If the <c>message</c> parameter is undefined, a
+                /// default error message is assigned. If the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                /// instead of the <c>AssertionError</c>.
+                /// </summary>
+                abstract member notEqual: actual: obj * expected: obj * message: Exception -> unit
+
+                /// <summary>
+                /// Tests strict inequality between the <c>actual</c> and <c>expected</c> parameters as
+                /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
+                ///
+                /// <code lang="js">
+                /// import assert from 'node:assert/strict';
+                ///
+                /// assert.notStrictEqual(1, 2);
+                /// // OK
+                ///
+                /// assert.notStrictEqual(1, 1);
+                /// // AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+                /// //
+                /// // 1
+                ///
+                /// assert.notStrictEqual(1, '1');
+                /// // OK
+                /// </code>
+                ///
+                /// If the values are strictly equal, an <c>AssertionError</c> is thrown with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If the <c>message</c> parameter is undefined, a
+                /// default error message is assigned. If the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                /// instead of the <c>AssertionError</c>.
+                /// </summary>
+                abstract member notEqual:
+                    actual: obj *
+                    expected: obj *
+                    message: Node.``assert``.assert_.AssertMessageFunction ->
+                        unit
+
+                abstract member notEqual:
+                    actual: obj * expected: obj * message: string * [<ParamArray>] args: obj[] ->
                         unit
 
                 /// <summary>
@@ -26076,6 +26335,9 @@ module Node =
                 abstract member ok:
                     value: obj * message: Node.``assert``.assert_.AssertMessageFunction -> unit
 
+                abstract member ok:
+                    value: obj * message: string * [<ParamArray>] args: obj[] -> unit
+
                 /// <summary>
                 /// Tests for partial deep equality between the <c>actual</c> and <c>expected</c> parameters.
                 /// "Deep" equality means that the enumerable "own" properties of child objects
@@ -26128,6 +26390,10 @@ module Node =
                     actual: obj *
                     expected: obj *
                     message: Node.``assert``.assert_.AssertMessageFunction ->
+                        unit
+
+                abstract member partialDeepStrictEqual:
+                    actual: obj * expected: obj * message: string * [<ParamArray>] args: obj[] ->
                         unit
 
                 /// <summary>
@@ -26321,71 +26587,6 @@ module Node =
                 /// be omitted and the string will be used for <c>message</c> instead. This can lead to easy-to-miss mistakes. Please read the
                 /// example in <see href="throws">throws</see> carefully if using a string as the second argument gets considered.
                 /// </summary>
-                abstract member rejects:
-                    block: (unit -> JS.Promise<obj>) * message: Exception -> JS.Promise<unit>
-
-                /// <summary>
-                /// Awaits the <c>asyncFn</c> promise or, if <c>asyncFn</c> is a function, immediately
-                /// calls the function and awaits the returned promise to complete. It will then
-                /// check that the promise is rejected.
-                ///
-                /// If <c>asyncFn</c> is a function and it throws an error synchronously, <c>assert.rejects()</c> will return a rejected <c>Promise</c> with that error. If the
-                /// function does not return a promise, <c>assert.rejects()</c> will return a rejected <c>Promise</c> with an [ERR_INVALID_RETURN_VALUE](https://nodejs.org/docs/latest-v26.x/api/errors.html#err_invalid_return_value)
-                /// error. In both cases the error handler is skipped.
-                ///
-                /// Besides the async nature to await the completion behaves identically to <see href="throws">throws</see>.
-                ///
-                /// If specified, <c>error</c> can be a [<c>Class</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes),
-                /// [<c>RegExp</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), a validation function,
-                /// an object where each property will be tested for, or an instance of error where
-                /// each property will be tested for including the non-enumerable <c>message</c> and <c>name</c> properties.
-                ///
-                /// If specified, <c>message</c> will be the message provided by the <c><see href="AssertionError">AssertionError</see></c> if the <c>asyncFn</c> fails to reject.
-                ///
-                /// <code lang="js">
-                /// import assert from 'node:assert/strict';
-                ///
-                /// await assert.rejects(
-                ///   async () => {
-                ///     throw new TypeError('Wrong value');
-                ///   },
-                ///   {
-                ///     name: 'TypeError',
-                ///     message: 'Wrong value',
-                ///   },
-                /// );
-                /// </code>
-                ///
-                /// <code lang="js">
-                /// import assert from 'node:assert/strict';
-                ///
-                /// await assert.rejects(
-                ///   async () => {
-                ///     throw new TypeError('Wrong value');
-                ///   },
-                ///   (err) => {
-                ///     assert.strictEqual(err.name, 'TypeError');
-                ///     assert.strictEqual(err.message, 'Wrong value');
-                ///     return true;
-                ///   },
-                /// );
-                /// </code>
-                ///
-                /// <code lang="js">
-                /// import assert from 'node:assert/strict';
-                ///
-                /// assert.rejects(
-                ///   Promise.reject(new Error('Wrong value')),
-                ///   Error,
-                /// ).then(() => {
-                ///   // ...
-                /// });
-                /// </code>
-                ///
-                /// <c>error</c> cannot be a string. If a string is provided as the second argument, then <c>error</c> is assumed to
-                /// be omitted and the string will be used for <c>message</c> instead. This can lead to easy-to-miss mistakes. Please read the
-                /// example in <see href="throws">throws</see> carefully if using a string as the second argument gets considered.
-                /// </summary>
                 abstract member rejects: block: JS.Promise<obj> -> JS.Promise<unit>
 
                 /// <summary>
@@ -26453,70 +26654,55 @@ module Node =
                 abstract member rejects:
                     block: JS.Promise<obj> * message: string -> JS.Promise<unit>
 
-                /// <summary>
-                /// Awaits the <c>asyncFn</c> promise or, if <c>asyncFn</c> is a function, immediately
-                /// calls the function and awaits the returned promise to complete. It will then
-                /// check that the promise is rejected.
-                ///
-                /// If <c>asyncFn</c> is a function and it throws an error synchronously, <c>assert.rejects()</c> will return a rejected <c>Promise</c> with that error. If the
-                /// function does not return a promise, <c>assert.rejects()</c> will return a rejected <c>Promise</c> with an [ERR_INVALID_RETURN_VALUE](https://nodejs.org/docs/latest-v26.x/api/errors.html#err_invalid_return_value)
-                /// error. In both cases the error handler is skipped.
-                ///
-                /// Besides the async nature to await the completion behaves identically to <see href="throws">throws</see>.
-                ///
-                /// If specified, <c>error</c> can be a [<c>Class</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes),
-                /// [<c>RegExp</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), a validation function,
-                /// an object where each property will be tested for, or an instance of error where
-                /// each property will be tested for including the non-enumerable <c>message</c> and <c>name</c> properties.
-                ///
-                /// If specified, <c>message</c> will be the message provided by the <c><see href="AssertionError">AssertionError</see></c> if the <c>asyncFn</c> fails to reject.
-                ///
-                /// <code lang="js">
-                /// import assert from 'node:assert/strict';
-                ///
-                /// await assert.rejects(
-                ///   async () => {
-                ///     throw new TypeError('Wrong value');
-                ///   },
-                ///   {
-                ///     name: 'TypeError',
-                ///     message: 'Wrong value',
-                ///   },
-                /// );
-                /// </code>
-                ///
-                /// <code lang="js">
-                /// import assert from 'node:assert/strict';
-                ///
-                /// await assert.rejects(
-                ///   async () => {
-                ///     throw new TypeError('Wrong value');
-                ///   },
-                ///   (err) => {
-                ///     assert.strictEqual(err.name, 'TypeError');
-                ///     assert.strictEqual(err.message, 'Wrong value');
-                ///     return true;
-                ///   },
-                /// );
-                /// </code>
-                ///
-                /// <code lang="js">
-                /// import assert from 'node:assert/strict';
-                ///
-                /// assert.rejects(
-                ///   Promise.reject(new Error('Wrong value')),
-                ///   Error,
-                /// ).then(() => {
-                ///   // ...
-                /// });
-                /// </code>
-                ///
-                /// <c>error</c> cannot be a string. If a string is provided as the second argument, then <c>error</c> is assumed to
-                /// be omitted and the string will be used for <c>message</c> instead. This can lead to easy-to-miss mistakes. Please read the
-                /// example in <see href="throws">throws</see> carefully if using a string as the second argument gets considered.
-                /// </summary>
                 abstract member rejects:
-                    block: JS.Promise<obj> * message: Exception -> JS.Promise<unit>
+                    block: (unit -> JS.Promise<obj>) *
+                    error: RegExp *
+                    ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
+
+                abstract member rejects:
+                    block: (unit -> JS.Promise<obj>) *
+                    error: Node.``assert``.assert_.AssertStrict.Rejects.Error *
+                    ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
+
+                abstract member rejects:
+                    block: (unit -> JS.Promise<obj>) *
+                    error: (obj -> bool) *
+                    ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
+
+                abstract member rejects:
+                    block: (unit -> JS.Promise<obj>) * error: obj * ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
+
+                abstract member rejects:
+                    block: (unit -> JS.Promise<obj>) *
+                    error: Exception *
+                    ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
+
+                abstract member rejects:
+                    block: JS.Promise<obj> * error: RegExp * ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
+
+                abstract member rejects:
+                    block: JS.Promise<obj> *
+                    error: Node.``assert``.assert_.AssertStrict.Rejects.Error *
+                    ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
+
+                abstract member rejects:
+                    block: JS.Promise<obj> * error: (obj -> bool) * ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
+
+                abstract member rejects:
+                    block: JS.Promise<obj> * error: obj * ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
+
+                abstract member rejects:
+                    block: JS.Promise<obj> * error: Exception * ?message: U2<string, Exception> ->
+                        JS.Promise<unit>
 
                 /// <summary>
                 /// Tests strict equality between the <c>actual</c> and <c>expected</c> parameters as
@@ -26674,6 +26860,168 @@ module Node =
                     actual: obj *
                     expected: 'T *
                     message: Node.``assert``.assert_.AssertMessageFunction ->
+                        unit
+
+                abstract member strictEqual<'T> :
+                    actual: obj * expected: 'T * message: string * [<ParamArray>] args: obj[] ->
+                        unit
+
+                /// <summary>
+                /// Tests strict equality between the <c>actual</c> and <c>expected</c> parameters as
+                /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
+                ///
+                /// <c></c><c>js
+                /// import assert from 'node:assert/strict';
+                ///
+                /// assert.strictEqual(1, 2);
+                /// // AssertionError [ERR_ASSERTION]: Expected inputs to be strictly equal:
+                /// //
+                /// // 1 !== 2
+                ///
+                /// assert.strictEqual(1, 1);
+                /// // OK
+                ///
+                /// assert.strictEqual('Hello foobar', 'Hello World!');
+                /// // AssertionError [ERR_ASSERTION]: Expected inputs to be strictly equal:
+                /// // + actual - expected
+                /// //
+                /// // + 'Hello foobar'
+                /// // - 'Hello World!'
+                /// //          ^
+                ///
+                /// const apples = 1;
+                /// const oranges = 2;
+                /// assert.strictEqual(apples, oranges, </c>apples ${apples} !== oranges ${oranges}<c>);
+                /// // AssertionError [ERR_ASSERTION]: apples 1 !== oranges 2
+                ///
+                /// assert.strictEqual(1, '1', new TypeError('Inputs are not identical'));
+                /// // TypeError: Inputs are not identical
+                /// </c><c></c>
+                ///
+                /// If the values are not strictly equal, an <c>AssertionError</c> is thrown with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If the <c>message</c> parameter is undefined, a
+                /// default error message is assigned. If the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                /// instead of the <c>AssertionError</c>.
+                /// </summary>
+                abstract member equal<'T> : actual: obj * expected: 'T -> unit
+                /// <summary>
+                /// Tests strict equality between the <c>actual</c> and <c>expected</c> parameters as
+                /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
+                ///
+                /// <c></c><c>js
+                /// import assert from 'node:assert/strict';
+                ///
+                /// assert.strictEqual(1, 2);
+                /// // AssertionError [ERR_ASSERTION]: Expected inputs to be strictly equal:
+                /// //
+                /// // 1 !== 2
+                ///
+                /// assert.strictEqual(1, 1);
+                /// // OK
+                ///
+                /// assert.strictEqual('Hello foobar', 'Hello World!');
+                /// // AssertionError [ERR_ASSERTION]: Expected inputs to be strictly equal:
+                /// // + actual - expected
+                /// //
+                /// // + 'Hello foobar'
+                /// // - 'Hello World!'
+                /// //          ^
+                ///
+                /// const apples = 1;
+                /// const oranges = 2;
+                /// assert.strictEqual(apples, oranges, </c>apples ${apples} !== oranges ${oranges}<c>);
+                /// // AssertionError [ERR_ASSERTION]: apples 1 !== oranges 2
+                ///
+                /// assert.strictEqual(1, '1', new TypeError('Inputs are not identical'));
+                /// // TypeError: Inputs are not identical
+                /// </c><c></c>
+                ///
+                /// If the values are not strictly equal, an <c>AssertionError</c> is thrown with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If the <c>message</c> parameter is undefined, a
+                /// default error message is assigned. If the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                /// instead of the <c>AssertionError</c>.
+                /// </summary>
+                abstract member equal<'T> : actual: obj * expected: 'T * message: string -> unit
+                /// <summary>
+                /// Tests strict equality between the <c>actual</c> and <c>expected</c> parameters as
+                /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
+                ///
+                /// <c></c><c>js
+                /// import assert from 'node:assert/strict';
+                ///
+                /// assert.strictEqual(1, 2);
+                /// // AssertionError [ERR_ASSERTION]: Expected inputs to be strictly equal:
+                /// //
+                /// // 1 !== 2
+                ///
+                /// assert.strictEqual(1, 1);
+                /// // OK
+                ///
+                /// assert.strictEqual('Hello foobar', 'Hello World!');
+                /// // AssertionError [ERR_ASSERTION]: Expected inputs to be strictly equal:
+                /// // + actual - expected
+                /// //
+                /// // + 'Hello foobar'
+                /// // - 'Hello World!'
+                /// //          ^
+                ///
+                /// const apples = 1;
+                /// const oranges = 2;
+                /// assert.strictEqual(apples, oranges, </c>apples ${apples} !== oranges ${oranges}<c>);
+                /// // AssertionError [ERR_ASSERTION]: apples 1 !== oranges 2
+                ///
+                /// assert.strictEqual(1, '1', new TypeError('Inputs are not identical'));
+                /// // TypeError: Inputs are not identical
+                /// </c><c></c>
+                ///
+                /// If the values are not strictly equal, an <c>AssertionError</c> is thrown with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If the <c>message</c> parameter is undefined, a
+                /// default error message is assigned. If the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                /// instead of the <c>AssertionError</c>.
+                /// </summary>
+                abstract member equal<'T> : actual: obj * expected: 'T * message: Exception -> unit
+
+                /// <summary>
+                /// Tests strict equality between the <c>actual</c> and <c>expected</c> parameters as
+                /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
+                ///
+                /// <c></c><c>js
+                /// import assert from 'node:assert/strict';
+                ///
+                /// assert.strictEqual(1, 2);
+                /// // AssertionError [ERR_ASSERTION]: Expected inputs to be strictly equal:
+                /// //
+                /// // 1 !== 2
+                ///
+                /// assert.strictEqual(1, 1);
+                /// // OK
+                ///
+                /// assert.strictEqual('Hello foobar', 'Hello World!');
+                /// // AssertionError [ERR_ASSERTION]: Expected inputs to be strictly equal:
+                /// // + actual - expected
+                /// //
+                /// // + 'Hello foobar'
+                /// // - 'Hello World!'
+                /// //          ^
+                ///
+                /// const apples = 1;
+                /// const oranges = 2;
+                /// assert.strictEqual(apples, oranges, </c>apples ${apples} !== oranges ${oranges}<c>);
+                /// // AssertionError [ERR_ASSERTION]: apples 1 !== oranges 2
+                ///
+                /// assert.strictEqual(1, '1', new TypeError('Inputs are not identical'));
+                /// // TypeError: Inputs are not identical
+                /// </c><c></c>
+                ///
+                /// If the values are not strictly equal, an <c>AssertionError</c> is thrown with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If the <c>message</c> parameter is undefined, a
+                /// default error message is assigned. If the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                /// instead of the <c>AssertionError</c>.
+                /// </summary>
+                abstract member equal<'T> :
+                    actual: obj *
+                    expected: 'T *
+                    message: Node.``assert``.assert_.AssertMessageFunction ->
+                        unit
+
+                abstract member equal<'T> :
+                    actual: obj * expected: 'T * message: string * [<ParamArray>] args: obj[] ->
                         unit
 
                 /// <summary>
@@ -27231,6 +27579,49 @@ module Node =
                 /// argument.
                 /// </summary>
                 abstract member throws: block: (unit -> unit) * message: Exception -> unit
+                abstract member throws: block: (unit -> unit) * error: RegExp -> unit
+
+                abstract member throws:
+                    block: (unit -> unit) * error: RegExp * message: string -> unit
+
+                abstract member throws:
+                    block: (unit -> unit) * error: RegExp * message: Exception -> unit
+
+                abstract member throws:
+                    block: (unit -> unit) * error: Node.``assert``.assert_.AssertStrict.Throws.Error ->
+                        unit
+
+                abstract member throws:
+                    block: (unit -> unit) *
+                    error: Node.``assert``.assert_.AssertStrict.Throws.Error *
+                    message: string ->
+                        unit
+
+                abstract member throws:
+                    block: (unit -> unit) *
+                    error: Node.``assert``.assert_.AssertStrict.Throws.Error *
+                    message: Exception ->
+                        unit
+
+                abstract member throws: block: (unit -> unit) * error: (obj -> bool) -> unit
+
+                abstract member throws:
+                    block: (unit -> unit) * error: (obj -> bool) * message: string -> unit
+
+                abstract member throws:
+                    block: (unit -> unit) * error: (obj -> bool) * message: Exception -> unit
+
+                abstract member throws: block: (unit -> unit) * error: obj -> unit
+                abstract member throws: block: (unit -> unit) * error: obj * message: string -> unit
+
+                abstract member throws:
+                    block: (unit -> unit) * error: obj * message: Exception -> unit
+
+                abstract member throws:
+                    block: (unit -> unit) * error: Exception * message: string -> unit
+
+                abstract member throws:
+                    block: (unit -> unit) * error: Exception * message: Exception -> unit
 
             [<AllowNullLiteral>]
             [<Interface>]
@@ -27414,6 +27805,40 @@ module Node =
                         [<EmitConstructor>]
                         abstract member Create: unit -> obj
 
+            module AssertStrict =
+
+                module DoesNotReject =
+
+                    [<AllowNullLiteral>]
+                    [<Interface>]
+                    type Error =
+                        [<EmitConstructor>]
+                        abstract member Create: unit -> obj
+
+                module DoesNotThrow =
+
+                    [<AllowNullLiteral>]
+                    [<Interface>]
+                    type Error =
+                        [<EmitConstructor>]
+                        abstract member Create: unit -> obj
+
+                module Rejects =
+
+                    [<AllowNullLiteral>]
+                    [<Interface>]
+                    type Error =
+                        [<EmitConstructor>]
+                        abstract member Create: unit -> obj
+
+                module Throws =
+
+                    [<AllowNullLiteral>]
+                    [<Interface>]
+                    type Error =
+                        [<EmitConstructor>]
+                        abstract member Create: unit -> obj
+
             module AssertionErrorOptions =
 
                 [<RequireQualifiedAccess>]
@@ -27569,6 +27994,13 @@ module Node =
                     =
                     nativeOnly
 
+                [<ImportDefault("node:assert/strict"); Emit("$0.deepStrictEqual($1...)")>]
+                static member deepStrictEqual<'T>
+                    (actual: obj, expected: 'T, message: string, [<ParamArray>] args: obj[])
+                    : unit
+                    =
+                    nativeOnly
+
                 /// <summary>
                 /// Expects the <c>string</c> input not to match the regular expression.
                 ///
@@ -27598,6 +28030,13 @@ module Node =
                         ?message:
                             U3<string, Exception, Node.``assert``.assert_.AssertMessageFunction>
                     )
+                    : unit
+                    =
+                    nativeOnly
+
+                [<ImportDefault("node:assert/strict"); Emit("$0.doesNotMatch($1...)")>]
+                static member doesNotMatch
+                    (value: string, regExp: RegExp, message: string, [<ParamArray>] args: obj[])
                     : unit
                     =
                     nativeOnly
@@ -27647,6 +28086,17 @@ module Node =
                 static member doesNotReject
                     (
                         block: U2<(unit -> JS.Promise<obj>), JS.Promise<obj>>,
+                        ?message: U2<string, Exception>
+                    )
+                    : JS.Promise<unit>
+                    =
+                    nativeOnly
+
+                [<ImportDefault("node:assert/strict"); Emit("$0.doesNotReject($1...)")>]
+                static member doesNotReject
+                    (
+                        block: U2<(unit -> JS.Promise<obj>), JS.Promise<obj>>,
+                        error: Node.``assert``.assert_.AssertPredicate,
                         ?message: U2<string, Exception>
                     )
                     : JS.Promise<unit>
@@ -27717,6 +28167,17 @@ module Node =
                 [<ImportDefault("node:assert/strict"); Emit("$0.doesNotThrow($1...)")>]
                 static member doesNotThrow
                     (block: (unit -> unit), ?message: U2<string, Exception>)
+                    : unit
+                    =
+                    nativeOnly
+
+                [<ImportDefault("node:assert/strict"); Emit("$0.doesNotThrow($1...)")>]
+                static member doesNotThrow
+                    (
+                        block: (unit -> unit),
+                        error: Node.``assert``.assert_.AssertPredicate,
+                        ?message: U2<string, Exception>
+                    )
                     : unit
                     =
                     nativeOnly
@@ -27812,6 +28273,13 @@ module Node =
                     =
                     nativeOnly
 
+                [<ImportDefault("node:assert/strict"); Emit("$0.match($1...)")>]
+                static member ``match``
+                    (value: string, regExp: RegExp, message: string, [<ParamArray>] args: obj[])
+                    : unit
+                    =
+                    nativeOnly
+
                 /// <summary>
                 /// Tests for deep strict inequality. Opposite of <see href="deepStrictEqual">deepStrictEqual</see>.
                 ///
@@ -27836,6 +28304,13 @@ module Node =
                         ?message:
                             U3<string, Exception, Node.``assert``.assert_.AssertMessageFunction>
                     )
+                    : unit
+                    =
+                    nativeOnly
+
+                [<ImportDefault("node:assert/strict"); Emit("$0.notDeepStrictEqual($1...)")>]
+                static member notDeepStrictEqual
+                    (actual: obj, expected: obj, message: string, [<ParamArray>] args: obj[])
                     : unit
                     =
                     nativeOnly
@@ -27871,6 +28346,13 @@ module Node =
                         ?message:
                             U3<string, Exception, Node.``assert``.assert_.AssertMessageFunction>
                     )
+                    : unit
+                    =
+                    nativeOnly
+
+                [<ImportDefault("node:assert/strict"); Emit("$0.notStrictEqual($1...)")>]
+                static member notStrictEqual
+                    (actual: obj, expected: obj, message: string, [<ParamArray>] args: obj[])
                     : unit
                     =
                     nativeOnly
@@ -27941,6 +28423,10 @@ module Node =
                     =
                     nativeOnly
 
+                [<ImportDefault("node:assert/strict"); Emit("$0.ok($1...)")>]
+                static member ok(value: obj, message: string, [<ParamArray>] args: obj[]) : unit =
+                    nativeOnly
+
                 /// <summary>
                 /// Tests for partial deep equality between the <c>actual</c> and <c>expected</c> parameters.
                 /// "Deep" equality means that the enumerable "own" properties of child objects
@@ -27959,6 +28445,13 @@ module Node =
                         ?message:
                             U3<string, Exception, Node.``assert``.assert_.AssertMessageFunction>
                     )
+                    : unit
+                    =
+                    nativeOnly
+
+                [<ImportDefault("node:assert/strict"); Emit("$0.partialDeepStrictEqual($1...)")>]
+                static member partialDeepStrictEqual
+                    (actual: obj, expected: obj, message: string, [<ParamArray>] args: obj[])
                     : unit
                     =
                     nativeOnly
@@ -28035,6 +28528,17 @@ module Node =
                     =
                     nativeOnly
 
+                [<ImportDefault("node:assert/strict"); Emit("$0.rejects($1...)")>]
+                static member rejects
+                    (
+                        block: U2<(unit -> JS.Promise<obj>), JS.Promise<obj>>,
+                        error: Node.``assert``.assert_.AssertPredicate,
+                        ?message: U2<string, Exception>
+                    )
+                    : JS.Promise<unit>
+                    =
+                    nativeOnly
+
                 /// <summary>
                 /// Tests strict equality between the <c>actual</c> and <c>expected</c> parameters as
                 /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
@@ -28079,6 +28583,13 @@ module Node =
                         ?message:
                             U3<string, Exception, Node.``assert``.assert_.AssertMessageFunction>
                     )
+                    : unit
+                    =
+                    nativeOnly
+
+                [<ImportDefault("node:assert/strict"); Emit("$0.strictEqual($1...)")>]
+                static member strictEqual<'T>
+                    (actual: obj, expected: 'T, message: string, [<ParamArray>] args: obj[])
                     : unit
                     =
                     nativeOnly
@@ -28274,6 +28785,17 @@ module Node =
                     =
                     nativeOnly
 
+                [<ImportDefault("node:assert/strict"); Emit("$0.throws($1...)")>]
+                static member throws
+                    (
+                        block: (unit -> unit),
+                        error: Node.``assert``.assert_.AssertPredicate,
+                        ?message: U2<string, Exception>
+                    )
+                    : unit
+                    =
+                    nativeOnly
+
             module strict_ =
 
                 [<AbstractClass>]
@@ -28317,6 +28839,11 @@ module Node =
                         message: Node.``assert``.assert_.AssertMessageFunction ->
                             unit
 
+                    [<Emit("$0.deepStrictEqual($1...)")>]
+                    abstract member deepStrictEqual<'T> :
+                        actual: obj * expected: 'T * message: string * [<ParamArray>] args: obj[] ->
+                            unit
+
                     /// <summary>
                     /// Tests for deep equality between the <c>actual</c> and <c>expected</c> parameters.
                     /// "Deep" equality means that the enumerable "own" properties of child objects
@@ -28353,6 +28880,11 @@ module Node =
                         actual: obj *
                         expected: 'T *
                         message: Node.``assert``.assert_.AssertMessageFunction ->
+                            unit
+
+                    [<Emit("$0.deepEqual($1...)")>]
+                    abstract member deepEqual<'T> :
+                        actual: obj * expected: 'T * message: string * [<ParamArray>] args: obj[] ->
                             unit
 
                     /// <summary>
@@ -28455,6 +28987,14 @@ module Node =
                         value: string *
                         regExp: RegExp *
                         message: Node.``assert``.assert_.AssertMessageFunction ->
+                            unit
+
+                    [<Emit("$0.doesNotMatch($1...)")>]
+                    abstract member doesNotMatch:
+                        value: string *
+                        regExp: RegExp *
+                        message: string *
+                        [<ParamArray>] args: obj[] ->
                             unit
 
                     /// <summary>
@@ -28589,51 +29129,6 @@ module Node =
                     /// </code>
                     /// </summary>
                     [<Emit("$0.doesNotReject($1...)")>]
-                    abstract member doesNotReject:
-                        block: (unit -> JS.Promise<obj>) * message: Exception -> JS.Promise<unit>
-
-                    /// <summary>
-                    /// Awaits the <c>asyncFn</c> promise or, if <c>asyncFn</c> is a function, immediately
-                    /// calls the function and awaits the returned promise to complete. It will then
-                    /// check that the promise is not rejected.
-                    ///
-                    /// If <c>asyncFn</c> is a function and it throws an error synchronously, <c>assert.doesNotReject()</c> will return a rejected <c>Promise</c> with that error. If
-                    /// the function does not return a promise, <c>assert.doesNotReject()</c> will return a
-                    /// rejected <c>Promise</c> with an [ERR_INVALID_RETURN_VALUE](https://nodejs.org/docs/latest-v26.x/api/errors.html#err_invalid_return_value) error. In both cases
-                    /// the error handler is skipped.
-                    ///
-                    /// Using <c>assert.doesNotReject()</c> is actually not useful because there is little
-                    /// benefit in catching a rejection and then rejecting it again. Instead, consider
-                    /// adding a comment next to the specific code path that should not reject and keep
-                    /// error messages as expressive as possible.
-                    ///
-                    /// If specified, <c>error</c> can be a [<c>Class</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes),
-                    /// [<c>RegExp</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), or a validation
-                    /// function. See <see href="throws">throws</see> for more details.
-                    ///
-                    /// Besides the async nature to await the completion behaves identically to <see href="doesNotThrow">doesNotThrow</see>.
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// await assert.doesNotReject(
-                    ///   async () => {
-                    ///     throw new TypeError('Wrong value');
-                    ///   },
-                    ///   SyntaxError,
-                    /// );
-                    /// </code>
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// assert.doesNotReject(Promise.reject(new TypeError('Wrong value')))
-                    ///   .then(() => {
-                    ///     // ...
-                    ///   });
-                    /// </code>
-                    /// </summary>
-                    [<Emit("$0.doesNotReject($1...)")>]
                     abstract member doesNotReject: block: JS.Promise<obj> -> JS.Promise<unit>
 
                     /// <summary>
@@ -28681,50 +29176,69 @@ module Node =
                     abstract member doesNotReject:
                         block: JS.Promise<obj> * message: string -> JS.Promise<unit>
 
-                    /// <summary>
-                    /// Awaits the <c>asyncFn</c> promise or, if <c>asyncFn</c> is a function, immediately
-                    /// calls the function and awaits the returned promise to complete. It will then
-                    /// check that the promise is not rejected.
-                    ///
-                    /// If <c>asyncFn</c> is a function and it throws an error synchronously, <c>assert.doesNotReject()</c> will return a rejected <c>Promise</c> with that error. If
-                    /// the function does not return a promise, <c>assert.doesNotReject()</c> will return a
-                    /// rejected <c>Promise</c> with an [ERR_INVALID_RETURN_VALUE](https://nodejs.org/docs/latest-v26.x/api/errors.html#err_invalid_return_value) error. In both cases
-                    /// the error handler is skipped.
-                    ///
-                    /// Using <c>assert.doesNotReject()</c> is actually not useful because there is little
-                    /// benefit in catching a rejection and then rejecting it again. Instead, consider
-                    /// adding a comment next to the specific code path that should not reject and keep
-                    /// error messages as expressive as possible.
-                    ///
-                    /// If specified, <c>error</c> can be a [<c>Class</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes),
-                    /// [<c>RegExp</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), or a validation
-                    /// function. See <see href="throws">throws</see> for more details.
-                    ///
-                    /// Besides the async nature to await the completion behaves identically to <see href="doesNotThrow">doesNotThrow</see>.
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// await assert.doesNotReject(
-                    ///   async () => {
-                    ///     throw new TypeError('Wrong value');
-                    ///   },
-                    ///   SyntaxError,
-                    /// );
-                    /// </code>
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// assert.doesNotReject(Promise.reject(new TypeError('Wrong value')))
-                    ///   .then(() => {
-                    ///     // ...
-                    ///   });
-                    /// </code>
-                    /// </summary>
                     [<Emit("$0.doesNotReject($1...)")>]
                     abstract member doesNotReject:
-                        block: JS.Promise<obj> * message: Exception -> JS.Promise<unit>
+                        block: (unit -> JS.Promise<obj>) *
+                        error: RegExp *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.doesNotReject($1...)")>]
+                    abstract member doesNotReject:
+                        block: (unit -> JS.Promise<obj>) *
+                        error: Node.``assert``.strict.strict_.Exports.DoesNotReject.Error *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.doesNotReject($1...)")>]
+                    abstract member doesNotReject:
+                        block: (unit -> JS.Promise<obj>) *
+                        error: (obj -> bool) *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.doesNotReject($1...)")>]
+                    abstract member doesNotReject:
+                        block: (unit -> JS.Promise<obj>) *
+                        error: obj *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.doesNotReject($1...)")>]
+                    abstract member doesNotReject:
+                        block: (unit -> JS.Promise<obj>) *
+                        error: Exception *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.doesNotReject($1...)")>]
+                    abstract member doesNotReject:
+                        block: JS.Promise<obj> * error: RegExp * ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.doesNotReject($1...)")>]
+                    abstract member doesNotReject:
+                        block: JS.Promise<obj> *
+                        error: Node.``assert``.strict.strict_.Exports.DoesNotReject.Error *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.doesNotReject($1...)")>]
+                    abstract member doesNotReject:
+                        block: JS.Promise<obj> *
+                        error: (obj -> bool) *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.doesNotReject($1...)")>]
+                    abstract member doesNotReject:
+                        block: JS.Promise<obj> * error: obj * ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.doesNotReject($1...)")>]
+                    abstract member doesNotReject:
+                        block: JS.Promise<obj> * error: Exception * ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
 
                     /// <summary>
                     /// Asserts that the function <c>fn</c> does not throw an error.
@@ -28917,6 +29431,68 @@ module Node =
                     /// </summary>
                     [<Emit("$0.doesNotThrow($1...)")>]
                     abstract member doesNotThrow: block: (unit -> unit) * message: Exception -> unit
+
+                    [<Emit("$0.doesNotThrow($1...)")>]
+                    abstract member doesNotThrow: block: (unit -> unit) * error: RegExp -> unit
+
+                    [<Emit("$0.doesNotThrow($1...)")>]
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) * error: RegExp * message: string -> unit
+
+                    [<Emit("$0.doesNotThrow($1...)")>]
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) * error: RegExp * message: Exception -> unit
+
+                    [<Emit("$0.doesNotThrow($1...)")>]
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) *
+                        error: Node.``assert``.strict.strict_.Exports.DoesNotThrow.Error ->
+                            unit
+
+                    [<Emit("$0.doesNotThrow($1...)")>]
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) *
+                        error: Node.``assert``.strict.strict_.Exports.DoesNotThrow.Error *
+                        message: string ->
+                            unit
+
+                    [<Emit("$0.doesNotThrow($1...)")>]
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) *
+                        error: Node.``assert``.strict.strict_.Exports.DoesNotThrow.Error *
+                        message: Exception ->
+                            unit
+
+                    [<Emit("$0.doesNotThrow($1...)")>]
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) * error: (obj -> bool) -> unit
+
+                    [<Emit("$0.doesNotThrow($1...)")>]
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) * error: (obj -> bool) * message: string -> unit
+
+                    [<Emit("$0.doesNotThrow($1...)")>]
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) * error: (obj -> bool) * message: Exception -> unit
+
+                    [<Emit("$0.doesNotThrow($1...)")>]
+                    abstract member doesNotThrow: block: (unit -> unit) * error: obj -> unit
+
+                    [<Emit("$0.doesNotThrow($1...)")>]
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) * error: obj * message: string -> unit
+
+                    [<Emit("$0.doesNotThrow($1...)")>]
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) * error: obj * message: Exception -> unit
+
+                    [<Emit("$0.doesNotThrow($1...)")>]
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) * error: Exception * message: string -> unit
+
+                    [<Emit("$0.doesNotThrow($1...)")>]
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) * error: Exception * message: Exception -> unit
 
                     /// <summary>
                     /// Throws an <c>AssertionError</c> with the provided error message or a default
@@ -29126,6 +29702,14 @@ module Node =
                         message: Node.``assert``.assert_.AssertMessageFunction ->
                             unit
 
+                    [<Emit("$0.match($1...)")>]
+                    abstract member ``match``:
+                        value: string *
+                        regExp: RegExp *
+                        message: string *
+                        [<ParamArray>] args: obj[] ->
+                            unit
+
                     /// <summary>
                     /// Tests for deep strict inequality. Opposite of <see href="deepStrictEqual">deepStrictEqual</see>.
                     ///
@@ -29208,6 +29792,11 @@ module Node =
                         message: Node.``assert``.assert_.AssertMessageFunction ->
                             unit
 
+                    [<Emit("$0.notDeepStrictEqual($1...)")>]
+                    abstract member notDeepStrictEqual:
+                        actual: obj * expected: obj * message: string * [<ParamArray>] args: obj[] ->
+                            unit
+
                     /// <summary>
                     /// Tests for deep strict inequality. Opposite of <see href="deepStrictEqual">deepStrictEqual</see>.
                     ///
@@ -29288,6 +29877,11 @@ module Node =
                         actual: obj *
                         expected: obj *
                         message: Node.``assert``.assert_.AssertMessageFunction ->
+                            unit
+
+                    [<Emit("$0.notDeepEqual($1...)")>]
+                    abstract member notDeepEqual:
+                        actual: obj * expected: obj * message: string * [<ParamArray>] args: obj[] ->
                             unit
 
                     /// <summary>
@@ -29400,6 +29994,11 @@ module Node =
                         message: Node.``assert``.assert_.AssertMessageFunction ->
                             unit
 
+                    [<Emit("$0.notStrictEqual($1...)")>]
+                    abstract member notStrictEqual:
+                        actual: obj * expected: obj * message: string * [<ParamArray>] args: obj[] ->
+                            unit
+
                     /// <summary>
                     /// Tests strict inequality between the <c>actual</c> and <c>expected</c> parameters as
                     /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
@@ -29507,6 +30106,11 @@ module Node =
                         actual: obj *
                         expected: obj *
                         message: Node.``assert``.assert_.AssertMessageFunction ->
+                            unit
+
+                    [<Emit("$0.notEqual($1...)")>]
+                    abstract member notEqual:
+                        actual: obj * expected: obj * message: string * [<ParamArray>] args: obj[] ->
                             unit
 
                     /// <summary>
@@ -29742,6 +30346,10 @@ module Node =
                     abstract member ok:
                         value: obj * message: Node.``assert``.assert_.AssertMessageFunction -> unit
 
+                    [<Emit("$0.ok($1...)")>]
+                    abstract member ok:
+                        value: obj * message: string * [<ParamArray>] args: obj[] -> unit
+
                     /// <summary>
                     /// Tests for partial deep equality between the <c>actual</c> and <c>expected</c> parameters.
                     /// "Deep" equality means that the enumerable "own" properties of child objects
@@ -29798,6 +30406,11 @@ module Node =
                         actual: obj *
                         expected: obj *
                         message: Node.``assert``.assert_.AssertMessageFunction ->
+                            unit
+
+                    [<Emit("$0.partialDeepStrictEqual($1...)")>]
+                    abstract member partialDeepStrictEqual:
+                        actual: obj * expected: obj * message: string * [<ParamArray>] args: obj[] ->
                             unit
 
                     /// <summary>
@@ -29994,72 +30607,6 @@ module Node =
                     /// example in <see href="throws">throws</see> carefully if using a string as the second argument gets considered.
                     /// </summary>
                     [<Emit("$0.rejects($1...)")>]
-                    abstract member rejects:
-                        block: (unit -> JS.Promise<obj>) * message: Exception -> JS.Promise<unit>
-
-                    /// <summary>
-                    /// Awaits the <c>asyncFn</c> promise or, if <c>asyncFn</c> is a function, immediately
-                    /// calls the function and awaits the returned promise to complete. It will then
-                    /// check that the promise is rejected.
-                    ///
-                    /// If <c>asyncFn</c> is a function and it throws an error synchronously, <c>assert.rejects()</c> will return a rejected <c>Promise</c> with that error. If the
-                    /// function does not return a promise, <c>assert.rejects()</c> will return a rejected <c>Promise</c> with an [ERR_INVALID_RETURN_VALUE](https://nodejs.org/docs/latest-v26.x/api/errors.html#err_invalid_return_value)
-                    /// error. In both cases the error handler is skipped.
-                    ///
-                    /// Besides the async nature to await the completion behaves identically to <see href="throws">throws</see>.
-                    ///
-                    /// If specified, <c>error</c> can be a [<c>Class</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes),
-                    /// [<c>RegExp</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), a validation function,
-                    /// an object where each property will be tested for, or an instance of error where
-                    /// each property will be tested for including the non-enumerable <c>message</c> and <c>name</c> properties.
-                    ///
-                    /// If specified, <c>message</c> will be the message provided by the <c><see href="AssertionError">AssertionError</see></c> if the <c>asyncFn</c> fails to reject.
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// await assert.rejects(
-                    ///   async () => {
-                    ///     throw new TypeError('Wrong value');
-                    ///   },
-                    ///   {
-                    ///     name: 'TypeError',
-                    ///     message: 'Wrong value',
-                    ///   },
-                    /// );
-                    /// </code>
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// await assert.rejects(
-                    ///   async () => {
-                    ///     throw new TypeError('Wrong value');
-                    ///   },
-                    ///   (err) => {
-                    ///     assert.strictEqual(err.name, 'TypeError');
-                    ///     assert.strictEqual(err.message, 'Wrong value');
-                    ///     return true;
-                    ///   },
-                    /// );
-                    /// </code>
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// assert.rejects(
-                    ///   Promise.reject(new Error('Wrong value')),
-                    ///   Error,
-                    /// ).then(() => {
-                    ///   // ...
-                    /// });
-                    /// </code>
-                    ///
-                    /// <c>error</c> cannot be a string. If a string is provided as the second argument, then <c>error</c> is assumed to
-                    /// be omitted and the string will be used for <c>message</c> instead. This can lead to easy-to-miss mistakes. Please read the
-                    /// example in <see href="throws">throws</see> carefully if using a string as the second argument gets considered.
-                    /// </summary>
-                    [<Emit("$0.rejects($1...)")>]
                     abstract member rejects: block: JS.Promise<obj> -> JS.Promise<unit>
 
                     /// <summary>
@@ -30128,71 +30675,69 @@ module Node =
                     abstract member rejects:
                         block: JS.Promise<obj> * message: string -> JS.Promise<unit>
 
-                    /// <summary>
-                    /// Awaits the <c>asyncFn</c> promise or, if <c>asyncFn</c> is a function, immediately
-                    /// calls the function and awaits the returned promise to complete. It will then
-                    /// check that the promise is rejected.
-                    ///
-                    /// If <c>asyncFn</c> is a function and it throws an error synchronously, <c>assert.rejects()</c> will return a rejected <c>Promise</c> with that error. If the
-                    /// function does not return a promise, <c>assert.rejects()</c> will return a rejected <c>Promise</c> with an [ERR_INVALID_RETURN_VALUE](https://nodejs.org/docs/latest-v26.x/api/errors.html#err_invalid_return_value)
-                    /// error. In both cases the error handler is skipped.
-                    ///
-                    /// Besides the async nature to await the completion behaves identically to <see href="throws">throws</see>.
-                    ///
-                    /// If specified, <c>error</c> can be a [<c>Class</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes),
-                    /// [<c>RegExp</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), a validation function,
-                    /// an object where each property will be tested for, or an instance of error where
-                    /// each property will be tested for including the non-enumerable <c>message</c> and <c>name</c> properties.
-                    ///
-                    /// If specified, <c>message</c> will be the message provided by the <c><see href="AssertionError">AssertionError</see></c> if the <c>asyncFn</c> fails to reject.
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// await assert.rejects(
-                    ///   async () => {
-                    ///     throw new TypeError('Wrong value');
-                    ///   },
-                    ///   {
-                    ///     name: 'TypeError',
-                    ///     message: 'Wrong value',
-                    ///   },
-                    /// );
-                    /// </code>
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// await assert.rejects(
-                    ///   async () => {
-                    ///     throw new TypeError('Wrong value');
-                    ///   },
-                    ///   (err) => {
-                    ///     assert.strictEqual(err.name, 'TypeError');
-                    ///     assert.strictEqual(err.message, 'Wrong value');
-                    ///     return true;
-                    ///   },
-                    /// );
-                    /// </code>
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// assert.rejects(
-                    ///   Promise.reject(new Error('Wrong value')),
-                    ///   Error,
-                    /// ).then(() => {
-                    ///   // ...
-                    /// });
-                    /// </code>
-                    ///
-                    /// <c>error</c> cannot be a string. If a string is provided as the second argument, then <c>error</c> is assumed to
-                    /// be omitted and the string will be used for <c>message</c> instead. This can lead to easy-to-miss mistakes. Please read the
-                    /// example in <see href="throws">throws</see> carefully if using a string as the second argument gets considered.
-                    /// </summary>
                     [<Emit("$0.rejects($1...)")>]
                     abstract member rejects:
-                        block: JS.Promise<obj> * message: Exception -> JS.Promise<unit>
+                        block: (unit -> JS.Promise<obj>) *
+                        error: RegExp *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.rejects($1...)")>]
+                    abstract member rejects:
+                        block: (unit -> JS.Promise<obj>) *
+                        error: Node.``assert``.strict.strict_.Exports.Rejects.Error *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.rejects($1...)")>]
+                    abstract member rejects:
+                        block: (unit -> JS.Promise<obj>) *
+                        error: (obj -> bool) *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.rejects($1...)")>]
+                    abstract member rejects:
+                        block: (unit -> JS.Promise<obj>) *
+                        error: obj *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.rejects($1...)")>]
+                    abstract member rejects:
+                        block: (unit -> JS.Promise<obj>) *
+                        error: Exception *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.rejects($1...)")>]
+                    abstract member rejects:
+                        block: JS.Promise<obj> * error: RegExp * ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.rejects($1...)")>]
+                    abstract member rejects:
+                        block: JS.Promise<obj> *
+                        error: Node.``assert``.strict.strict_.Exports.Rejects.Error *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.rejects($1...)")>]
+                    abstract member rejects:
+                        block: JS.Promise<obj> *
+                        error: (obj -> bool) *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.rejects($1...)")>]
+                    abstract member rejects:
+                        block: JS.Promise<obj> * error: obj * ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.rejects($1...)")>]
+                    abstract member rejects:
+                        block: JS.Promise<obj> * error: Exception * ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
 
                     [<Emit("$0.strict($1...)")>]
                     abstract member strict: value: obj -> unit
@@ -30206,6 +30751,10 @@ module Node =
                     [<Emit("$0.strict($1...)")>]
                     abstract member strict:
                         value: obj * message: Node.``assert``.assert_.AssertMessageFunction -> unit
+
+                    [<Emit("$0.strict($1...)")>]
+                    abstract member strict:
+                        value: obj * message: string * [<ParamArray>] args: obj[] -> unit
 
                     /// <summary>
                     /// Tests strict equality between the <c>actual</c> and <c>expected</c> parameters as
@@ -30369,6 +30918,11 @@ module Node =
                         message: Node.``assert``.assert_.AssertMessageFunction ->
                             unit
 
+                    [<Emit("$0.strictEqual($1...)")>]
+                    abstract member strictEqual<'T> :
+                        actual: obj * expected: 'T * message: string * [<ParamArray>] args: obj[] ->
+                            unit
+
                     /// <summary>
                     /// Tests strict equality between the <c>actual</c> and <c>expected</c> parameters as
                     /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
@@ -30528,6 +31082,11 @@ module Node =
                         actual: obj *
                         expected: 'T *
                         message: Node.``assert``.assert_.AssertMessageFunction ->
+                            unit
+
+                    [<Emit("$0.equal($1...)")>]
+                    abstract member equal<'T> :
+                        actual: obj * expected: 'T * message: string * [<ParamArray>] args: obj[] ->
                             unit
 
                     /// <summary>
@@ -31090,6 +31649,67 @@ module Node =
                     /// </summary>
                     [<Emit("$0.throws($1...)")>]
                     abstract member throws: block: (unit -> unit) * message: Exception -> unit
+
+                    [<Emit("$0.throws($1...)")>]
+                    abstract member throws: block: (unit -> unit) * error: RegExp -> unit
+
+                    [<Emit("$0.throws($1...)")>]
+                    abstract member throws:
+                        block: (unit -> unit) * error: RegExp * message: string -> unit
+
+                    [<Emit("$0.throws($1...)")>]
+                    abstract member throws:
+                        block: (unit -> unit) * error: RegExp * message: Exception -> unit
+
+                    [<Emit("$0.throws($1...)")>]
+                    abstract member throws:
+                        block: (unit -> unit) *
+                        error: Node.``assert``.strict.strict_.Exports.Throws.Error ->
+                            unit
+
+                    [<Emit("$0.throws($1...)")>]
+                    abstract member throws:
+                        block: (unit -> unit) *
+                        error: Node.``assert``.strict.strict_.Exports.Throws.Error *
+                        message: string ->
+                            unit
+
+                    [<Emit("$0.throws($1...)")>]
+                    abstract member throws:
+                        block: (unit -> unit) *
+                        error: Node.``assert``.strict.strict_.Exports.Throws.Error *
+                        message: Exception ->
+                            unit
+
+                    [<Emit("$0.throws($1...)")>]
+                    abstract member throws: block: (unit -> unit) * error: (obj -> bool) -> unit
+
+                    [<Emit("$0.throws($1...)")>]
+                    abstract member throws:
+                        block: (unit -> unit) * error: (obj -> bool) * message: string -> unit
+
+                    [<Emit("$0.throws($1...)")>]
+                    abstract member throws:
+                        block: (unit -> unit) * error: (obj -> bool) * message: Exception -> unit
+
+                    [<Emit("$0.throws($1...)")>]
+                    abstract member throws: block: (unit -> unit) * error: obj -> unit
+
+                    [<Emit("$0.throws($1...)")>]
+                    abstract member throws:
+                        block: (unit -> unit) * error: obj * message: string -> unit
+
+                    [<Emit("$0.throws($1...)")>]
+                    abstract member throws:
+                        block: (unit -> unit) * error: obj * message: Exception -> unit
+
+                    [<Emit("$0.throws($1...)")>]
+                    abstract member throws:
+                        block: (unit -> unit) * error: Exception * message: string -> unit
+
+                    [<Emit("$0.throws($1...)")>]
+                    abstract member throws:
+                        block: (unit -> unit) * error: Exception * message: Exception -> unit
 
                     [<Emit("new $0.AssertionError($1...)")>]
                     abstract member AssertionError:
@@ -34233,6 +34853,48 @@ module Node =
                         message: Node.``assert``.assert_.AssertMessageFunction ->
                             unit
 
+                    abstract member deepStrictEqual<'T> :
+                        actual: obj * expected: 'T * message: string * [<ParamArray>] args: obj[] ->
+                            unit
+
+                    /// <summary>
+                    /// Tests for deep equality between the <c>actual</c> and <c>expected</c> parameters.
+                    /// "Deep" equality means that the enumerable "own" properties of child objects
+                    /// are recursively evaluated also by the following rules.
+                    /// </summary>
+                    abstract member deepEqual<'T> : actual: obj * expected: 'T -> unit
+
+                    /// <summary>
+                    /// Tests for deep equality between the <c>actual</c> and <c>expected</c> parameters.
+                    /// "Deep" equality means that the enumerable "own" properties of child objects
+                    /// are recursively evaluated also by the following rules.
+                    /// </summary>
+                    abstract member deepEqual<'T> :
+                        actual: obj * expected: 'T * message: string -> unit
+
+                    /// <summary>
+                    /// Tests for deep equality between the <c>actual</c> and <c>expected</c> parameters.
+                    /// "Deep" equality means that the enumerable "own" properties of child objects
+                    /// are recursively evaluated also by the following rules.
+                    /// </summary>
+                    abstract member deepEqual<'T> :
+                        actual: obj * expected: 'T * message: Exception -> unit
+
+                    /// <summary>
+                    /// Tests for deep equality between the <c>actual</c> and <c>expected</c> parameters.
+                    /// "Deep" equality means that the enumerable "own" properties of child objects
+                    /// are recursively evaluated also by the following rules.
+                    /// </summary>
+                    abstract member deepEqual<'T> :
+                        actual: obj *
+                        expected: 'T *
+                        message: Node.``assert``.assert_.AssertMessageFunction ->
+                            unit
+
+                    abstract member deepEqual<'T> :
+                        actual: obj * expected: 'T * message: string * [<ParamArray>] args: obj[] ->
+                            unit
+
                     /// <summary>
                     /// Expects the <c>string</c> input not to match the regular expression.
                     ///
@@ -34329,6 +34991,13 @@ module Node =
                         value: string *
                         regExp: RegExp *
                         message: Node.``assert``.assert_.AssertMessageFunction ->
+                            unit
+
+                    abstract member doesNotMatch:
+                        value: string *
+                        regExp: RegExp *
+                        message: string *
+                        [<ParamArray>] args: obj[] ->
                             unit
 
                     /// <summary>
@@ -34460,50 +35129,6 @@ module Node =
                     ///   });
                     /// </code>
                     /// </summary>
-                    abstract member doesNotReject:
-                        block: (unit -> JS.Promise<obj>) * message: Exception -> JS.Promise<unit>
-
-                    /// <summary>
-                    /// Awaits the <c>asyncFn</c> promise or, if <c>asyncFn</c> is a function, immediately
-                    /// calls the function and awaits the returned promise to complete. It will then
-                    /// check that the promise is not rejected.
-                    ///
-                    /// If <c>asyncFn</c> is a function and it throws an error synchronously, <c>assert.doesNotReject()</c> will return a rejected <c>Promise</c> with that error. If
-                    /// the function does not return a promise, <c>assert.doesNotReject()</c> will return a
-                    /// rejected <c>Promise</c> with an [ERR_INVALID_RETURN_VALUE](https://nodejs.org/docs/latest-v26.x/api/errors.html#err_invalid_return_value) error. In both cases
-                    /// the error handler is skipped.
-                    ///
-                    /// Using <c>assert.doesNotReject()</c> is actually not useful because there is little
-                    /// benefit in catching a rejection and then rejecting it again. Instead, consider
-                    /// adding a comment next to the specific code path that should not reject and keep
-                    /// error messages as expressive as possible.
-                    ///
-                    /// If specified, <c>error</c> can be a [<c>Class</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes),
-                    /// [<c>RegExp</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), or a validation
-                    /// function. See <see href="throws">throws</see> for more details.
-                    ///
-                    /// Besides the async nature to await the completion behaves identically to <see href="doesNotThrow">doesNotThrow</see>.
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// await assert.doesNotReject(
-                    ///   async () => {
-                    ///     throw new TypeError('Wrong value');
-                    ///   },
-                    ///   SyntaxError,
-                    /// );
-                    /// </code>
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// assert.doesNotReject(Promise.reject(new TypeError('Wrong value')))
-                    ///   .then(() => {
-                    ///     // ...
-                    ///   });
-                    /// </code>
-                    /// </summary>
                     abstract member doesNotReject: block: JS.Promise<obj> -> JS.Promise<unit>
 
                     /// <summary>
@@ -34550,49 +35175,59 @@ module Node =
                     abstract member doesNotReject:
                         block: JS.Promise<obj> * message: string -> JS.Promise<unit>
 
-                    /// <summary>
-                    /// Awaits the <c>asyncFn</c> promise or, if <c>asyncFn</c> is a function, immediately
-                    /// calls the function and awaits the returned promise to complete. It will then
-                    /// check that the promise is not rejected.
-                    ///
-                    /// If <c>asyncFn</c> is a function and it throws an error synchronously, <c>assert.doesNotReject()</c> will return a rejected <c>Promise</c> with that error. If
-                    /// the function does not return a promise, <c>assert.doesNotReject()</c> will return a
-                    /// rejected <c>Promise</c> with an [ERR_INVALID_RETURN_VALUE](https://nodejs.org/docs/latest-v26.x/api/errors.html#err_invalid_return_value) error. In both cases
-                    /// the error handler is skipped.
-                    ///
-                    /// Using <c>assert.doesNotReject()</c> is actually not useful because there is little
-                    /// benefit in catching a rejection and then rejecting it again. Instead, consider
-                    /// adding a comment next to the specific code path that should not reject and keep
-                    /// error messages as expressive as possible.
-                    ///
-                    /// If specified, <c>error</c> can be a [<c>Class</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes),
-                    /// [<c>RegExp</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), or a validation
-                    /// function. See <see href="throws">throws</see> for more details.
-                    ///
-                    /// Besides the async nature to await the completion behaves identically to <see href="doesNotThrow">doesNotThrow</see>.
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// await assert.doesNotReject(
-                    ///   async () => {
-                    ///     throw new TypeError('Wrong value');
-                    ///   },
-                    ///   SyntaxError,
-                    /// );
-                    /// </code>
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// assert.doesNotReject(Promise.reject(new TypeError('Wrong value')))
-                    ///   .then(() => {
-                    ///     // ...
-                    ///   });
-                    /// </code>
-                    /// </summary>
                     abstract member doesNotReject:
-                        block: JS.Promise<obj> * message: Exception -> JS.Promise<unit>
+                        block: (unit -> JS.Promise<obj>) *
+                        error: RegExp *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    abstract member doesNotReject:
+                        block: (unit -> JS.Promise<obj>) *
+                        error: Node.``assert``.strict.strict_.AssertStrict.DoesNotReject.Error *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    abstract member doesNotReject:
+                        block: (unit -> JS.Promise<obj>) *
+                        error: (obj -> bool) *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    abstract member doesNotReject:
+                        block: (unit -> JS.Promise<obj>) *
+                        error: obj *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    abstract member doesNotReject:
+                        block: (unit -> JS.Promise<obj>) *
+                        error: Exception *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    abstract member doesNotReject:
+                        block: JS.Promise<obj> * error: RegExp * ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    abstract member doesNotReject:
+                        block: JS.Promise<obj> *
+                        error: Node.``assert``.strict.strict_.AssertStrict.DoesNotReject.Error *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    abstract member doesNotReject:
+                        block: JS.Promise<obj> *
+                        error: (obj -> bool) *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    abstract member doesNotReject:
+                        block: JS.Promise<obj> * error: obj * ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    abstract member doesNotReject:
+                        block: JS.Promise<obj> * error: Exception * ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
 
                     /// <summary>
                     /// Asserts that the function <c>fn</c> does not throw an error.
@@ -34780,6 +35415,54 @@ module Node =
                     /// </code>
                     /// </summary>
                     abstract member doesNotThrow: block: (unit -> unit) * message: Exception -> unit
+                    abstract member doesNotThrow: block: (unit -> unit) * error: RegExp -> unit
+
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) * error: RegExp * message: string -> unit
+
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) * error: RegExp * message: Exception -> unit
+
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) *
+                        error: Node.``assert``.strict.strict_.AssertStrict.DoesNotThrow.Error ->
+                            unit
+
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) *
+                        error: Node.``assert``.strict.strict_.AssertStrict.DoesNotThrow.Error *
+                        message: string ->
+                            unit
+
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) *
+                        error: Node.``assert``.strict.strict_.AssertStrict.DoesNotThrow.Error *
+                        message: Exception ->
+                            unit
+
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) * error: (obj -> bool) -> unit
+
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) * error: (obj -> bool) * message: string -> unit
+
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) * error: (obj -> bool) * message: Exception -> unit
+
+                    abstract member doesNotThrow: block: (unit -> unit) * error: obj -> unit
+
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) * error: obj * message: string -> unit
+
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) * error: obj * message: Exception -> unit
+
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) * error: Exception * message: string -> unit
+
+                    abstract member doesNotThrow:
+                        block: (unit -> unit) * error: Exception * message: Exception -> unit
+
                     /// <summary>
                     /// Throws an <c>AssertionError</c> with the provided error message or a default
                     /// error message. If the <c>message</c> parameter is an instance of an <c>Error</c> then
@@ -34976,6 +35659,13 @@ module Node =
                         message: Node.``assert``.assert_.AssertMessageFunction ->
                             unit
 
+                    abstract member ``match``:
+                        value: string *
+                        regExp: RegExp *
+                        message: string *
+                        [<ParamArray>] args: obj[] ->
+                            unit
+
                     /// <summary>
                     /// Tests for deep strict inequality. Opposite of <see href="deepStrictEqual">deepStrictEqual</see>.
                     ///
@@ -35052,6 +35742,92 @@ module Node =
                         actual: obj *
                         expected: obj *
                         message: Node.``assert``.assert_.AssertMessageFunction ->
+                            unit
+
+                    abstract member notDeepStrictEqual:
+                        actual: obj * expected: obj * message: string * [<ParamArray>] args: obj[] ->
+                            unit
+
+                    /// <summary>
+                    /// Tests for deep strict inequality. Opposite of <see href="deepStrictEqual">deepStrictEqual</see>.
+                    ///
+                    /// <code lang="js">
+                    /// import assert from 'node:assert/strict';
+                    ///
+                    /// assert.notDeepStrictEqual({ a: 1 }, { a: '1' });
+                    /// // OK
+                    /// </code>
+                    ///
+                    /// If the values are deeply and strictly equal, an <c>AssertionError</c> is thrown
+                    /// with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If
+                    /// the <c>message</c> parameter is undefined, a default error message is assigned. If
+                    /// the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                    /// instead of the <c>AssertionError</c>.
+                    /// </summary>
+                    abstract member notDeepEqual: actual: obj * expected: obj -> unit
+
+                    /// <summary>
+                    /// Tests for deep strict inequality. Opposite of <see href="deepStrictEqual">deepStrictEqual</see>.
+                    ///
+                    /// <code lang="js">
+                    /// import assert from 'node:assert/strict';
+                    ///
+                    /// assert.notDeepStrictEqual({ a: 1 }, { a: '1' });
+                    /// // OK
+                    /// </code>
+                    ///
+                    /// If the values are deeply and strictly equal, an <c>AssertionError</c> is thrown
+                    /// with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If
+                    /// the <c>message</c> parameter is undefined, a default error message is assigned. If
+                    /// the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                    /// instead of the <c>AssertionError</c>.
+                    /// </summary>
+                    abstract member notDeepEqual:
+                        actual: obj * expected: obj * message: string -> unit
+
+                    /// <summary>
+                    /// Tests for deep strict inequality. Opposite of <see href="deepStrictEqual">deepStrictEqual</see>.
+                    ///
+                    /// <code lang="js">
+                    /// import assert from 'node:assert/strict';
+                    ///
+                    /// assert.notDeepStrictEqual({ a: 1 }, { a: '1' });
+                    /// // OK
+                    /// </code>
+                    ///
+                    /// If the values are deeply and strictly equal, an <c>AssertionError</c> is thrown
+                    /// with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If
+                    /// the <c>message</c> parameter is undefined, a default error message is assigned. If
+                    /// the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                    /// instead of the <c>AssertionError</c>.
+                    /// </summary>
+                    abstract member notDeepEqual:
+                        actual: obj * expected: obj * message: Exception -> unit
+
+                    /// <summary>
+                    /// Tests for deep strict inequality. Opposite of <see href="deepStrictEqual">deepStrictEqual</see>.
+                    ///
+                    /// <code lang="js">
+                    /// import assert from 'node:assert/strict';
+                    ///
+                    /// assert.notDeepStrictEqual({ a: 1 }, { a: '1' });
+                    /// // OK
+                    /// </code>
+                    ///
+                    /// If the values are deeply and strictly equal, an <c>AssertionError</c> is thrown
+                    /// with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If
+                    /// the <c>message</c> parameter is undefined, a default error message is assigned. If
+                    /// the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                    /// instead of the <c>AssertionError</c>.
+                    /// </summary>
+                    abstract member notDeepEqual:
+                        actual: obj *
+                        expected: obj *
+                        message: Node.``assert``.assert_.AssertMessageFunction ->
+                            unit
+
+                    abstract member notDeepEqual:
+                        actual: obj * expected: obj * message: string * [<ParamArray>] args: obj[] ->
                             unit
 
                     /// <summary>
@@ -35158,6 +35934,118 @@ module Node =
                         actual: obj *
                         expected: obj *
                         message: Node.``assert``.assert_.AssertMessageFunction ->
+                            unit
+
+                    abstract member notStrictEqual:
+                        actual: obj * expected: obj * message: string * [<ParamArray>] args: obj[] ->
+                            unit
+
+                    /// <summary>
+                    /// Tests strict inequality between the <c>actual</c> and <c>expected</c> parameters as
+                    /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
+                    ///
+                    /// <code lang="js">
+                    /// import assert from 'node:assert/strict';
+                    ///
+                    /// assert.notStrictEqual(1, 2);
+                    /// // OK
+                    ///
+                    /// assert.notStrictEqual(1, 1);
+                    /// // AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+                    /// //
+                    /// // 1
+                    ///
+                    /// assert.notStrictEqual(1, '1');
+                    /// // OK
+                    /// </code>
+                    ///
+                    /// If the values are strictly equal, an <c>AssertionError</c> is thrown with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If the <c>message</c> parameter is undefined, a
+                    /// default error message is assigned. If the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                    /// instead of the <c>AssertionError</c>.
+                    /// </summary>
+                    abstract member notEqual: actual: obj * expected: obj -> unit
+                    /// <summary>
+                    /// Tests strict inequality between the <c>actual</c> and <c>expected</c> parameters as
+                    /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
+                    ///
+                    /// <code lang="js">
+                    /// import assert from 'node:assert/strict';
+                    ///
+                    /// assert.notStrictEqual(1, 2);
+                    /// // OK
+                    ///
+                    /// assert.notStrictEqual(1, 1);
+                    /// // AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+                    /// //
+                    /// // 1
+                    ///
+                    /// assert.notStrictEqual(1, '1');
+                    /// // OK
+                    /// </code>
+                    ///
+                    /// If the values are strictly equal, an <c>AssertionError</c> is thrown with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If the <c>message</c> parameter is undefined, a
+                    /// default error message is assigned. If the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                    /// instead of the <c>AssertionError</c>.
+                    /// </summary>
+                    abstract member notEqual: actual: obj * expected: obj * message: string -> unit
+
+                    /// <summary>
+                    /// Tests strict inequality between the <c>actual</c> and <c>expected</c> parameters as
+                    /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
+                    ///
+                    /// <code lang="js">
+                    /// import assert from 'node:assert/strict';
+                    ///
+                    /// assert.notStrictEqual(1, 2);
+                    /// // OK
+                    ///
+                    /// assert.notStrictEqual(1, 1);
+                    /// // AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+                    /// //
+                    /// // 1
+                    ///
+                    /// assert.notStrictEqual(1, '1');
+                    /// // OK
+                    /// </code>
+                    ///
+                    /// If the values are strictly equal, an <c>AssertionError</c> is thrown with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If the <c>message</c> parameter is undefined, a
+                    /// default error message is assigned. If the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                    /// instead of the <c>AssertionError</c>.
+                    /// </summary>
+                    abstract member notEqual:
+                        actual: obj * expected: obj * message: Exception -> unit
+
+                    /// <summary>
+                    /// Tests strict inequality between the <c>actual</c> and <c>expected</c> parameters as
+                    /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
+                    ///
+                    /// <code lang="js">
+                    /// import assert from 'node:assert/strict';
+                    ///
+                    /// assert.notStrictEqual(1, 2);
+                    /// // OK
+                    ///
+                    /// assert.notStrictEqual(1, 1);
+                    /// // AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+                    /// //
+                    /// // 1
+                    ///
+                    /// assert.notStrictEqual(1, '1');
+                    /// // OK
+                    /// </code>
+                    ///
+                    /// If the values are strictly equal, an <c>AssertionError</c> is thrown with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If the <c>message</c> parameter is undefined, a
+                    /// default error message is assigned. If the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                    /// instead of the <c>AssertionError</c>.
+                    /// </summary>
+                    abstract member notEqual:
+                        actual: obj *
+                        expected: obj *
+                        message: Node.``assert``.assert_.AssertMessageFunction ->
+                            unit
+
+                    abstract member notEqual:
+                        actual: obj * expected: obj * message: string * [<ParamArray>] args: obj[] ->
                             unit
 
                     /// <summary>
@@ -35387,6 +36275,9 @@ module Node =
                     abstract member ok:
                         value: obj * message: Node.``assert``.assert_.AssertMessageFunction -> unit
 
+                    abstract member ok:
+                        value: obj * message: string * [<ParamArray>] args: obj[] -> unit
+
                     /// <summary>
                     /// Tests for partial deep equality between the <c>actual</c> and <c>expected</c> parameters.
                     /// "Deep" equality means that the enumerable "own" properties of child objects
@@ -35439,6 +36330,10 @@ module Node =
                         actual: obj *
                         expected: obj *
                         message: Node.``assert``.assert_.AssertMessageFunction ->
+                            unit
+
+                    abstract member partialDeepStrictEqual:
+                        actual: obj * expected: obj * message: string * [<ParamArray>] args: obj[] ->
                             unit
 
                     /// <summary>
@@ -35632,71 +36527,6 @@ module Node =
                     /// be omitted and the string will be used for <c>message</c> instead. This can lead to easy-to-miss mistakes. Please read the
                     /// example in <see href="throws">throws</see> carefully if using a string as the second argument gets considered.
                     /// </summary>
-                    abstract member rejects:
-                        block: (unit -> JS.Promise<obj>) * message: Exception -> JS.Promise<unit>
-
-                    /// <summary>
-                    /// Awaits the <c>asyncFn</c> promise or, if <c>asyncFn</c> is a function, immediately
-                    /// calls the function and awaits the returned promise to complete. It will then
-                    /// check that the promise is rejected.
-                    ///
-                    /// If <c>asyncFn</c> is a function and it throws an error synchronously, <c>assert.rejects()</c> will return a rejected <c>Promise</c> with that error. If the
-                    /// function does not return a promise, <c>assert.rejects()</c> will return a rejected <c>Promise</c> with an [ERR_INVALID_RETURN_VALUE](https://nodejs.org/docs/latest-v26.x/api/errors.html#err_invalid_return_value)
-                    /// error. In both cases the error handler is skipped.
-                    ///
-                    /// Besides the async nature to await the completion behaves identically to <see href="throws">throws</see>.
-                    ///
-                    /// If specified, <c>error</c> can be a [<c>Class</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes),
-                    /// [<c>RegExp</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), a validation function,
-                    /// an object where each property will be tested for, or an instance of error where
-                    /// each property will be tested for including the non-enumerable <c>message</c> and <c>name</c> properties.
-                    ///
-                    /// If specified, <c>message</c> will be the message provided by the <c><see href="AssertionError">AssertionError</see></c> if the <c>asyncFn</c> fails to reject.
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// await assert.rejects(
-                    ///   async () => {
-                    ///     throw new TypeError('Wrong value');
-                    ///   },
-                    ///   {
-                    ///     name: 'TypeError',
-                    ///     message: 'Wrong value',
-                    ///   },
-                    /// );
-                    /// </code>
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// await assert.rejects(
-                    ///   async () => {
-                    ///     throw new TypeError('Wrong value');
-                    ///   },
-                    ///   (err) => {
-                    ///     assert.strictEqual(err.name, 'TypeError');
-                    ///     assert.strictEqual(err.message, 'Wrong value');
-                    ///     return true;
-                    ///   },
-                    /// );
-                    /// </code>
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// assert.rejects(
-                    ///   Promise.reject(new Error('Wrong value')),
-                    ///   Error,
-                    /// ).then(() => {
-                    ///   // ...
-                    /// });
-                    /// </code>
-                    ///
-                    /// <c>error</c> cannot be a string. If a string is provided as the second argument, then <c>error</c> is assumed to
-                    /// be omitted and the string will be used for <c>message</c> instead. This can lead to easy-to-miss mistakes. Please read the
-                    /// example in <see href="throws">throws</see> carefully if using a string as the second argument gets considered.
-                    /// </summary>
                     abstract member rejects: block: JS.Promise<obj> -> JS.Promise<unit>
 
                     /// <summary>
@@ -35764,70 +36594,59 @@ module Node =
                     abstract member rejects:
                         block: JS.Promise<obj> * message: string -> JS.Promise<unit>
 
-                    /// <summary>
-                    /// Awaits the <c>asyncFn</c> promise or, if <c>asyncFn</c> is a function, immediately
-                    /// calls the function and awaits the returned promise to complete. It will then
-                    /// check that the promise is rejected.
-                    ///
-                    /// If <c>asyncFn</c> is a function and it throws an error synchronously, <c>assert.rejects()</c> will return a rejected <c>Promise</c> with that error. If the
-                    /// function does not return a promise, <c>assert.rejects()</c> will return a rejected <c>Promise</c> with an [ERR_INVALID_RETURN_VALUE](https://nodejs.org/docs/latest-v26.x/api/errors.html#err_invalid_return_value)
-                    /// error. In both cases the error handler is skipped.
-                    ///
-                    /// Besides the async nature to await the completion behaves identically to <see href="throws">throws</see>.
-                    ///
-                    /// If specified, <c>error</c> can be a [<c>Class</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes),
-                    /// [<c>RegExp</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_Expressions), a validation function,
-                    /// an object where each property will be tested for, or an instance of error where
-                    /// each property will be tested for including the non-enumerable <c>message</c> and <c>name</c> properties.
-                    ///
-                    /// If specified, <c>message</c> will be the message provided by the <c><see href="AssertionError">AssertionError</see></c> if the <c>asyncFn</c> fails to reject.
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// await assert.rejects(
-                    ///   async () => {
-                    ///     throw new TypeError('Wrong value');
-                    ///   },
-                    ///   {
-                    ///     name: 'TypeError',
-                    ///     message: 'Wrong value',
-                    ///   },
-                    /// );
-                    /// </code>
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// await assert.rejects(
-                    ///   async () => {
-                    ///     throw new TypeError('Wrong value');
-                    ///   },
-                    ///   (err) => {
-                    ///     assert.strictEqual(err.name, 'TypeError');
-                    ///     assert.strictEqual(err.message, 'Wrong value');
-                    ///     return true;
-                    ///   },
-                    /// );
-                    /// </code>
-                    ///
-                    /// <code lang="js">
-                    /// import assert from 'node:assert/strict';
-                    ///
-                    /// assert.rejects(
-                    ///   Promise.reject(new Error('Wrong value')),
-                    ///   Error,
-                    /// ).then(() => {
-                    ///   // ...
-                    /// });
-                    /// </code>
-                    ///
-                    /// <c>error</c> cannot be a string. If a string is provided as the second argument, then <c>error</c> is assumed to
-                    /// be omitted and the string will be used for <c>message</c> instead. This can lead to easy-to-miss mistakes. Please read the
-                    /// example in <see href="throws">throws</see> carefully if using a string as the second argument gets considered.
-                    /// </summary>
                     abstract member rejects:
-                        block: JS.Promise<obj> * message: Exception -> JS.Promise<unit>
+                        block: (unit -> JS.Promise<obj>) *
+                        error: RegExp *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    abstract member rejects:
+                        block: (unit -> JS.Promise<obj>) *
+                        error: Node.``assert``.strict.strict_.AssertStrict.Rejects.Error *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    abstract member rejects:
+                        block: (unit -> JS.Promise<obj>) *
+                        error: (obj -> bool) *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    abstract member rejects:
+                        block: (unit -> JS.Promise<obj>) *
+                        error: obj *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    abstract member rejects:
+                        block: (unit -> JS.Promise<obj>) *
+                        error: Exception *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    abstract member rejects:
+                        block: JS.Promise<obj> * error: RegExp * ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    abstract member rejects:
+                        block: JS.Promise<obj> *
+                        error: Node.``assert``.strict.strict_.AssertStrict.Rejects.Error *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    abstract member rejects:
+                        block: JS.Promise<obj> *
+                        error: (obj -> bool) *
+                        ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    abstract member rejects:
+                        block: JS.Promise<obj> * error: obj * ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
+
+                    abstract member rejects:
+                        block: JS.Promise<obj> * error: Exception * ?message: U2<string, Exception> ->
+                            JS.Promise<unit>
 
                     /// <summary>
                     /// Tests strict equality between the <c>actual</c> and <c>expected</c> parameters as
@@ -35985,6 +36804,170 @@ module Node =
                         actual: obj *
                         expected: 'T *
                         message: Node.``assert``.assert_.AssertMessageFunction ->
+                            unit
+
+                    abstract member strictEqual<'T> :
+                        actual: obj * expected: 'T * message: string * [<ParamArray>] args: obj[] ->
+                            unit
+
+                    /// <summary>
+                    /// Tests strict equality between the <c>actual</c> and <c>expected</c> parameters as
+                    /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
+                    ///
+                    /// <c></c><c>js
+                    /// import assert from 'node:assert/strict';
+                    ///
+                    /// assert.strictEqual(1, 2);
+                    /// // AssertionError [ERR_ASSERTION]: Expected inputs to be strictly equal:
+                    /// //
+                    /// // 1 !== 2
+                    ///
+                    /// assert.strictEqual(1, 1);
+                    /// // OK
+                    ///
+                    /// assert.strictEqual('Hello foobar', 'Hello World!');
+                    /// // AssertionError [ERR_ASSERTION]: Expected inputs to be strictly equal:
+                    /// // + actual - expected
+                    /// //
+                    /// // + 'Hello foobar'
+                    /// // - 'Hello World!'
+                    /// //          ^
+                    ///
+                    /// const apples = 1;
+                    /// const oranges = 2;
+                    /// assert.strictEqual(apples, oranges, </c>apples ${apples} !== oranges ${oranges}<c>);
+                    /// // AssertionError [ERR_ASSERTION]: apples 1 !== oranges 2
+                    ///
+                    /// assert.strictEqual(1, '1', new TypeError('Inputs are not identical'));
+                    /// // TypeError: Inputs are not identical
+                    /// </c><c></c>
+                    ///
+                    /// If the values are not strictly equal, an <c>AssertionError</c> is thrown with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If the <c>message</c> parameter is undefined, a
+                    /// default error message is assigned. If the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                    /// instead of the <c>AssertionError</c>.
+                    /// </summary>
+                    abstract member equal<'T> : actual: obj * expected: 'T -> unit
+                    /// <summary>
+                    /// Tests strict equality between the <c>actual</c> and <c>expected</c> parameters as
+                    /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
+                    ///
+                    /// <c></c><c>js
+                    /// import assert from 'node:assert/strict';
+                    ///
+                    /// assert.strictEqual(1, 2);
+                    /// // AssertionError [ERR_ASSERTION]: Expected inputs to be strictly equal:
+                    /// //
+                    /// // 1 !== 2
+                    ///
+                    /// assert.strictEqual(1, 1);
+                    /// // OK
+                    ///
+                    /// assert.strictEqual('Hello foobar', 'Hello World!');
+                    /// // AssertionError [ERR_ASSERTION]: Expected inputs to be strictly equal:
+                    /// // + actual - expected
+                    /// //
+                    /// // + 'Hello foobar'
+                    /// // - 'Hello World!'
+                    /// //          ^
+                    ///
+                    /// const apples = 1;
+                    /// const oranges = 2;
+                    /// assert.strictEqual(apples, oranges, </c>apples ${apples} !== oranges ${oranges}<c>);
+                    /// // AssertionError [ERR_ASSERTION]: apples 1 !== oranges 2
+                    ///
+                    /// assert.strictEqual(1, '1', new TypeError('Inputs are not identical'));
+                    /// // TypeError: Inputs are not identical
+                    /// </c><c></c>
+                    ///
+                    /// If the values are not strictly equal, an <c>AssertionError</c> is thrown with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If the <c>message</c> parameter is undefined, a
+                    /// default error message is assigned. If the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                    /// instead of the <c>AssertionError</c>.
+                    /// </summary>
+                    abstract member equal<'T> : actual: obj * expected: 'T * message: string -> unit
+
+                    /// <summary>
+                    /// Tests strict equality between the <c>actual</c> and <c>expected</c> parameters as
+                    /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
+                    ///
+                    /// <c></c><c>js
+                    /// import assert from 'node:assert/strict';
+                    ///
+                    /// assert.strictEqual(1, 2);
+                    /// // AssertionError [ERR_ASSERTION]: Expected inputs to be strictly equal:
+                    /// //
+                    /// // 1 !== 2
+                    ///
+                    /// assert.strictEqual(1, 1);
+                    /// // OK
+                    ///
+                    /// assert.strictEqual('Hello foobar', 'Hello World!');
+                    /// // AssertionError [ERR_ASSERTION]: Expected inputs to be strictly equal:
+                    /// // + actual - expected
+                    /// //
+                    /// // + 'Hello foobar'
+                    /// // - 'Hello World!'
+                    /// //          ^
+                    ///
+                    /// const apples = 1;
+                    /// const oranges = 2;
+                    /// assert.strictEqual(apples, oranges, </c>apples ${apples} !== oranges ${oranges}<c>);
+                    /// // AssertionError [ERR_ASSERTION]: apples 1 !== oranges 2
+                    ///
+                    /// assert.strictEqual(1, '1', new TypeError('Inputs are not identical'));
+                    /// // TypeError: Inputs are not identical
+                    /// </c><c></c>
+                    ///
+                    /// If the values are not strictly equal, an <c>AssertionError</c> is thrown with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If the <c>message</c> parameter is undefined, a
+                    /// default error message is assigned. If the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                    /// instead of the <c>AssertionError</c>.
+                    /// </summary>
+                    abstract member equal<'T> :
+                        actual: obj * expected: 'T * message: Exception -> unit
+
+                    /// <summary>
+                    /// Tests strict equality between the <c>actual</c> and <c>expected</c> parameters as
+                    /// determined by [<c>Object.is()</c>](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is).
+                    ///
+                    /// <c></c><c>js
+                    /// import assert from 'node:assert/strict';
+                    ///
+                    /// assert.strictEqual(1, 2);
+                    /// // AssertionError [ERR_ASSERTION]: Expected inputs to be strictly equal:
+                    /// //
+                    /// // 1 !== 2
+                    ///
+                    /// assert.strictEqual(1, 1);
+                    /// // OK
+                    ///
+                    /// assert.strictEqual('Hello foobar', 'Hello World!');
+                    /// // AssertionError [ERR_ASSERTION]: Expected inputs to be strictly equal:
+                    /// // + actual - expected
+                    /// //
+                    /// // + 'Hello foobar'
+                    /// // - 'Hello World!'
+                    /// //          ^
+                    ///
+                    /// const apples = 1;
+                    /// const oranges = 2;
+                    /// assert.strictEqual(apples, oranges, </c>apples ${apples} !== oranges ${oranges}<c>);
+                    /// // AssertionError [ERR_ASSERTION]: apples 1 !== oranges 2
+                    ///
+                    /// assert.strictEqual(1, '1', new TypeError('Inputs are not identical'));
+                    /// // TypeError: Inputs are not identical
+                    /// </c><c></c>
+                    ///
+                    /// If the values are not strictly equal, an <c>AssertionError</c> is thrown with a <c>message</c> property set equal to the value of the <c>message</c> parameter. If the <c>message</c> parameter is undefined, a
+                    /// default error message is assigned. If the <c>message</c> parameter is an instance of an <c>Error</c> then it will be thrown
+                    /// instead of the <c>AssertionError</c>.
+                    /// </summary>
+                    abstract member equal<'T> :
+                        actual: obj *
+                        expected: 'T *
+                        message: Node.``assert``.assert_.AssertMessageFunction ->
+                            unit
+
+                    abstract member equal<'T> :
+                        actual: obj * expected: 'T * message: string * [<ParamArray>] args: obj[] ->
                             unit
 
                     /// <summary>
@@ -36542,6 +37525,52 @@ module Node =
                     /// argument.
                     /// </summary>
                     abstract member throws: block: (unit -> unit) * message: Exception -> unit
+                    abstract member throws: block: (unit -> unit) * error: RegExp -> unit
+
+                    abstract member throws:
+                        block: (unit -> unit) * error: RegExp * message: string -> unit
+
+                    abstract member throws:
+                        block: (unit -> unit) * error: RegExp * message: Exception -> unit
+
+                    abstract member throws:
+                        block: (unit -> unit) *
+                        error: Node.``assert``.strict.strict_.AssertStrict.Throws.Error ->
+                            unit
+
+                    abstract member throws:
+                        block: (unit -> unit) *
+                        error: Node.``assert``.strict.strict_.AssertStrict.Throws.Error *
+                        message: string ->
+                            unit
+
+                    abstract member throws:
+                        block: (unit -> unit) *
+                        error: Node.``assert``.strict.strict_.AssertStrict.Throws.Error *
+                        message: Exception ->
+                            unit
+
+                    abstract member throws: block: (unit -> unit) * error: (obj -> bool) -> unit
+
+                    abstract member throws:
+                        block: (unit -> unit) * error: (obj -> bool) * message: string -> unit
+
+                    abstract member throws:
+                        block: (unit -> unit) * error: (obj -> bool) * message: Exception -> unit
+
+                    abstract member throws: block: (unit -> unit) * error: obj -> unit
+
+                    abstract member throws:
+                        block: (unit -> unit) * error: obj * message: string -> unit
+
+                    abstract member throws:
+                        block: (unit -> unit) * error: obj * message: Exception -> unit
+
+                    abstract member throws:
+                        block: (unit -> unit) * error: Exception * message: string -> unit
+
+                    abstract member throws:
+                        block: (unit -> unit) * error: Exception * message: Exception -> unit
 
                 module Assert =
 
@@ -36600,6 +37629,74 @@ module Node =
                         [<AllowNullLiteral>]
                         [<Interface>]
                         type Case2 =
+                            [<EmitConstructor>]
+                            abstract member Create: unit -> obj
+
+                module AssertStrict =
+
+                    module DoesNotReject =
+
+                        [<AllowNullLiteral>]
+                        [<Interface>]
+                        type Error =
+                            [<EmitConstructor>]
+                            abstract member Create: unit -> obj
+
+                    module DoesNotThrow =
+
+                        [<AllowNullLiteral>]
+                        [<Interface>]
+                        type Error =
+                            [<EmitConstructor>]
+                            abstract member Create: unit -> obj
+
+                    module Rejects =
+
+                        [<AllowNullLiteral>]
+                        [<Interface>]
+                        type Error =
+                            [<EmitConstructor>]
+                            abstract member Create: unit -> obj
+
+                    module Throws =
+
+                        [<AllowNullLiteral>]
+                        [<Interface>]
+                        type Error =
+                            [<EmitConstructor>]
+                            abstract member Create: unit -> obj
+
+                module Exports =
+
+                    module DoesNotReject =
+
+                        [<AllowNullLiteral>]
+                        [<Interface>]
+                        type Error =
+                            [<EmitConstructor>]
+                            abstract member Create: unit -> obj
+
+                    module DoesNotThrow =
+
+                        [<AllowNullLiteral>]
+                        [<Interface>]
+                        type Error =
+                            [<EmitConstructor>]
+                            abstract member Create: unit -> obj
+
+                    module Rejects =
+
+                        [<AllowNullLiteral>]
+                        [<Interface>]
+                        type Error =
+                            [<EmitConstructor>]
+                            abstract member Create: unit -> obj
+
+                    module Throws =
+
+                        [<AllowNullLiteral>]
+                        [<Interface>]
+                        type Error =
                             [<EmitConstructor>]
                             abstract member Create: unit -> obj
 
@@ -204002,7 +205099,7 @@ module Node =
                     /// <summary>
                     /// One of <c>'high'</c>, <c>'default'</c>, or <c>'low'</c>.
                     /// </summary>
-                    abstract member level: Node.quic.QuicStream.SetPriority.Options.Level with get, set
+                    abstract member level: Node.quic.QuicStream.SetPriority.Options.Level option with get, set
                     /// <summary>
                     /// Whether the stream data should be interleaved
                     /// with other streams of the same priority level.
@@ -204011,7 +205108,7 @@ module Node =
 
                     [<ParamObject; Emit("$0")>]
                     static member Create
-                        (level: Node.quic.QuicStream.SetPriority.Options.Level, ?incremental: bool)
+                        (?level: Node.quic.QuicStream.SetPriority.Options.Level, ?incremental: bool)
                         : Options
                         =
                         nativeOnly
@@ -221272,6 +222369,259 @@ module Node =
                         ?options: Node.stream.promises.PipelineOptions ->
                             JS.Promise<obj>
 
+                    [<Emit("$0.pipeline($1...)")>]
+                    abstract member pipeline<'A, 'T1, 'B> :
+                        source: 'A *
+                        transform1: 'T1 *
+                        destination: 'B *
+                        ?options: Node.stream.promises.PipelineOptions ->
+                            JS.Promise<obj>
+
+                    [<Emit("$0.pipeline($1...)")>]
+                    abstract member pipeline<'A, 'T1, 'T2, 'B> :
+                        source: 'A *
+                        transform1: 'T1 *
+                        transform2: 'T2 *
+                        destination: 'B *
+                        ?options: Node.stream.promises.PipelineOptions ->
+                            JS.Promise<obj>
+
+                    [<Emit("$0.pipeline($1...)")>]
+                    abstract member pipeline<'A, 'T1, 'T2, 'T3, 'B> :
+                        source: 'A *
+                        transform1: 'T1 *
+                        transform2: 'T2 *
+                        transform3: 'T3 *
+                        destination: 'B *
+                        ?options: Node.stream.promises.PipelineOptions ->
+                            JS.Promise<obj>
+
+                    [<Emit("$0.pipeline($1...)")>]
+                    abstract member pipeline<'A, 'T1, 'T2, 'T3, 'T4, 'B> :
+                        source: 'A *
+                        transform1: 'T1 *
+                        transform2: 'T2 *
+                        transform3: 'T3 *
+                        transform4: 'T4 *
+                        destination: 'B *
+                        ?options: Node.stream.promises.PipelineOptions ->
+                            JS.Promise<obj>
+
+                    [<Emit("$0.pipeline($1...)")>]
+                    abstract member pipeline:
+                        streams: ResizeArray<obj> * ?options: Node.stream.promises.PipelineOptions ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.pipeline($1...)")>]
+                    abstract member pipeline:
+                        streams0: Node.NodeJS.ReadableStream *
+                        [<ParamArray>] streams1:
+                            U2<
+                                Node.stream.Stream_.PipelineTransformStreams<obj, obj>,
+                                Node.stream.Stream_.PipelineTransformGenerator<obj, obj>
+                             >[] *
+                        streams2:
+                            U4<
+                                Node.NodeJS.WritableStream,
+                                Node.stream.web.WritableStream<obj>,
+                                Node.stream.web.TransformStream<obj, obj>,
+                                Node.stream.Stream_.PipelineDestinationFunction<obj, obj>
+                             > ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.pipeline($1...)")>]
+                    abstract member pipeline:
+                        streams0: Node.stream.web.ReadableStream<obj> *
+                        [<ParamArray>] streams1:
+                            U2<
+                                Node.stream.Stream_.PipelineTransformStreams<obj, obj>,
+                                Node.stream.Stream_.PipelineTransformGenerator<obj, obj>
+                             >[] *
+                        streams2:
+                            U4<
+                                Node.NodeJS.WritableStream,
+                                Node.stream.web.WritableStream<obj>,
+                                Node.stream.web.TransformStream<obj, obj>,
+                                Node.stream.Stream_.PipelineDestinationFunction<obj, obj>
+                             > ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.pipeline($1...)")>]
+                    abstract member pipeline:
+                        streams0: Node.stream.web.TransformStream<obj, obj> *
+                        [<ParamArray>] streams1:
+                            U2<
+                                Node.stream.Stream_.PipelineTransformStreams<obj, obj>,
+                                Node.stream.Stream_.PipelineTransformGenerator<obj, obj>
+                             >[] *
+                        streams2:
+                            U4<
+                                Node.NodeJS.WritableStream,
+                                Node.stream.web.WritableStream<obj>,
+                                Node.stream.web.TransformStream<obj, obj>,
+                                Node.stream.Stream_.PipelineDestinationFunction<obj, obj>
+                             > ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.pipeline($1...)")>]
+                    abstract member pipeline:
+                        streams0: Iterable<obj> *
+                        [<ParamArray>] streams1:
+                            U2<
+                                Node.stream.Stream_.PipelineTransformStreams<obj, obj>,
+                                Node.stream.Stream_.PipelineTransformGenerator<obj, obj>
+                             >[] *
+                        streams2:
+                            U4<
+                                Node.NodeJS.WritableStream,
+                                Node.stream.web.WritableStream<obj>,
+                                Node.stream.web.TransformStream<obj, obj>,
+                                Node.stream.Stream_.PipelineDestinationFunction<obj, obj>
+                             > ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.pipeline($1...)")>]
+                    abstract member pipeline:
+                        streams0: obj *
+                        [<ParamArray>] streams1:
+                            U2<
+                                Node.stream.Stream_.PipelineTransformStreams<obj, obj>,
+                                Node.stream.Stream_.PipelineTransformGenerator<obj, obj>
+                             >[] *
+                        streams2:
+                            U4<
+                                Node.NodeJS.WritableStream,
+                                Node.stream.web.WritableStream<obj>,
+                                Node.stream.web.TransformStream<obj, obj>,
+                                Node.stream.Stream_.PipelineDestinationFunction<obj, obj>
+                             > ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.pipeline($1...)")>]
+                    abstract member pipeline:
+                        streams0: Node.stream.Stream_.PipelineSourceFunction<obj> *
+                        [<ParamArray>] streams1:
+                            U2<
+                                Node.stream.Stream_.PipelineTransformStreams<obj, obj>,
+                                Node.stream.Stream_.PipelineTransformGenerator<obj, obj>
+                             >[] *
+                        streams2:
+                            U4<
+                                Node.NodeJS.WritableStream,
+                                Node.stream.web.WritableStream<obj>,
+                                Node.stream.web.TransformStream<obj, obj>,
+                                Node.stream.Stream_.PipelineDestinationFunction<obj, obj>
+                             > ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.pipeline($1...)")>]
+                    abstract member pipeline:
+                        streams0: Node.NodeJS.ReadableStream *
+                        [<ParamArray>] streams1:
+                            U2<
+                                Node.stream.Stream_.PipelineTransformStreams<obj, obj>,
+                                Node.stream.Stream_.PipelineTransformGenerator<obj, obj>
+                             >[] *
+                        streams2:
+                            U4<
+                                Node.NodeJS.WritableStream,
+                                Node.stream.web.WritableStream<obj>,
+                                Node.stream.web.TransformStream<obj, obj>,
+                                Node.stream.Stream_.PipelineDestinationFunction<obj, obj>
+                             > *
+                        options: Node.stream.promises.PipelineOptions ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.pipeline($1...)")>]
+                    abstract member pipeline:
+                        streams0: Node.stream.web.ReadableStream<obj> *
+                        [<ParamArray>] streams1:
+                            U2<
+                                Node.stream.Stream_.PipelineTransformStreams<obj, obj>,
+                                Node.stream.Stream_.PipelineTransformGenerator<obj, obj>
+                             >[] *
+                        streams2:
+                            U4<
+                                Node.NodeJS.WritableStream,
+                                Node.stream.web.WritableStream<obj>,
+                                Node.stream.web.TransformStream<obj, obj>,
+                                Node.stream.Stream_.PipelineDestinationFunction<obj, obj>
+                             > *
+                        options: Node.stream.promises.PipelineOptions ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.pipeline($1...)")>]
+                    abstract member pipeline:
+                        streams0: Node.stream.web.TransformStream<obj, obj> *
+                        [<ParamArray>] streams1:
+                            U2<
+                                Node.stream.Stream_.PipelineTransformStreams<obj, obj>,
+                                Node.stream.Stream_.PipelineTransformGenerator<obj, obj>
+                             >[] *
+                        streams2:
+                            U4<
+                                Node.NodeJS.WritableStream,
+                                Node.stream.web.WritableStream<obj>,
+                                Node.stream.web.TransformStream<obj, obj>,
+                                Node.stream.Stream_.PipelineDestinationFunction<obj, obj>
+                             > *
+                        options: Node.stream.promises.PipelineOptions ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.pipeline($1...)")>]
+                    abstract member pipeline:
+                        streams0: Iterable<obj> *
+                        [<ParamArray>] streams1:
+                            U2<
+                                Node.stream.Stream_.PipelineTransformStreams<obj, obj>,
+                                Node.stream.Stream_.PipelineTransformGenerator<obj, obj>
+                             >[] *
+                        streams2:
+                            U4<
+                                Node.NodeJS.WritableStream,
+                                Node.stream.web.WritableStream<obj>,
+                                Node.stream.web.TransformStream<obj, obj>,
+                                Node.stream.Stream_.PipelineDestinationFunction<obj, obj>
+                             > *
+                        options: Node.stream.promises.PipelineOptions ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.pipeline($1...)")>]
+                    abstract member pipeline:
+                        streams0: obj *
+                        [<ParamArray>] streams1:
+                            U2<
+                                Node.stream.Stream_.PipelineTransformStreams<obj, obj>,
+                                Node.stream.Stream_.PipelineTransformGenerator<obj, obj>
+                             >[] *
+                        streams2:
+                            U4<
+                                Node.NodeJS.WritableStream,
+                                Node.stream.web.WritableStream<obj>,
+                                Node.stream.web.TransformStream<obj, obj>,
+                                Node.stream.Stream_.PipelineDestinationFunction<obj, obj>
+                             > *
+                        options: Node.stream.promises.PipelineOptions ->
+                            JS.Promise<unit>
+
+                    [<Emit("$0.pipeline($1...)")>]
+                    abstract member pipeline:
+                        streams0: Node.stream.Stream_.PipelineSourceFunction<obj> *
+                        [<ParamArray>] streams1:
+                            U2<
+                                Node.stream.Stream_.PipelineTransformStreams<obj, obj>,
+                                Node.stream.Stream_.PipelineTransformGenerator<obj, obj>
+                             >[] *
+                        streams2:
+                            U4<
+                                Node.NodeJS.WritableStream,
+                                Node.stream.web.WritableStream<obj>,
+                                Node.stream.web.TransformStream<obj, obj>,
+                                Node.stream.Stream_.PipelineDestinationFunction<obj, obj>
+                             > *
+                        options: Node.stream.promises.PipelineOptions ->
+                            JS.Promise<unit>
+
             [<RequireQualifiedAccess>]
             [<Erase>]
             type ComposeSource<'O> =
@@ -225262,6 +226612,12 @@ module Node =
                         [<ParamArray>] sources: Node.stream.iter.Source[] ->
                             Node.stream.iter.ByteReadableStream
 
+                    [<Emit("$0.merge($1...)")>]
+                    abstract member merge:
+                        [<ParamArray>] sources: Node.stream.iter.Source[] *
+                        options: Node.stream.iter.MergeOptions ->
+                            Node.stream.iter.ByteReadableStream
+
                     [<Emit("$0.ondrain($1...)")>]
                     abstract member ondrain: drainable: obj -> JS.Promise<bool> option
 
@@ -225314,6 +226670,111 @@ module Node =
                         ?options: Node.stream.iter.PipeToOptions ->
                             JS.Promise<float>
 
+                    [<Emit("$0.pipeTo($1...)")>]
+                    abstract member pipeTo:
+                        source: string *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        writer: Node.stream.iter.PartialWriter ->
+                            JS.Promise<float>
+
+                    [<Emit("$0.pipeTo($1...)")>]
+                    abstract member pipeTo:
+                        source: ArrayBufferLike *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        writer: Node.stream.iter.PartialWriter ->
+                            JS.Promise<float>
+
+                    [<Emit("$0.pipeTo($1...)")>]
+                    abstract member pipeTo:
+                        source: JS.ArrayBufferView *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        writer: Node.stream.iter.PartialWriter ->
+                            JS.Promise<float>
+
+                    [<Emit("$0.pipeTo($1...)")>]
+                    abstract member pipeTo:
+                        source: Iterable<Node.stream.iter.SyncSource> *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        writer: Node.stream.iter.PartialWriter ->
+                            JS.Promise<float>
+
+                    [<Emit("$0.pipeTo($1...)")>]
+                    abstract member pipeTo:
+                        source: obj *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        writer: Node.stream.iter.PartialWriter ->
+                            JS.Promise<float>
+
+                    [<Emit("$0.pipeTo($1...)")>]
+                    abstract member pipeTo:
+                        source: Node.stream.iter.Streamable *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        writer: Node.stream.iter.PartialWriter ->
+                            JS.Promise<float>
+
+                    [<Emit("$0.pipeTo($1...)")>]
+                    abstract member pipeTo:
+                        source: Node.stream.iter.AsyncStreamable *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        writer: Node.stream.iter.PartialWriter ->
+                            JS.Promise<float>
+
+                    [<Emit("$0.pipeTo($1...)")>]
+                    abstract member pipeTo:
+                        source: string *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        writer: Node.stream.iter.PartialWriter *
+                        options: Node.stream.iter.PipeToOptions ->
+                            JS.Promise<float>
+
+                    [<Emit("$0.pipeTo($1...)")>]
+                    abstract member pipeTo:
+                        source: ArrayBufferLike *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        writer: Node.stream.iter.PartialWriter *
+                        options: Node.stream.iter.PipeToOptions ->
+                            JS.Promise<float>
+
+                    [<Emit("$0.pipeTo($1...)")>]
+                    abstract member pipeTo:
+                        source: JS.ArrayBufferView *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        writer: Node.stream.iter.PartialWriter *
+                        options: Node.stream.iter.PipeToOptions ->
+                            JS.Promise<float>
+
+                    [<Emit("$0.pipeTo($1...)")>]
+                    abstract member pipeTo:
+                        source: Iterable<Node.stream.iter.SyncSource> *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        writer: Node.stream.iter.PartialWriter *
+                        options: Node.stream.iter.PipeToOptions ->
+                            JS.Promise<float>
+
+                    [<Emit("$0.pipeTo($1...)")>]
+                    abstract member pipeTo:
+                        source: obj *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        writer: Node.stream.iter.PartialWriter *
+                        options: Node.stream.iter.PipeToOptions ->
+                            JS.Promise<float>
+
+                    [<Emit("$0.pipeTo($1...)")>]
+                    abstract member pipeTo:
+                        source: Node.stream.iter.Streamable *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        writer: Node.stream.iter.PartialWriter *
+                        options: Node.stream.iter.PipeToOptions ->
+                            JS.Promise<float>
+
+                    [<Emit("$0.pipeTo($1...)")>]
+                    abstract member pipeTo:
+                        source: Node.stream.iter.AsyncStreamable *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        writer: Node.stream.iter.PartialWriter *
+                        options: Node.stream.iter.PipeToOptions ->
+                            JS.Promise<float>
+
                     [<Emit("$0.pipeToSync($1...)")>]
                     abstract member pipeToSync:
                         source: string *
@@ -225347,6 +226808,81 @@ module Node =
                         source: Node.stream.iter.Streamable *
                         writer: Node.stream.iter.PartialSyncWriter *
                         ?options: Node.stream.iter.PipeToSyncOptions ->
+                            float
+
+                    [<Emit("$0.pipeToSync($1...)")>]
+                    abstract member pipeToSync:
+                        source: string *
+                        [<ParamArray>] transforms: Node.stream.iter.SyncTransform[] *
+                        writer: Node.stream.iter.PartialSyncWriter ->
+                            float
+
+                    [<Emit("$0.pipeToSync($1...)")>]
+                    abstract member pipeToSync:
+                        source: ArrayBufferLike *
+                        [<ParamArray>] transforms: Node.stream.iter.SyncTransform[] *
+                        writer: Node.stream.iter.PartialSyncWriter ->
+                            float
+
+                    [<Emit("$0.pipeToSync($1...)")>]
+                    abstract member pipeToSync:
+                        source: JS.ArrayBufferView *
+                        [<ParamArray>] transforms: Node.stream.iter.SyncTransform[] *
+                        writer: Node.stream.iter.PartialSyncWriter ->
+                            float
+
+                    [<Emit("$0.pipeToSync($1...)")>]
+                    abstract member pipeToSync:
+                        source: Iterable<Node.stream.iter.SyncSource> *
+                        [<ParamArray>] transforms: Node.stream.iter.SyncTransform[] *
+                        writer: Node.stream.iter.PartialSyncWriter ->
+                            float
+
+                    [<Emit("$0.pipeToSync($1...)")>]
+                    abstract member pipeToSync:
+                        source: Node.stream.iter.Streamable *
+                        [<ParamArray>] transforms: Node.stream.iter.SyncTransform[] *
+                        writer: Node.stream.iter.PartialSyncWriter ->
+                            float
+
+                    [<Emit("$0.pipeToSync($1...)")>]
+                    abstract member pipeToSync:
+                        source: string *
+                        [<ParamArray>] transforms: Node.stream.iter.SyncTransform[] *
+                        writer: Node.stream.iter.PartialSyncWriter *
+                        options: Node.stream.iter.PipeToSyncOptions ->
+                            float
+
+                    [<Emit("$0.pipeToSync($1...)")>]
+                    abstract member pipeToSync:
+                        source: ArrayBufferLike *
+                        [<ParamArray>] transforms: Node.stream.iter.SyncTransform[] *
+                        writer: Node.stream.iter.PartialSyncWriter *
+                        options: Node.stream.iter.PipeToSyncOptions ->
+                            float
+
+                    [<Emit("$0.pipeToSync($1...)")>]
+                    abstract member pipeToSync:
+                        source: JS.ArrayBufferView *
+                        [<ParamArray>] transforms: Node.stream.iter.SyncTransform[] *
+                        writer: Node.stream.iter.PartialSyncWriter *
+                        options: Node.stream.iter.PipeToSyncOptions ->
+                            float
+
+                    [<Emit("$0.pipeToSync($1...)")>]
+                    abstract member pipeToSync:
+                        source: Iterable<Node.stream.iter.SyncSource> *
+                        [<ParamArray>] transforms: Node.stream.iter.SyncTransform[] *
+                        writer: Node.stream.iter.PartialSyncWriter *
+                        options: Node.stream.iter.PipeToSyncOptions ->
+                            float
+
+                    [<Emit("$0.pipeToSync($1...)")>]
+                    abstract member pipeToSync:
+                        source: Node.stream.iter.Streamable *
+                        [<ParamArray>] transforms: Node.stream.iter.SyncTransform[] *
+                        writer: Node.stream.iter.PartialSyncWriter *
+                        options: Node.stream.iter.PipeToSyncOptions ->
                             float
 
                     [<Emit("$0.pull($1...)")>]
@@ -225389,6 +226925,55 @@ module Node =
                         [<ParamArray>] transforms: Node.stream.iter.Transform[] ->
                             Node.stream.iter.ByteReadableStream
 
+                    [<Emit("$0.pull($1...)")>]
+                    abstract member pull:
+                        source: string *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        options: Node.stream.iter.PullOptions ->
+                            Node.stream.iter.ByteReadableStream
+
+                    [<Emit("$0.pull($1...)")>]
+                    abstract member pull:
+                        source: ArrayBufferLike *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        options: Node.stream.iter.PullOptions ->
+                            Node.stream.iter.ByteReadableStream
+
+                    [<Emit("$0.pull($1...)")>]
+                    abstract member pull:
+                        source: JS.ArrayBufferView *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        options: Node.stream.iter.PullOptions ->
+                            Node.stream.iter.ByteReadableStream
+
+                    [<Emit("$0.pull($1...)")>]
+                    abstract member pull:
+                        source: Iterable<Node.stream.iter.SyncSource> *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        options: Node.stream.iter.PullOptions ->
+                            Node.stream.iter.ByteReadableStream
+
+                    [<Emit("$0.pull($1...)")>]
+                    abstract member pull:
+                        source: obj *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        options: Node.stream.iter.PullOptions ->
+                            Node.stream.iter.ByteReadableStream
+
+                    [<Emit("$0.pull($1...)")>]
+                    abstract member pull:
+                        source: Node.stream.iter.Streamable *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        options: Node.stream.iter.PullOptions ->
+                            Node.stream.iter.ByteReadableStream
+
+                    [<Emit("$0.pull($1...)")>]
+                    abstract member pull:
+                        source: Node.stream.iter.AsyncStreamable *
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        options: Node.stream.iter.PullOptions ->
+                            Node.stream.iter.ByteReadableStream
+
                     [<Emit("$0.pullSync($1...)")>]
                     abstract member pullSync:
                         source: string * [<ParamArray>] transforms: Node.stream.iter.SyncTransform[] ->
@@ -225421,6 +227006,12 @@ module Node =
                     [<Emit("$0.push($1...)")>]
                     abstract member push:
                         [<ParamArray>] transforms: Node.stream.iter.Transform[] ->
+                            Node.stream.iter.PushStreamResult
+
+                    [<Emit("$0.push($1...)")>]
+                    abstract member push:
+                        [<ParamArray>] transforms: Node.stream.iter.Transform[] *
+                        options: Node.stream.iter.PushStreamOptions ->
                             Node.stream.iter.PushStreamResult
 
                     [<Emit("$0.share($1...)")>]
@@ -228001,6 +229592,70 @@ module Node =
                     ?name: string * ?fn: Node.test.test_.TestFn -> JS.Promise<unit>
 
                 /// <summary>
+                /// The <c>test()</c> function is the value imported from the <c>test</c> module. Each
+                /// invocation of this function results in reporting the test to the <c>TestsStream</c>.
+                ///
+                /// The <c>TestContext</c> object passed to the <c>fn</c> argument can be used to perform
+                /// actions related to the current test. Examples include skipping the test, adding
+                /// additional diagnostic information, or creating subtests.
+                ///
+                /// <c>test()</c> returns a <c>Promise</c> that fulfills once the test completes.
+                /// if <c>test()</c> is called within a suite, it fulfills immediately.
+                /// The return value can usually be discarded for top level tests.
+                /// However, the return value from subtests should be used to prevent the parent
+                /// test from finishing first and cancelling the subtest
+                /// as shown in the following example.
+                ///
+                /// <code lang="js">
+                /// test('top level test', async (t) => {
+                ///   // The setTimeout() in the following subtest would cause it to outlive its
+                ///   // parent test if 'await' is removed on the next line. Once the parent test
+                ///   // completes, it will cancel any outstanding subtests.
+                ///   await t.test('longer running subtest', async (t) => {
+                ///     return new Promise((resolve, reject) => {
+                ///       setTimeout(resolve, 1000);
+                ///     });
+                ///   });
+                /// });
+                /// </code>
+                ///
+                /// The <c>timeout</c> option can be used to fail the test if it takes longer than <c>timeout</c> milliseconds to complete. However, it is not a reliable mechanism for
+                /// canceling tests because a running test might block the application thread and
+                /// thus prevent the scheduled cancellation.
+                /// </summary>
+                /// <param name="name">
+                /// The name of the test, which is displayed when reporting test results.
+                /// Defaults to the <c>name</c> property of <c>fn</c>, or <c>'<anonymous>'</c> if <c>fn</c> does not have a name.
+                /// </param>
+                /// <param name="options">
+                /// Configuration options for the test.
+                /// </param>
+                /// <param name="fn">
+                /// The function under test. The first argument to this function is a <see href="TestContext">TestContext</see> object.
+                /// If the test uses callbacks, the callback function is passed as the second argument.
+                /// </param>
+                /// <returns>
+                /// Fulfilled with <c>undefined</c> once the test completes, or immediately if the test runs within a suite.
+                /// </returns>
+                [<Emit("$0.test($1...)")>]
+                abstract member test: unit -> JS.Promise<unit>
+
+                [<Emit("$0.test($1...)")>]
+                abstract member test:
+                    name: string *
+                    ?options: Node.test.test_.TestOptions *
+                    ?fn: Node.test.test_.TestFn ->
+                        JS.Promise<unit>
+
+                [<Emit("$0.test($1...)")>]
+                abstract member test:
+                    options: Node.test.test_.TestOptions * ?fn: Node.test.test_.TestFn ->
+                        JS.Promise<unit>
+
+                [<Emit("$0.test($1...)")>]
+                abstract member test: fn: Node.test.test_.TestFn -> JS.Promise<unit>
+
+                /// <summary>
                 /// The <c>suite()</c> function is imported from the <c>node:test</c> module.
                 /// </summary>
                 /// <param name="name">
@@ -228022,6 +229677,37 @@ module Node =
                     ?options: Node.test.test_.TestOptions *
                     ?fn: Node.test.test_.SuiteFn ->
                         JS.Promise<unit>
+
+                /// <summary>
+                /// The <c>suite()</c> function is imported from the <c>node:test</c> module.
+                /// </summary>
+                /// <param name="name">
+                /// The name of the suite, which is displayed when reporting test results.
+                /// Defaults to the <c>name</c> property of <c>fn</c>, or <c>'<anonymous>'</c> if <c>fn</c> does not have a name.
+                /// </param>
+                /// <param name="options">
+                /// Configuration options for the suite. This supports the same options as <see href="test">test</see>.
+                /// </param>
+                /// <param name="fn">
+                /// The suite function declaring nested tests and suites. The first argument to this function is a <see href="SuiteContext">SuiteContext</see> object.
+                /// </param>
+                /// <returns>
+                /// Immediately fulfilled with <c>undefined</c>.
+                /// </returns>
+                [<Emit("$0.describe($1...)")>]
+                abstract member describe: unit -> JS.Promise<unit>
+
+                [<Emit("$0.describe($1...)")>]
+                abstract member describe:
+                    name: string * ?fn: Node.test.test_.SuiteFn -> JS.Promise<unit>
+
+                [<Emit("$0.describe($1...)")>]
+                abstract member describe:
+                    options: Node.test.test_.TestOptions * ?fn: Node.test.test_.SuiteFn ->
+                        JS.Promise<unit>
+
+                [<Emit("$0.describe($1...)")>]
+                abstract member describe: fn: Node.test.test_.SuiteFn -> JS.Promise<unit>
 
                 /// <summary>
                 /// The <c>test()</c> function is the value imported from the <c>test</c> module. Each
@@ -228071,6 +229757,70 @@ module Node =
                 /// </returns>
                 [<Emit("$0.it($1...)")>]
                 abstract member it: ?name: string * ?fn: Node.test.test_.TestFn -> JS.Promise<unit>
+
+                /// <summary>
+                /// The <c>test()</c> function is the value imported from the <c>test</c> module. Each
+                /// invocation of this function results in reporting the test to the <c>TestsStream</c>.
+                ///
+                /// The <c>TestContext</c> object passed to the <c>fn</c> argument can be used to perform
+                /// actions related to the current test. Examples include skipping the test, adding
+                /// additional diagnostic information, or creating subtests.
+                ///
+                /// <c>test()</c> returns a <c>Promise</c> that fulfills once the test completes.
+                /// if <c>test()</c> is called within a suite, it fulfills immediately.
+                /// The return value can usually be discarded for top level tests.
+                /// However, the return value from subtests should be used to prevent the parent
+                /// test from finishing first and cancelling the subtest
+                /// as shown in the following example.
+                ///
+                /// <code lang="js">
+                /// test('top level test', async (t) => {
+                ///   // The setTimeout() in the following subtest would cause it to outlive its
+                ///   // parent test if 'await' is removed on the next line. Once the parent test
+                ///   // completes, it will cancel any outstanding subtests.
+                ///   await t.test('longer running subtest', async (t) => {
+                ///     return new Promise((resolve, reject) => {
+                ///       setTimeout(resolve, 1000);
+                ///     });
+                ///   });
+                /// });
+                /// </code>
+                ///
+                /// The <c>timeout</c> option can be used to fail the test if it takes longer than <c>timeout</c> milliseconds to complete. However, it is not a reliable mechanism for
+                /// canceling tests because a running test might block the application thread and
+                /// thus prevent the scheduled cancellation.
+                /// </summary>
+                /// <param name="name">
+                /// The name of the test, which is displayed when reporting test results.
+                /// Defaults to the <c>name</c> property of <c>fn</c>, or <c>'<anonymous>'</c> if <c>fn</c> does not have a name.
+                /// </param>
+                /// <param name="options">
+                /// Configuration options for the test.
+                /// </param>
+                /// <param name="fn">
+                /// The function under test. The first argument to this function is a <see href="TestContext">TestContext</see> object.
+                /// If the test uses callbacks, the callback function is passed as the second argument.
+                /// </param>
+                /// <returns>
+                /// Fulfilled with <c>undefined</c> once the test completes, or immediately if the test runs within a suite.
+                /// </returns>
+                [<Emit("$0.it($1...)")>]
+                abstract member it: unit -> JS.Promise<unit>
+
+                [<Emit("$0.it($1...)")>]
+                abstract member it:
+                    name: string *
+                    ?options: Node.test.test_.TestOptions *
+                    ?fn: Node.test.test_.TestFn ->
+                        JS.Promise<unit>
+
+                [<Emit("$0.it($1...)")>]
+                abstract member it:
+                    options: Node.test.test_.TestOptions * ?fn: Node.test.test_.TestFn ->
+                        JS.Promise<unit>
+
+                [<Emit("$0.it($1...)")>]
+                abstract member it: fn: Node.test.test_.TestFn -> JS.Promise<unit>
 
                 /// <summary>
                 /// **Note:** <c>shard</c> is used to horizontally parallelize test running across
@@ -238334,11 +240084,23 @@ module Node =
             [<Import("clearInterval", "node:timers")>]
             static member clearInterval(id: float option) : unit = nativeOnly
 
+            [<Import("clearInterval", "node:timers")>]
+            static member clearInterval(timeout: Node.NodeJS.Timeout option) : unit = nativeOnly
+
+            [<Import("clearInterval", "node:timers")>]
+            static member clearInterval(timeout: string option) : unit = nativeOnly
+
             /// <summary>
             /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/clearTimeout)
             /// </summary>
             [<Import("clearTimeout", "node:timers")>]
             static member clearTimeout(id: float option) : unit = nativeOnly
+
+            [<Import("clearTimeout", "node:timers")>]
+            static member clearTimeout(timeout: Node.NodeJS.Timeout option) : unit = nativeOnly
+
+            [<Import("clearTimeout", "node:timers")>]
+            static member clearTimeout(timeout: string option) : unit = nativeOnly
 
             [<Import("setImmediate", "node:timers")>]
             static member setImmediate<'TArgs>
@@ -238357,6 +240119,13 @@ module Node =
                 =
                 nativeOnly
 
+            [<Import("setInterval", "node:timers")>]
+            static member setInterval<'TArgs>
+                (callback: System.Delegate, delay: float, [<ParamArray>] args: obj[])
+                : Node.NodeJS.Timeout
+                =
+                nativeOnly
+
             /// <summary>
             /// [MDN Reference](https://developer.mozilla.org/docs/Web/API/Window/setTimeout)
             /// </summary>
@@ -238364,6 +240133,13 @@ module Node =
             static member setTimeout
                 (handler: Glutinum.Web.TimerHandler, timeout: float, [<ParamArray>] arguments: obj[])
                 : float
+                =
+                nativeOnly
+
+            [<Import("setTimeout", "node:timers")>]
+            static member setTimeout<'TArgs>
+                (callback: System.Delegate, delay: float, [<ParamArray>] args: obj[])
+                : Node.NodeJS.Timeout
                 =
                 nativeOnly
 

@@ -52,6 +52,7 @@ const fixtures = [
     "typesOnlySubpath",
     "specializedFunctionReExport",
     "externalInterfaceIntersection",
+    "renamedLocalExport",
 ]
 
 const footer = `

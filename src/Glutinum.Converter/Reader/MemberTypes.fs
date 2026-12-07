@@ -12,6 +12,70 @@ type IntersectionTypePropertyResult =
     | WithoutDeclaration of Ts.Symbol
     | ForceAny
 
+let private isOptionalSymbol (property: Ts.Symbol) =
+    match property.flags with
+    | HasSymbolFlags Ts.SymbolFlags.Optional -> true
+    | _ -> false
+
+// 262144 is `CheckFlags.Mapped` and 8 is `CheckFlags.Readonly`, internal to TypeScript
+let private mappedAccessor (property: Ts.Symbol) : GlueAccessor option =
+    let checkFlags: int = ts?getCheckFlags (property)
+
+    if checkFlags &&& 262144 = 0 then
+        None
+    elif checkFlags &&& 8 <> 0 then
+        Some GlueAccessor.ReadOnly
+    else
+        Some GlueAccessor.ReadWrite
+
+let private withSymbolModifiers
+    (property: Ts.Symbol)
+    (declaration: Ts.Declaration)
+    (glueMember: GlueMember)
+    =
+    let isOptional = isOptionalSymbol property
+
+    // `typeof ns`: the variable an export specifier names is not a read-only property for TypeScript
+    let accessor =
+        match declaration.kind with
+        | Ts.SyntaxKind.PropertySignature
+        | Ts.SyntaxKind.PropertyDeclaration
+        | Ts.SyntaxKind.MethodSignature -> mappedAccessor property
+        | _ -> None
+
+    match glueMember with
+    | GlueMember.Property info ->
+        GlueMember.Property
+            { info with
+                IsOptional = isOptional
+                Accessor = accessor |> Option.defaultValue info.Accessor
+            }
+    | GlueMember.MethodSignature info ->
+        match accessor with
+        | Some GlueAccessor.ReadOnly when isOptional ->
+            ({
+                Name = info.Name
+                Documentation = info.Documentation
+                Type =
+                    GlueType.FunctionType
+                        {
+                            Documentation = info.Documentation
+                            Type = info.Type
+                            TypeParameters = info.TypeParameters
+                            OwnTypeParameterNames = info.TypeParameters |> List.map _.Name
+                            Parameters = info.Parameters
+                        }
+                IsOptional = true
+                IsStatic = false
+                Accessor = GlueAccessor.ReadOnly
+                IsPrivate = false
+            }
+            : GlueProperty)
+            |> GlueMember.Property
+        | _ -> GlueMember.MethodSignature { info with IsOptional = isOptional }
+    | GlueMember.Method info -> GlueMember.Method { info with IsOptional = isOptional }
+    | glueMember -> glueMember
+
 let readPropertyWithoutDeclaration
     (reader: ITypeScriptReader)
     (contextNode: Ts.Node)
@@ -26,12 +90,9 @@ let readPropertyWithoutDeclaration
             Name = property.name
             Documentation = []
             Type = propertyType
-            IsOptional =
-                match property.flags with
-                | HasSymbolFlags Ts.SymbolFlags.Optional -> true
-                | _ -> false
+            IsOptional = isOptionalSymbol property
             IsStatic = false
-            Accessor = GlueAccessor.ReadWrite
+            Accessor = mappedAccessor property |> Option.defaultValue GlueAccessor.ReadWrite
             IsPrivate = false
         }
         : GlueProperty)
@@ -57,7 +118,15 @@ let readInstantiatedMember
     : GlueMember list
     =
     let checker = reader.checker
-    let instantiatedType = checker.getTypeOfSymbol property
+    let symbolType = checker.getTypeOfSymbol property
+
+    // The type of an optional member includes `undefined`
+    let instantiatedType =
+        match declaration.kind with
+        | Ts.SyntaxKind.MethodSignature
+        | Ts.SyntaxKind.MethodDeclaration when isOptionalSymbol property ->
+            checker.getNonNullableType symbolType
+        | _ -> symbolType
 
     let isInstantiated =
         not (isNull declaration?symbol)
@@ -94,6 +163,7 @@ let readInstantiatedMember
                     }
             ]
         | declaredMember, _ -> [ declaredMember ]
+    |> List.map (withSymbolModifiers property declaration)
 
 let private readSynthesizedDeclaration
     (reader: ITypeScriptReader)

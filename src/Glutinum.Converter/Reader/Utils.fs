@@ -976,18 +976,27 @@ let private isCallbackInterface (declarations: Ts.Declaration list) =
         && (interfaceDeclaration.members.[0] :?> Ts.CallSignatureDeclaration).typeParameters.IsNone
     | _ -> false
 
-let isExternalInterface
-    (checker: Ts.TypeChecker)
-    (packageContext: PackageContext option)
-    (symbolOpt: Ts.Symbol option)
-    : bool
-    =
-    match packageContext, symbolOpt |> Option.bind (resolveAlias checker) with
-    | Some packageContext, Some symbol ->
+let isGeneratedFile (reader: ITypeScriptReader) (fileName: string) =
+    match reader.PackageContext, reader.InputFile with
+    | Some packageContext, _ -> (packageContext.TryFindPackage fileName).IsSome
+    | None, Some inputFile -> String.normalizePath fileName = inputFile
+    | None, None -> true
+
+let private isTypeScriptLibraryFile (fileName: string) =
+    (String.normalizePath fileName).Contains "/lib/lib."
+
+let isExternalInterface (reader: ITypeScriptReader) (symbolOpt: Ts.Symbol option) : bool =
+    let checker = reader.checker
+
+    match symbolOpt |> Option.bind (resolveAlias checker) with
+    | Some symbol ->
         let isOfAnotherBinding =
-            declarationFile (Some packageContext) symbol
+            declarationFile reader.PackageContext symbol
             |> Option.exists (fun fileName ->
-                (packageContext.TryFindExternalModulePath fileName).IsSome
+                match reader.PackageContext with
+                | Some packageContext -> (packageContext.TryFindExternalModulePath fileName).IsSome
+                | None ->
+                    not (isGeneratedFile reader fileName) && not (isTypeScriptLibraryFile fileName)
             )
 
         let declarationsOfKind (kind: Ts.SyntaxKind) =
@@ -1004,7 +1013,7 @@ let isExternalInterface
             match declarationsOfKind Ts.SyntaxKind.InterfaceDeclaration with
             | [] -> false
             | interfaceDeclarations -> not (isCallbackInterface interfaceDeclarations)
-    | _ -> false
+    | None -> false
 
 /// <summary>
 /// The ambient module (<c>declare module "os" { ... }</c>) a file is made of: its members are
@@ -1214,6 +1223,80 @@ let exportedAlias (statement: Ts.Node) (localName: string) : string option =
                     )
                 | _ -> None
         )
+
+type LocalExport =
+    {
+        IsExportedAsDeclared: bool
+        Aliases: string list
+    }
+
+let private localExportSpecifiers (sourceFile: Ts.SourceFile) : Ts.ExportSpecifier list =
+    sourceFile.statements
+    |> Seq.toList
+    |> List.collect (fun statement ->
+        if statement.kind <> Ts.SyntaxKind.ExportDeclaration then
+            []
+        else
+            let exportDeclaration = statement :?> Ts.ExportDeclaration
+
+            match exportDeclaration.exportClause with
+            | Some exportClause when
+                exportDeclaration.moduleSpecifier.IsNone
+                && exportClause?kind = Ts.SyntaxKind.NamedExports
+                ->
+                let namedExports: Ts.NamedExports = !!exportClause
+                Seq.toList namedExports.elements
+            | _ -> []
+    )
+
+let localExportOf (statement: Ts.Node) (localName: string) : LocalExport =
+    let specifiers =
+        if statement.parent?kind = Ts.SyntaxKind.SourceFile then
+            localExportSpecifiers (statement.getSourceFile ())
+        else
+            []
+
+    let hasExportModifier =
+        let modifiers: Ts.NodeArray<Ts.Node> option = statement?modifiers
+
+        match modifiers with
+        | Some modifiers ->
+            modifiers
+            |> Seq.exists (fun modifier -> modifier.kind = Ts.SyntaxKind.ExportKeyword)
+        | None -> false
+
+    {
+        IsExportedAsDeclared =
+            hasExportModifier
+            || specifiers
+               |> List.exists (fun specifier ->
+                   specifier.propertyName.IsNone && moduleExportNameText specifier.name = localName
+               )
+        Aliases =
+            specifiers
+            |> List.choose (fun specifier ->
+                match specifier.propertyName with
+                | Some propertyName when identifierText !!propertyName = localName ->
+                    Some(moduleExportNameText specifier.name)
+                | _ -> None
+            )
+            |> List.filter (fun alias -> alias <> "default")
+    }
+
+let exportedDeclarationName (statement: Ts.Node) (localName: string) : string =
+    match localExportOf statement localName with
+    | {
+          IsExportedAsDeclared = false
+          Aliases = alias :: _
+      } -> alias
+    | _ -> localName
+
+let withMemberName (name: string) (glueMember: GlueMember) =
+    match glueMember with
+    | GlueMember.Method info -> GlueMember.Method { info with Name = name }
+    | GlueMember.MethodSignature info -> GlueMember.MethodSignature { info with Name = name }
+    | GlueMember.Property info -> GlueMember.Property { info with Name = name }
+    | glueMember -> glueMember
 
 let isGlobalAugmentation (declaration: Ts.ModuleDeclaration) =
     int declaration.flags &&& int Ts.NodeFlags.GlobalAugmentation <> 0

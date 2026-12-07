@@ -111,7 +111,7 @@ module Page =
     [<AllowNullLiteral>]
     [<Interface>]
     type Partial =
-        abstract member url: unit -> string
+        abstract member url: (unit -> string) option with get, set
 
 (***)
 #r "nuget: Fable.Core"

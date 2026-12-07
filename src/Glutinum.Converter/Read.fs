@@ -235,7 +235,8 @@ let private readStatements (reader: ITypeScriptReader) (sourceFile: Ts.SourceFil
     |> dropShadowedReExports
 
 let readSourceFile (checker: Ts.TypeChecker) (sourceFile: option<Ts.SourceFile>) =
-    let reader: ITypeScriptReader = TypeScriptReader(checker)
+    let reader: ITypeScriptReader =
+        TypeScriptReader(checker, inputFile = sourceFile.Value.fileName)
 
     {|
         GlueAST = readStatements reader sourceFile.Value

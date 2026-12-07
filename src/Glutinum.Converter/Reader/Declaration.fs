@@ -197,6 +197,7 @@ let readDeclaration (reader: ITypeScriptReader) (declaration: Ts.Declaration) : 
              | _ -> false)
             ->
             reader.ReadDeclaration target
+            |> withMemberName (moduleExportNameText exportSpecifier.name)
         // A re-exported type is a value only when it is a class, `obj` is enough
         | _ ->
             ({

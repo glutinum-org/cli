@@ -71,8 +71,8 @@ module PageAssertions =
     [<AllowNullLiteral>]
     [<Interface>]
     type Partial =
-        abstract member toHaveURL: url: string -> unit
-        abstract member toHaveTitle: title: string -> unit
+        abstract member toHaveURL: (string -> unit) option with get, set
+        abstract member toHaveTitle: (string -> unit) option with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]
@@ -96,8 +96,8 @@ module ValueAssertions =
     [<AllowNullLiteral>]
     [<Interface>]
     type Partial =
-        abstract member toBe: expected: obj -> unit
-        abstract member toEqual: expected: obj -> unit
+        abstract member toBe: (obj -> unit) option with get, set
+        abstract member toEqual: (obj -> unit) option with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]

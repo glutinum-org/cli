@@ -21,6 +21,8 @@ type Exports =
 
 A `const` whose type is a function type or `typeof` a function is a method, the same as a function declaration. A `const` whose type is a named alias or an object type is a property.
 
+A function, a variable or a class exported under another name, such as `export { expect as check }`, is generated under that name. A class also gets a type abbreviation under its declared name. An interface, a type alias or an enum keeps its declared name and gets a type abbreviation under the exported name.
+
 Open the type to call them without the prefix:
 
 ```fsharp
@@ -110,7 +112,7 @@ static member check<'T> (actual: 'T) : GenericAssertions = nativeOnly
 
 A variable typed by a type alias of a function type keeps the type alias.
 
-A function exported from a namespace under another name, such as `export { expect as check }`, has the same overloads under that name.
+A function exported under another name, such as `export { expect as check }`, has the same overloads under that name.
 
 A property typed as a function does not get these overloads. It keeps its function type.
 

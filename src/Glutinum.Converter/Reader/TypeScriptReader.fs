@@ -25,7 +25,8 @@ open Glutinum.Converter.Reader.Documentation
 open Glutinum.Converter.Reader.NamedTupleMember
 open System.Collections.Generic
 
-type TypeScriptReader(checker: Ts.TypeChecker, ?packageContext: PackageContext) =
+type TypeScriptReader(checker: Ts.TypeChecker, ?packageContext: PackageContext, ?inputFile: string)
+    =
     let warnings = ResizeArray<string>()
 
     // Store all types in memory for later use
@@ -49,6 +50,8 @@ type TypeScriptReader(checker: Ts.TypeChecker, ?packageContext: PackageContext) 
         member _.TypeMemory = typeMemory
 
         member _.PackageContext = packageContext
+
+        member _.InputFile = inputFile |> Option.map String.normalizePath
 
         member val SyntheticContext: Ts.Node option = None with get, set
 

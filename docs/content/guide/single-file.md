@@ -16,7 +16,7 @@ npx @glutinum/cli ./node_modules/my-lib/index.d.ts > Glutinum.MyLib.fs
 
 ## What is read
 
-The file and the types it declares. A type imported from another file is generated as a reference to a type that does not exist in the output.
+The file and the types it declares. A type imported from another file is generated as a reference to a type that does not exist in the output. An interface or a class imported from another file can be inherited.
 
 Use this mode for a declaration file you wrote yourself, or for a package made of one file. For anything else, [generate the package](packages.md).
 

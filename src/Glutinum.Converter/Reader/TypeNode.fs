@@ -227,8 +227,7 @@ let private readTypeReference (reader: ITypeScriptReader) (typeNode: Ts.TypeNode
                         // `Uint8Array` from `lib.es2015` is mapped like the `lib.es5` types
                         IsStandardLibrary =
                             isStandardLibrary || isExternal || isLibraryName reader name
-                        IsExternalInterface =
-                            isExternalInterface checker reader.PackageContext symbolOpt
+                        IsExternalInterface = isExternalInterface reader symbolOpt
                     })
                     |> GlueType.TypeReference
 

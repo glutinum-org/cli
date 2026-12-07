@@ -504,13 +504,6 @@ type private ReadContext =
         SelfAlias: Ts.Symbol
     }
 
-let private isGeneratedDeclaration (context: ReadContext) (declaration: Ts.Declaration) =
-    let fileName = declaration.getSourceFile().fileName
-
-    match context.Reader.PackageContext with
-    | Some packageContext -> (packageContext.TryFindPackage fileName).IsSome
-    | None -> fileName = context.ContextNode.getSourceFile().fileName
-
 let private isDeclaredAliasPart (context: ReadContext) (parts: Ts.Type list) (part: Ts.Type) =
     part.aliasSymbol
     |> Option.exists (fun aliasSymbol ->
@@ -519,7 +512,7 @@ let private isDeclaredAliasPart (context: ReadContext) (parts: Ts.Type list) (pa
             |> Option.bind Seq.tryHead
             |> Option.exists (fun declaration ->
                 isTypeLiteralAliasDeclaration declaration
-                && isGeneratedDeclaration context declaration
+                && isGeneratedFile context.Reader (declaration.getSourceFile().fileName)
             ))
         && isInheritableAliasPart context.Reader.checker context.SelfAlias parts part
     )
@@ -895,39 +888,38 @@ let trySpecialize
         |> List.map (fun overload -> withSignature overload declared)
     )
 
-let private exportSpecifierTarget
+let private exportedFunctions
     (checker: Ts.TypeChecker)
     (exportSpecifier: Ts.ExportSpecifier)
-    : Ts.Declaration option
+    : Ts.Declaration list
     =
     checker.getExportSpecifierLocalTargetSymbol exportSpecifier
     |> Option.bind (resolveAlias checker)
     |> Option.bind (fun target -> target.declarations)
-    |> Option.bind Seq.tryHead
-    |> Option.filter (fun declaration -> declaration.kind = Ts.SyntaxKind.FunctionDeclaration)
+    |> Option.map Seq.toList
+    |> Option.defaultValue []
+    |> List.filter (fun declaration -> declaration.kind = Ts.SyntaxKind.FunctionDeclaration)
 
-let private withName (name: string) (glueMember: GlueMember) =
-    match glueMember with
-    | GlueMember.Method info -> GlueMember.Method { info with Name = name }
-    | GlueMember.MethodSignature info -> GlueMember.MethodSignature { info with Name = name }
-    | glueMember -> glueMember
-
-let private trySpecializeExportSpecifier
+let private readMemberOrOverloads
     (reader: ITypeScriptReader)
     (declaration: Ts.Declaration)
-    : GlueMember list option
+    : GlueMember list
     =
-    let exportSpecifier = declaration :?> Ts.ExportSpecifier
-
-    exportSpecifierTarget reader.checker exportSpecifier
-    |> Option.bind (trySpecialize reader Map.empty)
-    |> Option.map (List.map (withName (moduleExportNameText exportSpecifier.name)))
+    trySpecialize reader Map.empty declaration
+    |> Option.defaultWith (fun () -> [ reader.ReadDeclaration declaration ])
 
 let readMember (reader: ITypeScriptReader) (declaration: Ts.Declaration) : GlueMember list =
     match declaration.kind with
-    | Ts.SyntaxKind.ExportSpecifier -> trySpecializeExportSpecifier reader declaration
-    | _ -> trySpecialize reader Map.empty declaration
-    |> Option.defaultWith (fun () -> [ reader.ReadDeclaration declaration ])
+    | Ts.SyntaxKind.ExportSpecifier ->
+        let exportSpecifier = declaration :?> Ts.ExportSpecifier
+
+        match exportedFunctions reader.checker exportSpecifier with
+        | [] -> [ reader.ReadDeclaration declaration ]
+        | functions ->
+            functions
+            |> List.collect (readMemberOrOverloads reader)
+            |> List.map (withMemberName (moduleExportNameText exportSpecifier.name))
+    | _ -> readMemberOrOverloads reader declaration
 
 let private declaredSignatureOfValue
     (checker: Ts.TypeChecker)
@@ -1031,31 +1023,30 @@ let private readExportSpecifier
     (exportSpecifier: Ts.ExportSpecifier)
     : GlueType list option
     =
-    exportSpecifierTarget reader.checker exportSpecifier
-    |> Option.bind (fun target ->
-        planOf reader.checker target
-        |> Option.bind (fun plan ->
-            match reader.ReadNode target with
-            | GlueType.FunctionDeclaration info ->
+    match exportedFunctions reader.checker exportSpecifier with
+    | [] -> None
+    | functions ->
+        functions
+        |> List.collect (fun target ->
+            match planOf reader.checker target, reader.ReadNode target with
+            | Some plan, GlueType.FunctionDeclaration info ->
                 specializeFunction reader target plan info
-                |> List.map (fun overload ->
-                    let overload = GlueType.FunctionDeclaration overload
-
-                    match exportSpecifier.propertyName with
-                    | Some _ ->
-                        ({
-                            Name = moduleExportNameText exportSpecifier.name
-                            Declaration = overload
-                            ModulePath = []
-                        }
-                        : GlueReExport)
-                        |> GlueType.ReExport
-                    | None -> overload
-                )
-                |> Some
-            | _ -> None
+                |> List.map GlueType.FunctionDeclaration
+            | _, declared -> [ declared ]
         )
-    )
+        |> List.map (fun declared ->
+            match exportSpecifier.propertyName with
+            | Some _ ->
+                ({
+                    Name = moduleExportNameText exportSpecifier.name
+                    Declaration = declared
+                    ModulePath = []
+                }
+                : GlueReExport)
+                |> GlueType.ReExport
+            | None -> declared
+        )
+        |> Some
 
 let readStatement (reader: ITypeScriptReader) (statement: Ts.Node) : GlueType list =
     if statement.kind = Ts.SyntaxKind.ExportSpecifier then

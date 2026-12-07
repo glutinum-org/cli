@@ -412,6 +412,9 @@ type ITypeScriptReader =
     /// Set in package mode only
     abstract PackageContext: PackageContext option with get
 
+    /// The file being generated, set in single-file mode only
+    abstract InputFile: string option with get
+
     abstract Warnings: ResizeArray<string> with get
 
     abstract TypeMemory: ResizeArray<GlueType> with get
