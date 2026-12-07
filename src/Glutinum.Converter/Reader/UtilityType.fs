@@ -787,6 +787,12 @@ let readReadonly (reader: ITypeScriptReader) (typeReferenceNode: Ts.TypeReferenc
         |> GlueReadonly.Members
         |> GlueUtilityType.Readonly
         |> GlueType.UtilityType
+    // `Readonly<['dot'] | ['dot', Options]>`: a read-only tuple is not an instantiation of `Readonly`
+    | HasTypeFlags Ts.TypeFlags.Union when
+        (typ :?> Ts.UnionOrIntersectionType).types
+        |> Seq.exists (fun innerType -> innerType.aliasTypeArguments.IsNone)
+        ->
+        reader.ReadTypeNode typeReferenceNode.typeArguments.Value.[0]
     | HasTypeFlags Ts.TypeFlags.Union ->
         let unionType = typ :?> Ts.UnionOrIntersectionType
 
