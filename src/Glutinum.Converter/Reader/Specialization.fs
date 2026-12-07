@@ -369,6 +369,91 @@ let private identityOf
             Module = None
         }
 
+let private isLibraryAlias (aliasSymbol: Ts.Symbol) =
+    aliasSymbol.declarations
+    |> Option.bind Seq.tryHead
+    |> Option.exists (fun declaration ->
+        isLanguageLibraryFile (declaration.getSourceFile().fileName)
+    )
+
+let rec private isLiteralKeys (typ: Ts.Type) =
+    match typ.flags with
+    | HasTypeFlags Ts.TypeFlags.Union ->
+        (typ :?> Ts.UnionOrIntersectionType).types |> Seq.forall isLiteralKeys
+    | HasTypeFlags Ts.TypeFlags.StringLiteral
+    | HasTypeFlags Ts.TypeFlags.NumberLiteral -> true
+    | _ -> false
+
+let private aliasArgumentsOf (typ: Ts.Type) : Ts.Type list =
+    typ.aliasTypeArguments |> Option.map Seq.toList |> Option.defaultValue []
+
+let private partIdentityOf
+    (checker: Ts.TypeChecker)
+    (walk: Walk)
+    (selfAlias: Ts.Symbol)
+    (aliasSymbol: Ts.Symbol)
+    (part: Ts.Type)
+    : Identity
+    =
+    if isLibraryAlias aliasSymbol then
+        let arguments =
+            aliasArgumentsOf part
+            |> List.filter (not << isLiteralKeys)
+            |> List.map (typeNamePart checker)
+            |> String.concat ""
+
+        let utility =
+            String.capitalizeFirstLetter (Naming.sanitizeTypeName aliasSymbol.name)
+
+        {
+            Id = $"instantiation:{typeId part}"
+            Name =
+                Some(
+                    if arguments = "" then
+                        utility
+                    else
+                        $"{utility}Of{arguments}"
+                )
+            Module = Some selfAlias.name
+        }
+    else
+        identityOf checker walk None part
+
+let private propertyNamesOf (checker: Ts.TypeChecker) (typ: Ts.Type) : Set<string> =
+    checker.getPropertiesOfType typ |> Seq.map _.name |> set
+
+let private isEmptyPart (checker: Ts.TypeChecker) (part: Ts.Type) =
+    (checker.getPropertiesOfType part).Count = 0
+    && (checker.getSignaturesOfType (part, Ts.SignatureKind.Call)).Count = 0
+    && (checker.getIndexInfosOfType part).Count = 0
+
+// F# does not merge the members two inherited interfaces declare under one name
+let private sharedPartAlias
+    (checker: Ts.TypeChecker)
+    (selfAlias: Ts.Symbol)
+    (parts: Ts.Type list)
+    (part: Ts.Type)
+    : Ts.Symbol option
+    =
+    let isAlone () =
+        let names = propertyNamesOf checker part
+
+        parts
+        |> List.filter (fun other -> typeId other <> typeId part)
+        |> List.forall (fun other ->
+            Set.intersect names (propertyNamesOf checker other) |> Set.isEmpty
+        )
+
+    part.aliasSymbol
+    |> Option.filter (fun _ ->
+        parts.Length > 1
+        && not (aliasArgumentsOf part).IsEmpty
+        && not (isSelf selfAlias part)
+        && (checker.getSignaturesOfType (part, Ts.SignatureKind.Call)).Count = 0
+        && (checker.getIndexInfosOfType part).Count = 0
+        && isAlone ()
+    )
+
 type private ReadContext =
     {
         Reader: ITypeScriptReader
@@ -405,9 +490,17 @@ and private readObject
     (typ: Ts.Type)
     : GlueType
     =
+    readObjectAs context walk (identityOf context.Reader.checker walk name typ) typ
+
+and private readObjectAs
+    (context: ReadContext)
+    (walk: Walk)
+    (identity: Identity)
+    (typ: Ts.Type)
+    : GlueType
+    =
     let reader = context.Reader
     let checker = reader.checker
-    let identity = identityOf checker walk name typ
 
     let walk =
         { walk with
@@ -420,10 +513,22 @@ and private readObject
             (typ :?> Ts.UnionOrIntersectionType).types |> Seq.toList
         | _ -> [ typ ]
 
-    let isEmpty (part: Ts.Type) =
-        (checker.getPropertiesOfType part).Count = 0
-        && (checker.getSignaturesOfType (part, Ts.SignatureKind.Call)).Count = 0
-        && (checker.getIndexInfosOfType part).Count = 0
+    let parts = parts |> List.filter (not << isEmptyPart checker)
+
+    let readShared (part: Ts.Type) =
+        sharedPartAlias checker context.SelfAlias parts part
+        |> Option.map (fun aliasSymbol ->
+            readObjectAs
+                context
+                walk
+                (partIdentityOf checker walk context.SelfAlias aliasSymbol part)
+                part
+        )
+        |> Option.filter (
+            function
+            | GlueType.IntersectionOfReferences { Members = _ :: _ } -> true
+            | _ -> false
+        )
 
     let readReference (part: Ts.Type) =
         if isInterfaceOrClass part then
@@ -434,12 +539,9 @@ and private readObject
                 | _ -> false
             )
         else
-            None
+            readShared part
 
-    let readParts =
-        parts
-        |> List.filter (not << isEmpty)
-        |> List.map (fun part -> part, readReference part)
+    let readParts = parts |> List.map (fun part -> part, readReference part)
 
     let references = readParts |> List.choose snd
 
@@ -500,7 +602,7 @@ and private readObject
     let members = members @ callSignatures @ indexSignatures
 
     match references, members with
-    | [ single ], [] -> single
+    | [ GlueType.TypeReference _ as single ], [] -> single
     | _ ->
         ({
             Id = Some identity.Id

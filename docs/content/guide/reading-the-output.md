@@ -94,6 +94,12 @@ A member whose type arguments nest deeper than one level, such as `resolves.reso
 
 A member copied by `Pick`, `Omit`, an intersection or a re-export has the same overloads.
 
+A part of the result that is an instantiation of another generic type alias is a type of its own. The results that contain it inherit it. It is named like the result, such as `Common.OfVoid`.
+
+A part made by a utility type such as `Pick` is in the module of the return type alias. It is named after the utility type and its type arguments, such as `MakeMatchers.PickOfGenericAssertions`. Type arguments that are string or number literals are left out of the name.
+
+A part that has a member with the same name as a member of another part is copied into the result.
+
 ## Interfaces and classes
 
 Both become an F# interface with abstract members. A property is `with get, set`, a method is a member with named parameters.

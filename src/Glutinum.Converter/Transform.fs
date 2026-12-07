@@ -391,17 +391,30 @@ module private UtilityType =
 let private fableCoreInterfaces =
     set [ "Promise"; "Map"; "Set"; "WeakMap"; "ArrayBuffer" ]
 
+let private isSharedInstantiation (reference: GlueType) =
+    match reference with
+    | GlueType.IntersectionOfReferences { Id = Some _ } -> true
+    | _ -> false
+
+let private isInterfaceReference (context: TransformContext) (reference: GlueType) =
+    match reference with
+    | GlueType.TypeReference reference ->
+        Conditionals.isInterfaceDeclaration context.State.Conditionals reference.FullName
+        || (reference.IsStandardLibrary && fableCoreInterfaces.Contains reference.Name)
+        || reference.IsExternalInterface
+    | _ -> false
+
 /// An F# interface can only inherit another interface
 let private inheritableBases (context: TransformContext) (references: GlueType list) =
-    references
-    |> List.filter (
-        function
-        | GlueType.TypeReference reference ->
-            Conditionals.isInterfaceDeclaration context.State.Conditionals reference.FullName
-            || (reference.IsStandardLibrary && fableCoreInterfaces.Contains reference.Name)
-            || reference.IsExternalInterface
-        | _ -> false
-    )
+    let declared = references |> List.filter (not << isSharedInstantiation)
+
+    if declared.IsEmpty || declared |> List.exists (isInterfaceReference context) then
+        references
+        |> List.filter (fun reference ->
+            isSharedInstantiation reference || isInterfaceReference context reference
+        )
+    else
+        []
 
 /// The name a type literal already generated in the scope is referenced by
 let private (|RememberedTypeLiteral|_|) (context: TransformContext) (glueType: GlueType) =
@@ -878,7 +891,9 @@ let private transformIntersectionOfReferences
     // would not compile
     let bases = inheritableBases context intersection.References
 
-    match remembered, intersection.Id, bases, intersection.Members, intersection.References with
+    let declared = intersection.References |> List.filter (not << isSharedInstantiation)
+
+    match remembered, intersection.Id, bases, intersection.Members, declared with
     | Some(name, typeParameterNames), _, _, _, _ ->
         ({
             Name = name
