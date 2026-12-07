@@ -80,7 +80,7 @@ module MakeMatchers =
     [<Interface>]
     type OfPage =
         inherit PageAssertions
-        inherit MakeMatchers.PickOfGenericAssertions
+        inherit GenericAssertions.Pick
         abstract member not: MakeMatchers.OfPage with get, set
         abstract member resolves: MakeMatchers.OfPromisePage with get, set
 
@@ -88,39 +88,15 @@ module MakeMatchers =
     [<Interface>]
     type OfPromisePage =
         inherit PageAssertions
-        inherit MakeMatchers.PickOfGenericAssertionsPromise
+        inherit GenericAssertions.PickOfPromise
         abstract member not: MakeMatchers.OfPromisePage with get, set
         abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<unit>>, Page> with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]
-    type PickOfGenericAssertionsPromise =
-        /// <summary>
-        /// Compares with <c>Object.is</c>.
-        /// </summary>
-        abstract member toBe: expected: obj -> JS.Promise<unit>
-        /// <summary>
-        /// Ensures the value is not <c>undefined</c>.
-        /// </summary>
-        abstract member toBeDefined: unit -> JS.Promise<unit>
-
-    [<AllowNullLiteral>]
-    [<Interface>]
-    type PickOfGenericAssertions =
-        /// <summary>
-        /// Compares with <c>Object.is</c>.
-        /// </summary>
-        abstract member toBe: expected: obj -> unit
-        /// <summary>
-        /// Ensures the value is not <c>undefined</c>.
-        /// </summary>
-        abstract member toBeDefined: unit -> unit
-
-    [<AllowNullLiteral>]
-    [<Interface>]
     type OfLocator =
         inherit LocatorAssertions
-        inherit MakeMatchers.PickOfGenericAssertions
+        inherit GenericAssertions.Pick
         abstract member not: MakeMatchers.OfLocator with get, set
         abstract member resolves: MakeMatchers.OfPromiseLocator with get, set
 
@@ -128,7 +104,7 @@ module MakeMatchers =
     [<Interface>]
     type OfPromiseLocator =
         inherit LocatorAssertions
-        inherit MakeMatchers.PickOfGenericAssertionsPromise
+        inherit GenericAssertions.PickOfPromise
         abstract member not: MakeMatchers.OfPromiseLocator with get, set
         abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<unit>>, Locator> with get, set
 
@@ -145,6 +121,32 @@ module MakeMatchers =
         inherit GenericAssertions<JS.Promise<unit>>
         abstract member not: MakeMatchers.OfPromiseUnknown with get, set
         abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj> with get, set
+
+module GenericAssertions =
+
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type PickOfPromise =
+        /// <summary>
+        /// Compares with <c>Object.is</c>.
+        /// </summary>
+        abstract member toBe: expected: obj -> JS.Promise<unit>
+        /// <summary>
+        /// Ensures the value is not <c>undefined</c>.
+        /// </summary>
+        abstract member toBeDefined: unit -> JS.Promise<unit>
+
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type Pick =
+        /// <summary>
+        /// Compares with <c>Object.is</c>.
+        /// </summary>
+        abstract member toBe: expected: obj -> unit
+        /// <summary>
+        /// Ensures the value is not <c>undefined</c>.
+        /// </summary>
+        abstract member toBeDefined: unit -> unit
 
 (***)
 #r "nuget: Fable.Core"

@@ -334,43 +334,8 @@ type private Identity =
         Module: string option
     }
 
-let private identityOf
-    (checker: Ts.TypeChecker)
-    (walk: Walk)
-    (name: string option)
-    (typ: Ts.Type)
-    : Identity
-    =
-    match typ.aliasSymbol with
-    | Some aliasSymbol ->
-        let arguments =
-            typ.aliasTypeArguments
-            |> Option.map Seq.toList
-            |> Option.defaultValue []
-            |> List.map (typeNamePart checker)
-            |> String.concat ""
-
-        {
-            Id = $"instantiation:{typeId typ}"
-            Name =
-                Some(
-                    "Of"
-                    + (if arguments = "" then
-                           "Void"
-                       else
-                           arguments)
-                )
-            Module = Some aliasSymbol.name
-        }
-    | None ->
-        {
-            Id = $"{walk.Root}|{typeId typ}"
-            Name = name
-            Module = None
-        }
-
-let private isLibraryAlias (aliasSymbol: Ts.Symbol) =
-    aliasSymbol.declarations
+let private isLibraryDeclared (symbol: Ts.Symbol) =
+    symbol.declarations
     |> Option.bind Seq.tryHead
     |> Option.exists (fun declaration ->
         isLanguageLibraryFile (declaration.getSourceFile().fileName)
@@ -387,37 +352,100 @@ let rec private isLiteralKeys (typ: Ts.Type) =
 let private aliasArgumentsOf (typ: Ts.Type) : Ts.Type list =
     typ.aliasTypeArguments |> Option.map Seq.toList |> Option.defaultValue []
 
-let private partIdentityOf
+let private declaredOwnerOf (typ: Ts.Type) : Ts.Symbol option =
+    match typ.aliasSymbol with
+    | Some aliasSymbol -> Some aliasSymbol
+    | None when isInterfaceOrClass typ -> Some typ.symbol
+    | None -> None
+    |> Option.filter (not << isLibraryDeclared)
+
+let private utilityIdentityOf
     (checker: Ts.TypeChecker)
-    (walk: Walk)
-    (selfAlias: Ts.Symbol)
-    (aliasSymbol: Ts.Symbol)
-    (part: Ts.Type)
-    : Identity
+    (utilitySymbol: Ts.Symbol)
+    (typ: Ts.Type)
+    : Identity option
     =
-    if isLibraryAlias aliasSymbol then
-        let arguments =
-            aliasArgumentsOf part
+    let arguments = aliasArgumentsOf typ
+
+    arguments
+    |> List.tryPick (fun argument ->
+        declaredOwnerOf argument |> Option.map (fun owner -> argument, owner)
+    )
+    |> Option.map (fun (ownerArgument, owner) ->
+        let nameParts =
+            arguments
             |> List.filter (not << isLiteralKeys)
+            |> List.collect (fun argument ->
+                if typeId argument = typeId ownerArgument then
+                    typeArgumentsOf checker argument
+                else
+                    [ argument ]
+            )
             |> List.map (typeNamePart checker)
             |> String.concat ""
 
         let utility =
-            String.capitalizeFirstLetter (Naming.sanitizeTypeName aliasSymbol.name)
+            String.capitalizeFirstLetter (Naming.sanitizeTypeName utilitySymbol.name)
 
         {
-            Id = $"instantiation:{typeId part}"
+            Id = $"instantiation:{typeId typ}"
             Name =
                 Some(
-                    if arguments = "" then
+                    if nameParts = "" then
                         utility
                     else
-                        $"{utility}Of{arguments}"
+                        $"{utility}Of{nameParts}"
                 )
-            Module = Some selfAlias.name
+            Module = Some owner.name
         }
+    )
+
+let private identityOf
+    (checker: Ts.TypeChecker)
+    (walk: Walk)
+    (name: string option)
+    (typ: Ts.Type)
+    : Identity
+    =
+    let anonymous =
+        {
+            Id = $"{walk.Root}|{typeId typ}"
+            Name = name
+            Module = None
+        }
+
+    match typ.aliasSymbol with
+    | Some aliasSymbol when isLibraryDeclared aliasSymbol ->
+        utilityIdentityOf checker aliasSymbol typ |> Option.defaultValue anonymous
+    | Some aliasSymbol ->
+        let arguments =
+            aliasArgumentsOf typ |> List.map (typeNamePart checker) |> String.concat ""
+
+        {
+            Id = $"instantiation:{typeId typ}"
+            Name =
+                Some(
+                    "Of"
+                    + (if arguments = "" then
+                           "Void"
+                       else
+                           arguments)
+                )
+            Module = Some aliasSymbol.name
+        }
+    | None -> anonymous
+
+let private partIdentityOf
+    (checker: Ts.TypeChecker)
+    (walk: Walk)
+    (aliasSymbol: Ts.Symbol)
+    (part: Ts.Type)
+    : Identity option
+    =
+    if isLibraryDeclared aliasSymbol then
+        utilityIdentityOf checker aliasSymbol part
     else
-        identityOf checker walk None part
+        Some(identityOf checker walk None part)
 
 let private propertyNamesOf (checker: Ts.TypeChecker) (typ: Ts.Type) : Set<string> =
     checker.getPropertiesOfType typ |> Seq.map _.name |> set
@@ -428,6 +456,25 @@ let private isEmptyPart (checker: Ts.TypeChecker) (part: Ts.Type) =
     && (checker.getIndexInfosOfType part).Count = 0
 
 // F# does not merge the members two inherited interfaces declare under one name
+let private isAlonePart (checker: Ts.TypeChecker) (parts: Ts.Type list) (part: Ts.Type) =
+    let names = propertyNamesOf checker part
+
+    parts
+    |> List.filter (fun other -> typeId other <> typeId part)
+    |> List.forall (fun other -> Set.intersect names (propertyNamesOf checker other) |> Set.isEmpty)
+
+let private isInheritableAliasPart
+    (checker: Ts.TypeChecker)
+    (selfAlias: Ts.Symbol)
+    (parts: Ts.Type list)
+    (part: Ts.Type)
+    =
+    parts.Length > 1
+    && not (isSelf selfAlias part)
+    && (checker.getSignaturesOfType (part, Ts.SignatureKind.Call)).Count = 0
+    && (checker.getIndexInfosOfType part).Count = 0
+    && isAlonePart checker parts part
+
 let private sharedPartAlias
     (checker: Ts.TypeChecker)
     (selfAlias: Ts.Symbol)
@@ -435,24 +482,20 @@ let private sharedPartAlias
     (part: Ts.Type)
     : Ts.Symbol option
     =
-    let isAlone () =
-        let names = propertyNamesOf checker part
-
-        parts
-        |> List.filter (fun other -> typeId other <> typeId part)
-        |> List.forall (fun other ->
-            Set.intersect names (propertyNamesOf checker other) |> Set.isEmpty
-        )
-
     part.aliasSymbol
     |> Option.filter (fun _ ->
-        parts.Length > 1
-        && not (aliasArgumentsOf part).IsEmpty
-        && not (isSelf selfAlias part)
-        && (checker.getSignaturesOfType (part, Ts.SignatureKind.Call)).Count = 0
-        && (checker.getIndexInfosOfType part).Count = 0
-        && isAlone ()
+        not (aliasArgumentsOf part).IsEmpty
+        && isInheritableAliasPart checker selfAlias parts part
     )
+
+let private isTypeLiteralAliasDeclaration (declaration: Ts.Declaration) =
+    declaration.kind = Ts.SyntaxKind.TypeAliasDeclaration
+    && (let aliasDeclaration = declaration :?> Ts.TypeAliasDeclaration
+        let aliased = removeParenthesizedType aliasDeclaration.``type``
+
+        aliasDeclaration.typeParameters.IsNone
+        && aliased.kind = Ts.SyntaxKind.TypeLiteral
+        && (aliased :?> Ts.TypeLiteralNode).members.Count > 0)
 
 type private ReadContext =
     {
@@ -460,6 +503,26 @@ type private ReadContext =
         ContextNode: Ts.Node
         SelfAlias: Ts.Symbol
     }
+
+let private isGeneratedDeclaration (context: ReadContext) (declaration: Ts.Declaration) =
+    let fileName = declaration.getSourceFile().fileName
+
+    match context.Reader.PackageContext with
+    | Some packageContext -> (packageContext.TryFindPackage fileName).IsSome
+    | None -> fileName = context.ContextNode.getSourceFile().fileName
+
+let private isDeclaredAliasPart (context: ReadContext) (parts: Ts.Type list) (part: Ts.Type) =
+    part.aliasSymbol
+    |> Option.exists (fun aliasSymbol ->
+        (aliasArgumentsOf part).IsEmpty
+        && (aliasSymbol.declarations
+            |> Option.bind Seq.tryHead
+            |> Option.exists (fun declaration ->
+                isTypeLiteralAliasDeclaration declaration
+                && isGeneratedDeclaration context declaration
+            ))
+        && isInheritableAliasPart context.Reader.checker context.SelfAlias parts part
+    )
 
 let private readTypeAt (context: ReadContext) (typ: Ts.Type) =
     tryReadSynthesizedType
@@ -517,13 +580,8 @@ and private readObjectAs
 
     let readShared (part: Ts.Type) =
         sharedPartAlias checker context.SelfAlias parts part
-        |> Option.map (fun aliasSymbol ->
-            readObjectAs
-                context
-                walk
-                (partIdentityOf checker walk context.SelfAlias aliasSymbol part)
-                part
-        )
+        |> Option.bind (fun aliasSymbol -> partIdentityOf checker walk aliasSymbol part)
+        |> Option.map (fun identity -> readObjectAs context walk identity part)
         |> Option.filter (
             function
             | GlueType.IntersectionOfReferences { Members = _ :: _ } -> true
@@ -531,7 +589,7 @@ and private readObjectAs
         )
 
     let readReference (part: Ts.Type) =
-        if isInterfaceOrClass part then
+        if isInterfaceOrClass part || isDeclaredAliasPart context parts part then
             readTypeAt context part
             |> Option.filter (
                 function

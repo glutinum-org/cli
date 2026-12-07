@@ -96,9 +96,13 @@ A member copied by `Pick`, `Omit`, an intersection or a re-export has the same o
 
 A part of the result that is an instantiation of another generic type alias is a type of its own. The results that contain it inherit it. It is named like the result, such as `Common.OfVoid`.
 
-A part made by a utility type such as `Pick` is in the module of the return type alias. It is named after the utility type and its type arguments, such as `MakeMatchers.PickOfGenericAssertions`. Type arguments that are string or number literals are left out of the name.
+A part that is a type alias of an object type without type parameters is inherited from the interface of the alias, such as `FunctionAssertions`. The alias must be declared in the generated files.
 
-A part that has a member with the same name as a member of another part is copied into the result.
+A part made by a utility type such as `Pick` is in a module named after its first type argument that is an interface, a class or a type alias. It is named after the utility type and the type arguments of that argument, such as `GenericAssertions.Pick` for `Pick<GenericAssertions<void>, 'toBe'>` and `GenericAssertions.PickOfPromise` for `Pick<GenericAssertions<Promise<void>>, 'toBe'>`. The other type arguments are added to the name. Type arguments that are string or number literals are left out of the name. A part made by a utility type without such an argument is copied into the result.
+
+A result that is itself made by a utility type is named the same way, such as `PageAssertions.Partial`. Without such an argument, it is a type named after the utility type and the argument type in the module of the function, such as `Exports.ExpectLists.RecordOfPage`.
+
+A part that has a member with the same name as a member of another part is copied into the result. A type alias part with a call signature or an index signature is copied into the result.
 
 ## Interfaces and classes
 

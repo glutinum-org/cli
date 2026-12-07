@@ -74,36 +74,36 @@ module MakeMatchers =
     type OfPage =
         inherit PageAssertions
         inherit Common.OfVoid
+        inherit Marker
         abstract member not: MakeMatchers.OfPage with get, set
         abstract member resolves: MakeMatchers.OfPromisePage with get, set
-        abstract member marker: string with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]
     type OfPromisePage =
         inherit PageAssertions
         inherit Common.OfPromise
+        inherit Marker
         abstract member not: MakeMatchers.OfPromisePage with get, set
         abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<unit>>, Page, obj> with get, set
-        abstract member marker: string with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]
     type OfLocator =
         inherit LocatorAssertions
         inherit Common.OfVoid
+        inherit Marker
         abstract member not: MakeMatchers.OfLocator with get, set
         abstract member resolves: MakeMatchers.OfPromiseLocator with get, set
-        abstract member marker: string with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]
     type OfPromiseLocator =
         inherit LocatorAssertions
         inherit Common.OfPromise
+        inherit Marker
         abstract member not: MakeMatchers.OfPromiseLocator with get, set
         abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<unit>>, Locator, obj> with get, set
-        abstract member marker: string with get, set
 
     [<AllowNullLiteral>]
     [<Interface>]
