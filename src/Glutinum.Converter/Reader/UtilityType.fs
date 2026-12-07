@@ -138,6 +138,12 @@ let private isMemberDeclaration (declaration: Ts.Declaration) =
     | Ts.SyntaxKind.ModuleDeclaration -> false
     | _ -> true
 
+let private isMethodDeclaration (declaration: Ts.Declaration) =
+    match declaration.kind with
+    | Ts.SyntaxKind.MethodSignature
+    | Ts.SyntaxKind.MethodDeclaration -> true
+    | _ -> false
+
 /// The members of a property: one per declaration standing for a member, else from its type
 let private readPropertyMembers
     (reader: ITypeScriptReader)
@@ -157,8 +163,14 @@ let private readPropertyMembers
             match declarations with
             | [] -> readPropertyWithoutDeclaration reader contextNode property |> Option.toList
             | declarations ->
-                declarations
-                |> List.collect (readInstantiatedMember reader contextNode property)
+                let members =
+                    declarations
+                    |> List.collect (readInstantiatedMember reader contextNode property)
+
+                if declarations |> List.forall isMethodDeclaration then
+                    GlueModifiers.mergeReadOnlyOverloads members
+                else
+                    members
         )
 
 let private readMembers (reader: ITypeScriptReader) (contextNode: Ts.Node) (typ: Ts.Type) =

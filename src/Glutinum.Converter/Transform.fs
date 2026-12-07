@@ -2161,11 +2161,77 @@ module private TransformMembers =
             | glueMember -> glueMember
         )
 
+    let private isRequiredMethod (name: string) (glueMember: GlueMember) =
+        match glueMember with
+        | GlueMember.MethodSignature info -> info.Name = name && not info.IsOptional
+        | GlueMember.Method info -> info.Name = name && not info.IsOptional && not info.IsStatic
+        | _ -> false
+
+    let private optionalMethodSignatures (name: string) (members: GlueMember list) =
+        members
+        |> List.choose (
+            function
+            | GlueMember.MethodSignature info when info.IsOptional && info.Name = name -> Some info
+            | _ -> None
+        )
+        // A flattened base class gives its optional methods twice, `fs.ReadStream._construct` in @types/node
+        |> List.distinctBy (fun info -> info.TypeParameters, info.Parameters, info.Type)
+
+    /// `on?(a: string): void; on?(a: number): void`, `get?<T>(): T`:
+    /// an F# function type has one signature and no type parameter
+    let private optionalOverloadsAsCallables (members: GlueMember list) =
+        members
+        |> List.indexed
+        |> List.collect (fun (index, glueMember) ->
+            match glueMember with
+            | GlueMember.MethodSignature info when info.IsOptional ->
+                // TypeScript rejects overloads that are not all optional or all required (TS2386)
+                if members |> List.exists (isRequiredMethod info.Name) then
+                    [ GlueMember.MethodSignature { info with IsOptional = false } ]
+                else
+                    match optionalMethodSignatures info.Name members with
+                    | [ single ] when single.TypeParameters.IsEmpty -> [ glueMember ]
+                    | overloads ->
+                        let isFirst =
+                            members
+                            |> List.take index
+                            |> optionalMethodSignatures info.Name
+                            |> List.isEmpty
+
+                        if isFirst then
+                            ({
+                                Name = info.Name
+                                Documentation = info.Documentation
+                                Type =
+                                    overloads
+                                    |> List.map (fun overload ->
+                                        ({
+                                            TypeParameters = overload.TypeParameters
+                                            Parameters = overload.Parameters
+                                            Type = overload.Type
+                                        }
+                                        : GlueCallSignature)
+                                    )
+                                    |> GlueModifiers.callableType
+                                IsOptional = true
+                                IsStatic = false
+                                Accessor = GlueAccessor.ReadWrite
+                                IsPrivate = false
+                            }
+                            : GlueProperty)
+                            |> GlueMember.Property
+                            |> List.singleton
+                        else
+                            []
+            | glueMember -> [ glueMember ]
+        )
+
     let toFSharpMember (context: TransformContext) (members: GlueMember list) : FSharpMember list =
         members
         // The iterator information is stored in the Iterable<T> inheritance
         |> withoutComputedNames
         |> optionalMethodsAsSignatures
+        |> optionalOverloadsAsCallables
         |> (if context.ImportSource = ImportSource.NoRuntime then
                 withoutStaticMembers
             else

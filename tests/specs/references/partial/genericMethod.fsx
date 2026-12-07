@@ -12,7 +12,17 @@ type Box =
 [<AllowNullLiteral>]
 [<Interface>]
 type P =
-    abstract member gen: (obj -> obj) option with get, set
+    abstract member gen: P.Partial.Gen option with get, set
+
+module P =
+
+    module Partial =
+
+        [<AllowNullLiteral>]
+        [<Interface>]
+        type Gen =
+            [<Emit("$0($1...)")>]
+            abstract member Invoke<'T>: value: 'T -> 'T
 
 (***)
 #r "nuget: Fable.Core"

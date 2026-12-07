@@ -13002,22 +13002,26 @@ module Node =
                     =
                     nativeOnly
 
+            [<AllowNullLiteral>]
+            [<Interface>]
             type Send =
-                delegate of
+                [<Emit("$0($1...)")>]
+                abstract member Invoke:
                     message: obj *
                     ?sendHandle: Node.child_process.SendHandle *
                     ?options: Node.child_process.MessageOptions *
                     ?callback: (Exception option -> unit) ->
                         bool
 
-            type Send_1 =
-                delegate of
+                [<Emit("$0($1...)")>]
+                abstract member Invoke:
                     message: obj *
                     sendHandle: Node.child_process.SendHandle *
                     ?callback: (Exception option -> unit) ->
                         bool
 
-            type Send_2 = delegate of message: obj * callback: (Exception option -> unit) -> bool
+                [<Emit("$0($1...)")>]
+                abstract member Invoke: message: obj * callback: (Exception option -> unit) -> bool
 
             type Execve =
                 delegate of

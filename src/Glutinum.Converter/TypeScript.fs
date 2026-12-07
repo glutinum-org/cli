@@ -21456,7 +21456,7 @@ module Ts =
         [<Obsolete("supply resolveTypeReferenceDirectiveReferences instead for resolution that can handle newer resolution modes like nodenext\n\nThis method is a companion for 'resolveModuleNames' and is used to resolve 'types' references to actual type declaration files")>]
         abstract member resolveTypeReferenceDirectives: Ts.CompilerHost.ResolveTypeReferenceDirectives option with get, set
         abstract member resolveModuleNameLiterals: Ts.CompilerHost.ResolveModuleNameLiterals option with get, set
-        abstract member resolveTypeReferenceDirectiveReferences: Ts.CompilerHost.ResolveTypeReferenceDirectiveReferences<obj> option with get, set
+        abstract member resolveTypeReferenceDirectiveReferences: Ts.CompilerHost.ResolveTypeReferenceDirectiveReferences option with get, set
         abstract member getEnvironmentVariable: (string -> string option) option with get, set
         /// <summary>
         /// If provided along with custom resolveModuleNames or resolveTypeReferenceDirectives, used to determine if unchanged file path needs to re-resolve modules/type reference directives
@@ -23780,7 +23780,7 @@ module Ts =
         [<Obsolete("supply resolveTypeReferenceDirectiveReferences instead for resolution that can handle newer resolution modes like nodenext\n\nIf provided, used to resolve type reference directives, otherwise typescript's default resolution")>]
         abstract member resolveTypeReferenceDirectives: Ts.ProgramHost.ResolveTypeReferenceDirectives option with get, set
         abstract member resolveModuleNameLiterals: Ts.ProgramHost.ResolveModuleNameLiterals option with get, set
-        abstract member resolveTypeReferenceDirectiveReferences: Ts.ProgramHost.ResolveTypeReferenceDirectiveReferences<obj> option with get, set
+        abstract member resolveTypeReferenceDirectiveReferences: Ts.ProgramHost.ResolveTypeReferenceDirectiveReferences option with get, set
         /// <summary>
         /// If provided along with custom resolveModuleNames or resolveTypeReferenceDirectives, used to determine if unchanged file path needs to re-resolve modules/type reference directives
         /// </summary>
@@ -24144,7 +24144,7 @@ module Ts =
         [<Obsolete("supply resolveTypeReferenceDirectiveReferences instead for resolution that can handle newer resolution modes like nodenext")>]
         abstract member resolveTypeReferenceDirectives: Ts.LanguageServiceHost.ResolveTypeReferenceDirectives option with get, set
         abstract member resolveModuleNameLiterals: Ts.LanguageServiceHost.ResolveModuleNameLiterals option with get, set
-        abstract member resolveTypeReferenceDirectiveReferences: Ts.LanguageServiceHost.ResolveTypeReferenceDirectiveReferences<obj> option with get, set
+        abstract member resolveTypeReferenceDirectiveReferences: Ts.LanguageServiceHost.ResolveTypeReferenceDirectiveReferences option with get, set
         abstract member getDirectories: (string -> ResizeArray<string>) option with get, set
         /// <summary>
         /// Gets a set of custom transformers to use during emit.
@@ -26743,8 +26743,11 @@ module Ts =
         type ResolveModuleNameLiterals =
             delegate of moduleLiterals: ResizeArray<StringLiteralLike> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * containingSourceFile: SourceFile * reusedNames: ResizeArray<StringLiteralLike> option -> ResizeArray<ResolvedModuleWithFailedLookupLocations>
 
-        type ResolveTypeReferenceDirectiveReferences<'T> =
-            delegate of typeDirectiveReferences: ResizeArray<'T> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * containingSourceFile: SourceFile option * reusedNames: ResizeArray<'T> option -> ResizeArray<ResolvedTypeReferenceDirectiveWithFailedLookupLocations>
+        [<AllowNullLiteral>]
+        [<Interface>]
+        type ResolveTypeReferenceDirectiveReferences =
+            [<Emit("$0($1...)")>]
+            abstract member Invoke<'T>: typeDirectiveReferences: ResizeArray<'T> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * containingSourceFile: SourceFile option * reusedNames: ResizeArray<'T> option -> ReadonlyArray<ResolvedTypeReferenceDirectiveWithFailedLookupLocations>
 
     module TransformationContext =
 
@@ -26906,8 +26909,11 @@ module Ts =
         type ResolveModuleNameLiterals =
             delegate of moduleLiterals: ResizeArray<StringLiteralLike> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * containingSourceFile: SourceFile * reusedNames: ResizeArray<StringLiteralLike> option -> ResizeArray<ResolvedModuleWithFailedLookupLocations>
 
-        type ResolveTypeReferenceDirectiveReferences<'T> =
-            delegate of typeDirectiveReferences: ResizeArray<'T> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * containingSourceFile: SourceFile option * reusedNames: ResizeArray<'T> option -> ResizeArray<ResolvedTypeReferenceDirectiveWithFailedLookupLocations>
+        [<AllowNullLiteral>]
+        [<Interface>]
+        type ResolveTypeReferenceDirectiveReferences =
+            [<Emit("$0($1...)")>]
+            abstract member Invoke<'T>: typeDirectiveReferences: ResizeArray<'T> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * containingSourceFile: SourceFile option * reusedNames: ResizeArray<'T> option -> ReadonlyArray<ResolvedTypeReferenceDirectiveWithFailedLookupLocations>
 
     module SolutionBuilderHostBase =
 
@@ -26939,8 +26945,11 @@ module Ts =
         type ResolveModuleNameLiterals =
             delegate of moduleLiterals: ResizeArray<StringLiteralLike> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * containingSourceFile: SourceFile * reusedNames: ResizeArray<StringLiteralLike> option -> ResizeArray<ResolvedModuleWithFailedLookupLocations>
 
-        type ResolveTypeReferenceDirectiveReferences<'T> =
-            delegate of typeDirectiveReferences: ResizeArray<'T> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * containingSourceFile: SourceFile option * reusedNames: ResizeArray<'T> option -> ResizeArray<ResolvedTypeReferenceDirectiveWithFailedLookupLocations>
+        [<AllowNullLiteral>]
+        [<Interface>]
+        type ResolveTypeReferenceDirectiveReferences =
+            [<Emit("$0($1...)")>]
+            abstract member Invoke<'T>: typeDirectiveReferences: ResizeArray<'T> * containingFile: string * redirectedReference: ResolvedProjectReference option * options: CompilerOptions * containingSourceFile: SourceFile option * reusedNames: ResizeArray<'T> option -> ReadonlyArray<ResolvedTypeReferenceDirectiveWithFailedLookupLocations>
 
         type WriteFile =
             delegate of fileName: string * content: string -> unit

@@ -575,6 +575,69 @@ and GlueReExport =
 
 module GlueModifiers =
 
+    let callableType (signatures: GlueCallSignature list) : GlueType =
+        GlueType.TypeLiteral
+            {
+                Members = signatures |> List.map GlueMember.CallSignature
+                Id = None
+            }
+
+    let private callSignatures (glueMember: GlueMember) : GlueCallSignature list option =
+        match glueMember with
+        | GlueMember.Property {
+                                  IsOptional = true
+                                  Accessor = GlueAccessor.ReadOnly
+                                  Type = GlueType.FunctionType functionType
+                              } ->
+            Some
+                [
+                    {
+                        TypeParameters =
+                            functionType.TypeParameters
+                            |> List.filter (fun typeParameter ->
+                                List.contains typeParameter.Name functionType.OwnTypeParameterNames
+                            )
+                        Parameters = functionType.Parameters
+                        Type = functionType.Type
+                    }
+                ]
+        | GlueMember.Property {
+                                  IsOptional = true
+                                  Accessor = GlueAccessor.ReadOnly
+                                  Type = GlueType.TypeLiteral { Members = members; Id = None }
+                              } ->
+            let signatures =
+                members
+                |> List.choose (
+                    function
+                    | GlueMember.CallSignature signature -> Some signature
+                    | _ -> None
+                )
+
+            if signatures.Length = members.Length then
+                Some signatures
+            else
+                None
+        | _ -> None
+
+    /// `members` are read from the method declarations of one property
+    let mergeReadOnlyOverloads (members: GlueMember list) : GlueMember list =
+        match members with
+        | GlueMember.Property first :: _ :: _ ->
+            let signatures = members |> List.map callSignatures
+
+            if signatures |> List.forall Option.isSome then
+                [
+                    GlueMember.Property
+                        { first with
+                            Type =
+                                signatures |> List.collect (Option.defaultValue []) |> callableType
+                        }
+                ]
+            else
+                members
+        | _ -> members
+
     let apply
         (isOptional: bool)
         (accessor: GlueAccessor option)
@@ -595,14 +658,24 @@ module GlueModifiers =
                     Name = info.Name
                     Documentation = info.Documentation
                     Type =
-                        GlueType.FunctionType
-                            {
-                                Documentation = info.Documentation
-                                Type = info.Type
-                                TypeParameters = info.TypeParameters
-                                OwnTypeParameterNames = info.TypeParameters |> List.map _.Name
-                                Parameters = info.Parameters
-                            }
+                        if info.TypeParameters.IsEmpty then
+                            GlueType.FunctionType
+                                {
+                                    Documentation = info.Documentation
+                                    Type = info.Type
+                                    TypeParameters = []
+                                    OwnTypeParameterNames = []
+                                    Parameters = info.Parameters
+                                }
+                        else
+                            callableType
+                                [
+                                    {
+                                        TypeParameters = info.TypeParameters
+                                        Parameters = info.Parameters
+                                        Type = info.Type
+                                    }
+                                ]
                     IsOptional = true
                     IsStatic = false
                     Accessor = GlueAccessor.ReadOnly

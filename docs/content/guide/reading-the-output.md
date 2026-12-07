@@ -162,7 +162,35 @@ An optional method is a property of an optional function. This applies to an int
 abstract member close: (unit -> unit) option with get, set
 ```
 
-An optional method with overloads keeps its first signature. A type parameter of an optional method is `obj`.
+An optional method with overloads, or with type parameters of its own, is a property of an optional callable interface. The interface has one `Invoke` per overload:
+
+```ts
+interface Emitter {
+    on?(event: "close", listener: () => void): void;
+    on?(event: "data", listener: (chunk: string) => void): void;
+    get?<T>(key: string): T;
+}
+```
+
+```fsharp
+type Emitter =
+    abstract member on: Emitter.On option with get, set
+    abstract member get: Emitter.Get option with get, set
+
+module Emitter =
+
+    type On =
+        [<Emit("$0($1...)")>]
+        abstract member Invoke: event: string * listener: (unit -> unit) -> unit
+        [<Emit("$0($1...)")>]
+        abstract member Invoke: event: string * listener: (string -> unit) -> unit
+
+    type Get =
+        [<Emit("$0($1...)")>]
+        abstract member Invoke<'T>: key: string -> 'T
+```
+
+You call it with `emitter.on.Value.Invoke("close", fun () -> ())`.
 
 ## Unions
 
