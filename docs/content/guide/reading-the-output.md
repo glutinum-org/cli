@@ -81,7 +81,7 @@ F# calls the overload of the argument type. Other arguments call the generic ove
 
 A tested type that comes after one of its base types is never taken, and it gets no overload.
 
-When the result is not a single interface, it is a type named after the type alias of the return type and the tested type, such as `MakeMatchersOfLocator`. The generic overload returns the `OfUnknown` type. The types are in a module named after the member, such as `Expect.Invoke`. A member of the result that is the same type alias, such as `not`, refers back to that type:
+When the result is not a single interface, it is a type in a module named after the type alias of the return type. The type is named after the type arguments of the alias, such as `MakeMatchers.OfLocator`. `void` and `{}` arguments are left out of the name. The generic overload returns the type of the constraint, `MakeMatchers.OfUnknown` without one. Signatures that return the same type arguments share the type. A member of the result that is the same type alias, such as `not`, refers back to that type:
 
 ```fsharp
 expect.Invoke(locator).not.toBeVisible ()
@@ -89,6 +89,8 @@ expect.Invoke(promise).resolves.not.toBe 0
 ```
 
 The parameter must be required and must not be a rest parameter.
+
+A member whose type arguments nest deeper than one level, such as `resolves.resolves` with `Promise<Promise<void>>`, keeps the type alias.
 
 A member copied by `Pick`, `Omit`, an intersection or a re-export has the same overloads.
 

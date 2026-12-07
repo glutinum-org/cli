@@ -889,9 +889,10 @@ let private transformIntersectionOfReferences
     | None, _, [], [], [] -> FSharpType.Object
     | None, _, bases, members, _ ->
         let scope =
-            match intersection.Name with
-            | Some name -> context.PushScope name
-            | None -> context
+            match intersection.Module, intersection.Name with
+            | Some moduleName, Some name -> context.Root.PushScope(moduleName).PushScope name
+            | _, Some name -> context.PushScope name
+            | _, None -> context
 
         let typeParameterNames =
             typeParameterNames (GlueType.IntersectionOfReferences intersection)

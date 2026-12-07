@@ -7,7 +7,9 @@ open Fable.Core.JsInterop
 open Glutinum.Converter.Reader.Utils
 open Glutinum.Converter.Reader.MemberTypes
 
-let private maxDepth = 2
+let private maxArgumentNesting = 1
+
+let private maxDepth = 8
 
 let private referencedName (node: Ts.TypeNode) =
     let node = removeParenthesizedType node
@@ -229,16 +231,128 @@ let private isInterfaceOrClass (typ: Ts.Type) =
         |> Option.bind Seq.tryHead
         |> Option.exists isInterfaceOrClassDeclaration)
 
+let private typeId (typ: Ts.Type) : int = typ?id
+
 type private Walk =
     {
         Root: string
-        Visiting: Set<string>
+        Visiting: Map<int, string>
         Depth: int
     }
 
-let private typeId (typ: Ts.Type) : int = typ?id
+let private typeArgumentsOf (checker: Ts.TypeChecker) (typ: Ts.Type) : Ts.Type list =
+    match typ.aliasTypeArguments with
+    | Some typeArguments -> Seq.toList typeArguments
+    | None ->
+        // ObjectFlags.Reference
+        if not (isNull typ?objectFlags) && (unbox<int> typ?objectFlags &&& 4) <> 0 then
+            checker.getTypeArguments (typ :?> Ts.TypeReference) |> Seq.toList
+        else
+            []
 
-let private instantiationKey (walk: Walk) (typ: Ts.Type) = $"{walk.Root}|{typeId typ}"
+let rec private typeNamePart (checker: Ts.TypeChecker) (typ: Ts.Type) : string =
+    let declaredName =
+        typ.aliasSymbol
+        |> Option.orElse (Option.ofObj typ.symbol)
+        |> Option.map _.name
+        |> Option.filter (fun name -> not (name.StartsWith "__"))
+
+    match declaredName, typ.flags with
+    | Some name, _ ->
+        String.capitalizeFirstLetter (Naming.sanitizeTypeName name)
+        + (typeArgumentsOf checker typ
+           |> List.map (typeNamePart checker)
+           |> String.concat "")
+    | None, HasTypeFlags Ts.TypeFlags.Void
+    | None, HasTypeFlags Ts.TypeFlags.Undefined -> ""
+    | None, HasTypeFlags Ts.TypeFlags.Any -> "Any"
+    | None, HasTypeFlags Ts.TypeFlags.Unknown -> "Unknown"
+    | None, HasTypeFlags Ts.TypeFlags.String -> "String"
+    | None, HasTypeFlags Ts.TypeFlags.Number -> "Number"
+    | None, HasTypeFlags Ts.TypeFlags.Boolean -> "Boolean"
+    | None, HasTypeFlags Ts.TypeFlags.Null -> "Null"
+    | None, HasTypeFlags Ts.TypeFlags.Never -> "Never"
+    | None, HasTypeFlags Ts.TypeFlags.Union -> "Union"
+    | None, HasTypeFlags Ts.TypeFlags.Intersection -> "Intersection"
+    | None, HasTypeFlags Ts.TypeFlags.Object ->
+        if
+            (checker.getPropertiesOfType typ).Count = 0
+            && (checker.getSignaturesOfType (typ, Ts.SignatureKind.Call)).Count = 0
+        then
+            ""
+        else
+            "Object"
+    | None, _ -> "Type"
+
+let rec private argumentNesting (checker: Ts.TypeChecker) (budget: int) (typ: Ts.Type) : int =
+    if budget = 0 then
+        0
+    else
+        match typeArgumentsOf checker typ, typ.flags with
+        | [], HasTypeFlags Ts.TypeFlags.Union
+        | [], HasTypeFlags Ts.TypeFlags.Intersection ->
+            (typ :?> Ts.UnionOrIntersectionType).types
+            |> Seq.map (argumentNesting checker (budget - 1))
+            |> Seq.fold max 0
+        | [], _ -> 0
+        | typeArguments, _ ->
+            1
+            + (typeArguments
+               |> List.map (argumentNesting checker (budget - 1))
+               |> List.fold max 0)
+
+// `resolves: MakeMatchers<Promise<R>, T>` is a new instantiation at every level
+let private isExpanded (checker: Ts.TypeChecker) (walk: Walk) (typ: Ts.Type) =
+    let nesting =
+        typ.aliasTypeArguments
+        |> Option.map Seq.toList
+        |> Option.defaultValue []
+        |> List.map (argumentNesting checker (maxArgumentNesting + 2))
+        |> List.fold max 0
+
+    nesting <= maxArgumentNesting && walk.Depth + 1 < maxDepth
+
+type private Identity =
+    {
+        Id: string
+        Name: string option
+        Module: string option
+    }
+
+let private identityOf
+    (checker: Ts.TypeChecker)
+    (walk: Walk)
+    (name: string option)
+    (typ: Ts.Type)
+    : Identity
+    =
+    match typ.aliasSymbol with
+    | Some aliasSymbol ->
+        let arguments =
+            typ.aliasTypeArguments
+            |> Option.map Seq.toList
+            |> Option.defaultValue []
+            |> List.map (typeNamePart checker)
+            |> String.concat ""
+
+        {
+            Id = $"instantiation:{typeId typ}"
+            Name =
+                Some(
+                    "Of"
+                    + (if arguments = "" then
+                           "Void"
+                       else
+                           arguments)
+                )
+            Module = Some aliasSymbol.name
+        }
+    | None ->
+        {
+            Id = $"{walk.Root}|{typeId typ}"
+            Name = name
+            Module = None
+        }
 
 type private ReadContext =
     {
@@ -278,11 +392,11 @@ and private readObject
     =
     let reader = context.Reader
     let checker = reader.checker
-    let id = instantiationKey walk typ
+    let identity = identityOf checker walk name typ
 
     let walk =
         { walk with
-            Visiting = walk.Visiting.Add id
+            Visiting = walk.Visiting.Add(typeId typ, identity.Id)
         }
 
     let parts =
@@ -332,22 +446,20 @@ and private readObject
 
             match read with
             | [ GlueMember.Property info ] when isSelf context.SelfAlias propertyType ->
-                let propertyId = instantiationKey walk propertyType
-
-                if walk.Visiting.Contains propertyId then
+                match walk.Visiting.TryFind(typeId propertyType) with
+                | Some visitingId ->
                     [
                         GlueMember.Property
                             { info with
-                                Type = GlueType.SpecializationReference propertyId
+                                Type = GlueType.SpecializationReference visitingId
                             }
                     ]
-                elif walk.Depth + 1 < maxDepth then
+                | None when isExpanded checker walk propertyType ->
                     let specialized =
                         readResolved context { walk with Depth = walk.Depth + 1 } None propertyType
 
                     [ GlueMember.Property { info with Type = specialized } ]
-                else
-                    read
+                | None -> read
             | read -> read
         )
 
@@ -355,8 +467,9 @@ and private readObject
     | [ single ], [] -> single
     | _ ->
         ({
-            Id = Some id
-            Name = name
+            Id = Some identity.Id
+            Name = identity.Name
+            Module = identity.Module
             References = references
             Members = members
         }
@@ -519,7 +632,7 @@ let private overloadsOf
             {
                 Root =
                     $"{declaration.getSourceFile().fileName}:{declaration.pos}:{typeId argumentType}"
-                Visiting = Set.empty
+                Visiting = Map.empty
                 Depth = 0
             }
 

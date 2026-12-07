@@ -8,11 +8,11 @@ open System
 [<Erase>]
 type Exports =
     [<Import("expect", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member expect (actual: A_.Page) : Exports.Expect.MOfPage = nativeOnly
+    static member expect (actual: A_.Page) : M.OfPage = nativeOnly
     [<Import("expect", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member expect (actual: B_.Page) : Exports.Expect.MOfPage_1 = nativeOnly
+    static member expect (actual: B_.Page) : M.OfPage_1 = nativeOnly
     [<Import("expect", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member expect<'T> (actual: 'T) : Exports.Expect.MOfUnknown = nativeOnly
+    static member expect<'T> (actual: 'T) : M.OfUnknown = nativeOnly
 
 module A_ =
 
@@ -52,27 +52,25 @@ type Generic =
 type M<'T> =
     abstract member not: M<'T> with get, set
 
-module Exports =
+module M =
 
-    module Expect =
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfPage =
+        inherit A_.PageAssertions
+        abstract member not: M.OfPage with get, set
 
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfPage =
-            inherit A_.PageAssertions
-            abstract member not: Exports.Expect.MOfPage with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfPage_1 =
+        inherit B_.PageAssertions
+        abstract member not: M.OfPage_1 with get, set
 
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfPage_1 =
-            inherit B_.PageAssertions
-            abstract member not: Exports.Expect.MOfPage_1 with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfUnknown =
-            inherit Generic
-            abstract member not: Exports.Expect.MOfUnknown with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfUnknown =
+        inherit Generic
+        abstract member not: M.OfUnknown with get, set
 
 (***)
 #r "nuget: Fable.Core"

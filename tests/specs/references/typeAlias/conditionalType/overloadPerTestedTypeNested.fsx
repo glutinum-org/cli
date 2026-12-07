@@ -53,303 +53,89 @@ type MakeMatchers<'R, 'T, 'Ext> =
 [<Interface>]
 type Expect<'Ext> =
     [<Emit("$0($1...)")>]
-    abstract member Invoke: actual: Page * ?message: string -> Expect.Invoke.MakeMatchersOfPage
+    abstract member Invoke: actual: Page * ?message: string -> MakeMatchers.OfPage
     [<Emit("$0($1...)")>]
-    abstract member Invoke: actual: Locator * ?message: string -> Expect.Invoke.MakeMatchersOfLocator
+    abstract member Invoke: actual: Locator * ?message: string -> MakeMatchers.OfLocator
     [<Emit("$0($1...)")>]
-    abstract member Invoke<'T>: actual: 'T * ?message: string -> Expect.Invoke.MakeMatchersOfUnknown
-    abstract member soft: actual: Page * ?message: string -> Expect.Soft.MakeMatchersOfPage
-    abstract member soft: actual: Locator * ?message: string -> Expect.Soft.MakeMatchersOfLocator
-    abstract member soft<'T>: actual: 'T * ?message: string -> Expect.Soft.MakeMatchersOfUnknown
-    abstract member poll: actual: Page * ?message: string -> Expect.Poll.MakeMatchersOfPage
-    abstract member poll: actual: Locator * ?message: string -> Expect.Poll.MakeMatchersOfLocator
-    abstract member poll<'T>: actual: 'T * ?message: string -> Expect.Poll.MakeMatchersOfUnknown
+    abstract member Invoke<'T>: actual: 'T * ?message: string -> MakeMatchers.OfUnknown
+    abstract member soft: actual: Page * ?message: string -> MakeMatchers.OfPage
+    abstract member soft: actual: Locator * ?message: string -> MakeMatchers.OfLocator
+    abstract member soft<'T>: actual: 'T * ?message: string -> MakeMatchers.OfUnknown
+    abstract member poll: actual: Page * ?message: string -> MakeMatchers.OfPromisePage
+    abstract member poll: actual: Locator * ?message: string -> MakeMatchers.OfPromiseLocator
+    abstract member poll<'T>: actual: 'T * ?message: string -> MakeMatchers.OfPromiseUnknown
 
 [<AllowNullLiteral>]
 [<Interface>]
 type Other =
-    abstract member expect: actual: Page -> Other.Expect.MakeMatchersOfPage
-    abstract member expect: actual: Locator -> Other.Expect.MakeMatchersOfLocator
-    abstract member expect<'T>: actual: 'T -> Other.Expect.MakeMatchersOfUnknown
+    abstract member expect: actual: Page -> MakeMatchers.OfPage
+    abstract member expect: actual: Locator -> MakeMatchers.OfLocator
+    abstract member expect<'T>: actual: 'T -> MakeMatchers.OfUnknown
 
 type Expect =
     Expect<obj>
 
-module Expect =
+module MakeMatchers =
 
-    module Invoke =
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfPage =
+        inherit PageAssertions
+        abstract member not: MakeMatchers.OfPage with get, set
+        abstract member resolves: MakeMatchers.OfPromisePage with get, set
+        abstract member rejects: MakeMatchers<JS.Promise<unit>, obj, obj> with get, set
+        abstract member extra: obj with get, set
+        abstract member count: float with get, set
 
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeMatchersOfPage =
-            inherit PageAssertions
-            abstract member not: Expect.Invoke.MakeMatchersOfPage with get, set
-            abstract member resolves: Expect.Invoke.MakeMatchersOfPage.Resolves with get, set
-            abstract member rejects: MakeMatchers<JS.Promise<unit>, obj, obj> with get, set
-            abstract member extra: obj with get, set
-            abstract member count: float with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfPromisePage =
+        inherit PageAssertions
+        abstract member not: MakeMatchers.OfPromisePage with get, set
+        abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<unit>>, Page, obj> with get, set
+        abstract member rejects: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
+        abstract member extra: obj with get, set
+        abstract member count: float with get, set
 
-        module MakeMatchersOfPage =
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfLocator =
+        inherit LocatorAssertions
+        abstract member not: MakeMatchers.OfLocator with get, set
+        abstract member resolves: MakeMatchers.OfPromiseLocator with get, set
+        abstract member rejects: MakeMatchers<JS.Promise<unit>, obj, obj> with get, set
+        abstract member extra: obj with get, set
+        abstract member count: float with get, set
 
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type Resolves =
-                inherit PageAssertions
-                abstract member not: Expect.Invoke.MakeMatchersOfPage.Resolves with get, set
-                abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<unit>>, Page, obj> with get, set
-                abstract member rejects: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
-                abstract member extra: obj with get, set
-                abstract member count: float with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfPromiseLocator =
+        inherit LocatorAssertions
+        abstract member not: MakeMatchers.OfPromiseLocator with get, set
+        abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<unit>>, Locator, obj> with get, set
+        abstract member rejects: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
+        abstract member extra: obj with get, set
+        abstract member count: float with get, set
 
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeMatchersOfLocator =
-            inherit LocatorAssertions
-            abstract member not: Expect.Invoke.MakeMatchersOfLocator with get, set
-            abstract member resolves: Expect.Invoke.MakeMatchersOfLocator.Resolves with get, set
-            abstract member rejects: MakeMatchers<JS.Promise<unit>, obj, obj> with get, set
-            abstract member extra: obj with get, set
-            abstract member count: float with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfUnknown =
+        inherit GenericAssertions<unit>
+        abstract member not: MakeMatchers.OfUnknown with get, set
+        abstract member resolves: MakeMatchers.OfPromiseUnknown with get, set
+        abstract member rejects: MakeMatchers<JS.Promise<unit>, obj, obj> with get, set
+        abstract member extra: obj with get, set
+        abstract member count: float with get, set
 
-        module MakeMatchersOfLocator =
-
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type Resolves =
-                inherit LocatorAssertions
-                abstract member not: Expect.Invoke.MakeMatchersOfLocator.Resolves with get, set
-                abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<unit>>, Locator, obj> with get, set
-                abstract member rejects: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
-                abstract member extra: obj with get, set
-                abstract member count: float with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeMatchersOfUnknown =
-            inherit GenericAssertions<unit>
-            abstract member not: Expect.Invoke.MakeMatchersOfUnknown with get, set
-            abstract member resolves: Expect.Invoke.MakeMatchersOfUnknown.Resolves with get, set
-            abstract member rejects: MakeMatchers<JS.Promise<unit>, obj, obj> with get, set
-            abstract member extra: obj with get, set
-            abstract member count: float with get, set
-
-        module MakeMatchersOfUnknown =
-
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type Resolves =
-                inherit GenericAssertions<JS.Promise<unit>>
-                abstract member not: Expect.Invoke.MakeMatchersOfUnknown.Resolves with get, set
-                abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
-                abstract member rejects: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
-                abstract member extra: obj with get, set
-                abstract member count: float with get, set
-
-    module Soft =
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeMatchersOfPage =
-            inherit PageAssertions
-            abstract member not: Expect.Soft.MakeMatchersOfPage with get, set
-            abstract member resolves: Expect.Soft.MakeMatchersOfPage.Resolves with get, set
-            abstract member rejects: MakeMatchers<JS.Promise<unit>, obj, obj> with get, set
-            abstract member extra: obj with get, set
-            abstract member count: float with get, set
-
-        module MakeMatchersOfPage =
-
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type Resolves =
-                inherit PageAssertions
-                abstract member not: Expect.Soft.MakeMatchersOfPage.Resolves with get, set
-                abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<unit>>, Page, obj> with get, set
-                abstract member rejects: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
-                abstract member extra: obj with get, set
-                abstract member count: float with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeMatchersOfLocator =
-            inherit LocatorAssertions
-            abstract member not: Expect.Soft.MakeMatchersOfLocator with get, set
-            abstract member resolves: Expect.Soft.MakeMatchersOfLocator.Resolves with get, set
-            abstract member rejects: MakeMatchers<JS.Promise<unit>, obj, obj> with get, set
-            abstract member extra: obj with get, set
-            abstract member count: float with get, set
-
-        module MakeMatchersOfLocator =
-
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type Resolves =
-                inherit LocatorAssertions
-                abstract member not: Expect.Soft.MakeMatchersOfLocator.Resolves with get, set
-                abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<unit>>, Locator, obj> with get, set
-                abstract member rejects: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
-                abstract member extra: obj with get, set
-                abstract member count: float with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeMatchersOfUnknown =
-            inherit GenericAssertions<unit>
-            abstract member not: Expect.Soft.MakeMatchersOfUnknown with get, set
-            abstract member resolves: Expect.Soft.MakeMatchersOfUnknown.Resolves with get, set
-            abstract member rejects: MakeMatchers<JS.Promise<unit>, obj, obj> with get, set
-            abstract member extra: obj with get, set
-            abstract member count: float with get, set
-
-        module MakeMatchersOfUnknown =
-
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type Resolves =
-                inherit GenericAssertions<JS.Promise<unit>>
-                abstract member not: Expect.Soft.MakeMatchersOfUnknown.Resolves with get, set
-                abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
-                abstract member rejects: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
-                abstract member extra: obj with get, set
-                abstract member count: float with get, set
-
-    module Poll =
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeMatchersOfPage =
-            inherit PageAssertions
-            abstract member not: Expect.Poll.MakeMatchersOfPage with get, set
-            abstract member resolves: Expect.Poll.MakeMatchersOfPage.Resolves with get, set
-            abstract member rejects: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
-            abstract member extra: obj with get, set
-            abstract member count: float with get, set
-
-        module MakeMatchersOfPage =
-
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type Resolves =
-                inherit PageAssertions
-                abstract member not: Expect.Poll.MakeMatchersOfPage.Resolves with get, set
-                abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<JS.Promise<unit>>>, Page, obj> with get, set
-                abstract member rejects: MakeMatchers<JS.Promise<JS.Promise<JS.Promise<unit>>>, obj, obj> with get, set
-                abstract member extra: obj with get, set
-                abstract member count: float with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeMatchersOfLocator =
-            inherit LocatorAssertions
-            abstract member not: Expect.Poll.MakeMatchersOfLocator with get, set
-            abstract member resolves: Expect.Poll.MakeMatchersOfLocator.Resolves with get, set
-            abstract member rejects: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
-            abstract member extra: obj with get, set
-            abstract member count: float with get, set
-
-        module MakeMatchersOfLocator =
-
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type Resolves =
-                inherit LocatorAssertions
-                abstract member not: Expect.Poll.MakeMatchersOfLocator.Resolves with get, set
-                abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<JS.Promise<unit>>>, Locator, obj> with get, set
-                abstract member rejects: MakeMatchers<JS.Promise<JS.Promise<JS.Promise<unit>>>, obj, obj> with get, set
-                abstract member extra: obj with get, set
-                abstract member count: float with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeMatchersOfUnknown =
-            inherit GenericAssertions<JS.Promise<unit>>
-            abstract member not: Expect.Poll.MakeMatchersOfUnknown with get, set
-            abstract member resolves: Expect.Poll.MakeMatchersOfUnknown.Resolves with get, set
-            abstract member rejects: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
-            abstract member extra: obj with get, set
-            abstract member count: float with get, set
-
-        module MakeMatchersOfUnknown =
-
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type Resolves =
-                inherit GenericAssertions<JS.Promise<JS.Promise<unit>>>
-                abstract member not: Expect.Poll.MakeMatchersOfUnknown.Resolves with get, set
-                abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<JS.Promise<unit>>>, obj, obj> with get, set
-                abstract member rejects: MakeMatchers<JS.Promise<JS.Promise<JS.Promise<unit>>>, obj, obj> with get, set
-                abstract member extra: obj with get, set
-                abstract member count: float with get, set
-
-module Other =
-
-    module Expect =
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeMatchersOfPage =
-            inherit PageAssertions
-            abstract member not: Other.Expect.MakeMatchersOfPage with get, set
-            abstract member resolves: Other.Expect.MakeMatchersOfPage.Resolves with get, set
-            abstract member rejects: MakeMatchers<JS.Promise<unit>, obj, obj> with get, set
-            abstract member extra: obj with get, set
-            abstract member count: float with get, set
-
-        module MakeMatchersOfPage =
-
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type Resolves =
-                inherit PageAssertions
-                abstract member not: Other.Expect.MakeMatchersOfPage.Resolves with get, set
-                abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<unit>>, Page, obj> with get, set
-                abstract member rejects: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
-                abstract member extra: obj with get, set
-                abstract member count: float with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeMatchersOfLocator =
-            inherit LocatorAssertions
-            abstract member not: Other.Expect.MakeMatchersOfLocator with get, set
-            abstract member resolves: Other.Expect.MakeMatchersOfLocator.Resolves with get, set
-            abstract member rejects: MakeMatchers<JS.Promise<unit>, obj, obj> with get, set
-            abstract member extra: obj with get, set
-            abstract member count: float with get, set
-
-        module MakeMatchersOfLocator =
-
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type Resolves =
-                inherit LocatorAssertions
-                abstract member not: Other.Expect.MakeMatchersOfLocator.Resolves with get, set
-                abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<unit>>, Locator, obj> with get, set
-                abstract member rejects: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
-                abstract member extra: obj with get, set
-                abstract member count: float with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeMatchersOfUnknown =
-            inherit GenericAssertions<unit>
-            abstract member not: Other.Expect.MakeMatchersOfUnknown with get, set
-            abstract member resolves: Other.Expect.MakeMatchersOfUnknown.Resolves with get, set
-            abstract member rejects: MakeMatchers<JS.Promise<unit>, obj, obj> with get, set
-            abstract member extra: obj with get, set
-            abstract member count: float with get, set
-
-        module MakeMatchersOfUnknown =
-
-            [<AllowNullLiteral>]
-            [<Interface>]
-            type Resolves =
-                inherit GenericAssertions<JS.Promise<unit>>
-                abstract member not: Other.Expect.MakeMatchersOfUnknown.Resolves with get, set
-                abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
-                abstract member rejects: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
-                abstract member extra: obj with get, set
-                abstract member count: float with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfPromiseUnknown =
+        inherit GenericAssertions<JS.Promise<unit>>
+        abstract member not: MakeMatchers.OfPromiseUnknown with get, set
+        abstract member resolves: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
+        abstract member rejects: MakeMatchers<JS.Promise<JS.Promise<unit>>, obj, obj> with get, set
+        abstract member extra: obj with get, set
+        abstract member count: float with get, set
 
 (***)
 #r "nuget: Fable.Core"

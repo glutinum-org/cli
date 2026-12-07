@@ -55,36 +55,34 @@ type MakeMatchers<'R, 'T, 'ExtendedMatchers> =
 type Expect<'ExtendedMatchers> =
     abstract member any: sample: obj -> obj
     [<Emit("$0($1...)")>]
-    abstract member Invoke: actual: Page * ?message: string -> Expect.Invoke.MakeMatchersOfPage
+    abstract member Invoke: actual: Page * ?message: string -> MakeMatchers.OfPage
     [<Emit("$0($1...)")>]
-    abstract member Invoke: actual: Locator * ?message: string -> Expect.Invoke.MakeMatchersOfLocator
+    abstract member Invoke: actual: Locator * ?message: string -> MakeMatchers.OfLocator
     [<Emit("$0($1...)")>]
-    abstract member Invoke<'T>: actual: 'T * ?message: string -> Expect.Invoke.MakeMatchersOfUnknown
+    abstract member Invoke<'T>: actual: 'T * ?message: string -> MakeMatchers.OfUnknown
 
 type Expect =
     Expect<obj>
 
-module Expect =
+module MakeMatchers =
 
-    module Invoke =
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfPage =
+        inherit PageAssertions
+        abstract member not: MakeMatchers.OfPage with get, set
 
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeMatchersOfPage =
-            inherit PageAssertions
-            abstract member not: Expect.Invoke.MakeMatchersOfPage with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfLocator =
+        inherit LocatorAssertions
+        abstract member not: MakeMatchers.OfLocator with get, set
 
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeMatchersOfLocator =
-            inherit LocatorAssertions
-            abstract member not: Expect.Invoke.MakeMatchersOfLocator with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeMatchersOfUnknown =
-            inherit GenericAssertions<unit>
-            abstract member not: Expect.Invoke.MakeMatchersOfUnknown with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfUnknown =
+        inherit GenericAssertions<unit>
+        abstract member not: MakeMatchers.OfUnknown with get, set
 
 (***)
 #r "nuget: Fable.Core"

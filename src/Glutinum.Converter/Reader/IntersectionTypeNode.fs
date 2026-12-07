@@ -261,6 +261,7 @@ let private readIntersectionConstituents
                 {
                     Id = None
                     Name = None
+                    Module = None
                     References = inheritable
                     Members = literalMembers
                 }

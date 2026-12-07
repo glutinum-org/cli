@@ -29,28 +29,26 @@ type M<'T> =
 [<AllowNullLiteral>]
 [<Interface>]
 type E =
-    abstract member expect: actual: Page -> E.Expect.MOfPage
-    abstract member expect<'T>: actual: 'T -> E.Expect.MOfUnknown
-    abstract member expect: actual: Page * flag: bool -> E.Expect.MOfPage
-    abstract member expect: actual: Page * flag: string -> E.Expect.MOfPage
-    abstract member expect<'T>: actual: 'T * flag: bool -> E.Expect.MOfUnknown
-    abstract member expect<'T>: actual: 'T * flag: string -> E.Expect.MOfUnknown
+    abstract member expect: actual: Page -> M.OfPage
+    abstract member expect<'T>: actual: 'T -> M.OfUnknown
+    abstract member expect: actual: Page * flag: bool -> M.OfPage
+    abstract member expect: actual: Page * flag: string -> M.OfPage
+    abstract member expect<'T>: actual: 'T * flag: bool -> M.OfUnknown
+    abstract member expect<'T>: actual: 'T * flag: string -> M.OfUnknown
 
-module E =
+module M =
 
-    module Expect =
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfPage =
+        inherit A1
+        abstract member extra: float with get, set
 
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfPage =
-            inherit A1
-            abstract member extra: float with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfUnknown =
-            inherit Generic
-            abstract member extra: float with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfUnknown =
+        inherit Generic
+        abstract member extra: float with get, set
 
 (***)
 #r "nuget: Fable.Core"

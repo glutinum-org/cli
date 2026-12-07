@@ -510,6 +510,7 @@ type GlueASTViewer =
                 [
                     ASTViewer.renderKeyValueOption "Id" id intersection.Id
                     ASTViewer.renderKeyValueOption "Name" id intersection.Name
+                    ASTViewer.renderKeyValueOption "Module" id intersection.Module
                     intersection.References
                     |> List.map GlueASTViewer.GlueType
                     |> ASTViewer.renderNode "References"

@@ -368,6 +368,9 @@ type GlueIntersectionOfReferences =
     {
         Id: string option
         Name: string option
+        /// The module beside the type alias the type is an instantiation of, the type is
+        /// declared there instead of in the scope reaching it
+        Module: string option
         References: GlueType list
         Members: GlueMember list
     }

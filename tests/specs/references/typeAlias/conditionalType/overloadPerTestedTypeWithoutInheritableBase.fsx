@@ -8,13 +8,13 @@ open System
 [<Erase>]
 type Exports =
     [<Import("expect", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member expect (actual: Page) : Exports.Expect.MOfPage = nativeOnly
+    static member expect (actual: Page) : M.OfPage = nativeOnly
     [<Import("expect", "REPLACE_ME_WITH_MODULE_NAME")>]
     static member expect (actual: Locator) : MyError = nativeOnly
     [<Import("expect", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member expect (actual: Other) : Exports.Expect.MOfOther = nativeOnly
+    static member expect (actual: Other) : M.OfOther = nativeOnly
     [<Import("expect", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member expect<'T> (actual: 'T) : Exports.Expect.MOfUnknown = nativeOnly
+    static member expect<'T> (actual: 'T) : M.OfUnknown = nativeOnly
     [<Import("MyError", "REPLACE_ME_WITH_MODULE_NAME"); EmitConstructor>]
     static member MyError () : MyError = nativeOnly
     [<Import("Klass", "REPLACE_ME_WITH_MODULE_NAME"); EmitConstructor>]
@@ -55,27 +55,25 @@ type Klass =
 type M<'T> =
     abstract member not: M<'T> with get, set
 
-module Exports =
+module M =
 
-    module Expect =
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfPage =
+        inherit JS.Promise<unit>
+        abstract member not: M.OfPage with get, set
 
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfPage =
-            inherit JS.Promise<unit>
-            abstract member not: Exports.Expect.MOfPage with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfOther =
+        inherit Klass
+        abstract member not: M.OfOther with get, set
 
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfOther =
-            inherit Klass
-            abstract member not: Exports.Expect.MOfOther with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfUnknown =
-            inherit JS.Map<string, float>
-            abstract member not: Exports.Expect.MOfUnknown with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfUnknown =
+        inherit JS.Map<string, float>
+        abstract member not: M.OfUnknown with get, set
 
 (***)
 #r "nuget: Fable.Core"

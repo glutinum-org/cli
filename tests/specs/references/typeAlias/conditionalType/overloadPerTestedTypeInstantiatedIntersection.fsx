@@ -43,11 +43,11 @@ type Make<'T, 'Ext> =
 [<Interface>]
 type Expect<'Ext> =
     [<Emit("$0($1...)")>]
-    abstract member Invoke: actual: Page -> Expect.Invoke.MakeOfPage
+    abstract member Invoke: actual: Page -> Make.OfPage
     [<Emit("$0($1...)")>]
-    abstract member Invoke: actual: Locator -> Expect.Invoke.MakeOfLocator
+    abstract member Invoke: actual: Locator -> Make.OfLocator
     [<Emit("$0($1...)")>]
-    abstract member Invoke<'T>: actual: 'T -> Expect.Invoke.MakeOfUnknown
+    abstract member Invoke<'T>: actual: 'T -> Make.OfUnknown
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -61,11 +61,11 @@ type Mine =
 type MyExpect =
     abstract member extra: string with get, set
     [<Emit("$0($1...)")>]
-    abstract member Invoke: actual: Page -> MyExpect.Invoke.MakeOfPage
+    abstract member Invoke: actual: Page -> Make.OfPageMine
     [<Emit("$0($1...)")>]
-    abstract member Invoke: actual: Locator -> MyExpect.Invoke.MakeOfLocator
+    abstract member Invoke: actual: Locator -> Make.OfLocatorMine
     [<Emit("$0($1...)")>]
-    abstract member Invoke<'T>: actual: 'T -> MyExpect.Invoke.MakeOfUnknown
+    abstract member Invoke<'T>: actual: 'T -> Make.OfUnknownMine
 
 type Indirect<'X> =
     Expect<'X>
@@ -80,49 +80,43 @@ type MyIndirect =
 type Expect =
     Expect<obj>
 
-module Expect =
+module Make =
 
-    module Invoke =
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfPage =
+        inherit PageAssertions
+        abstract member ext: obj with get, set
 
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeOfPage =
-            inherit PageAssertions
-            abstract member ext: obj with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfLocator =
+        inherit LocatorAssertions
+        abstract member ext: obj with get, set
 
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeOfLocator =
-            inherit LocatorAssertions
-            abstract member ext: obj with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfUnknown =
+        inherit GenericAssertions
+        abstract member ext: obj with get, set
 
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeOfUnknown =
-            inherit GenericAssertions
-            abstract member ext: obj with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfPageMine =
+        inherit PageAssertions
+        abstract member ext: Mine with get, set
 
-module MyExpect =
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfLocatorMine =
+        inherit LocatorAssertions
+        abstract member ext: Mine with get, set
 
-    module Invoke =
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeOfPage =
-            inherit PageAssertions
-            abstract member ext: Mine with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeOfLocator =
-            inherit LocatorAssertions
-            abstract member ext: Mine with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MakeOfUnknown =
-            inherit GenericAssertions
-            abstract member ext: Mine with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfUnknownMine =
+        inherit GenericAssertions
+        abstract member ext: Mine with get, set
 
 (***)
 #r "nuget: Fable.Core"

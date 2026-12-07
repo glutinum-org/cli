@@ -8,29 +8,29 @@ open System
 [<Erase>]
 type Exports =
     [<Import("a", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member a (actual: Page) : Exports.A.MOfPage = nativeOnly
+    static member a (actual: Page) : M.OfPage = nativeOnly
     [<Import("a", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member a (actual: page) : Exports.A.MOfPage_1 = nativeOnly
+    static member a (actual: page) : M.OfPage_1 = nativeOnly
     [<Import("a", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member a (actual: U2<string, float>) : Exports.A.MOfUnknown = nativeOnly
+    static member a (actual: U2<string, float>) : M.OfUnion = nativeOnly
     [<Import("b", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member b (actual: Page) : Exports.B.MOfPage = nativeOnly
+    static member b (actual: Page) : M.OfPage = nativeOnly
     [<Import("b", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member b (actual: page) : Exports.B.MOfPage_1 = nativeOnly
+    static member b (actual: page) : M.OfPage_1 = nativeOnly
     [<Import("b", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member b<'T> (actual: 'T) : Exports.B.MOfUnknown = nativeOnly
+    static member b<'T> (actual: 'T) : M.OfObject = nativeOnly
     [<Import("c", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member c (actual: Page) : Exports.C.MOfPage = nativeOnly
+    static member c (actual: Page) : M.OfPage = nativeOnly
     [<Import("c", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member c (actual: page) : Exports.C.MOfPage_1 = nativeOnly
+    static member c (actual: page) : M.OfPage_1 = nativeOnly
     [<Import("c", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member c<'T> (actual: 'T) : Exports.C.MOfArray = nativeOnly
+    static member c<'T> (actual: 'T) : M.OfArrayPage = nativeOnly
     [<Import("d", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member d (actual: Page) : Exports.D.MOfPage = nativeOnly
+    static member d (actual: Page) : M.OfPage = nativeOnly
     [<Import("d", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member d (actual: page) : Exports.D.MOfPage_1 = nativeOnly
+    static member d (actual: page) : M.OfPage_1 = nativeOnly
     [<Import("d", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member d<'T> (actual: 'T) : Exports.D.MOfRecord = nativeOnly
+    static member d<'T> (actual: 'T) : M.OfRecordStringPage = nativeOnly
 
 [<AllowNullLiteral>]
 [<Interface>]
@@ -57,87 +57,43 @@ type GenericAssertions =
 type M<'T> =
     abstract member not: M<'T> with get, set
 
-module Exports =
+module M =
 
-    module A =
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfPage =
+        inherit PageAssertions
+        abstract member not: M.OfPage with get, set
 
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfPage =
-            inherit PageAssertions
-            abstract member not: Exports.A.MOfPage with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfPage_1 =
+        inherit PageAssertions
+        abstract member not: M.OfPage_1 with get, set
 
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfPage_1 =
-            inherit PageAssertions
-            abstract member not: Exports.A.MOfPage_1 with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfUnion =
+        inherit GenericAssertions
+        abstract member not: M.OfUnion with get, set
 
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfUnknown =
-            inherit GenericAssertions
-            abstract member not: Exports.A.MOfUnknown with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfObject =
+        inherit GenericAssertions
+        abstract member not: M.OfObject with get, set
 
-    module B =
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfArrayPage =
+        inherit GenericAssertions
+        abstract member not: M.OfArrayPage with get, set
 
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfPage =
-            inherit PageAssertions
-            abstract member not: Exports.B.MOfPage with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfPage_1 =
-            inherit PageAssertions
-            abstract member not: Exports.B.MOfPage_1 with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfUnknown =
-            inherit GenericAssertions
-            abstract member not: Exports.B.MOfUnknown with get, set
-
-    module C =
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfPage =
-            inherit PageAssertions
-            abstract member not: Exports.C.MOfPage with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfPage_1 =
-            inherit PageAssertions
-            abstract member not: Exports.C.MOfPage_1 with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfArray =
-            inherit GenericAssertions
-            abstract member not: Exports.C.MOfArray with get, set
-
-    module D =
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfPage =
-            inherit PageAssertions
-            abstract member not: Exports.D.MOfPage with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfPage_1 =
-            inherit PageAssertions
-            abstract member not: Exports.D.MOfPage_1 with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfRecord =
-            inherit GenericAssertions
-            abstract member not: Exports.D.MOfRecord with get, set
+    [<AllowNullLiteral>]
+    [<Interface>]
+    type OfRecordStringPage =
+        inherit GenericAssertions
+        abstract member not: M.OfRecordStringPage with get, set
 
 (***)
 #r "nuget: Fable.Core"
