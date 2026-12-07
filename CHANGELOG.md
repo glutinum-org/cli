@@ -1,5 +1,5 @@
 ---
-last_commit_released: 695e2062b08988a7ae43013aea3e34fb863dd56f
+last_commit_released: da1032000dabd907a1e9c97e7fdd5fa822d18f4a
 name: Glutinum.Converter.CLI
 exclude:
   - src/Glutinum.Types/
@@ -17,6 +17,14 @@ updaters:
 All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## 1.0.0-beta.18 - 2026-12-07
+
+### 🐞 Bug Fixes
+
+* Rename only the union cases that shadow an enum ([da10320](https://github.com/glutinum-org/cli/commit/da1032000dabd907a1e9c97e7fdd5fa822d18f4a))
+
+<strong><small>[View changes on Github](https://github.com/glutinum-org/cli/compare/695e2062b08988a7ae43013aea3e34fb863dd56f..da1032000dabd907a1e9c97e7fdd5fa822d18f4a)</small></strong>
 
 ## 1.0.0-beta.17 - 2026-12-04
 
