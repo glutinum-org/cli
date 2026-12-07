@@ -10,7 +10,7 @@ type Exports =
     [<Import("expect", "REPLACE_ME_WITH_MODULE_NAME")>]
     static member expect (actual: Page) : Exports.Expect.MOfPage = nativeOnly
     [<Import("expect", "REPLACE_ME_WITH_MODULE_NAME")>]
-    static member expect (actual: Locator) : Exports.Expect.MOfLocator = nativeOnly
+    static member expect (actual: Locator) : MyError = nativeOnly
     [<Import("expect", "REPLACE_ME_WITH_MODULE_NAME")>]
     static member expect (actual: Other) : Exports.Expect.MOfOther = nativeOnly
     [<Import("expect", "REPLACE_ME_WITH_MODULE_NAME")>]
@@ -62,12 +62,8 @@ module Exports =
         [<AllowNullLiteral>]
         [<Interface>]
         type MOfPage =
+            inherit JS.Promise<unit>
             abstract member not: Exports.Expect.MOfPage with get, set
-
-        [<AllowNullLiteral>]
-        [<Interface>]
-        type MOfLocator =
-            abstract member not: Exports.Expect.MOfLocator with get, set
 
         [<AllowNullLiteral>]
         [<Interface>]
@@ -78,6 +74,7 @@ module Exports =
         [<AllowNullLiteral>]
         [<Interface>]
         type MOfUnknown =
+            inherit JS.Map<string, float>
             abstract member not: Exports.Expect.MOfUnknown with get, set
 
 (***)

@@ -387,6 +387,10 @@ module private UtilityType =
         | GlueUtilityType.Readonly readonlyInfo ->
             UtilityType.transformReadOnlyInline context readonlyInfo
 
+// Standard library types Fable.Core declares as interfaces
+let private fableCoreInterfaces =
+    set [ "Promise"; "Map"; "Set"; "WeakMap"; "ArrayBuffer" ]
+
 /// An F# interface can only inherit another interface
 let private inheritableBases (context: TransformContext) (references: GlueType list) =
     references
@@ -394,6 +398,7 @@ let private inheritableBases (context: TransformContext) (references: GlueType l
         function
         | GlueType.TypeReference reference ->
             Conditionals.isInterfaceDeclaration context.State.Conditionals reference.FullName
+            || (reference.IsStandardLibrary && fableCoreInterfaces.Contains reference.Name)
         | _ -> false
     )
 
@@ -880,9 +885,8 @@ let private transformIntersectionOfReferences
         }
         : FSharpMapped)
         |> FSharpType.Mapped
-    | None, None, [], _, first :: _
-    | None, Some _, [], [], first :: _ -> transformType context first
-    | None, None, [], _, [] -> FSharpType.Object
+    | None, _, [], _, first :: _ -> transformType context first
+    | None, _, [], [], [] -> FSharpType.Object
     | None, _, bases, members, _ ->
         let scope =
             match intersection.Name with
@@ -890,9 +894,7 @@ let private transformIntersectionOfReferences
             | None -> context
 
         let typeParameterNames =
-            match intersection.Id with
-            | Some _ -> typeParameterNames (GlueType.IntersectionOfReferences intersection)
-            | None -> intersection.References |> List.collect typeParameterNames
+            typeParameterNames (GlueType.IntersectionOfReferences intersection)
             |> List.distinct
 
         let name = scope.NewTypeName()
@@ -4513,9 +4515,14 @@ let private transformTypeAliasDeclaration
                 aliasInterface (TransformMembers.toFSharpMember context members) []
 
             | GlueType.IntersectionOfReferences({ Id = None } as intersection) ->
-                match inheritableBases context intersection.References with
-                | [] -> aliasOf scope FSharpType.Object
-                | bases ->
+                match
+                    inheritableBases context intersection.References,
+                    intersection.Members,
+                    intersection.References
+                with
+                | [], _, first :: _ -> transformType context first |> aliasOf scope
+                | [], [], [] -> aliasOf scope FSharpType.Object
+                | bases, _, _ ->
                     aliasInterface
                         (TransformMembers.toFSharpMember context intersection.Members)
                         (bases |> List.map (transformType context))

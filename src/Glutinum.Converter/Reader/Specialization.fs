@@ -26,10 +26,12 @@ let private referencedName (node: Ts.TypeNode) =
     else
         None
 
-let private isLibraryFile (fileName: string) =
+let private isLanguageLibraryFile (fileName: string) =
     let fileName = String.normalizePath fileName
     let baseName = fileName.Substring(fileName.LastIndexOf '/' + 1)
-    baseName.StartsWith "lib." && baseName.EndsWith ".d.ts"
+
+    (baseName.StartsWith "lib.es" || baseName.StartsWith "lib.decorators")
+    && baseName.EndsWith ".d.ts"
 
 let private referencedSymbol (checker: Ts.TypeChecker) (node: Ts.TypeNode) =
     let node = removeParenthesizedType node
@@ -150,7 +152,7 @@ let private isSpecific (checker: Ts.TypeChecker) (node: Ts.TypeNode) =
         |> Option.bind Seq.tryHead
         |> Option.exists (fun declaration ->
             isInterfaceOrClassDeclaration declaration
-            && not (isLibraryFile (declaration.getSourceFile().fileName))
+            && not (isLanguageLibraryFile (declaration.getSourceFile().fileName))
         ))
 
 // A branch tested after one of a base type is never taken

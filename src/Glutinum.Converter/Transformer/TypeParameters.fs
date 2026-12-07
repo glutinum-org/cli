@@ -41,7 +41,7 @@ let rec typeParameterNames (glueType: GlueType) : string list =
         |> List.filter (fun name -> not (List.contains name functionType.OwnTypeParameterNames))
     | GlueType.TypeLiteral typeLiteral ->
         typeLiteral.Members |> List.collect memberTypeParameterNames
-    | GlueType.IntersectionOfReferences({ Id = Some _ } as intersection) ->
+    | GlueType.IntersectionOfReferences intersection ->
         (intersection.References |> List.collect typeParameterNames)
         @ (intersection.Members |> List.collect memberTypeParameterNames)
     | _ -> []

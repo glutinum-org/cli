@@ -514,7 +514,7 @@ type GlueType =
         | ReadOnly info -> info.TypeParameters
         | IntersectionType members ->
             members |> List.collect (fun memberInfo -> memberInfo.TypeParameters)
-        | IntersectionOfReferences { Id = None; References = references } ->
+        | IntersectionOfReferences { References = references } ->
             references |> List.collect (fun reference -> reference.TypeParameters)
         | UtilityType info -> info.TypeParameters
         | Unknown
@@ -531,7 +531,6 @@ type GlueType =
         | FileModule _
         | ReExport _
         | ConditionalType _
-        | IntersectionOfReferences { Id = Some _ }
         | SpecializationReference _
         | ClassConstructor _
         | ConstructorType _ -> []
